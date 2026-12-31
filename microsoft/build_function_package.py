@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FUNCTION_FILES = ("function_app.py", "service.py", "host.json", "requirements.txt")
+READABLE_FILE = 0o100644
 
 
 def build(root: Path, target: Path) -> list[str]:
@@ -20,8 +21,15 @@ def build(root: Path, target: Path) -> list[str]:
     target.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
         for name, path in entries.items():
-            archive.write(path, name)
+            add(archive, name, path.read_bytes())
     return list(entries)
+
+
+def add(archive: zipfile.ZipFile, name: str, content: bytes) -> None:
+    entry = zipfile.ZipInfo(name)
+    entry.external_attr = READABLE_FILE << 16
+    entry.compress_type = zipfile.ZIP_DEFLATED
+    archive.writestr(entry, content)
 
 
 def main() -> None:

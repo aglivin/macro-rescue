@@ -12,6 +12,11 @@ param openAiDeploymentName string = 'gpt-5.4-mini'
 @maxValue(10)
 param maximumInstanceCount int = 2
 
+@description('Requests one instance handles at the same time. The default for Python is 1, which sends the next call to a cold instance.')
+@minValue(1)
+@maxValue(16)
+param requestsPerInstance int = 4
+
 @allowed([512, 2048, 4096])
 param instanceMemoryMB int = 2048
 
@@ -125,10 +130,15 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
         alwaysReady: []
         maximumInstanceCount: maximumInstanceCount
         instanceMemoryMB: instanceMemoryMB
+        triggers: {
+          http: {
+            perInstanceConcurrency: requestsPerInstance
+          }
+        }
       }
       runtime: {
         name: 'python'
-        version: '3.12'
+        version: '3.13'
       }
     }
   }

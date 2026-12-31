@@ -1,7 +1,9 @@
 import base64
 import io
 import json
+import threading
 import zipfile
+from dataclasses import replace
 
 import pytest
 import service
@@ -9,7 +11,7 @@ import yaml
 from build_function_package import build
 from jsonschema import Draft4Validator
 
-from macro_rescue.contracts import CellKey, Finding, Rule, RunResult, Skipped, SourceRef
+from macro_rescue.contracts import BrandMatch, CellKey, Finding, Rule, RunResult, Skipped, SourceRef
 
 SOURCE = SourceRef("mediaplan.xlsx", "Mediaplan", 17, "Tarkona;TV")
 KEY = CellKey("2026-Q4", "Tarkona", "TV", 41)
@@ -84,7 +86,7 @@ def test_reconcile_returns_findings_and_report(root):
     assert reply.body["skipped_count"] == 1
     assert reply.body["skipped"][0]["reason"] == "KW 12 liegt nicht in 2026-Q4."
     assert reply.body["skipped"][0]["source"]["row"] == 17
-    assert reply.body["report_name"] == "Pruefbericht_2026-Q4.xlsx"
+    assert reply.body["report_name"] == "Werbecontrolling_2026-Q4.xlsx"
     assert base64.b64decode(reply.body["report_base64"]) == b"report 2026-Q4 1"
     assert reply.body["model_used"] is False
     Draft4Validator(openapi_schema(root, "ReconcileResponse")).validate(
@@ -226,6 +228,8 @@ def test_package_holds_engine_rules_and_function(root, tmp_path):
         build(tmp_path, target)
     (tmp_path / "site/data/rules.json").write_text("[]")
     build(tmp_path, target)
+    modes = {entry.external_attr >> 16 for entry in zipfile.ZipFile(target).infolist()}
+    assert modes == {0o100644}
     assert set(zipfile.ZipFile(target).namelist()) == {
         "function_app.py",
         "service.py",
@@ -234,3 +238,36 @@ def test_package_holds_engine_rules_and_function(root, tmp_path):
         "rules.json",
         "macro_rescue/engine/rules.yaml",
     }
+
+
+def test_slow_model_sends_the_texts_to_review():
+    release = threading.Event()
+    texts = [(SOURCE, "Tarkonna"), (SOURCE, "Brenhoff")]
+    try:
+        found = service.with_deadline(lambda _: release.wait(10), 0.05)(texts)
+    finally:
+        release.set()
+    assert [(match.text, match.brand, match.method) for match in found] == [
+        ("Tarkonna", None, "review"),
+        ("Brenhoff", None, "review"),
+    ]
+
+
+def test_fast_model_keeps_its_answer():
+    answer = [BrandMatch(SOURCE, "Tarkonna", "Tarkona", "llm", 0.0, "")]
+    assert service.with_deadline(lambda _: answer, 5)([(SOURCE, "Tarkonna")]) == answer
+
+
+def test_model_deadline_leaves_time_for_the_flow(root):
+    flow = json.loads((root / "microsoft/power-automate/flow.json").read_text("utf-8"))
+    assert '"timeout": "PT2M"' in json.dumps(flow)
+    assert service.MODEL_SECONDS <= 60
+
+
+@pytest.mark.parametrize(("method", "used"), [("llm", True), ("review", False)])
+def test_model_used_means_that_the_model_answered(method, used):
+    def run(folder, **options):
+        match = BrandMatch(SOURCE, "Tarkonna", None, method, 0.0, "")
+        return replace(fake_run(folder, **options), matches=(match,))
+
+    assert call(request_body(), run=run).body["model_used"] is used

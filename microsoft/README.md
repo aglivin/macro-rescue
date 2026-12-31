@@ -30,7 +30,7 @@ Checked on 31 December 2026. Licence terms change: confirm them before you buy.
 | Agent reads the reports in SharePoint | **Microsoft 365 Copilot** (add-on, Copilot Business or Microsoft 365 E7) for each user, **or** pay-as-you-go billing with Copilot Credits in the tenant. Copilot Chat without billing cannot read SharePoint data | [agent capabilities and licensing](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/prerequisites#agent-capabilities-and-licensing-models), [licence options](https://learn.microsoft.com/en-us/copilot/plan/copilot-license-options) |
 | Upload the agent | No extra licence. An administrator must allow custom app upload | [prerequisites](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/prerequisites) |
 
-### "We have Copilot Pro"
+### Copilot Pro
 
 **Copilot Pro is not sold any more.** Microsoft announced this in October 2025 and named [Microsoft 365 Premium](https://www.microsoft.com/en-us/copilot/blog/2025/10/01/meet-microsoft-365-premium-your-ai-and-productivity-powerhouse/) as the successor. Both are plans for private Microsoft accounts.
 
@@ -77,7 +77,7 @@ az functionapp deployment source config-zip --subscription "$SUBSCRIPTION" \
 ```
 
 Leave out `openAiAccountName` to run without a model. Unclear brand texts then go to the review list.
-The build needs `site/data/rules.json`, which `macro-rescue export-site` writes. Role assignments can take some minutes: repeat the last command if storage access is denied.
+The build needs `site/data/rules.json`, which `macro-rescue export-site` writes. Role assignments can take some minutes: repeat the last command if storage access is denied. After a change of the Python version, wait one minute before the last command: the build uses the old version until the app has restarted.
 
 Check it:
 
@@ -87,17 +87,49 @@ KEY=$(az functionapp keys list --subscription "$SUBSCRIPTION" --resource-group "
 curl --fail --header "x-functions-key: $KEY" "https://$APP.azurewebsites.net/api/health"
 ```
 
+Send a quarter and save the report:
+
+```shell
+export MACRO_RESCUE_FUNCTION_URL="https://$APP.azurewebsites.net"
+export MACRO_RESCUE_FUNCTION_KEY="$KEY"
+uv run python microsoft/call_function.py data/2026-Q4 --out outbox
+```
+
+With both values in an untracked `.env` file: `uv run --env-file .env python microsoft/call_function.py data/2026-Q4`.
+
 What the template sets:
 
 - No shared keys on the storage account. Host storage, deployment package, logs and model use the system-assigned identity.
 - HTTPS only, FTP and basic publishing logins off.
-- At most 2 instances, no always-ready instance, log intake capped at 0.1 GB per day.
+- At most 2 instances, no always-ready instance. One instance handles 4 requests at a time. With the Python default of 1, every second call waited up to a minute for a new instance.
+- Logs are kept 30 days, intake is capped at 0.1 GB per day.
 
 What the function does:
 
 - It accepts exactly five file names, 20 MB per call, and checks that each file is readable.
 - An error is a short German message with a code. It contains no path and no traceback. There is no half result.
+- The model has 60 seconds in total. After that the unclear brand texts go to the review list and the report is still written. This keeps the call below the 2 minutes of the flow.
 - Files live in a temporary folder during the call and are deleted after it.
+
+### Cost
+
+Without calls the function costs nothing: no instance runs. What stays:
+
+| Item | Price, Sweden Central, 31 December 2026 | At zero use |
+|---|---|---|
+| Deployment package in Blob Storage | EUR 0.0168 per GB and month | below EUR 0.01 per month |
+| Logs | the first 5 GB per month are free, then EUR 2.73 per GB. The cap allows about 3 GB per month | EUR 0, if no other workspace uses the free amount |
+| Azure OpenAI deployment | pay per token | EUR 0 |
+
+Source: [Azure retail prices API](https://prices.azure.com/api/retail/prices). Taxes are not included.
+
+### Remove the function
+
+`rg-macro-rescue` also holds the Azure OpenAI account. This removes everything at once:
+
+```shell
+az group delete --subscription "$SUBSCRIPTION" --name "$GROUP"
+```
 
 The function key is one shared secret. For a stricter setup put Microsoft Entra authentication in front of the app.
 
@@ -121,11 +153,28 @@ The agent can miss rows when it searches a large workbook. The sheet `Auffällig
 
 ## Tested and not tested
 
+Tested in Azure on 31 December 2026, region Sweden Central, with `data/2026-Q4`:
+
+| Check | Result |
+|---|---|
+| `GET /api/health` | 200, 15 rules, model configured |
+| `POST /api/reconcile` | 200, 50 or 51 findings (see below), the workbook opens |
+| Time, warm | 1.4 to 1.7 seconds in most calls, sometimes 3.5 seconds, model included |
+| Time, first call after a deployment | 3.5 seconds |
+| Time, first call after 15 minutes without calls | 6.6 seconds (measured once) |
+| 4 calls at the same time | all 200, up to 3.1 seconds |
+| No key or wrong key | 401 |
+| Broken workbook, wrong columns | 422, German message with the file name, no path, no traceback |
+| Request of 21 MB | 413 |
+| Model access | managed identity only, account keys are disabled |
+
+**The model is not fully stable.** One text (`Brennhof Bergkäse -25 %`) is sometimes not assigned to Brenhof. The run then shows 51 findings instead of 50. This happened in 17 of 48 calls to the function and in 16 of 48 local runs with the same model, so it does not come from the function. The recorded run has 50.
+
 | Part | Tested | Not tested |
 |---|---|---|
-| Function | request checks, German errors, size limits, response against the OpenAPI file | in Azure and in the local Functions host |
-| Bicep | `az bicep build` and `az bicep lint` | deployment |
+| Function | the table above, plus unit tests against the OpenAPI file | a real model timeout in Azure (unit test only), load beyond 4 calls |
+| Bicep | deployed | other regions |
 | Flow | structure and references; official Logic Apps schema, with connector steps translated because that schema does not know the Power Automate type `OpenApiConnection` | in a Power Automate environment |
 | Agent | manifests against the official schemas v1.9, v2.4 and v1.31, OpenAPI file against the 3.0 schema | answers and upload |
 
-**No tenant import was done.** The flow has never run and the agent has never answered a question. The German menu names in the guide can differ from your version.
+**Power Automate and the Copilot agent were not imported into a tenant.** The flow has never run and the agent has never answered a question. The German menu names in the guide can differ from your version.

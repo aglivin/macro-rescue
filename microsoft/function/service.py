@@ -7,10 +7,13 @@ import re
 import tempfile
 import zipfile
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, fields
 from http import HTTPStatus
 from pathlib import Path
 from typing import Any
+
+from macro_rescue.contracts import BrandMatch, SourceRef
 
 EXPECTED_FILES = (
     "mediaplan.xlsx",
@@ -21,6 +24,7 @@ EXPECTED_FILES = (
 )
 PROFILES = ("corrected", "legacy")
 MAX_BODY_BYTES = 20 * 1024 * 1024
+MODEL_SECONDS = 60
 MAX_UNPACKED_BYTES = 200 * 1024 * 1024
 PERIOD = re.compile(r"20\d{2}-Q[1-4]")
 
@@ -68,6 +72,21 @@ def read_rules(path: Path, kind: type) -> list:
     names = [field.name for field in fields(kind)]
     items = json.loads(path.read_text(encoding="utf-8"))
     return [kind(**{name: item[name] for name in names}) for item in items]
+
+
+def with_deadline(resolver: Callable, seconds: float = MODEL_SECONDS) -> Callable:
+    def resolve(texts: list[tuple[SourceRef, str]]) -> list[BrandMatch]:
+        pool = ThreadPoolExecutor(max_workers=1)
+        try:
+            return pool.submit(resolver, texts).result(timeout=seconds)
+        except TimeoutError:
+            log.warning("model gave no answer within %s seconds", seconds)
+            reason = "Modell hat nicht rechtzeitig geantwortet"
+            return [BrandMatch(source, text, None, "review", 0.0, reason) for source, text in texts]
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
+
+    return resolve
 
 
 def health(rules: list, engine_ready: bool, model_configured: bool) -> Reply:
@@ -163,7 +182,7 @@ def _check(period: str, profile: str, files: dict[str, bytes], tools: Tools) -> 
             raise BadInput(
                 HTTPStatus.UNPROCESSABLE_ENTITY, "datei_nicht_lesbar", message
             ) from error
-        report = Path(root) / f"Pruefbericht_{period}.xlsx"
+        report = Path(root) / f"Werbecontrolling_{period}.xlsx"
         tools.write(result, tools.rules, report)
         data = result.to_dict()
         return {
@@ -174,7 +193,7 @@ def _check(period: str, profile: str, files: dict[str, bytes], tools: Tools) -> 
             "skipped_count": len(data["skipped"]),
             "skipped": data["skipped"],
             "rows_read": data["rows_read"],
-            "model_used": tools.resolver is not None,
+            "model_used": any(match["method"] == "llm" for match in data["matches"]),
             "report_name": report.name,
             "report_base64": base64.b64encode(report.read_bytes()).decode("ascii"),
         }
