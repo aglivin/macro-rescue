@@ -1,16 +1,24 @@
 import re
+from collections.abc import Iterable
 
-from ..contracts import Rule
 from .analysis import analyse
-from .catalogue import CatalogueReport
+from .catalogue import CatalogueReport, Proposal
 from .cells import sheet_usage
+from .review import ReviewedRule
 from .workbook import Workbook
 
 KINDS = {
-    "rule": "Regeln",
-    "mistake": "Fehler im Makro",
-    "question": "Offene Fragen",
-    "dead": "Toter Code",
+    "rule": "Vorschlag: Regeln",
+    "mistake": "Vorschlag: Fehler im Makro",
+    "question": "Vorschlag: offene Fragen",
+    "dead": "Vorschlag: toter Code",
+}
+KIND = {"rule": "Regel", "mistake": "Fehler", "question": "offene Frage", "dead": "toter Code"}
+DECISION = {
+    "kept": "bleibt",
+    "fixed": "korrigiert",
+    "open": "offen",
+    "removed": "entfernt",
 }
 GAPS = {
     "condition": "Bedingung",
@@ -58,17 +66,42 @@ def _place(module: str, start: int, end: int) -> str:
     return f"{_text(module)}, {lines}"
 
 
-def _rule(rule: Rule) -> list[str]:
-    return [
-        f"### {rule.id} {_text(rule.title_de)}",
-        "",
-        _text(rule.what_de),
-        "",
-        f"Quelle: {_place(rule.module, rule.line_from, rule.line_to)}",
-        "",
-        *_block(rule.quote),
-        "",
+def _proposal(proposal: Proposal) -> list[str]:
+    rule = proposal.rule
+    places = "; ".join(_place(p.module, p.line_from, p.line_to) for p in proposal.places)
+    lines = [f"### {rule.id} {_text(rule.title_de)}", "", _text(rule.what_de), ""]
+    if proposal.reason_de:
+        lines += [f"- Warum: {_text(proposal.reason_de)}"]
+    if proposal.example_de:
+        lines += [f"- Beispiel: {_text(proposal.example_de)}"]
+    lines += [f"- Hinweis: {_text(note)}" for note in proposal.notes]
+    return [*lines, f"- Quelle: {places}", "", *_block(rule.quote), ""]
+
+
+def _decided(reviewed: list[ReviewedRule]) -> list[str]:
+    rows = [
+        [
+            r.rule.id,
+            _text(r.rule.title_de),
+            KIND[r.model_kind] if r.model_kind else "nicht gefunden",
+            KIND[r.rule.kind],
+            DECISION[r.rule.decision],
+            ", ".join(r.proposals) or "-",
+            _place(r.rule.module, r.rule.line_from, r.rule.line_to),
+        ]
+        for r in reviewed
     ]
+    head = ["Regel", "Titel", "Vorschlag des Modells", "Mensch", "Entscheidung", "Aus", "Quelle"]
+    return ["## Entscheidung des Menschen", "", *_table(head, rows), ""] if rows else []
+
+
+def _technical(report: CatalogueReport) -> list[str]:
+    lines = [
+        f"- {_text(p.rule.title_de)}: {_text(p.rule.what_de)} "
+        f"({_place(p.rule.module, p.rule.line_from, p.rule.line_to)})"
+        for p in report.technical
+    ]
+    return ["## Technischer Ablauf", "", *lines, ""] if lines else []
 
 
 def _structure(workbook: Workbook) -> list[str]:
@@ -120,25 +153,28 @@ def _dead(workbook: Workbook) -> list[str]:
     return ["## Nie aufgerufene Prozeduren", "", *lines, ""] if lines else []
 
 
-def to_markdown(workbook: Workbook, report: CatalogueReport) -> str:
+def to_markdown(
+    workbook: Workbook, report: CatalogueReport, reviewed: Iterable[ReviewedRule] = ()
+) -> str:
     covered = report.coverage
     lines = [
         "# Regelkatalog",
         "",
         f"Arbeitsmappe: {_code(workbook.file)}",
         "",
-        f"- Regeln mit geprüftem Zitat: {len(report.rules)}",
-        f"- Verworfene Antworten des Modells: {len(report.rejected)}",
-        f"- Zusammengelegte Doppelte: {len(report.merged)}",
+        f"- Vorschläge mit geprüftem Zitat und Text: {len(report.rules)}",
+        f"- Verworfene Vorschläge des Modells: {len(report.rejected)}",
+        f"- Zusammengelegte Vorschläge: {len(report.merged)}",
         f"- Erklärte Stellen im Code: {covered.explained} von {covered.total}",
         "",
         *_structure(workbook),
+        *_decided(list(reviewed)),
     ]
     for kind, title in KINDS.items():
-        rules = [rule for rule in report.rules if rule.kind == kind]
-        if rules:
-            lines += [f"## {title}", "", *(line for rule in rules for line in _rule(rule))]
-    lines += _risks(workbook) + _dead(workbook)
+        chosen = [p for p in report.proposals if p.rule.kind == kind]
+        if chosen:
+            lines += [f"## {title}", "", *(line for p in chosen for line in _proposal(p))]
+    lines += _technical(report) + _risks(workbook) + _dead(workbook)
     lines += ["## Nicht erklärt", ""]
     if covered.gaps:
         rows = [
@@ -153,5 +189,5 @@ def to_markdown(workbook: Workbook, report: CatalogueReport) -> str:
             [_text(r.title), _place(r.module, r.line_from, r.line_to), _text(r.reason)]
             for r in report.rejected
         ]
-        lines += ["", "## Verworfene Antworten", "", *_table(["Titel", "Quelle", "Grund"], rows)]
+        lines += ["", "## Verworfene Vorschläge", "", *_table(["Titel", "Quelle", "Grund"], rows)]
     return "\n".join(lines).rstrip() + "\n"

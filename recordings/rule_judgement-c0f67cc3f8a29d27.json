@@ -1,0 +1,19 @@
+{
+  "key": "c0f67cc3f8a29d27bae16dee0069c83d50c4a0320ad75bfef677b60f1d05f2ce",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1683,
+  "tokens_out": 438,
+  "answer": {
+    "title_de": "Nur exakter Storno-Text",
+    "title_en": "Only exact canceled text",
+    "what_de": "In der Spalte „Status“ werden alle Zeilen gezählt, außer wenn genau „storniert“ eingetragen ist. Der Nettobetrag aus der Spalte „Netto“ wird dann auf den passenden Eintrag im Abgleich addiert.",
+    "what_en": "All rows in the “Status” column are counted except when the exact text “storniert” is entered. The net amount from the “Netto” column is then added to the matching entry in the reconciliation sheet.",
+    "reason_de": "Das ist ein Fehler. Übliche andere Einträge für denselben Zustand, etwa „Storno“, „Storniert“ oder „abgesagt“, werden weiter mitgezählt und verfälschen den Abgleich.",
+    "reason_en": "This is a mistake. Common other entries for the same state, such as “Storno”, “Storniert”, or “abgesagt”, are still counted and distort the reconciliation.",
+    "example_de": "In „Status“ steht „Storno“ und in „Netto“ steht 100. Der Betrag wird trotzdem in den Abgleich übernommen, obwohl die Zeile offenbar ausgeschlossen werden soll.",
+    "example_en": "The “Status” cell contains “Storno” and the “Netto” cell contains 100. The amount is still transferred into the reconciliation, even though the row is apparently meant to be excluded.",
+    "verdict": "mistake"
+  }
+}

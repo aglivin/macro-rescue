@@ -1,0 +1,19 @@
+{
+  "key": "c039c5b8190aca1afa281dab6b54d113cebd1ca663fe621245bc8695ea123500",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1853,
+  "tokens_out": 747,
+  "answer": {
+    "title_de": "Fester Zuschlag ohne Erklärung",
+    "title_en": "Fixed surcharge without explanation",
+    "what_de": "Die Werte in den Spalten Plan und Auftrag werden für die Prüfung um 5 % erhöht. Für Online bleibt dieser Zuschlag aus, und der Wert in Tracking wird bei den anderen Medien mit einem weiteren Faktor kombiniert. Danach entscheidet die Abweichung über die Farbe in Ampel.",
+    "what_en": "Values in the Plan and Auftrag columns are increased by 5% for the check. For Online, this surcharge is not applied, and the value in Tracking is combined with another factor for the other media. The deviation then determines the color in Ampel.",
+    "reason_de": "Aus der Stelle ist klar, dass hier eine feste pauschale Erhöhung für die Prüfung verwendet wird. Warum genau 1,05 gilt, steht aber nicht da; ein falsches Ergebnis für eine übliche Eingabe ist aus dem gezeigten Code nicht sicher ableitbar, deshalb ist es keine Fehlerstelle.",
+    "reason_en": "The code clearly shows a fixed flat increase for the check. But the reason for exactly 1.05 is not stated; from the shown code alone, no incorrect result for a typical input can be proven, so this is not a mistake.",
+    "example_de": "Eingabe: Medium = Print, Plan = 100, Auftrag = 100, Agentur = 100, Tracking = 100. Für die Prüfung werden Plan und Auftrag zu 105; der Vergleich läuft dann mit diesen erhöhten Werten weiter. Für Online würde dieser Zuschlag nicht angewendet.",
+    "example_en": "Input: Medium = Print, Plan = 100, Auftrag = 100, Agentur = 100, Tracking = 100. For the check, Plan and Auftrag become 105; the comparison then continues with these increased values. For Online, this surcharge would not be applied.",
+    "verdict": "question"
+  }
+}

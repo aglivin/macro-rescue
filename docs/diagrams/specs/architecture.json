@@ -1,0 +1,239 @@
+{
+ "name": "architecture",
+ "aria": "From the old workbook to findings",
+ "width": 1244,
+ "height": 566,
+ "lanes": [
+  {
+   "label": "Once: read the old workbook",
+   "x": 10,
+   "y": 10,
+   "w": 1224,
+   "h": 130,
+   "color": "old"
+  },
+  {
+   "label": "Every quarter: check",
+   "x": 10,
+   "y": 152,
+   "w": 1224,
+   "h": 140,
+   "color": "teal"
+  },
+  {
+   "label": "Colleagues",
+   "x": 10,
+   "y": 304,
+   "w": 1224,
+   "h": 250,
+   "color": "ok"
+  }
+ ],
+ "labels": [],
+ "nodes": [
+  {
+   "id": "book",
+   "x": 22,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "Old workbook",
+   "subtitle": "VBA macro, .xlsm",
+   "color": "old",
+   "href": "blob/main/legacy/Werbecontrolling_v7_final_NEU.xlsm",
+   "tip": "Old workbook: legacy/Werbecontrolling_v7_final_NEU.xlsm"
+  },
+  {
+   "id": "reader",
+   "x": 198,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "Macro reader",
+   "subtitle": "code, sheets",
+   "color": "teal",
+   "href": "tree/main/src/macro_rescue/reader",
+   "tip": "Macro reader: src/macro_rescue/reader"
+  },
+  {
+   "id": "catalogue",
+   "x": 374,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "Rule catalogue",
+   "subtitle": "quote and line",
+   "color": "teal",
+   "href": "blob/main/src/macro_rescue/reader/catalogue.py",
+   "tip": "Rule catalogue: src/macro_rescue/reader/catalogue.py"
+  },
+  {
+   "id": "person",
+   "x": 550,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "Person decides",
+   "subtitle": "keep, fix, open",
+   "color": "human",
+   "href": "blob/main/docs/rules.md",
+   "tip": "Person decides: docs/rules.md"
+  },
+  {
+   "id": "rules",
+   "x": 726,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "rules.yaml",
+   "subtitle": "rates, tolerances",
+   "color": "human",
+   "href": "blob/main/src/macro_rescue/engine/rules.yaml",
+   "tip": "rules.yaml: src/macro_rescue/engine/rules.yaml"
+  },
+  {
+   "id": "sources",
+   "x": 22,
+   "y": 196,
+   "w": 158,
+   "h": 64,
+   "title": "Five inputs",
+   "subtitle": "data/2026-Q4",
+   "color": "plain",
+   "href": "tree/main/data",
+   "tip": "Five inputs: data"
+  },
+  {
+   "id": "brands",
+   "x": 374,
+   "y": 196,
+   "w": 158,
+   "h": 64,
+   "title": "Brand matching",
+   "subtitle": "rules, then model",
+   "color": "teal",
+   "href": "tree/main/src/macro_rescue/brands",
+   "tip": "Brand matching: src/macro_rescue/brands"
+  },
+  {
+   "id": "engine",
+   "x": 726,
+   "y": 196,
+   "w": 158,
+   "h": 64,
+   "title": "Engine",
+   "subtitle": "Python, no model",
+   "color": "teal",
+   "href": "tree/main/src/macro_rescue/engine",
+   "tip": "Engine: src/macro_rescue/engine"
+  },
+  {
+   "id": "findings",
+   "x": 902,
+   "y": 196,
+   "w": 158,
+   "h": 64,
+   "title": "Findings",
+   "subtitle": "with source row",
+   "color": "teal",
+   "href": "blob/main/src/macro_rescue/engine/findings.py",
+   "tip": "Findings: src/macro_rescue/engine/findings.py"
+  },
+  {
+   "id": "excel",
+   "x": 902,
+   "y": 348,
+   "w": 158,
+   "h": 64,
+   "title": "Excel report",
+   "subtitle": "for colleagues",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/report/excel.py",
+   "tip": "Excel report: src/macro_rescue/report/excel.py"
+  },
+  {
+   "id": "teams",
+   "x": 1078,
+   "y": 348,
+   "w": 158,
+   "h": 64,
+   "title": "Teams message",
+   "subtitle": "count and link",
+   "color": "ok",
+   "href": "blob/main/microsoft/power-automate/flow.json",
+   "tip": "Teams message: microsoft/power-automate/flow.json"
+  },
+  {
+   "id": "copilot",
+   "x": 1078,
+   "y": 458,
+   "w": 158,
+   "h": 64,
+   "title": "Copilot agent",
+   "subtitle": "does no maths",
+   "color": "ok",
+   "href": "blob/main/microsoft/copilot-agent/declarativeAgent.json",
+   "tip": "Copilot agent: microsoft/copilot-agent/declarativeAgent.json"
+  }
+ ],
+ "edges": [
+  {
+   "from": "book",
+   "to": "reader",
+   "kind": "default"
+  },
+  {
+   "from": "reader",
+   "to": "catalogue",
+   "kind": "default"
+  },
+  {
+   "from": "catalogue",
+   "to": "person",
+   "kind": "default"
+  },
+  {
+   "from": "person",
+   "to": "rules",
+   "kind": "default"
+  },
+  {
+   "from": "rules",
+   "to": "engine",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "sources",
+   "to": "brands",
+   "kind": "default"
+  },
+  {
+   "from": "brands",
+   "to": "engine",
+   "kind": "default"
+  },
+  {
+   "from": "engine",
+   "to": "findings",
+   "kind": "default"
+  },
+  {
+   "from": "findings",
+   "to": "excel",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "excel",
+   "to": "teams",
+   "kind": "default"
+  },
+  {
+   "from": "excel",
+   "to": "copilot",
+   "kind": "default",
+   "sides": "bl"
+  }
+ ]
+}

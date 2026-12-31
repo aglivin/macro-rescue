@@ -1,0 +1,32 @@
+{
+  "key": "df609bee5f4d249aee6c6eb1f46741290e5caae86aab6226b3b7bd306c928ae2",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1634,
+  "tokens_out": 688,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Ausgabebereich leeren",
+        "title_en": "Clear output area",
+        "what_de": "Der Bereich A5:H2000 im Blatt Abgleich wird geleert. Danach werden dort keine Zellfarben vorgegeben.",
+        "what_en": "The range A5:H2000 on sheet Abgleich is cleared. Then no cell colors are set there.",
+        "group": "technisch",
+        "line_from": 19,
+        "line_to": 20,
+        "quote": "    ab.Range(\"A5:H2000\").ClearContents\n    ab.Range(\"A5:H2000\").Interior.ColorIndex = xlNone"
+      },
+      {
+        "title_de": "Kombinationen nach Quellwerten schreiben",
+        "title_en": "Write combinations from source values",
+        "what_de": "Für jede Kombination aus den Zeilen 1 bis 8 und 1 bis 6 aus tmp2 und für jedes Quartal von Start C5 bis Start C6 wird eine Zeile im Blatt Abgleich aufgebaut. In Spalte A steht der Wert aus tmp2 Spalte A, in Spalte B der Wert aus tmp2 Spalte D und in Spalte C das laufende Quartal.",
+        "what_en": "For each combination of rows 1 to 8 and 1 to 6 from tmp2 and for each quarter from Start C5 to Start C6, a row is built on sheet Abgleich. Column A gets the value from tmp2 column A, column B gets the value from tmp2 column D, and column C gets the current quarter.",
+        "group": "technisch",
+        "line_from": 21,
+        "line_to": 33,
+        "quote": "    von = Sheets(\"Start\").Range(\"C5\").Value\n    bis = Sheets(\"Start\").Range(\"C6\").Value\n    z = 5\n    For i = 1 To 8\n        For j = 1 To 6\n            For k = von To bis\n                ab.Cells(z, 1).Value = Sheets(\"tmp2\").Cells(i, 1).Value\n                ab.Cells(z, 2).Value = Sheets(\"tmp2\").Cells(j, 4).Value"
+      }
+    ]
+  }
+}

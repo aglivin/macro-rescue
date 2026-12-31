@@ -1,0 +1,19 @@
+{
+  "key": "254274c0a8c35d8b90da7d0202c2857256f03ac7581e787b411a143b1506444c",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1645,
+  "tokens_out": 445,
+  "answer": {
+    "title_de": "Schwelle ohne Zweck",
+    "title_en": "Threshold without purpose",
+    "what_de": "Nicht stornierte Aufträge werden geprüft. Nur bei einem Netto unter der Spalte „Netto“ von mindestens 50 wird der Betrag in den Abgleich unter „Plan“ addiert.",
+    "what_en": "Orders that are not cancelled are checked. Only when the value in the column „Netto“ is at least 50 is it added to the reconciliation under „Plan“.",
+    "reason_de": "Aus den Überschriften ist nur erkennbar, dass ein Auftragsbetrag verarbeitet wird. Warum Beträge unter 50 ausgeschlossen sind, lässt sich aus Code und Tabellenköpfen nicht ableiten.",
+    "reason_en": "From the headings it is only clear that an order amount is being processed. Why amounts below 50 are excluded cannot be derived from the code and table headers.",
+    "example_de": "Eingabe: „Status“ leer, „Netto“ = 30, dazu passende „Marke“, „Mediengattung“ und „KW“. Der Betrag wird nicht in „Plan“ übernommen.",
+    "example_en": "Input: „Status“ empty, „Netto“ = 30, with matching „Marke“, „Mediengattung“ and „KW“. The amount is not transferred to „Plan“.",
+    "verdict": "question"
+  }
+}

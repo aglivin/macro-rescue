@@ -1,0 +1,19 @@
+{
+  "key": "b8cc3d744cb3d138474637ce8cee0c47eb506e796ffeb9928fc78cf021d059ce",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1326,
+  "tokens_out": 381,
+  "answer": {
+    "title_de": "Betragsschwelle ungeklärt",
+    "title_en": "Amount threshold unclear",
+    "what_de": "Ist der Betrag größer als 500, wird die Hinweiszelle in der Abrechnung gelb markiert. Der eigentliche Betrag bleibt unverändert; nur die Markierung wird gesetzt.",
+    "what_en": "If the amount is greater than 500, the note cell in the settlement is highlighted in yellow. The amount itself is unchanged; only the mark is set.",
+    "reason_de": "Aus den Spaltenüberschriften ist klar, dass es um Person, Betrag und Hinweis geht. Warum gerade über 500 eine Sondermarkierung erfolgt, lässt sich aus Code und Daten nicht erkennen; ein falsches Rechenergebnis ist dabei nicht belegt.",
+    "reason_en": "The column headings make it clear that this concerns person, amount, and note. Why a special mark is applied above 500 cannot be inferred from the code and data; no wrong calculation result is demonstrated.",
+    "example_de": "Beispiel: In der Spalte Betrag steht 650. Dann wird die Zelle in der Spalte Hinweis gelb markiert. Der Betrag selbst bleibt 650.",
+    "example_en": "Example: If the amount column contains 650, the cell in the note column is highlighted in yellow. The amount itself remains 650.",
+    "verdict": "question"
+  }
+}

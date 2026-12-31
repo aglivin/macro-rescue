@@ -22,6 +22,7 @@ class Sheet:
     name: str
     visibility: str = "visible"
     code_name: str = ""
+    headers: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)

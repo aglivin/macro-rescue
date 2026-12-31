@@ -1,0 +1,165 @@
+{
+ "name": "microsoft",
+ "aria": "The process on the Microsoft stack",
+ "width": 1000,
+ "height": 560,
+ "lanes": [
+  {
+   "label": "Microsoft 365",
+   "x": 10,
+   "y": 10,
+   "w": 980,
+   "h": 130,
+   "color": "ok"
+  },
+  {
+   "label": "Azure",
+   "x": 10,
+   "y": 152,
+   "w": 980,
+   "h": 130,
+   "color": "teal"
+  },
+  {
+   "label": "Back to the colleagues",
+   "x": 10,
+   "y": 294,
+   "w": 980,
+   "h": 256,
+   "color": "ok"
+  }
+ ],
+ "labels": [
+  {
+   "x": 514,
+   "y": 215,
+   "text": "unclear brands"
+  },
+  {
+   "x": 30,
+   "y": 530,
+   "text": "Yellow: built and schema-checked, not run in a tenant"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "folder",
+   "x": 22,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "SharePoint folder",
+   "subtitle": "five files per quarter",
+   "color": "ok",
+   "href": "blob/main/microsoft/power-automate/README.md",
+   "tip": "SharePoint folder: microsoft/power-automate/README.md"
+  },
+  {
+   "id": "flow",
+   "x": 268,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "Power Automate",
+   "subtitle": "flow, not yet imported",
+   "color": "human",
+   "href": "blob/main/microsoft/power-automate/flow.json",
+   "tip": "Power Automate: microsoft/power-automate/flow.json"
+  },
+  {
+   "id": "func",
+   "x": 268,
+   "y": 190,
+   "w": 214,
+   "h": 64,
+   "title": "Azure Function",
+   "subtitle": "POST /api/reconcile",
+   "color": "teal",
+   "href": "blob/main/microsoft/function/function_app.py",
+   "tip": "Azure Function: microsoft/function/function_app.py"
+  },
+  {
+   "id": "aoai",
+   "x": 760,
+   "y": 190,
+   "w": 214,
+   "h": 64,
+   "title": "Azure OpenAI",
+   "subtitle": "EU data zone",
+   "color": "teal",
+   "href": "blob/main/infra/openai-account.bicep",
+   "tip": "Azure OpenAI: infra/openai-account.bicep"
+  },
+  {
+   "id": "report",
+   "x": 514,
+   "y": 340,
+   "w": 214,
+   "h": 64,
+   "title": "Excel report",
+   "subtitle": "saved in SharePoint",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/report/excel.py",
+   "tip": "Excel report: src/macro_rescue/report/excel.py"
+  },
+  {
+   "id": "teams",
+   "x": 760,
+   "y": 340,
+   "w": 214,
+   "h": 64,
+   "title": "Teams message",
+   "subtitle": "count and link",
+   "color": "ok",
+   "href": "blob/main/microsoft/power-automate/flow.json",
+   "tip": "Teams message: microsoft/power-automate/flow.json"
+  },
+  {
+   "id": "copilot",
+   "x": 760,
+   "y": 450,
+   "w": 214,
+   "h": 64,
+   "title": "Copilot agent",
+   "subtitle": "package, not uploaded",
+   "color": "human",
+   "href": "blob/main/microsoft/copilot-agent/declarativeAgent.json",
+   "tip": "Copilot agent: microsoft/copilot-agent/declarativeAgent.json"
+  }
+ ],
+ "edges": [
+  {
+   "from": "folder",
+   "to": "flow",
+   "kind": "default"
+  },
+  {
+   "from": "flow",
+   "to": "func",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "func",
+   "to": "aoai",
+   "kind": "default"
+  },
+  {
+   "from": "func",
+   "to": "report",
+   "kind": "default",
+   "sides": "bl"
+  },
+  {
+   "from": "report",
+   "to": "teams",
+   "kind": "default"
+  },
+  {
+   "from": "report",
+   "to": "copilot",
+   "kind": "default",
+   "sides": "bl"
+  }
+ ]
+}

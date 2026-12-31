@@ -1,0 +1,37 @@
+{
+  "key": "92053a26c531f72aa8f26ff866772c58d40b4bb162d151adb3282b14df6a6c11",
+  "task": "rule_check",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 2206,
+  "tokens_out": 484,
+  "answer": {
+    "texts": [
+      {
+        "number": 1,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 2,
+        "wrong": [
+          {
+            "field": "what",
+            "claim": "Damit wird jeder Eintrag einer Woche zugeordnet.",
+            "evidence": "Die Woche wird nur geschrieben, wenn eine Marke gefunden wurde. Ohne Treffer wird die Zeile übersprungen. Die Zuordnung betrifft also nicht jeden Eintrag."
+          }
+        ],
+        "corrected": {
+          "title_de": "Kalenderwoche aus Datum setzen",
+          "title_en": "Set calendar week from date",
+          "what_de": "Aus dem Datum wird die Kalenderwoche gebildet. Diese Woche wird in der Online-Tabelle in die Spalte KW geschrieben. Damit wird jeder Eintrag mit Treffer einer Woche zugeordnet.",
+          "what_en": "The calendar week is derived from the date. This week is written to the KW column in the Online sheet. This assigns each entry with a match to a week.",
+          "reason_de": "",
+          "reason_en": "",
+          "example_de": "",
+          "example_en": ""
+        }
+      }
+    ]
+  }
+}

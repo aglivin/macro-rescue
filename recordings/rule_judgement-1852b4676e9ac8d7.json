@@ -1,0 +1,19 @@
+{
+  "key": "1852b4676e9ac8d79b6ab0047d53412e115026f9d901d585aec1b873e836f0fe",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1410,
+  "tokens_out": 645,
+  "answer": {
+    "title_de": "Sonderfall für Brenhof",
+    "title_en": "Special case for Brenhof",
+    "what_de": "Der Text wird in Großbuchstaben geprüft. Wenn in der Markenliste nichts gefunden wird und der Text die Zeichenfolge „BRENNHOF“ enthält, wird die Marke auf „Brenhof“ gesetzt.",
+    "what_en": "The text is checked in uppercase. If nothing is found in the brand list and the text contains the sequence \"BRENNHOF\", the brand is set to \"Brenhof\".",
+    "reason_de": "Aus dem Code ist klar, was die Stelle bewirkt: Sie ordnet Texte mit diesem Wortbestandteil der Marke „Brenhof“ zu. Ein falsches Ergebnis ist daraus nicht erkennbar; die Behandlung wirkt wie eine bewusste Sonderregel.",
+    "reason_en": "The code clearly shows what this line does: it assigns texts containing this word fragment to the brand \"Brenhof\". No clear wrong result is evident; this looks like an intentional special rule.",
+    "example_de": "Eingabe: „Sommerkampagne BRENNHOF 2026“. Ergebnis: Die Marke wird auf „Brenhof“ gesetzt, sofern vorher kein Eintrag aus der Markenliste passt.",
+    "example_en": "Input: \"Summer campaign BRENNHOF 2026\". Result: The brand is set to \"Brenhof\", provided no entry from the brand list matched earlier.",
+    "verdict": "rule"
+  }
+}

@@ -2,7 +2,8 @@ import pytest
 
 from macro_rescue.contracts import Rule
 from macro_rescue.reader import load_truth, score
-from macro_rescue.reader.score import Place, Truth
+from macro_rescue.reader.locate import Place
+from macro_rescue.reader.score import Truth
 
 from .helpers import book
 

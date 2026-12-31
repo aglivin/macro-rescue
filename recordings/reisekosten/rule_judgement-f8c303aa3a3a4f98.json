@@ -1,0 +1,19 @@
+{
+  "key": "f8c303aa3a3a4f98ab1fe8ca5de20689294f8579cc4f25a4c7dee2163601c385",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1317,
+  "tokens_out": 417,
+  "answer": {
+    "title_de": "Pauschale pro Kilometer",
+    "title_en": "Flat rate per kilometer",
+    "what_de": "Bei Verkehrsmittel \"PKW\" wird der Betrag aus den Kilometern mit 0,42 multipliziert. So entsteht ein Fahrtkostenanteil nur für diese Verkehrsart.",
+    "what_en": "When the means of transport is \"PKW\", the amount is calculated by multiplying the kilometers by 0.42. This creates a travel cost portion only for this transport type.",
+    "reason_de": "Aus den Spaltenüberschriften ist klar: Kilometer werden für PKW direkt in Kosten umgerechnet. Die feste Höhe 0,42 ist nicht begründet, aber die Wirkung ist eindeutig; eine falsche typische Eingabe ist nicht erkennbar.",
+    "reason_en": "From the column headers it is clear that kilometers are converted directly into costs for PKW. The fixed value 0.42 is not explained, but its effect is clear; no typical input can be shown to produce a wrong result.",
+    "example_de": "Eingabe: Verkehrsmittel = PKW, Kilometer = 100. Der Betrag für diese Zeile wird auf 100 × 0,42 gesetzt.",
+    "example_en": "Input: means of transport = PKW, kilometers = 100. The amount for this row is set to 100 × 0.42.",
+    "verdict": "rule"
+  }
+}

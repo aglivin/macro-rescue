@@ -1,0 +1,19 @@
+{
+  "key": "0cec8b01b108bb78da8b851b77cccb50160ddce9ad12affe6501a5452d777bec",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1338,
+  "tokens_out": 701,
+  "answer": {
+    "title_de": "Bahn-Text genau prüfen",
+    "title_en": "Check rail text exactly",
+    "what_de": "Bei diesem Verkehrsmittel wird der Ticketpreis aus der Fahrten-Tabelle übernommen. Nur bei genau dem Eintrag „Bahn“ gilt diese Sonderbehandlung; alles andere wird nicht dafür verwendet.",
+    "what_en": "For this mode of transport, the ticket price is taken from the travel sheet. Only the exact entry \"Bahn\" gets this special handling; anything else is not treated that way.",
+    "reason_de": "Aus Spalte und Code ist klar: Es geht um das Verkehrsmittel und um die Behandlung für Bahnfahrten. Der feste Text legt nur fest, für welchen Eintrag dieser Zweig gilt; dafür ist keine weitere Fachklärung nötig.",
+    "reason_en": "From the column and the code, it is clear that this is about the means of transport and the handling for rail trips. The fixed text only defines which entry uses this branch; no further business clarification is needed for that.",
+    "example_de": "Verkehrsmittel = „Bahn“, Ticketpreis = 48. Der Code übernimmt 48 als Kosten für diese Fahrt.",
+    "example_en": "Means of transport = \"Bahn\", ticket price = 48. The code uses 48 as the cost for this trip.",
+    "verdict": "rule"
+  }
+}

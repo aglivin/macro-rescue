@@ -1,4 +1,5 @@
 import json
+from typing import ClassVar
 
 import pytest
 
@@ -75,6 +76,22 @@ def test_request_has_strict_schema_and_is_not_stored():
     assert sent[0]["model"] == "gpt-5.4-mini"
     assert sent[0]["store"] is False
     assert sent[0]["text"]["format"]["strict"] is True
+
+
+def test_schema_may_ask_for_more_reasoning():
+    sent = []
+
+    class Careful(CapitalAnswer):
+        effort: ClassVar[str] = "low"
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json=body(text(ANSWER)))
+
+    client(handler).ask(TASK, PROMPT, Careful)
+    client(handler).ask(TASK, PROMPT, CapitalAnswer)
+    assert sent[0]["reasoning"] == {"effort": "low"}
+    assert "reasoning" not in sent[1]
 
 
 @pytest.mark.parametrize(

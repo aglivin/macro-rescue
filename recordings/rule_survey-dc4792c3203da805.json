@@ -1,0 +1,62 @@
+{
+  "key": "dc4792c3203da805cb0929a1b2aa9cee51bf78fda1b62dd2eca5851be2f0ba56",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 2397,
+  "tokens_out": 1511,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Zeilen nacheinander bearbeiten",
+        "title_en": "Process rows one by one",
+        "what_de": "Die Prozedur geht alle Zeilen ab Zeile 5 bis zur letzten belegten Zeile im Blatt Abgleich durch. Für jede Zeile liest sie Marke, Medium und Kalenderwoche ein und schreibt später Werte in dieselbe Zeile zurück.",
+        "what_en": "The procedure processes all rows from row 5 to the last used row in sheet Abgleich. For each row, it reads brand, medium, and calendar week and later writes values back to the same row.",
+        "group": "technisch",
+        "line_from": 35,
+        "line_to": 39,
+        "quote": "letzte = ab.Cells(65536, 1).End(xlUp).Row\nFor r = 5 To letzte\n    m = ab.Cells(r, 1).Value\n    g = ab.Cells(r, 2).Value\n    kw = ab.Cells(r, 3).Value"
+      },
+      {
+        "title_de": "Kestrin vor Woche 36 löschen",
+        "title_en": "Clear Kestrin before week 36",
+        "what_de": "Für Marke Kestrin werden vor Kalenderwoche 36 die Werte in den Spalten Plan, Auftrag, Agentur und Tracking gelöscht. Diese Zeilen werden danach nicht weiter bewertet.",
+        "what_en": "For brand Kestrin, before calendar week 36, the values in the Plan, Auftrag, Agentur, and Tracking columns are cleared. These rows are then not evaluated further.",
+        "group": "fachlich",
+        "line_from": 40,
+        "line_to": 43,
+        "quote": "If m = \"Kestrin\" And kw < 36 Then\n    ab.Range(\"D\" & r & \":G\" & r).ClearContents\n    GoTo weiter\nEnd If"
+      },
+      {
+        "title_de": "Medienabhängige Berechnung anwenden",
+        "title_en": "Apply medium-specific calculation",
+        "what_de": "Für Online gilt kein Aufschlag. Für alle anderen Medien wird mit dem Faktor 1,05 gerechnet. Die Werte in Plan und Auftrag werden daraus auf ganze Zahlen gerundet. Der Wert in Agentur wird auf ganze Zahlen gerundet. Der Wert in Tracking bleibt bei Online unverändert; bei allen anderen Medien wird er mit 0,62 und dem Aufschlagfaktor berechnet und auf ganze Zahlen gerundet.",
+        "what_en": "For Online there is no surcharge. For all other media, a factor of 1.05 is used. The values in Plan and Auftrag are rounded to whole numbers from this. The value in Agentur is rounded to whole numbers. The Tracking value stays unchanged for Online; for all other media it is calculated with 0.62 and the surcharge factor and rounded to whole numbers.",
+        "group": "fachlich",
+        "line_from": 44,
+        "line_to": 58,
+        "quote": "abgabe = 1.05\nIf g = \"Online\" Then abgabe = 1\npl = Round(ab.Cells(r, 4).Value * abgabe, 0)\neau = Round(ab.Cells(r, 5).Value * abgabe, 0)\nag = Round(ab.Cells(r, 6).Value, 0)\nIf g = \"Online\" Then\n    tr = ab.Cells(r, 7).Value\nElse"
+      },
+      {
+        "title_de": "Nullzeilen überspringen",
+        "title_en": "Skip all-zero rows",
+        "what_de": "Wenn nach der Berechnung alle vier Werte in Plan, Auftrag, Agentur und Tracking gleich 0 sind, wird die Zeile nicht farblich bewertet. Die Prozedur springt dann zur nächsten Zeile.",
+        "what_en": "If after the calculation all four values in Plan, Auftrag, Agentur, and Tracking are 0, the row is not evaluated by color. The procedure then jumps to the next row.",
+        "group": "technisch",
+        "line_from": 59,
+        "line_to": 59,
+        "quote": "If pl = 0 And au = 0 And ag = 0 And tr = 0 Then GoTo weiter"
+      },
+      {
+        "title_de": "Ampelfarbe nach Abweichung",
+        "title_en": "Traffic light by deviation",
+        "what_de": "Die Grundfarbe ist grün. Fehlt der Agenturwert, wird rot gesetzt, wenn Auftrag oder Tracking Werte haben; sonst gelb. Mit Agenturwert wird gelb gesetzt, wenn Plan fehlt, Auftrag fehlt oder die Abweichung von Agentur zu Auftrag größer als 10 % ist. Für TV und Hörfunk gilt statt 10 % eine Grenze von 5 %. Hat Tracking einen Wert und ist das Medium nicht Online, wird zusätzlich die Abweichung von Tracking zu Agentur geprüft; bei Überschreitung wird gelb gesetzt.",
+        "what_en": "The base color is green. If the agency value is missing, red is set when Auftrag or Tracking have values; otherwise yellow. With an agency value, yellow is set when Plan is missing, Auftrag is missing, or the deviation from agency to Auftrag is greater than 10%. For TV and radio, the threshold is 5% instead of 10%. If Tracking has a value and the medium is not Online, the deviation from Tracking to agency is also checked; if it is exceeded, yellow is set.",
+        "group": "fachlich",
+        "line_from": 60,
+        "line_to": 80,
+        "quote": "tol = 0.1\nIf g = \"TV\" Or g = \"Hörfunk\" Then tol = 0.05\nfarbe = 4\nIf ag = 0 Then\n    If au > 0 Or tr > 0 Then\n        farbe = 3\n    Else\n        farbe = 6\n    End If\nElse"
+      }
+    ]
+  }
+}

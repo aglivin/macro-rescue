@@ -1,0 +1,72 @@
+{
+  "key": "69ab2c2d7f0e5196f004a6906426433048c59f85cd44566e3e4f6ab6c3a4e86d",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1472,
+  "tokens_out": 1023,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Pkw- und Bahnkosten",
+        "title_en": "Car and rail costs",
+        "what_de": "Für Verkehrsmittel gilt: Bei Pkw werden Kilometer mit 0,42 multipliziert. Bei Bahn werden die Ticketkosten übernommen. Andere Verkehrsmittel bleiben ohne eigene Fahrtkosten.",
+        "what_en": "For transport mode: for cars, kilometers are multiplied by 0.42. For rail, the ticket price is taken as is. Other transport modes do not get their own travel cost amount.",
+        "group": "fachlich",
+        "line_from": 8,
+        "line_to": 12,
+        "quote": "If ws.Cells(r, 5).Value = \"PKW\" Then\n    kosten = ws.Cells(r, 6).Value * 0.42\nElseIf ws.Cells(r, 5).Value = \"Bahn\" Then\n    kosten = ws.Cells(r, 7).Value\nEnd If"
+      },
+      {
+        "title_de": "Tagegeld wird addiert",
+        "title_en": "Per diem is added",
+        "what_de": "Zu den Fahrtkosten kommt immer das Tagegeld. Dafür werden Stunden und Zielort aus der Fahrtzeile verwendet. Die Summe aus Fahrtkosten und Tagegeld geht in die Abrechnung ein.",
+        "what_en": "Per diem is always added to the travel costs. For this, hours and destination from the travel row are used. The sum of travel costs and per diem goes into the settlement.",
+        "group": "fachlich",
+        "line_from": 13,
+        "line_to": 13,
+        "quote": "kosten = kosten + Tagegeld(ws.Cells(r, 4).Value, ws.Cells(r, 3).Value)"
+      },
+      {
+        "title_de": "Abzug bei Vorlauf über 14",
+        "title_en": "Deduction if lead time above 14",
+        "what_de": "Wenn der Vorlauf mehr als 14 beträgt, wird der Betrag auf 93 Prozent reduziert. Bei 14 oder weniger bleibt der Betrag unverändert.",
+        "what_en": "If the lead time is greater than 14, the amount is reduced to 93 percent. At 14 or less, the amount stays unchanged.",
+        "group": "fachlich",
+        "line_from": 14,
+        "line_to": 14,
+        "quote": "If ws.Cells(r, 8).Value > 14 Then kosten = kosten * 0.93"
+      },
+      {
+        "title_de": "Betrag in Zielwährung und Markierung",
+        "title_en": "Amount in target currency and mark",
+        "what_de": "Die Person wird aus der Fahrtzeile in die Abrechnung übernommen. Der Betrag wird mit dem Kurs der Währung aus der Fahrtzeile umgerechnet. Übersteigt der Betrag 500, wird das Hinweisfeld gelb markiert.",
+        "what_en": "The person is copied from the travel row into the settlement. The amount is converted using the rate for the currency from the travel row. If the amount exceeds 500, the note field is marked yellow.",
+        "group": "fachlich",
+        "line_from": 15,
+        "line_to": 17,
+        "quote": "aus.Cells(r, 1).Value = ws.Cells(r, 1).Value\naus.Cells(r, 2).Value = Kurs(ws.Cells(r, 9).Value) * kosten\nIf aus.Cells(r, 2).Value > 500 Then aus.Cells(r, 3).Interior.ColorIndex = 6"
+      },
+      {
+        "title_de": "Zeilen der Fahrten durchlaufen",
+        "title_en": "Iterate travel rows",
+        "what_de": "Die Prozedur sucht die letzte belegte Zeile in der Fahrtenliste und bearbeitet dann alle Zeilen ab 2 bis dorthin. Dabei wird für jede Zeile die Abrechnung aufgebaut.",
+        "what_en": "The procedure finds the last used row in the travel list and then processes all rows from 2 up to that point. A settlement is built for each row.",
+        "group": "technisch",
+        "line_from": 5,
+        "line_to": 6,
+        "quote": "letzte = ws.Cells(65536, 1).End(xlUp).Row\nFor r = 2 To letzte"
+      },
+      {
+        "title_de": "Blätter zuweisen",
+        "title_en": "Assign worksheets",
+        "what_de": "Zu Beginn werden die beiden Arbeitsblätter Fahrten und Abrechnung festgelegt. Diese Zuordnung dient nur dazu, später aus der einen Liste zu lesen und in die andere zu schreiben.",
+        "what_en": "At the start, the two worksheets Travel and Settlement are assigned. This is only used so that later one list is read from and the other is written to.",
+        "group": "technisch",
+        "line_from": 3,
+        "line_to": 4,
+        "quote": "Set ws = Worksheets(\"Fahrten\")\nSet aus = Worksheets(\"Abrechnung\")"
+      }
+    ]
+  }
+}

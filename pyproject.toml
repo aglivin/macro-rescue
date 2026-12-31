@@ -32,7 +32,7 @@ packages = ["src/macro_rescue"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = ["legacy"]
+extend-exclude = ["legacy", "docs/diagrams"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "PTH", "RUF"]
