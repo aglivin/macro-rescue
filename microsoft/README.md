@@ -107,7 +107,7 @@ What the template sets:
 What the function does:
 
 - It accepts exactly five file names, 20 MB per call, and checks that each file is readable.
-- It refuses tables that need too much memory before it reads them: more than 20 MB unpacked in total, 20,000 rows, 100 columns or about 70,000 filled cells per workbook. A cell may have 32,767 characters as in Excel, a spot or ad text 500. One formatted empty cell in the last Excel row is enough. The message names the file. The demo quarter has about 0.3 MB and about 1,000 rows in the largest file.
+- It refuses tables that need too much memory before it reads them: more than 20 MB unpacked in total, 20,000 rows, 100 columns or about 70,000 filled cells per workbook. A cell may have 32,767 characters as in Excel, a spot or ad text 500, a number format 255. A workbook may have 200 sheets. One formatted empty cell in the last Excel row is enough. The message names the file. Values hidden under merged cells are ignored, and rows that lose their brand or week this way are listed in the sheet `Nicht zugeordnet`. The demo quarter has about 0.3 MB and about 1,000 rows in the largest file.
 - An error is a short German message with a code. It contains no path and no traceback. There is no half result.
 - The model has 60 seconds in total. After that the unclear brand texts go to the review list, no further batch is sent to the model, and the report is still written. This keeps the call below the 2 minutes of the flow.
 - Files live in a temporary folder during the call and are deleted after it.

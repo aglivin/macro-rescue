@@ -4,9 +4,12 @@ from pathlib import Path
 
 import openpyxl
 import pytest
+from openpyxl.chart import BarChart, Reference
+from openpyxl.comments import Comment
 
 from macro_rescue import InputError
 from macro_rescue.engine import compare_with_golden, run
+from macro_rescue.engine.load import load
 
 GOLDEN = Path(__file__).parents[2] / "legacy" / "golden" / "2026-Q4.csv"
 COLUMNS = {
@@ -340,3 +343,60 @@ def test_unusual_encoding_is_rejected(q4, encoding):
         lambda xml: head + xml.partition(b"?>")[2].decode().encode(encoding),
     )
     assert message(q4.folder) == "mediaplan.xlsx: Die Datei ist keine lesbare Excel-Datei."
+
+
+UNUSED_PARTS = {
+    "power query": ("customXml/item1.xml", "<DataMashup>AAAA</DataMashup>".encode("utf-16")),
+    "svg logo": ("xl/media/image1.svg", b'<!DOCTYPE svg PUBLIC "a" "b"><svg/>'),
+    "image": ("xl/media/image2.png", b"\x89PNG\r\n\x1a\n" + b"<=" * 300_000),
+    "properties": ("docProps/custom.xml", "<Properties/>".encode("utf-16")),
+    "comments": ("xl/comments1.xml", "<comments/>".encode("utf-16")),
+    "drawing": ("xl/drawings/drawing1.xml", b"<!DOCTYPE x><wsDr/>"),
+    "sheet links": ("xl/worksheets/_rels/sheet1.xml.rels", b"<!DOCTYPE x><Relationships/>"),
+    "printer": ("xl/printerSettings/printerSettings1.bin", b"\xff\xfe\0<" * 100),
+    "pivot cache": ("xl/pivotCache/pivotCacheRecords1.xml", b"<r>" + b"<x/>" * 600_000 + b"</r>"),
+    "external link": ("xl/externalLinks/externalLink1.xml", b"<!DOCTYPE x><externalLink/>"),
+}
+
+
+def add_part(path: Path, name: str, content: bytes) -> None:
+    with zipfile.ZipFile(path, "a", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(name, content)
+
+
+@pytest.mark.parametrize("part", UNUSED_PARTS)
+def test_parts_the_reader_does_not_need_change_nothing(q4, part):
+    expected = load(q4.folder)
+    for name in ("mediaplan.xlsx", "agentur_report.xlsx"):
+        add_part(q4.folder / name, *UNUSED_PARTS[part])
+    assert load(q4.folder) == expected
+
+
+def test_real_workbook_extras_change_nothing(q4):
+    expected = load(q4.folder)
+    path = q4.folder / "mediaplan.xlsx"
+    book = openpyxl.load_workbook(path)
+    sheet = book.worksheets[0]
+    sheet["A5"].comment = Comment("Bitte prüfen", "Controlling")
+    chart = BarChart()
+    chart.add_data(Reference(sheet, min_col=7, min_row=5, max_row=9))
+    sheet.add_chart(chart, "M2")
+    book.create_chartsheet("Diagramm").add_chart(BarChart())
+    book.create_sheet("Notizen")["A1"] = "intern"
+    book.save(path)
+    assert "xl/charts/chart1.xml" in zipfile.ZipFile(path).namelist()
+    assert load(q4.folder) == expected
+
+
+def test_workbook_with_other_part_names_is_read(q4):
+    expected = load(q4.folder)
+    path = q4.folder / "mediaplan.xlsx"
+    with zipfile.ZipFile(path) as archive:
+        parts = {entry: archive.read(entry) for entry in archive.namelist()}
+    with zipfile.ZipFile(path, "w") as archive:
+        for entry, content in parts.items():
+            for old, new in ((b"sheet1.xml", b"plan.xml"), (b"sharedStrings.xml", b"texte.xml")):
+                content = content.replace(old, new)
+                entry = entry.replace(old.decode(), new.decode())
+            archive.writestr(entry, content)
+    assert load(q4.folder) == expected
