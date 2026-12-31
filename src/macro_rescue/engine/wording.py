@@ -41,6 +41,29 @@ ISSUES = {
     ),
 }
 
+NOTES = {
+    "de": {
+        "unreadable": (
+            " Achtung, {} Betrag ist nicht lesbar. Die Summe ist unvollständig.",
+            " Achtung, {} Beträge sind nicht lesbar. Die Summe ist unvollständig.",
+        ),
+        "unclear": (
+            " {} Text mit unklarer Marke in dieser Woche, er ist nicht mitgezählt.",
+            " {} Texte mit unklarer Marke in dieser Woche, sie sind nicht mitgezählt.",
+        ),
+    },
+    "en": {
+        "unreadable": (
+            " Note, {} amount is not readable. The total is incomplete.",
+            " Note, {} amounts are not readable. The total is incomplete.",
+        ),
+        "unclear": (
+            " {} text with an unclear brand this week, it is not counted.",
+            " {} texts with an unclear brand this week, they are not counted.",
+        ),
+    },
+}
+
 
 def euro(value: float, language: str) -> str:
     text = f"{value:,.0f}"
@@ -92,21 +115,10 @@ def basis(levy: bool, factor: float | None) -> tuple[str, str]:
 
 
 def notes(unreadable: int, unclear: int, language: str) -> str:
-    german = language == "de"
-    text = ""
-    if unreadable:
-        text += (
-            f" Achtung, unlesbare Beträge: {unreadable}. Die Summe ist unvollständig."
-            if german
-            else f" Note, unreadable amounts: {unreadable}. The total is incomplete."
-        )
-    if unclear:
-        text += (
-            f" Texte mit unklarer Marke in dieser Woche: {unclear}. Sie sind nicht mitgezählt."
-            if german
-            else f" Texts with an unclear brand this week: {unclear}. They are not counted."
-        )
-    return text
+    counts = {"unreadable": unreadable, "unclear": unclear}
+    return "".join(
+        NOTES[language][kind][count > 1].format(count) for kind, count in counts.items() if count
+    )
 
 
 def issue_texts(kind: str, raw: str, file: str, row: int, column: str) -> tuple[str, str]:

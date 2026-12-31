@@ -19,7 +19,15 @@ def test_attribution_reconciles_with_overlap_and_combination(monkeypatch, tmp_pa
     assert summary["periods"] == [{"period": "2026-Q4", "cells": 4, "equal": 4, "different": 0}]
     assert compare.comparison({"2026-Q4": runs})["periods"] == []
     counts = {f["rule"]: f["cells_changed"] for f in summary["fixes"]}
-    assert counts == {"R01": 1, "R03": 0, "R08": 0, "R11": 0, "overlap": 1, "combined": 1}
+    assert counts == {
+        "R01": 1,
+        "R03": 0,
+        "M01": 0,
+        "R08": 0,
+        "R11": 0,
+        "overlap": 1,
+        "combined": 1,
+    }
     assert sum(counts.values()) == summary["total_changed"] == 3
     first = summary["fixes"][0]
     assert first["example"]["key"]["kw"] == 41

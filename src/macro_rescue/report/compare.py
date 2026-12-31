@@ -1,17 +1,29 @@
 from collections.abc import Callable
 from pathlib import Path
 
-FIXES = ("R01", "R03", "R08", "R11")
+FIXES = ("R01", "R03", "M01", "R08", "R11")
+BASE = {"R01": "legacy", "R03": "legacy", "M01": "R03", "R08": "legacy", "R11": "legacy"}
 AMOUNTS = ("plan", "order", "agency", "tracking")
 VALUES = (*AMOUNTS, "status")
 SHARED = ("overlap", "combined")
+NAMES = {
+    "R01": ("mistake", "Kalenderwoche beginnt am Montag", "The week starts on Monday"),
+    "R03": ("mistake", "Sonderfall BRENNHOF entfernt", "Special case BRENNHOF removed"),
+    "M01": ("method", "Neue Markenerkennung", "New brand recognition"),
+    "R08": ("mistake", "Alle Stornos erkannt", "All cancelled orders recognised"),
+    "R11": ("mistake", "Unlesbarer Betrag wird nicht ersetzt", "Unreadable amount is not replaced"),
+    "overlap": ("shared", "Mehrere Änderungen im selben Feld", "Several changes in one cell"),
+    "combined": ("shared", "Nur im Zusammenspiel", "Only in combination"),
+}
 
 
 def fix_runs(run: Callable, folder: Path, resolver=None) -> dict:
     def with_fixes(profile, fixes):
         return run(folder, profile=profile, fixes=fixes, resolver=resolver)
 
-    runs = {rule: with_fixes("legacy", frozenset({rule})) for rule in FIXES}
+    runs = {
+        rule: with_fixes("legacy", frozenset({rule, BASE[rule]} - {"legacy"})) for rule in FIXES
+    }
     runs["legacy"] = with_fixes("legacy", frozenset())
     runs["corrected"] = with_fixes("corrected", frozenset(FIXES))
     return runs
@@ -43,6 +55,7 @@ def _weight(hit: tuple) -> tuple:
 
 
 def _entry(rule: str, hits: list) -> dict:
+    kind, title_de, title_en = NAMES[rule]
     example = None
     if hits:
         key, before, after, _ = min(hits, key=_weight)
@@ -57,6 +70,9 @@ def _entry(rule: str, hits: list) -> dict:
     )
     entry = {
         "rule": rule,
+        "kind": kind,
+        "title_de": title_de,
+        "title_en": title_en,
         "cells_changed": len(hits),
         "status_changed": statuses,
         "example": example,
@@ -67,27 +83,50 @@ def _entry(rule: str, hits: list) -> dict:
     return entry
 
 
+def _bucket(causes: list[str], alone: dict, after) -> str:
+    if len(causes) > 1:
+        return "overlap"
+    if causes and _values(alone[causes[0]]) == _values(after):
+        return causes[0]
+    return "combined"
+
+
+def _attribute(period: str, runs: dict) -> tuple[dict[str, list], dict]:
+    cells = {name: {c.key: c for c in result.cells} for name, result in runs.items()}
+    single = {rule: set(changed_keys(runs[BASE[rule]].cells, runs[rule].cells)) for rule in FIXES}
+    buckets = {name: [] for name in (*FIXES, *SHARED)}
+    different = changed_keys(runs["legacy"].cells, runs["corrected"].cells)
+    for key in different:
+        causes = [rule for rule in FIXES if key in single[rule]]
+        after = cells["corrected"].get(key)
+        bucket = _bucket(causes, {rule: cells[rule].get(key) for rule in causes}, after)
+        buckets[bucket].append((key, cells["legacy"].get(key), after, causes or list(FIXES)))
+    share = {
+        "period": period,
+        "alone": {rule: len(single[rule]) for rule in FIXES},
+        "only": {rule: len(buckets[rule]) for rule in FIXES},
+        **{name: len(buckets[name]) for name in SHARED},
+        "total": len(different),
+    }
+    return buckets, share
+
+
 def comparison(periods: dict[str, dict], golden: dict[str, dict] | None = None) -> dict:
     """Prove the legacy profile against the macro and attribute every corrected cell."""
     buckets = {name: [] for name in (*FIXES, *SHARED)}
-    rows = []
-    total = 0
+    rows, attribution = [], []
     for period, runs in periods.items():
-        legacy = {c.key: c for c in runs["legacy"].cells}
-        corrected = {c.key: c for c in runs["corrected"].cells}
-        different = changed_keys(runs["legacy"].cells, runs["corrected"].cells)
-        single = {rule: set(changed_keys(runs["legacy"].cells, runs[rule].cells)) for rule in FIXES}
-        for key in different:
-            causes = [rule for rule in FIXES if key in single[rule]]
-            bucket = causes[0] if len(causes) == 1 else "overlap" if causes else "combined"
-            after = corrected.get(key)
-            if len(causes) == 1:
-                after = {c.key: c for c in runs[bucket].cells}.get(key)
-            buckets[bucket].append((key, legacy.get(key), after, causes or list(FIXES)))
-        total += len(different)
+        found, share = _attribute(period, runs)
+        attribution.append(share)
+        for name, hits in found.items():
+            buckets[name] += hits
         proof = (golden or {}).get(period)
         if proof:
             counts = {name: proof[name] for name in ("cells", "equal", "different")}
             rows.append({"period": period, **counts})
-    fixes = [_entry(rule, hits) for rule, hits in buckets.items() if rule in FIXES or hits]
-    return {"periods": rows, "fixes": fixes, "total_changed": total}
+    return {
+        "periods": rows,
+        "fixes": [_entry(rule, hits) for rule, hits in buckets.items() if rule in FIXES or hits],
+        "attribution": attribution,
+        "total_changed": sum(share["total"] for share in attribution),
+    }

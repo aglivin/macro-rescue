@@ -7,11 +7,17 @@ on:
       - "legacy/**"
       - "data/**"
       - "tools/make_data.py"
+      - "src/macro_rescue/brands/**"
+      - "src/macro_rescue/engine/**"
+      - "tests/legacy/**"
   pull_request:
     paths:
       - "legacy/**"
       - "data/**"
       - "tools/make_data.py"
+      - "src/macro_rescue/brands/**"
+      - "src/macro_rescue/engine/**"
+      - "tests/legacy/**"
 
 permissions:
   contents: read

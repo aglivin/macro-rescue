@@ -12,6 +12,7 @@ from .vba_project import compile_project
 
 ROOT = Path(__file__).parents[2]
 SOURCES = ROOT / "legacy" / "src"
+DATA = ROOT / "data"
 WEEKS = {"2026-Q3": (27, 40), "2026-Q4": (40, 53)}
 BRANDS = ("Tarkona", "Sorvelin", "Quellmar", "Brenhof", "Feldora", "Almedo", "Kestrin", "Brauwin")
 GOODS = (
@@ -138,8 +139,8 @@ def _results(compare, status, book, head, result: list[dict[str, str]]) -> None:
             line += 1
 
 
-def build(target: Path, period: str, sources=None, result=()) -> None:
-    inputs = read_inputs(ROOT / "data" / period)
+def build(target: Path, period: str, sources=None, result=(), data: Path = DATA) -> None:
+    inputs = read_inputs(data / period)
     book = xlsxwriter.Workbook(str(target))
     book.set_properties({"title": "Werbecontrolling", "created": dt.datetime(2026, 10, 9)})
     head = book.add_format({"bold": True, "bg_color": "#C0C0C0", "border": 1, "text_wrap": True})
