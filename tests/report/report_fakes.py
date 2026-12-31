@@ -118,7 +118,7 @@ def install(monkeypatch, with_llm=True):
     module("macro_rescue.llm", RecordedClient=Recorded, AzureClient=object,
            RecordingClient=lambda client, folder: Recorded(folder))  # fmt: skip
     module("macro_rescue.brands.llm", make_resolver=lambda client: ("resolver", client))
-    module("macro_rescue.brands.evaluation", evaluate=evaluate)
+    module("macro_rescue.brands.evaluate", evaluate=evaluate)
     return engine
 
 

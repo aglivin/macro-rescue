@@ -12,14 +12,16 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_PARTS = (
     "__init__.py",
     "contracts.py",
+    "errors.py",
     "engine/**/*",
     "brands/**/*",
     "report/__init__.py",
     "report/excel.py",
+    "report/style.py",
 )
-PACKAGE_REQUIRED = ("contracts.py", "engine/__init__.py", "report/excel.py")
+PACKAGE_REQUIRED = ("contracts.py", "errors.py", "engine/__init__.py", "report/excel.py")
 PACKAGE_SUFFIXES = {".py", ".yaml", ".yml"}
-PACKAGE_EXCLUDED = {"brands/llm.py", "brands/evaluation.py"}
+PACKAGE_EXCLUDED = {"brands/llm.py", "brands/evaluate.py"}
 VENDOR = ("openpyxl", "et_xmlfile")
 INPUTS = (
     "mediaplan.xlsx",

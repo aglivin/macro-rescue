@@ -46,7 +46,7 @@ def export(target: Path, root: Path = Path(), llm: str = "auto") -> None:
     workbook = pipeline.part("reader").extract(root / pipeline.WORKBOOK)
     legacy = workbook.to_dict()
     rules = [] if llm_client is None else pipeline.part("reader").catalogue(workbook, llm_client)
-    brands = pipeline.part("brands.evaluation").evaluate(folders[-1], resolver=resolver)
+    brands = pipeline.part("brands.evaluate").evaluate(folders[-1], resolver=resolver)
     corrected = {period: r["corrected"] for period, r in runs.items()}
     files = {
         "legacy.json": {key: legacy[key] for key in ("file", "modules", "sheets", "calls")},

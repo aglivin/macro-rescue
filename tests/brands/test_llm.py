@@ -3,6 +3,7 @@ from pydantic import ValidationError
 
 from macro_rescue.brands import match
 from macro_rescue.brands.llm import make_resolver
+from macro_rescue.llm import LlmUnavailable, MissingRecording, RecordedClient
 
 from .helpers import texts_of
 
@@ -43,9 +44,8 @@ def test_missing_and_duplicate_index_are_review():
 
 
 def test_unknown_brand_is_refused_by_the_schema():
-    client = FakeClient(item(0, "Fremdmarke", "Trakonia"))
-    resolver = make_resolver(client)
-    assert match(texts_of("Trakonia"), resolver)[0].method == "review"
+    client = FakeClient(item(0, "Tarkona", "Trakonia"))
+    match(texts_of("Trakonia"), make_resolver(client))
     schema = client.calls[0][2]
     with pytest.raises(ValidationError):
         schema.model_validate({"items": [item(0, "Fremdmarke", "x")]})
@@ -56,9 +56,24 @@ def test_texts_are_batched_and_one_bad_batch_keeps_the_others():
         def ask(self, task, prompt, schema):
             if not self.calls:
                 self.calls.append(None)
-                raise RuntimeError("timeout")
+                raise LlmUnavailable("timeout")
             return super().ask(task, prompt, schema)
 
     client = Flaky(item(0, "Tarkona", "Trakonia"))
     found = match(texts_of("Trakonia", "Trakonia"), make_resolver(client, batch_size=1))
     assert [m.method for m in found] == ["review", "llm"]
+
+
+def test_missing_recording_stops_the_run_with_a_clear_message(tmp_path):
+    resolver = make_resolver(RecordedClient(tmp_path))
+    with pytest.raises(MissingRecording, match="Record it again"):
+        match(texts_of("Trakonia"), resolver)
+
+
+def test_programming_errors_are_not_hidden():
+    class Broken:
+        def ask(self, task, prompt, schema):
+            raise TypeError("bug")
+
+    with pytest.raises(TypeError, match="bug"):
+        match(texts_of("Trakonia"), make_resolver(Broken()))

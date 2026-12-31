@@ -20,6 +20,12 @@ class Profile(StrEnum):
     legacy = "legacy"
 
 
+class Recorded(StrEnum):
+    all = "all"
+    rules = "rules"
+    brands = "brands"
+
+
 class Llm(StrEnum):
     auto = "auto"
     off = "off"
@@ -127,7 +133,7 @@ def evaluate(folder: Quarter, llm: LlmOption = Llm.auto) -> None:
     with german_errors():
         pipeline.check_inputs(folder)
         resolver = pipeline.resolver(pipeline.client(llm))
-        data = pipeline.part("brands.evaluation").evaluate(folder, resolver=resolver)
+        data = pipeline.part("brands.evaluate").evaluate(folder, resolver=resolver)
         typer.echo("Methode              Präzision  Trefferquote  falsch  verpasst  prüfen")
         for row in data["evaluation"]:
             typer.echo(
@@ -181,16 +187,19 @@ def export_site(
 @app.command()
 def record(
     recordings: Annotated[Path, typer.Option(help="Folder for the answers.")] = pipeline.RECORDINGS,
+    only: Annotated[Recorded, typer.Option(help="Which questions to ask.")] = Recorded.all,
 ) -> None:
     """Ask the real model once and store the answers for offline runs."""
     with german_errors():
         llm = pipeline.part("llm")
         client = llm.RecordingClient(llm.AzureClient(), recordings)
-        rules = pipeline.read_rules(pipeline.WORKBOOK, client)
-        resolver = pipeline.resolver(client)
-        engine = pipeline.part("engine")
-        folders = sorted(p for p in Path("data").iterdir() if p.is_dir())
-        for folder in folders:
-            engine.run(folder, profile="corrected", resolver=resolver)
-        pipeline.part("brands.evaluation").evaluate(folders[-1], resolver=resolver)
-        typer.echo(f"{len(rules)} Regeln, {len(folders)} Quartale aufgezeichnet: {recordings}")
+        if only != Recorded.brands:
+            rules = pipeline.read_rules(pipeline.WORKBOOK, client)
+            typer.echo(f"{len(rules)} Regeln aufgezeichnet: {recordings}")
+        if only != Recorded.rules:
+            folders = sorted(p for p in Path("data").iterdir() if p.is_dir())
+            for folder in folders:
+                pipeline.part("brands.evaluate").evaluate(
+                    folder, resolver=pipeline.resolver(client)
+                )
+            typer.echo(f"Marken aus {len(folders)} Quartalen aufgezeichnet: {recordings}")

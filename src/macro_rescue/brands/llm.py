@@ -4,6 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, create_model
 
 from ..contracts import BrandMatch, SourceRef
+from ..llm import LlmUnavailable
 from .matching import Resolver
 from .vocabulary import vocabulary
 
@@ -56,7 +57,7 @@ def make_resolver(client, batch_size: int = 20) -> Resolver:
     def ask(batch: list[tuple[SourceRef, str]]) -> list[BrandMatch]:
         try:
             answer = client.ask(TASK, _prompt([text for _, text in batch]), schema)
-        except Exception:
+        except LlmUnavailable:
             reason = "Modell nicht erreichbar oder Antwort ungültig"
             return [BrandMatch(source, text, None, "review", 0.0, reason) for source, text in batch]
         return [

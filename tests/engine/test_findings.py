@@ -3,8 +3,10 @@ from pathlib import Path
 
 import pytest
 
+from macro_rescue.brands.llm import make_resolver
 from macro_rescue.contracts import BrandMatch
 from macro_rescue.engine import run
+from macro_rescue.llm import LlmUnavailable
 
 DATA = Path(__file__).parents[2] / "data"
 TYPES = {
@@ -150,12 +152,13 @@ def test_all_cancel_spellings_are_ignored(q4, pick, status):
     assert pick(run(q4.folder, profile="legacy"), *key).order is not None
 
 
-def test_resolver_answers_are_counted_and_a_broken_resolver_does_not_stop_the_run(q4):
+def test_resolver_answers_are_counted_and_an_offline_model_does_not_stop_the_run(q4):
     def answer(batch):
         return [BrandMatch(s, t, "Brenhof", "llm", 0.9, "Test") for s, t in batch]
 
-    def broken(batch):
-        raise ConnectionError
+    class Offline:
+        def ask(self, task, prompt, schema):
+            raise LlmUnavailable("offline")
 
     assert any(m.method == "llm" for m in run(q4.folder, resolver=answer).matches)
-    assert run(q4.folder, resolver=broken).cells == run(q4.folder).cells
+    assert run(q4.folder, resolver=make_resolver(Offline())).cells == run(q4.folder).cells

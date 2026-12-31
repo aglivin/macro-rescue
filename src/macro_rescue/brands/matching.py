@@ -85,22 +85,16 @@ def _local(source: SourceRef, text: str) -> tuple[BrandMatch, bool]:
     return result(None, "review", scores[best], reason), True
 
 
-def _resolve(resolver: Resolver, batch: list[tuple[SourceRef, str]]) -> list[BrandMatch] | None:
-    try:
-        answers = resolver(batch)
-    except Exception:
-        return None
-    return answers if len(answers) == len(batch) else None
-
-
 def match(texts: list[tuple[SourceRef, str]], resolver: Resolver | None = None) -> list[BrandMatch]:
     local = [_local(source, text) for source, text in texts]
     matches = [found for found, _ in local]
     grey = [index for index, (_, unclear) in enumerate(local) if unclear]
     if resolver is None or not grey:
         return matches
-    answers = _resolve(resolver, [texts[index] for index in grey])
-    for index, answer in zip(grey, answers or [], strict=False):
+    answers = resolver([texts[index] for index in grey])
+    if len(answers) != len(grey):
+        return matches
+    for index, answer in zip(grey, answers, strict=True):
         found = matches[index]
         if answer.brand is None or answer.brand in vocabulary().brands:
             matches[index] = replace(
