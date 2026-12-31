@@ -115,7 +115,8 @@ def install(monkeypatch, with_llm=True):
         def __init__(self, folder):
             self.folder = folder
 
-    module("macro_rescue.engine", run=engine.run)
+    module("macro_rescue.engine", run=engine.run, compare_with_golden=lambda result, path: {
+        "cells": 4, "equal": 4, "different": 0, "examples": []})  # fmt: skip
     module("macro_rescue.reader", extract=lambda xlsm: Workbook(),
            catalogue=lambda workbook, client: rules())  # fmt: skip
     module("macro_rescue.llm", RecordedClient=Recorded, AzureClient=object,
@@ -138,6 +139,9 @@ def project(root):
         quarter(root / "data" / period)
     (root / "legacy").mkdir()
     (root / "legacy" / "Werbecontrolling_v7_final_NEU.xlsm").write_bytes(b"x")
+    (root / "legacy" / "golden").mkdir()
+    for period in ("2026-Q3", "2026-Q4"):
+        (root / "legacy" / "golden" / f"{period}.csv").write_text("x")
     (root / "recordings").mkdir()
     recording = {"model": "gpt-5.4-mini", "date": "2026-12-31",
                  "tokens": {"input": 10, "output": 3}, "answer": {}}  # fmt: skip

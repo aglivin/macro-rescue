@@ -15,6 +15,9 @@ from macro_rescue.report.watch import Watcher
 app = typer.Typer(no_args_is_help=True)
 
 
+FIX_NAMES = {"overlap": "mehrere Korrekturen", "combined": "nur im Zusammenspiel"}
+
+
 class Profile(StrEnum):
     corrected = "corrected"
     legacy = "legacy"
@@ -108,23 +111,33 @@ def compare(
     folders: Annotated[list[Path], typer.Argument(help="One or more quarter folders.")],
     llm: LlmOption = Llm.auto,
 ) -> None:
-    """Show which cells change between the old macro rules and the corrected rules."""
+    """Prove the engine against the macro and show what the corrected rules change."""
     with german_errors():
         resolver = pipeline.resolver(pipeline.client(llm))
         engine = pipeline.part("engine")
         for folder in folders:
             pipeline.check_inputs(folder)
-        summary = fixes.comparison(
-            {f.resolve().name: fixes.fix_runs(engine.run, f, resolver) for f in folders}
-        )
+        runs = {}
+        for folder in folders:
+            found = fixes.fix_runs(engine.run, folder, resolver)
+            runs[found["legacy"].period] = found
+        golden = {period: pipeline.proof(found["legacy"]) for period, found in runs.items()}
+        summary = fixes.comparison(runs, golden)
         for row in summary["periods"]:
-            typer.echo(f"{row['period']}: {row['different']} von {row['cells']} Feldern anders")
-        for entry in summary["fixes"]:
             typer.echo(
-                f"  {entry['rule']}: {entry['cells_changed']} Felder, "
+                f"{row['period']}: {row['equal']} von {row['cells']} Feldern gleich mit dem Makro, "
+                f"{row['different']} anders"
+            )
+        for period in (name for name, proof in golden.items() if proof is None):
+            typer.echo(f"{period}: kein gespeichertes Ergebnis des Makros vorhanden")
+        typer.echo("Änderung durch die Korrekturen:")
+        for entry in summary["fixes"]:
+            name = FIX_NAMES.get(entry["rule"], entry["rule"])
+            typer.echo(
+                f"  {name}: {entry['cells_changed']} Felder, "
                 f"{entry['status_changed']} mit neuem Status"
             )
-        typer.echo(f"Summe: {summary['total_changed']}")
+        typer.echo(f"Summe: {summary['total_changed']} Felder")
 
 
 @app.command()

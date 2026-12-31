@@ -120,6 +120,7 @@ def test_read_macro_compare_evaluate_export_record(engine, tmp_path):
     assert len(json.loads((tmp_path / "rules.json").read_text())) == 2
     compared = invoke("compare", "data/2026-Q4")
     assert compared.exit_code == 0, compared.stdout
+    assert "4 von 4 Feldern gleich mit dem Makro, 0 anders" in compared.stdout
     assert "R01" in compared.stdout
     evaluated = invoke("evaluate", "data/2026-Q4")
     assert evaluated.exit_code == 0, evaluated.stdout

@@ -10,6 +10,7 @@ INPUT_FILES = (
 )
 WORKBOOK = Path("legacy") / "Werbecontrolling_v7_final_NEU.xlsm"
 RECORDINGS = Path("recordings")
+GOLDEN = Path("legacy") / "golden"
 
 
 def part(name: str):
@@ -37,6 +38,11 @@ def check_inputs(folder: Path) -> None:
 def run(folder: Path, profile: str = "corrected", llm: str = "auto"):
     check_inputs(folder)
     return part("engine").run(folder, profile=profile, resolver=resolver(client(llm)))
+
+
+def proof(legacy_result, root: Path = Path()) -> dict | None:
+    golden = root / GOLDEN / f"{legacy_result.period}.csv"
+    return part("engine").compare_with_golden(legacy_result, golden) if golden.is_file() else None
 
 
 def read_rules(xlsm: Path, llm_client) -> list:

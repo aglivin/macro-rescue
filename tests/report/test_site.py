@@ -9,8 +9,10 @@ def test_attribution_reconciles_with_overlap_and_combination(monkeypatch, tmp_pa
     engine = install(monkeypatch)
     project(tmp_path)
     runs = compare.fix_runs(engine.run, tmp_path / "data" / "2026-Q4")
-    summary = compare.comparison({"2026-Q4": runs})
-    assert summary["periods"] == [{"period": "2026-Q4", "cells": 4, "equal": 1, "different": 3}]
+    proof = {"cells": 4, "equal": 4, "different": 0, "examples": []}
+    summary = compare.comparison({"2026-Q4": runs}, {"2026-Q4": proof})
+    assert summary["periods"] == [{"period": "2026-Q4", "cells": 4, "equal": 4, "different": 0}]
+    assert compare.comparison({"2026-Q4": runs})["periods"] == []
     counts = {f["rule"]: f["cells_changed"] for f in summary["fixes"]}
     assert counts == {"R01": 1, "R03": 0, "R08": 0, "R11": 0, "overlap": 1, "combined": 1}
     assert sum(counts.values()) == summary["total_changed"] == 3
@@ -18,6 +20,8 @@ def test_attribution_reconciles_with_overlap_and_combination(monkeypatch, tmp_pa
     assert first["example"]["key"]["kw"] == 41
     assert first["example"]["before"]["agency"] == 10.0
     assert first["example"]["after"]["agency"] == 20.0
+    assert [c["key"]["kw"] for c in first["cells"]] == [41]
+    assert summary["fixes"][-2]["cells"][0]["rules"] == ["R01", "R03"]
 
 
 def test_cell_only_on_one_side_counts_as_changed():
