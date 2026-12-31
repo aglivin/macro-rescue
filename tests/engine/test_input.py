@@ -1,4 +1,5 @@
 import re
+import zipfile
 from pathlib import Path
 
 import openpyxl
@@ -56,6 +57,20 @@ def test_renamed_column_is_named(q4, name, column):
 @pytest.mark.parametrize("name", ["mediaplan.xlsx", "agentur_report.xlsx"])
 def test_broken_workbook_is_named(q4, name):
     (q4.folder / name).write_bytes(b"no workbook")
+    assert message(q4.folder) == f"{name}: Die Datei ist keine lesbare Excel-Datei."
+
+
+@pytest.mark.parametrize("name", ["mediaplan.xlsx", "agentur_report.xlsx"])
+@pytest.mark.parametrize("part", ["xl/worksheets/sheet1.xml", "xl/styles.xml", "xl/workbook.xml"])
+@pytest.mark.parametrize("content", [b"<a><b></a>", b""])
+def test_damaged_xml_in_a_workbook_is_named(q4, name, part, content):
+    path = q4.folder / name
+    with zipfile.ZipFile(path) as archive:
+        parts = {entry: archive.read(entry) for entry in archive.namelist()}
+    assert part in parts
+    with zipfile.ZipFile(path, "w") as archive:
+        for entry, original in parts.items():
+            archive.writestr(entry, content if entry == part else original)
     assert message(q4.folder) == f"{name}: Die Datei ist keine lesbare Excel-Datei."
 
 

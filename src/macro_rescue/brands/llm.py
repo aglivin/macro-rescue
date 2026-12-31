@@ -5,7 +5,7 @@ from pydantic import BaseModel, create_model
 
 from ..contracts import BrandMatch, SourceRef
 from ..llm import LlmUnavailable
-from .matching import Resolver
+from .matching import Resolver, similar_brands
 from .vocabulary import vocabulary
 
 TASK = "brand_match"
@@ -48,7 +48,10 @@ def _checked(source: SourceRef, text: str, items: list) -> BrandMatch:
     if not item.quote.strip() or item.quote not in text:
         return review("Zitat des Modells steht nicht im Text")
     brand = None if item.brand == NO_BRAND else item.brand
-    return BrandMatch(source, text, brand, "llm", 0.0, item.reason)
+    shown = similar_brands(item.quote, text)
+    if not shown or (brand and brand not in shown):
+        return review(f"Zitat des Modells belegt die Antwort „{item.brand}“ nicht")
+    return BrandMatch(source, text, brand, "llm", 0.0, item.reason, item.quote)
 
 
 def make_resolver(client, batch_size: int = 20) -> Resolver:

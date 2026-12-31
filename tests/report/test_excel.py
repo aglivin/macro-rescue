@@ -36,6 +36,7 @@ def test_sheets(book):
         "Übersicht",
         "Auffälligkeiten",
         "Marken prüfen",
+        "Vom Modell entschieden",
         "Nicht zugeordnet",
         "Regeln",
         "Offene Fragen",
@@ -101,6 +102,49 @@ def test_review_rules_and_questions(book):
     assert column(book["Regeln"], "Modul")[0].value == "Modul1"
     assert column(book["Regeln"], "Zeilen")[0].value == "3–4"
     assert [c.value for c in column(book["Offene Fragen"], "Regel")] == ["R07"]
+
+
+def test_texts_decided_by_the_model_are_listed(book):
+    sheet = book["Vom Modell entschieden"]
+    listed = {
+        name: [c.value for c in column(sheet, name)]
+        for name in ("Text", "Marke", "Zitat", "Quelldatei", "Zeile")
+    }
+    assert listed == {
+        "Text": ["Brennhof Käse", "Brennhof Tor"],
+        "Marke": ["Brenhof", "keine"],
+        "Zitat": ["Brennhof", "Brennhof Tor"],
+        "Quelldatei": ["auftraege.csv", "agentur_report.xlsx"],
+        "Zeile": [7, 12],
+    }
+    assert "Brennhof Käse" not in values(book["Marken prüfen"])
+
+
+def tile(sheet, name):
+    label = header(sheet, name)
+    return sheet.cell(label.row - 1, label.column).value
+
+
+def test_difference_counts_each_cell_once_with_the_larger_deviation(tmp_path):
+    source = result()
+    deviation = source.findings[0]
+    second = replace(deviation, id="F3", expected=80.0, actual=130.0)
+    unreadable = replace(deviation, id="F4", type="betrag_unlesbar", expected=None, actual=None)
+    path = tmp_path / "r.xlsx"
+    write(replace(source, findings=(*source.findings, second, unreadable)), [], path)
+    sheet = load_workbook(path)["Übersicht"]
+    assert tile(sheet, "Differenzvolumen") == 50 + 100
+    assert (
+        "Differenzvolumen: je Zelle die größte Differenz zwischen Erwartet und Ist, "
+        "jede Zelle zählt einmal." in values(sheet)
+    )
+
+
+def test_texts_use_one_term_each(book):
+    texts = " ".join(str(v) for sheet in book for v in values(sheet))
+    assert "Zellen FEHLT" in texts and "Zellen PRÜFEN" in texts
+    assert "Fehlt im Agenturbericht" in texts
+    assert "Agenturreport" not in texts and "Felder" not in texts
 
 
 def test_a_text_without_a_brand_shows_no_certainty(tmp_path):

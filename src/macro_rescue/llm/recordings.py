@@ -13,6 +13,10 @@ class MissingRecording(LookupError):
     pass
 
 
+class RecordingFailed(RuntimeError):
+    """The model gave no answer to record; never replaced by a fallback."""
+
+
 def recording_key(task: str, model: str, prompt: str, schema: type[BaseModel]) -> str:
     parts = [task, model, prompt, schema.model_json_schema()]
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
@@ -50,7 +54,10 @@ class RecordingClient:
         self.folder = folder
 
     def ask[T: BaseModel](self, task: str, prompt: str, schema: type[T]) -> T:
-        reply = self.client.reply(task, prompt, schema)
+        try:
+            reply = self.client.reply(task, prompt, schema)
+        except LlmUnavailable as error:
+            raise RecordingFailed(str(error)) from error
         key = recording_key(task, self.client.model, prompt, schema)
         recording = {
             "key": key,

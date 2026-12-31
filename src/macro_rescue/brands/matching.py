@@ -5,7 +5,7 @@ from itertools import pairwise
 from ..contracts import BrandMatch, SourceRef
 from .distance import similarity
 from .text import normalise
-from .vocabulary import Vocabulary, vocabulary
+from .vocabulary import Vocabulary, fold, vocabulary
 
 Resolver = Callable[[list[tuple[SourceRef, str]]], list[BrandMatch]]
 
@@ -41,11 +41,11 @@ def _windows(words: list[str], known: Vocabulary) -> list[tuple[str, int]]:
     return [(window, size) for window, size in singles + pairs if len(window) >= MIN_WINDOW]
 
 
-def _fuzzy(words: list[str], known: Vocabulary) -> dict[str, float]:
+def _fuzzy(words: list[str], context: list[str], known: Vocabulary) -> dict[str, float]:
     scores: dict[str, float] = {}
     for window, size in _windows(words, known):
         for name, brand in known.names.items():
-            score = similarity(window, name) + _context(brand, words, known)
+            score = similarity(window, name) + _context(brand, context, known)
             score = round(min(score, 0.99), 4)
             enough = known.accept if size > 1 else known.reject
             if window in known.unsure:
@@ -55,6 +55,13 @@ def _fuzzy(words: list[str], known: Vocabulary) -> dict[str, float]:
             if score >= enough:
                 scores[brand] = max(score, scores.get(brand, 0.0))
     return scores
+
+
+def similar_brands(quote: str, text: str) -> set[str]:
+    """Brands that whole words of the quote resemble, judged in the context of the text."""
+    if f" {fold(quote)} " not in f" {fold(text)} ":
+        return set()
+    return set(_fuzzy(normalise(quote).split(), normalise(text).split(), vocabulary()))
 
 
 def _local(source: SourceRef, text: str) -> tuple[BrandMatch, bool]:
@@ -72,7 +79,7 @@ def _local(source: SourceRef, text: str) -> tuple[BrandMatch, bool]:
         return several(hits, 1.0), False
     if hits:
         return result(hits[0], "dictionary", 1.0, "Schreibweise steht im Wörterbuch"), False
-    scores = _fuzzy(words, known)
+    scores = _fuzzy(words, words, known)
     if not scores:
         return result(None, "none", 0.0, "Keine eigene Marke erkannt"), False
     best = max(scores, key=scores.__getitem__)
@@ -102,5 +109,6 @@ def match(texts: list[tuple[SourceRef, str]], resolver: Resolver | None = None) 
                 brand=answer.brand,
                 method=answer.method,
                 reason=answer.reason,
+                quote=answer.quote,
             )
     return matches
