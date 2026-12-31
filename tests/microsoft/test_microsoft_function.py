@@ -6,10 +6,10 @@ import zipfile
 import pytest
 import service
 import yaml
-from build_function_package import build
+from build_function_package import build, contract_rules
 from jsonschema import Draft4Validator
 
-from macro_rescue.contracts import CellKey, Finding, RunResult, SourceRef
+from macro_rescue.contracts import CellKey, Finding, Rule, RunResult, SourceRef
 
 SOURCE = SourceRef("mediaplan.xlsx", "Mediaplan", 17, "Tarkona;TV")
 KEY = CellKey("2026-Q4", "Tarkona", "TV", 41)
@@ -213,6 +213,8 @@ def test_package_holds_engine_rules_and_function(root, tmp_path):
         build(tmp_path, target)
     (tmp_path / "site/data/rules.json").write_text("[]")
     build(tmp_path, target)
+    modes = {entry.external_attr >> 16 for entry in zipfile.ZipFile(target).infolist()}
+    assert modes == {0o100644}
     assert set(zipfile.ZipFile(target).namelist()) == {
         "function_app.py",
         "service.py",
@@ -221,3 +223,9 @@ def test_package_holds_engine_rules_and_function(root, tmp_path):
         "rules.json",
         "macro_rescue/engine/rules.yaml",
     }
+
+
+def test_packaged_rules_fit_the_contract(root):
+    text = (root / "site/data/rules.json").read_text("utf-8")
+    rules = [Rule(**item) for item in json.loads(contract_rules(text))]
+    assert [rule.id for rule in rules] == [item["id"] for item in json.loads(text)]
