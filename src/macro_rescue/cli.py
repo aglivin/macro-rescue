@@ -1,8 +1,55 @@
+import json
+import time
+from contextlib import contextmanager
+from enum import StrEnum
 from importlib.metadata import version as package_version
+from pathlib import Path
+from typing import Annotated
 
 import typer
 
+from macro_rescue.report import compare as fixes
+from macro_rescue.report import excel, pipeline, site
+from macro_rescue.report.watch import Watcher
+
 app = typer.Typer(no_args_is_help=True)
+
+
+class Profile(StrEnum):
+    corrected = "corrected"
+    legacy = "legacy"
+
+
+class Llm(StrEnum):
+    auto = "auto"
+    off = "off"
+    recorded = "recorded"
+    azure = "azure"
+
+
+Quarter = Annotated[Path, typer.Argument(help="Folder with the five input files of a quarter.")]
+Workbook = Annotated[Path, typer.Argument(help="Workbook with the VBA macro.")]
+LlmOption = Annotated[Llm, typer.Option("--llm", help="auto uses recordings if the folder exists.")]
+
+
+@contextmanager
+def german_errors():
+    try:
+        yield
+    except Exception as error:
+        typer.echo(f"Fehler: {error}")
+        raise typer.Exit(1) from None
+
+
+def build_report(folder: Path, path: Path, profile: str, llm: str) -> str:
+    result = pipeline.run(folder, profile, llm)
+    rules, note = pipeline.optional_rules(llm)
+    if note:
+        typer.echo(note)
+    excel.write(result, rules, path)
+    review = sum(m.method == "review" for m in result.matches)
+    high = sum(f.severity == "hoch" for f in result.findings)
+    return f"{len(result.findings)} Auffälligkeiten ({high} hoch), {review} Markentexte zu prüfen."
 
 
 @app.callback()
@@ -14,3 +61,136 @@ def main() -> None:
 def version() -> None:
     """Print the installed version."""
     typer.echo(package_version("macro-rescue"))
+
+
+@app.command("read-macro")
+def read_macro(
+    workbook: Workbook = pipeline.WORKBOOK,
+    out: Annotated[Path, typer.Option(help="Rule catalogue as JSON.")] = Path("rules.json"),
+    llm: LlmOption = Llm.auto,
+) -> None:
+    """Read the VBA code and write the rule catalogue."""
+    with german_errors():
+        client = pipeline.client("recorded" if llm == Llm.auto else llm)
+        if client is None:
+            raise ValueError("Der Regelkatalog braucht --llm recorded oder azure.")
+        rules = pipeline.read_rules(workbook, client)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        data = [rule.to_dict() for rule in rules]
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        for rule in rules:
+            typer.echo(f"{rule.id}  {rule.module}:{rule.line_from}  {rule.title_de}")
+        typer.echo(f"{len(rules)} Regeln gespeichert: {out}")
+
+
+@app.command()
+def run(
+    folder: Quarter,
+    out: Annotated[Path | None, typer.Option(help="Excel report to write.")] = None,
+    profile: Annotated[Profile, typer.Option(help="Rule set.")] = Profile.corrected,
+    llm: LlmOption = Llm.auto,
+) -> None:
+    """Check one quarter and write the Excel report."""
+    with german_errors():
+        path = out or Path("outbox") / f"Werbecontrolling_{folder.resolve().name}.xlsx"
+        typer.echo(build_report(folder, path, profile, llm))
+        typer.echo(f"Bericht: {path}")
+
+
+@app.command()
+def compare(
+    folders: Annotated[list[Path], typer.Argument(help="One or more quarter folders.")],
+    llm: LlmOption = Llm.auto,
+) -> None:
+    """Show which cells change between the old macro rules and the corrected rules."""
+    with german_errors():
+        resolver = pipeline.resolver(pipeline.client(llm))
+        engine = pipeline.part("engine")
+        for folder in folders:
+            pipeline.check_inputs(folder)
+        summary = fixes.comparison(
+            {f.resolve().name: fixes.fix_runs(engine.run, f, resolver) for f in folders}
+        )
+        for row in summary["periods"]:
+            typer.echo(f"{row['period']}: {row['different']} von {row['cells']} Feldern anders")
+        for entry in summary["fixes"]:
+            typer.echo(
+                f"  {entry['rule']}: {entry['cells_changed']} Felder, "
+                f"{entry['status_changed']} mit neuem Status"
+            )
+        typer.echo(f"Summe: {summary['total_changed']}")
+
+
+@app.command()
+def evaluate(folder: Quarter, llm: LlmOption = Llm.auto) -> None:
+    """Measure brand recognition against the generator truth."""
+    with german_errors():
+        pipeline.check_inputs(folder)
+        resolver = pipeline.resolver(pipeline.client(llm))
+        data = pipeline.part("brands.evaluation").evaluate(folder, resolver=resolver)
+        typer.echo("Methode              Präzision  Trefferquote  falsch  verpasst  prüfen")
+        for row in data["evaluation"]:
+            typer.echo(
+                f"{row['method']:<20} {row['precision']:>9.1%} {row['recall']:>13.1%} "
+                f"{row['false_hits']:>7} {row['missed']:>9} {row['to_review']:>7}"
+            )
+
+
+@app.command()
+def watch(
+    inbox: Annotated[Path, typer.Argument(help="Quarter folder, or folder of quarter folders.")],
+    out: Annotated[Path, typer.Option(help="Folder for reports and the state file.")] = Path(
+        "outbox"
+    ),
+    once: Annotated[bool, typer.Option("--once", help="Check once and stop.")] = False,
+    interval: Annotated[float, typer.Option(help="Seconds between checks.")] = 2.0,
+    settle: Annotated[float, typer.Option(help="Seconds a file size must stay the same.")] = 1.0,
+    llm: LlmOption = Llm.auto,
+) -> None:
+    """Wait for the input files and write the report without any click."""
+    with german_errors():
+        watcher = Watcher(
+            inbox,
+            out,
+            lambda folder, path: build_report(folder, path, "corrected", llm),
+            typer.echo,
+        )
+    typer.echo(f"Überwache {inbox}. Berichte landen in {out}.")
+    try:
+        while True:
+            with german_errors():
+                watcher.poll(settle)
+            if once:
+                return
+            time.sleep(interval)
+    except KeyboardInterrupt:
+        typer.echo("Beendet.")
+
+
+@app.command("export-site")
+def export_site(
+    target: Annotated[Path, typer.Argument(help="Target folder.")] = Path("site/data"),
+    llm: LlmOption = Llm.auto,
+) -> None:
+    """Write the JSON files of the demo site."""
+    with german_errors():
+        site.export(target, llm=llm)
+        typer.echo(f"Website-Daten geschrieben: {target}")
+
+
+@app.command()
+def record(
+    recordings: Annotated[Path, typer.Option(help="Folder for the answers.")] = pipeline.RECORDINGS,
+) -> None:
+    """Ask the real model once and store the answers for offline runs."""
+    with german_errors():
+        llm = pipeline.part("llm")
+        client = llm.RecordingClient(llm.AzureClient(), recordings)
+        rules = pipeline.read_rules(pipeline.WORKBOOK, client)
+        resolver = pipeline.resolver(client)
+        engine = pipeline.part("engine")
+        folders = sorted(p for p in Path("data").iterdir() if p.is_dir())
+        for folder in folders:
+            engine.run(folder, profile="corrected", resolver=resolver)
+        pipeline.part("brands.evaluation").evaluate(folders[-1], resolver=resolver)
+        typer.echo(f"{len(rules)} Regeln, {len(folders)} Quartale aufgezeichnet: {recordings}")

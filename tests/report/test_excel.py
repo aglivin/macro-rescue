@@ -1,0 +1,93 @@
+import pytest
+from openpyxl import load_workbook
+from report_fakes import result, rules
+
+from macro_rescue.report.excel import write
+
+
+@pytest.fixture
+def book(tmp_path):
+    path = tmp_path / "out" / "bericht.xlsx"
+    write(result(), rules(), path)
+    return load_workbook(path)
+
+
+def values(sheet):
+    return [c.value for row in sheet.iter_rows() for c in row if c.value is not None]
+
+
+def header(sheet, name):
+    for row in sheet.iter_rows():
+        for c in row:
+            if c.value == name:
+                return c
+    raise AssertionError(name)
+
+
+def column(sheet, name):
+    head = header(sheet, name)
+    return [sheet.cell(r, head.column) for r in range(head.row + 1, sheet.max_row + 1)]
+
+
+def test_sheets(book):
+    assert book.sheetnames == [
+        "Übersicht",
+        "Auffälligkeiten",
+        "Marken prüfen",
+        "Regeln",
+        "Offene Fragen",
+    ]
+
+
+def test_overview_shows_status_as_word_and_colour(book):
+    found = {c.value: c for row in book["Übersicht"].iter_rows() for c in row if c.value}
+    for word in ("OK", "PRÜFEN", "FEHLT"):
+        assert found[word].fill.fgColor.rgb != "00000000"
+    assert "TV" in found
+    assert "Online" not in found
+
+
+def test_overview_sorts_week_one_after_week_53_in_q4(book):
+    weeks = [v for v in values(book["Übersicht"]) if str(v).startswith("KW ")]
+    assert weeks == ["KW 41", "KW 53", "KW 1"]
+
+
+def test_findings_sorted_formatted_and_editable(book):
+    sheet = book["Auffälligkeiten"]
+    assert [c.value for c in column(sheet, "Schwere")] == ["Hoch", "Mittel"]
+    expected = column(sheet, "Erwartet")[0]
+    assert expected.value == 100.0
+    assert "€" in expected.number_format
+    deviation = column(sheet, "Abweichung")[1]
+    assert deviation.value == pytest.approx(-0.2)
+    assert "%" in deviation.number_format
+    assert [c.value for c in column(sheet, "Zeile")] == [7, "7\n12"]
+    assert column(sheet, "Quelldatei")[1].value == "auftraege.csv\nagentur_report.xlsx"
+    for name in ("Bearbeitet von", "Erledigt am", "Kommentar"):
+        assert all(c.value is None for c in column(sheet, name))
+    assert sheet.freeze_panes
+    assert sheet.auto_filter.ref
+    assert sheet.data_validations.dataValidation
+    assert sheet.page_setup.orientation == "landscape"
+
+
+def test_input_text_never_becomes_a_formula(book):
+    text = column(book["Auffälligkeiten"], "Beschreibung")[0]
+    assert text.value == '=HYPERLINK("x")'
+    assert text.data_type == "s"
+
+
+def test_review_rules_and_questions(book):
+    assert "Tarkonna Gold" in values(book["Marken prüfen"])
+    assert "Sorvelin" not in [c.value for c in column(book["Marken prüfen"], "Text")]
+    assert [c.value for c in column(book["Regeln"], "Regel")] == ["R01", "R07"]
+    assert column(book["Regeln"], "Modul")[0].value == "Modul1"
+    assert column(book["Regeln"], "Zeilen")[0].value == "3–4"
+    assert [c.value for c in column(book["Offene Fragen"], "Regel")] == ["R07"]
+
+
+def test_empty_result_still_writes(tmp_path):
+    empty = result()
+    empty = type(empty)("2026-Q3", "legacy", (), (), (), {}, 0.0)
+    write(empty, [], tmp_path / "leer.xlsx")
+    assert load_workbook(tmp_path / "leer.xlsx")["Übersicht"]
