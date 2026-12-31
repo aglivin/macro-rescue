@@ -81,6 +81,12 @@ def test_subtitle_names_the_rule_set_once(book):
     )
 
 
+def test_subtitle_groups_thousands_the_german_way(tmp_path):
+    path = tmp_path / "bericht.xlsx"
+    write(replace(result(), rows_read={"auftraege.csv": 2011}), rules(), path)
+    assert load_workbook(path)["Übersicht"]["A2"].value.endswith("· 2.011 Quellzeilen gelesen")
+
+
 def test_skipped_rows_are_listed_with_reason_and_source(book):
     sheet = book["Nicht zugeordnet"]
     assert column(sheet, "Grund")[0].value == "KW 12 liegt nicht in 2026-Q4."

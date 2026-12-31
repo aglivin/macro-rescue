@@ -64,7 +64,7 @@ def _title(sheet, title: str, subtitle: str) -> None:
 def _overview(sheet, result: RunResult) -> None:
     sheet.title = "Übersicht"
     weeks = sorted({c.key.kw for c in result.cells}, key=_week_order(result.period))
-    rows = sum(result.rows_read.values())
+    rows = f"{sum(result.rows_read.values()):,}".replace(",", ".")
     _title(
         sheet,
         f"Werbecontrolling {result.period}",

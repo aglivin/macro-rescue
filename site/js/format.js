@@ -12,7 +12,8 @@ export function formatter(language) {
   });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
   return {
-    euro: (value) => `€\u00a0${euro.format(value)}`,
+    euro: (value) =>
+      language === "de" ? `${euro.format(value)}\u00a0€` : `€\u00a0${euro.format(value)}`,
     amount: (value) => euro.format(value),
     whole: (value) => whole.format(value),
     seconds: (value) => (value < 0.1 ? `< ${short.format(0.1)}` : short.format(value)),

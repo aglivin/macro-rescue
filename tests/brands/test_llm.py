@@ -55,6 +55,19 @@ def test_quote_must_show_the_chosen_brand(text, brand, quote):
     assert found.reason.startswith("Zitat des Modells")
 
 
+@pytest.mark.parametrize(
+    ("text", "quote"),
+    [
+        ("Brennhof Bergkäse", "Brennhof"),
+        ("Brennhof Milch -25 %", "Brennhof"),
+        ("Butter vom Brennhof", "Brennhof"),
+    ],
+)
+def test_none_beside_a_product_word_of_the_similar_brand_is_review(text, quote):
+    found = match(texts_of(text), make_resolver(FakeClient(item(0, "keine", quote))))[0]
+    assert (found.brand, found.method, found.quote) == (None, "review", "")
+
+
 def test_accepted_answer_keeps_its_quote():
     client = FakeClient(item(0, "Brenhof", "Brennhof Bergkäse"))
     found = match(texts_of("Brennhof Bergkäse -25 %"), make_resolver(client))[0]

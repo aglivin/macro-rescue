@@ -1,3 +1,4 @@
+import { modelGap } from "../../site/js/model.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -79,4 +80,10 @@ test("the site data fits together", async () => {
     for (const finding of list) assert.ok(finding.sources.length > 0, finding.id);
   }
   for (const row of brands.evaluation) assert.ok(model.methodKind(row.method), row.method);
+});
+
+test("the gap of a run without the model is counted against the stored result", () => {
+  const stored = Array(50).fill({});
+  assert.equal(modelGap(Array(51).fill({}), stored), 1);
+  assert.equal(modelGap(Array(50).fill({}), stored), 0);
 });
