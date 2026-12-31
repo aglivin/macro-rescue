@@ -1,2 +1,145 @@
-# macro-rescue
-From an undocumented Excel macro to a tested, explainable process on the Microsoft stack (synthetic data)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <img src="docs/assets/banner-light.svg" alt="macro-rescue: Your macro still knows how the process works. We read it, prove it, and replace it." width="100%">
+</picture>
+
+[![ci](https://github.com/aglivin/macro-rescue/actions/workflows/ci.yml/badge.svg)](https://github.com/aglivin/macro-rescue/actions/workflows/ci.yml)
+[![legacy macro run](https://github.com/aglivin/macro-rescue/actions/workflows/legacy.yml/badge.svg)](https://github.com/aglivin/macro-rescue/actions/workflows/legacy.yml)
+![licence: MIT](https://img.shields.io/badge/licence-MIT-0a5a66)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-0a5a66)
+
+A controller at a retailer checked the advertising of the private-label brands with one Excel macro.
+The person left and nothing is written down.
+This repository reads the macro, proves what it does, fixes its mistakes and hands the process to colleagues.
+All data is synthetic and all brands are invented.
+
+**[Live demo](https://aglivin.github.io/macro-rescue/)** · **[Deutsch](README.de.md)**
+
+<!-- demo recording: docs/assets/demo.gif -->
+
+## The problem
+
+- The workbook compares media plan, orders, agency report and tracking.
+- The only result is a cell colour.
+- The rules live in VBA code and in a hidden sheet.
+- Nobody can say whether the numbers are right.
+
+## What it finds in the macro
+
+Four mistakes. Each one has a switch, so you see its effect alone.
+
+| Mistake | What goes wrong | Cells that change in the macro itself | Cells that change in the new engine |
+|---|---|---|---|
+| [R01](legacy/src/Modul1.bas) | A Sunday spot lands in the next calendar week | <!-- n:macro_R01 -->60<!-- /n --> | <!-- n:fix_R01 -->tbd<!-- /n --> |
+| [R03](legacy/src/Modul2.bas) | The foreign advertiser "Brennhofer" counts as the brand Brenhof | <!-- n:macro_R03 -->23<!-- /n --> | <!-- n:fix_R03 -->tbd<!-- /n --> |
+| [R08](legacy/src/Modul1.bas) | Orders marked `Storno` still count | <!-- n:macro_R08 -->12<!-- /n --> | <!-- n:fix_R08 -->tbd<!-- /n --> |
+| [R11](legacy/src/Modul1.bas) | An unreadable amount takes the value of the row above | <!-- n:macro_R11 -->12<!-- /n --> | <!-- n:fix_R11 -->tbd<!-- /n --> |
+
+- "In the macro itself": the line is changed in the VBA and the macro runs again. Both quarters.
+- "In the new engine": the fix is switched on alone. The R03 fix replaces the whole brand matching, so it can change more cells.
+- Cells that need more than one fix: <!-- n:fix_overlap -->tbd<!-- /n -->.
+
+## Proof
+
+The new engine first repeats the macro exactly, mistakes included.
+
+- 2026-Q3: <!-- n:golden_q3 -->672<!-- /n --> of <!-- n:golden_q3 -->672<!-- /n --> cells are identical.
+- 2026-Q4: <!-- n:golden_q4 -->672<!-- /n --> of <!-- n:golden_q4 -->672<!-- /n --> cells are identical. This quarter was not used to build the engine.
+- The expected result comes from the macro itself. It was executed in **LibreOffice** (26.8 on macOS, 26.2 on Ubuntu in CI), **not in Microsoft Excel**.
+
+## Results
+
+| Result | Value | Repeat it with |
+|---|---|---|
+| Cells identical to the macro, per quarter | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
+| Cells changed by the four fixes | <!-- n:changed -->tbd<!-- /n --> of <!-- n:compared -->tbd<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Brand texts, macro: precision / recall | <!-- n:macro_precision -->tbd<!-- /n --> % / <!-- n:macro_recall -->tbd<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
+| Brand texts, dictionary and fuzzy | <!-- n:dictionary_precision -->tbd<!-- /n --> % / <!-- n:dictionary_recall -->tbd<!-- /n --> % | same command |
+| Brand texts, plus language model | <!-- n:llm_precision -->tbd<!-- /n --> % / <!-- n:llm_recall -->tbd<!-- /n --> % | same command |
+| Rules found by the reader | <!-- n:reader_found -->tbd<!-- /n --> of <!-- n:reader_rules_in_truth -->tbd<!-- /n --> | stored in `docs/reader-score.json` |
+| Findings in 2026-Q4 (high severity) | <!-- n:findings_q4 -->tbd<!-- /n --> (<!-- n:findings_q4_high -->tbd<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
+
+Model: <!-- n:model -->tbd<!-- /n -->, Azure OpenAI in the EU data zone, answers recorded on <!-- n:recorded_on -->tbd<!-- /n -->. CI replays them offline.
+
+## How it works
+
+Click a diagram, then click a box to open the code.
+
+### From the workbook to the findings
+
+[![Architecture](docs/diagrams/architecture.svg)](docs/diagrams/architecture.svg?raw=true)
+
+### The proof
+
+[![Proof](docs/diagrams/proof.svg)](docs/diagrams/proof.svg?raw=true)
+
+## Try it in 2 minutes
+
+You need [uv](https://docs.astral.sh/uv/). No Azure account is needed.
+
+```shell
+git clone https://github.com/aglivin/macro-rescue && cd macro-rescue
+uv sync
+uv run macro-rescue run data/2026-Q4 --out outbox/report.xlsx
+mkdir -p inbox && cp -r data/2026-Q4 inbox/
+uv run macro-rescue watch inbox --out outbox --once
+```
+
+Open the Excel report in `outbox`. Without `--once` the program waits for new files.
+
+## On the Microsoft stack
+
+[![Microsoft](docs/diagrams/microsoft.svg)](docs/diagrams/microsoft.svg?raw=true)
+
+A file arrives in SharePoint. Power Automate calls an Azure Function. The report goes back to SharePoint and Teams gets a message.
+A Copilot agent explains the findings.
+
+The Power Automate flow and the Copilot agent are **packages that were not imported into a tenant**.
+Licences and limits: [microsoft/README.md](microsoft/README.md).
+
+## What the language model may and may not do
+
+[![Language model guard](docs/diagrams/llm-guard.svg)](docs/diagrams/llm-guard.svg?raw=true)
+
+| May | May not |
+|---|---|
+| Name and explain a rule it can quote | Calculate or decide an amount |
+| Decide an unclear brand spelling and quote it | Add a rule without a matching code line |
+| | Close a finding or an open question |
+
+Details: [docs/rules.md](docs/rules.md).
+
+## Known limits
+
+- The macro ran in LibreOffice, not in Excel.
+- The data is synthetic. Real data will show cases that are not covered here.
+- The factor 0.62 and the Kestrin exception have no known reason. A person must decide.
+- The Microsoft packages are not tested in a tenant.
+
+More: [docs/limits.md](docs/limits.md).
+
+## Repository map
+
+| Path | Content |
+|---|---|
+| [`legacy/`](legacy/) | the old workbook, its VBA source and the stored macro result |
+| [`data/`](data/) | two quarters of synthetic input files |
+| [`src/macro_rescue/reader/`](src/macro_rescue/reader/) | reads the VBA and builds the rule catalogue |
+| [`src/macro_rescue/engine/`](src/macro_rescue/engine/) | the rules in plain Python and `rules.yaml` |
+| [`src/macro_rescue/brands/`](src/macro_rescue/brands/) | brand recognition |
+| [`src/macro_rescue/report/`](src/macro_rescue/report/) | Excel report, comparison, site data, folder watcher |
+| [`microsoft/`](microsoft/) | function, flow, Copilot agent |
+| [`infra/`](infra/) | Bicep templates |
+| [`site/`](site/) | the live demo |
+| [`tests/`](tests/) | tests |
+
+| Document | For |
+|---|---|
+| [architecture](docs/architecture.md) | how the parts fit |
+| [method](docs/method.md) | taking over another macro |
+| [rules](docs/rules.md) | what code, model and person decide |
+| [runbook](docs/runbook.md) | colleagues who operate the process |
+| [testing](docs/testing.md) | what is checked |
+| [limits](docs/limits.md) | risks |
+| [decisions](docs/decisions.md) | choices and rejected alternatives |
+| [handover](docs/handover.md) | checklist |

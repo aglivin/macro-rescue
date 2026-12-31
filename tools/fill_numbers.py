@@ -1,0 +1,132 @@
+"""Write the generated numbers between the number markers of README and docs."""
+
+import csv
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MARKER = re.compile(r"(<!-- n:(\w+) -->)(.*?)(<!-- /n -->)")
+FIXES = ("R01", "R03", "R08", "R11")
+QUARTERS = {"q3": "2026-Q3", "q4": "2026-Q4"}
+METHODS = {"macro": "macro", "dictionary_fuzzy": "dictionary", "with_llm": "llm"}
+READER = ("rules_in_truth", "found", "wrong_kind", "missed", "rejected", "false_alarms")
+TBD = "tbd"
+
+
+def read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def read_rows(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter=";"))
+
+
+def golden_numbers(root: Path) -> dict:
+    golden = root / "legacy" / "golden"
+    return {
+        f"golden_{short}": len(read_rows(golden / f"{period}.csv")) or None
+        for short, period in QUARTERS.items()
+    }
+
+
+def macro_numbers(root: Path) -> dict:
+    rows = read_rows(root / "legacy" / "rule_effect.csv")
+    return {
+        f"macro_{rule}": sum(int(r["Zellen"]) for r in rows if r["Regel"] == rule) or None
+        for rule in FIXES
+    }
+
+
+def comparison_numbers(data) -> dict:
+    fixes = {entry["rule"]: entry["cells_changed"] for entry in data["fixes"]} if data else {}
+    periods = {row["period"]: row for row in data["periods"]} if data else {}
+    values = {f"fix_{rule}": fixes.get(rule) for rule in FIXES}
+    values["fix_overlap"] = fixes.get("overlap", 0) + fixes.get("combined", 0) if data else None
+    values["changed"] = data["total_changed"] if data else None
+    values["compared"] = sum(row["cells"] for row in periods.values()) or None
+    for short, period in QUARTERS.items():
+        values[f"changed_{short}"] = periods.get(period, {}).get("different")
+    return values
+
+
+def brand_numbers(data) -> dict:
+    rows = {row["method"]: row for row in data["evaluation"]} if data else {}
+    values = {}
+    for method, short in METHODS.items():
+        row = rows.get(method, {})
+        for measure in ("precision", "recall"):
+            values[f"{short}_{measure}"] = round(row[measure] * 100) if row else None
+        for measure in ("missed", "false_hits", "to_review"):
+            values[f"{short}_{measure}"] = row.get(measure)
+    return values
+
+
+def reader_numbers(data) -> dict:
+    run = data["Werbecontrolling"]["last_run"] if data else {}
+    values = {}
+    for name in READER:
+        value = run.get(name)
+        values[f"reader_{name}"] = len(value) if isinstance(value, list) else value
+    return values
+
+
+def run_numbers(findings, run) -> dict:
+    q4 = findings.get(QUARTERS["q4"]) if findings else None
+    run = run or {}
+    return {
+        "findings_q4": None if q4 is None else len(q4),
+        "findings_q4_high": None if q4 is None else sum(f["severity"] == "hoch" for f in q4),
+        "model": run.get("model"),
+        "recorded_on": run.get("recorded_on"),
+    }
+
+
+def numbers(root: Path) -> dict:
+    data = root / "site" / "data"
+    run = read_json(data / "run.json")
+    real = bool(run) and run.get("model") != "fixture"
+
+    def site(name: str):
+        return read_json(data / name) if real else None
+
+    return {
+        **golden_numbers(root),
+        **macro_numbers(root),
+        **comparison_numbers(site("comparison.json")),
+        **brand_numbers(site("brands.json")),
+        **reader_numbers(read_json(root / "docs" / "reader-score.json")),
+        **run_numbers(site("findings.json"), run if real else None),
+    }
+
+
+def show(value, german: bool) -> str:
+    if value is None:
+        return TBD
+    if isinstance(value, int):
+        return f"{value:,}".replace(",", "." if german else ",")
+    return str(value)
+
+
+def fill(text: str, values: dict, german: bool) -> str:
+    return MARKER.sub(lambda m: m[1] + show(values[m[2]], german) + m[4], text)
+
+
+def main() -> None:
+    values = numbers(ROOT)
+    documents = [ROOT / "README.md", ROOT / "README.de.md", *(ROOT / "docs").rglob("*.md")]
+    for document in documents:
+        if not document.is_file():
+            continue
+        text = document.read_text(encoding="utf-8")
+        filled = fill(text, values, document.name.endswith(".de.md"))
+        if filled != text:
+            document.write_text(filled, encoding="utf-8")
+            print(document.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

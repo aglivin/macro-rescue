@@ -1,0 +1,173 @@
+{
+ "name": "llm-guard",
+ "aria": "What the language model may do and how it is checked",
+ "width": 1000,
+ "height": 420,
+ "lanes": [
+  {
+   "label": "The model proposes",
+   "x": 10,
+   "y": 10,
+   "w": 980,
+   "h": 130,
+   "color": "teal"
+  },
+  {
+   "label": "Code checks",
+   "x": 10,
+   "y": 152,
+   "w": 980,
+   "h": 116,
+   "color": "old"
+  },
+  {
+   "label": "A person decides",
+   "x": 10,
+   "y": 280,
+   "w": 980,
+   "h": 130,
+   "color": "human"
+  }
+ ],
+ "labels": [],
+ "nodes": [
+  {
+   "id": "text",
+   "x": 22,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "VBA code, ad texts",
+   "subtitle": "data, never orders",
+   "color": "plain",
+   "href": "tree/main/legacy/src",
+   "tip": "VBA code, ad texts: legacy/src"
+  },
+  {
+   "id": "model",
+   "x": 268,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "Language model",
+   "subtitle": "names rules, brands",
+   "color": "teal",
+   "href": "blob/main/src/macro_rescue/llm/azure.py",
+   "tip": "Language model: src/macro_rescue/llm/azure.py"
+  },
+  {
+   "id": "never",
+   "x": 760,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "Never amounts",
+   "subtitle": "the engine calculates",
+   "color": "miss",
+   "href": "blob/main/src/macro_rescue/engine/cells.py",
+   "tip": "Never amounts: src/macro_rescue/engine/cells.py"
+  },
+  {
+   "id": "schema",
+   "x": 22,
+   "y": 186,
+   "w": 214,
+   "h": 64,
+   "title": "Schema check",
+   "subtitle": "fixed answer fields",
+   "color": "old",
+   "href": "blob/main/src/macro_rescue/llm/client.py",
+   "tip": "Schema check: src/macro_rescue/llm/client.py"
+  },
+  {
+   "id": "quote",
+   "x": 268,
+   "y": 186,
+   "w": 214,
+   "h": 64,
+   "title": "Rule quote check",
+   "subtitle": "quote must be in code",
+   "color": "old",
+   "href": "blob/main/src/macro_rescue/reader/catalogue.py",
+   "tip": "Rule quote check: src/macro_rescue/reader/catalogue.py"
+  },
+  {
+   "id": "brand",
+   "x": 514,
+   "y": 186,
+   "w": 214,
+   "h": 64,
+   "title": "Brand check",
+   "subtitle": "quote must be in text",
+   "color": "old",
+   "href": "blob/main/src/macro_rescue/brands/llm.py",
+   "tip": "Brand check: src/macro_rescue/brands/llm.py"
+  },
+  {
+   "id": "dropped",
+   "x": 760,
+   "y": 186,
+   "w": 214,
+   "h": 64,
+   "title": "Fails a check",
+   "subtitle": "dropped or to review",
+   "color": "miss",
+   "href": "blob/main/src/macro_rescue/brands/llm.py",
+   "tip": "Fails a check: src/macro_rescue/brands/llm.py"
+  },
+  {
+   "id": "decide",
+   "x": 268,
+   "y": 318,
+   "w": 460,
+   "h": 64,
+   "title": "Decision by a person",
+   "subtitle": "keep, fix or leave open; review unclear texts",
+   "color": "human",
+   "href": "blob/main/src/macro_rescue/report/excel.py",
+   "tip": "Decision by a person: src/macro_rescue/report/excel.py"
+  }
+ ],
+ "edges": [
+  {
+   "from": "text",
+   "to": "model",
+   "kind": "default"
+  },
+  {
+   "from": "model",
+   "to": "schema",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "model",
+   "to": "quote",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "model",
+   "to": "brand",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "brand",
+   "to": "dropped",
+   "kind": "gov"
+  },
+  {
+   "from": "quote",
+   "to": "decide",
+   "kind": "rt",
+   "sides": "bt"
+  },
+  {
+   "from": "brand",
+   "to": "decide",
+   "kind": "rt",
+   "sides": "bt"
+  }
+ ]
+}

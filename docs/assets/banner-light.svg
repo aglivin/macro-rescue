@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="macro-rescue. Your macro still knows how the process works. We read it, prove it, and replace it.">
+<rect width="1200" height="260" rx="18" fill="#f3f6f7"/>
+<rect x="0.5" y="0.5" width="1199" height="259" rx="18" fill="none" stroke="#dfecee"/>
+<g font-family="'Avenir Next','Segoe UI',system-ui,sans-serif">
+<text x="56" y="98" font-size="62" font-weight="700" fill="#0a5a66">macro-rescue</text>
+<text x="56" y="152" font-size="25" font-weight="500" fill="#14232b">Your macro still knows how the process works.</text>
+<text x="56" y="188" font-size="25" font-weight="500" fill="#46575f">We read it, prove it, and replace it.</text>
+</g>
+<g transform="translate(800 52)" font-family="Menlo,Consolas,monospace" font-size="15">
+<rect width="344" height="156" rx="12" fill="#ffffff" stroke="#dfecee"/>
+<g fill="#46575f"><text x="22" y="38">Sub AbgleichStarten()</text><text x="22" y="66">  If tol = 0.05 Then ...</text></g>
+<rect x="14" y="82" width="316" height="26" rx="5" fill="#dfecee"/>
+<text x="22" y="100" fill="#14232b">  R04  tolerance 5 % TV</text>
+<text x="22" y="134" fill="#0a5a66">  proven, cell by cell</text>
+</g>
+</svg>

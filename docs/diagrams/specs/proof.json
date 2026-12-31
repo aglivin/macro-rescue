@@ -1,0 +1,219 @@
+{
+ "name": "proof",
+ "aria": "How the new engine is proven against the old macro",
+ "width": 1000,
+ "height": 520,
+ "lanes": [
+  {
+   "label": "What the old macro really does",
+   "x": 10,
+   "y": 10,
+   "w": 980,
+   "h": 128,
+   "color": "old"
+  },
+  {
+   "label": "Proof: same input, every cell compared",
+   "x": 10,
+   "y": 150,
+   "w": 980,
+   "h": 128,
+   "color": "teal"
+  },
+  {
+   "label": "Then fix the mistakes, one switch each",
+   "x": 10,
+   "y": 290,
+   "w": 980,
+   "h": 220,
+   "color": "ok"
+  }
+ ],
+ "labels": [],
+ "nodes": [
+  {
+   "id": "vba",
+   "x": 22,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "VBA source",
+   "subtitle": "three modules",
+   "color": "old",
+   "href": "tree/main/legacy/src",
+   "tip": "VBA source: legacy/src"
+  },
+  {
+   "id": "lo",
+   "x": 268,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "LibreOffice",
+   "subtitle": "runs the macro, headless",
+   "color": "old",
+   "href": "blob/main/legacy/build/libreoffice.py",
+   "tip": "LibreOffice: legacy/build/libreoffice.py"
+  },
+  {
+   "id": "golden",
+   "x": 514,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "Golden result",
+   "subtitle": "every cell, both quarters",
+   "color": "old",
+   "href": "tree/main/legacy/golden",
+   "tip": "Golden result: legacy/golden"
+  },
+  {
+   "id": "data",
+   "x": 22,
+   "y": 188,
+   "w": 214,
+   "h": 64,
+   "title": "Same input files",
+   "subtitle": "two quarters",
+   "color": "plain",
+   "href": "tree/main/data",
+   "tip": "Same input files: data"
+  },
+  {
+   "id": "engine",
+   "x": 268,
+   "y": 188,
+   "w": 214,
+   "h": 64,
+   "title": "Engine, legacy",
+   "subtitle": "no fix switched on",
+   "color": "teal",
+   "href": "blob/main/src/macro_rescue/engine/rules.yaml",
+   "tip": "Engine, legacy: src/macro_rescue/engine/rules.yaml"
+  },
+  {
+   "id": "compare",
+   "x": 514,
+   "y": 188,
+   "w": 214,
+   "h": 64,
+   "title": "Compare",
+   "subtitle": "cell by cell",
+   "color": "teal",
+   "href": "blob/main/tests/engine/test_golden.py",
+   "tip": "Compare: tests/engine/test_golden.py"
+  },
+  {
+   "id": "r01",
+   "x": 22,
+   "y": 330,
+   "w": 214,
+   "h": 64,
+   "title": "R01  Week",
+   "subtitle": "Sunday counted right",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/engine/weeks.py",
+   "tip": "R01  Week: src/macro_rescue/engine/weeks.py"
+  },
+  {
+   "id": "r03",
+   "x": 268,
+   "y": 330,
+   "w": 214,
+   "h": 64,
+   "title": "R03  Brand",
+   "subtitle": "foreign brand not counted",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/brands/matching.py",
+   "tip": "R03  Brand: src/macro_rescue/brands/matching.py"
+  },
+  {
+   "id": "r08",
+   "x": 514,
+   "y": 330,
+   "w": 214,
+   "h": 64,
+   "title": "R08  Cancelled",
+   "subtitle": "Storno is ignored too",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/engine/collect.py",
+   "tip": "R08  Cancelled: src/macro_rescue/engine/collect.py"
+  },
+  {
+   "id": "r11",
+   "x": 760,
+   "y": 330,
+   "w": 214,
+   "h": 64,
+   "title": "R11  Unreadable",
+   "subtitle": "reported, not copied",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/engine/amounts.py",
+   "tip": "R11  Unreadable: src/macro_rescue/engine/amounts.py"
+  },
+  {
+   "id": "diff",
+   "x": 268,
+   "y": 424,
+   "w": 460,
+   "h": 64,
+   "title": "Every changed cell is attributed",
+   "subtitle": "legacy versus corrected, per rule",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/report/compare.py",
+   "tip": "Every changed cell is attributed: src/macro_rescue/report/compare.py"
+  }
+ ],
+ "edges": [
+  {
+   "from": "vba",
+   "to": "lo",
+   "kind": "default"
+  },
+  {
+   "from": "lo",
+   "to": "golden",
+   "kind": "default"
+  },
+  {
+   "from": "golden",
+   "to": "compare",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "data",
+   "to": "engine",
+   "kind": "default"
+  },
+  {
+   "from": "engine",
+   "to": "compare",
+   "kind": "default"
+  },
+  {
+   "from": "r01",
+   "to": "diff",
+   "kind": "default",
+   "sides": "bl"
+  },
+  {
+   "from": "r03",
+   "to": "diff",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "r08",
+   "to": "diff",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "r11",
+   "to": "diff",
+   "kind": "default",
+   "sides": "br"
+  }
+ ]
+}
