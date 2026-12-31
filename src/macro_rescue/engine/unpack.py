@@ -2,6 +2,13 @@ import html
 import io
 import re
 import zipfile
+from collections.abc import Callable
+
+from openpyxl.packaging.manifest import Manifest
+from openpyxl.packaging.relationship import get_dependents, get_rels_path
+from openpyxl.reader.excel import _find_workbook_part
+from openpyxl.xml.constants import ARC_CONTENT_TYPES, ARC_STYLE, SHARED_STRINGS
+from openpyxl.xml.functions import fromstring
 
 from ..errors import InputError
 
@@ -41,11 +48,15 @@ def check_place(place: str, row: int, column: int) -> None:
 
 
 def plain_workbook(name: str, content: bytes) -> io.BytesIO:
-    """Unpack every part once within the limits, so that the reader cannot expand it further."""
+    """Copy only the parts the reader needs, unpacked once and within the limits."""
     target = io.BytesIO()
     marks = 0
     with _open(name, content) as source, zipfile.ZipFile(target, "w") as plain:
-        for part in {entry.filename: entry for entry in source.infolist()}.values():
+
+        def copy(part: str) -> None:
+            nonlocal marks
+            if part in plain.namelist():
+                return
             data = _read(name, source, part)
             marks += data.count(b"<") + data.count(b"=")
             if marks > MAX_MARKS:
@@ -53,8 +64,32 @@ def plain_workbook(name: str, content: bytes) -> io.BytesIO:
             if _is_odd(data):
                 raise _unreadable(name)
             _check_formats(name, data)
-            plain.writestr(part.filename, _without_names(data))
+            plain.writestr(part, _without_names(data))
+
+        try:
+            _copy_needed(plain, set(source.namelist()), copy)
+        except InputError:
+            raise
+        except Exception:
+            raise _unreadable(name) from None
     return target
+
+
+def _copy_needed(plain: zipfile.ZipFile, present: set[str], copy: Callable[[str], None]) -> None:
+    copy(ARC_CONTENT_TYPES)
+    package = Manifest.from_tree(fromstring(plain.read(ARC_CONTENT_TYPES)))
+    workbook = _find_workbook_part(package).PartName[1:]
+    links = get_rels_path(workbook)
+    copy(workbook)
+    copy(links)
+    strings = package.find(SHARED_STRINGS)
+    if strings is not None:
+        copy(strings.PartName[1:])
+    if ARC_STYLE in present:
+        copy(ARC_STYLE)
+    for link in get_dependents(plain, links):
+        if link.Type.endswith("/worksheet") and link.target in present:
+            copy(link.target)
 
 
 def _is_odd(data: bytes) -> bool:
@@ -100,7 +135,7 @@ def _open(name: str, content: bytes) -> zipfile.ZipFile:
     return book
 
 
-def _read(name: str, source: zipfile.ZipFile, part: zipfile.ZipInfo) -> bytes:
+def _read(name: str, source: zipfile.ZipFile, part: str) -> bytes:
     try:
         with source.open(part) as handle:
             return b"".join(iter(lambda: handle.read(CHUNK), b""))
