@@ -2,11 +2,11 @@ import json
 import shutil
 from pathlib import Path
 
-from macro_rescue.report.excel import write
 from openpyxl import load_workbook
 
 from macro_rescue.contracts import Rule
 from macro_rescue.engine import run
+from macro_rescue.report.excel import write
 
 REPORT = "agentur_report.xlsx"
 
