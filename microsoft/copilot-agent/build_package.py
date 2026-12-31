@@ -16,6 +16,14 @@ def https_url(value: str) -> str:
     return value.rstrip("/")
 
 
+def function_url(value: str) -> str:
+    url = https_url(value).removesuffix("/api")
+    parts = urlsplit(url)
+    if parts.path or parts.query or parts.fragment:
+        raise argparse.ArgumentTypeError("must be the address of the function app without a path")
+    return url
+
+
 def render(app_id: str, reports_url: str, function_url: str, auth_id: str) -> dict[str, str]:
     manifest = _load("manifest.json")
     manifest["id"] = str(uuid.UUID(app_id))
@@ -58,7 +66,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build the Microsoft 365 app package.")
     parser.add_argument("--app-id", default=str(uuid.uuid4()))
     parser.add_argument("--reports-url", required=True, type=https_url)
-    parser.add_argument("--function-url", required=True, type=https_url)
+    parser.add_argument("--function-url", required=True, type=function_url)
     parser.add_argument("--auth-id", required=True)
     parser.add_argument("--out", type=Path, default=Path("dist") / "werbecontrolling-agent.zip")
     args = parser.parse_args()

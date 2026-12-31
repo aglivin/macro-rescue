@@ -138,7 +138,7 @@ Details: [docs/rules.md](docs/rules.md).
 - The macro ran in LibreOffice, not in Excel.
 - The data is synthetic. Real data will show cases that are not covered here.
 - The factor 0.62 and the Kestrin exception have no known reason. A person must decide.
-- The Microsoft packages are not tested in a tenant.
+- The flow and the Copilot agent are not tested in a tenant. The function was tested in Azure, but with synthetic data only.
 
 More: [docs/limits.md](docs/limits.md).
 

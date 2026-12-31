@@ -7,10 +7,20 @@ from pathlib import Path
 from typing import Any
 
 import openpyxl
+from openpyxl.worksheet._reader import WorkSheetParser
 
 from ..contracts import SourceRef
 from ..errors import InputError
 from .amounts import clean, parse_amount
+from .unpack import (
+    MAX_BYTES,
+    MAX_COLUMNS,
+    MAX_ROWS,
+    TOO_BIG,
+    check_place,
+    check_size,
+    plain_workbook,
+)
 from .weeks import PERIOD
 
 EXCERPT = 160
@@ -128,10 +138,14 @@ def _decoded(layout: Layout, content: bytes) -> str:
 
 
 def _csv_lines(layout: Layout, content: bytes) -> Lines:
+    if content.count(b";") > MAX_ROWS * MAX_COLUMNS:
+        raise InputError(f"{layout.file}: Die Datei enthält zu viele Felder.")
     reader = csv.reader(io.StringIO(_decoded(layout, content), newline=""), delimiter=";")
     lines, start = [], 1
     try:
         for values in reader:
+            if len(lines) == MAX_ROWS:
+                raise InputError(f"{layout.file}: Die Datei hat mehr als {MAX_ROWS} Zeilen.")
             lines.append((start, values))
             start = reader.line_num + 1
     except csv.Error:
@@ -140,14 +154,41 @@ def _csv_lines(layout: Layout, content: bytes) -> Lines:
 
 
 def _sheet_lines(layout: Layout, content: bytes) -> Lines:
+    plain = plain_workbook(layout.file, content)
     try:
-        book = openpyxl.load_workbook(io.BytesIO(content), data_only=True)
+        book = openpyxl.load_workbook(plain, read_only=True, data_only=True, keep_links=False)
+        cells = _cells(book, layout) if layout.sheet in book.sheetnames else None
+    except InputError:
+        raise
     except Exception:
         raise InputError(f"{layout.file}: Die Datei ist keine lesbare Excel-Datei.") from None
-    if layout.sheet not in book.sheetnames:
+    if cells is None:
         raise InputError(f"{layout.file}: Das Blatt „{layout.sheet}“ fehlt.")
-    rows = book[layout.sheet].iter_rows(values_only=True)
-    return [(number, list(values)) for number, values in enumerate(rows, 1)]
+    width = max((column for row in cells.values() for column in row), default=0)
+    return [
+        (number, [cells[number].get(column) for column in range(1, width + 1)])
+        for number in sorted(cells)
+    ]
+
+
+def _cells(book: openpyxl.Workbook, layout: Layout) -> dict[int, dict[int, Any]]:
+    sheet = book[layout.sheet]
+    with sheet._get_source() as source:
+        parser = WorkSheetParser(
+            source,
+            sheet._shared_strings,
+            data_only=True,
+            epoch=book.epoch,
+            date_formats=book._date_formats,
+            timedelta_formats=book._timedelta_formats,
+        )
+        found: dict[int, dict[int, Any]] = {}
+        for _, row in parser.parse():
+            for cell in row:
+                number, column = cell["row"], cell["column"]
+                check_place(f"{layout.file}, Blatt „{layout.sheet}“", number, column)
+                found.setdefault(number, {})[column] = cell["value"]
+    return found
 
 
 def _positions(layout: Layout, header: list) -> dict[str, int]:
@@ -206,9 +247,13 @@ def load(folder: Path) -> Inputs:
     missing = [layout.file for layout in LAYOUTS if not (folder / layout.file).is_file()]
     if missing:
         raise InputError(f"Es fehlen Dateien: {', '.join(missing)}.")
+    if sum((folder / layout.file).stat().st_size for layout in LAYOUTS) > MAX_BYTES:
+        raise InputError(TOO_BIG)
+    contents = {layout.file: (folder / layout.file).read_bytes() for layout in LAYOUTS}
+    check_size(contents)
     lines = {}
     for layout in LAYOUTS:
         read = _sheet_lines if layout.sheet else _csv_lines
-        lines[layout] = read(layout, (folder / layout.file).read_bytes())
+        lines[layout] = read(layout, contents.pop(layout.file))
     parts = [_rows(layout, lines[layout]) for layout in LAYOUTS]
     return Inputs(_period(folder, lines[PLAN]), *parts)

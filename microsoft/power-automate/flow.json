@@ -220,9 +220,7 @@
                       "files": "@variables('Dateien')"
                     },
                     "retryPolicy": {
-                      "type": "exponential",
-                      "count": 3,
-                      "interval": "PT20S"
+                      "type": "none"
                     }
                   },
                   "limit": {

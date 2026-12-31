@@ -59,7 +59,8 @@ def make_resolver():
     from macro_rescue.brands import llm as brands_llm
     from macro_rescue.llm import AzureClient
 
-    return service.with_deadline(brands_llm.make_resolver(AzureClient()))
+    resolver = brands_llm.make_resolver(AzureClient(), batch_size=service.MODEL_BATCH)
+    return service.with_deadline(resolver)
 
 
 @cache

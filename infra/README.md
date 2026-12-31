@@ -34,6 +34,8 @@ Run a command with these values: `uv run --all-extras --env-file .env <command>`
 
 ## Remove
 
+**This deletes the whole resource group: the Azure OpenAI account, and also the function with its storage and logs if you deployed it there.**
+
 ```shell
 az group delete --subscription "$SUBSCRIPTION" --name rg-macro-rescue
 ```

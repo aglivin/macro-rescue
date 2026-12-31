@@ -213,3 +213,66 @@ def test_online_row_in_the_tracking_file_adds_no_euros_to_the_count(q4, pick):
     key = "Sorvelin", "Online", 51
     assert pick(legacy, *key).tracking == (pick(old, *key).tracking or 0) + 9000
     assert legacy.skipped == ()
+
+
+def change_sheet(path: Path, change) -> None:
+    with zipfile.ZipFile(path) as archive:
+        parts = {entry: archive.read(entry) for entry in archive.namelist()}
+    parts["xl/worksheets/sheet1.xml"] = change(parts["xl/worksheets/sheet1.xml"])
+    with zipfile.ZipFile(path, "w") as archive:
+        for entry, content in parts.items():
+            archive.writestr(entry, content)
+
+
+@pytest.mark.parametrize(
+    ("place", "part"), [("A20001", "nach Zeile 20000"), ("CW5", "nach Spalte 100")]
+)
+def test_cell_far_outside_is_named(q4, place, part):
+    q4.set_cell("mediaplan.xlsx", place, " ")
+    text = message(q4.folder)
+    assert text.startswith("mediaplan.xlsx, Blatt „Mediaplan“: ")
+    assert part in text
+
+
+def test_csv_with_too_many_rows_is_named(q4):
+    q4.write_csv("online_sujets.csv", q4.csv_lines("online_sujets.csv") + [""] * 20_000)
+    assert message(q4.folder) == "online_sujets.csv: Die Datei hat mehr als 20000 Zeilen."
+
+
+def test_csv_with_too_many_fields_is_named(q4):
+    q4.append("auftraege.csv", ";" * 2_000_001)
+    assert message(q4.folder) == "auftraege.csv: Die Datei enthält zu viele Felder."
+
+
+def test_files_above_the_size_limit_are_rejected(q4):
+    q4.append("auftraege.csv", " " * 21 * 1024 * 1024)
+    assert "zusammen 20 MB" in message(q4.folder)
+
+
+def test_wrong_dimension_and_mixed_row_order_lose_no_row(q4):
+    expected = run(q4.folder)
+
+    def shuffle(xml: bytes) -> bytes:
+        rows = re.findall(rb"<row .*?</row>", xml)
+        start, end = xml.index(rows[0]), xml.index(b"</sheetData>")
+        xml = xml[:start] + b"".join(reversed(rows)) + xml[end:]
+        return re.sub(rb'<dimension ref="[^"]*"', b'<dimension ref="A1:B2"', xml)
+
+    for name in ("mediaplan.xlsx", "agentur_report.xlsx"):
+        change_sheet(q4.folder / name, shuffle)
+    result = run(q4.folder)
+    assert (result.cells, result.findings) == (expected.cells, expected.findings)
+
+
+def test_a_year_of_data_stays_below_the_limits(q4):
+    for name in ("mediaplan.xlsx", "agentur_report.xlsx"):
+        book = openpyxl.load_workbook(q4.folder / name)
+        sheet = book.worksheets[0]
+        rows = list(sheet.iter_rows(min_row=5, values_only=True))
+        for row in rows * 7:
+            sheet.append(row)
+        book.save(q4.folder / name)
+    for name in ("auftraege.csv", "werbetracking.csv", "online_sujets.csv"):
+        lines = q4.csv_lines(name)
+        q4.write_csv(name, lines + lines[1:] * 7)
+    assert run(q4.folder).rows_read["werbetracking.csv"] > 8000

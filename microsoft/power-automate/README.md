@@ -79,6 +79,7 @@ In der Aktion `Bericht_anfordern`:
 2. Zwei Kopfzeilen: `Content-Type` mit `application/json` und `x-functions-key` mit dem Schlüssel.
 3. Textkörper aus `flow.json`.
 4. Öffnen Sie die **Einstellungen** und schalten Sie **Sichere Eingaben** ein. Dann steht der Schlüssel nicht im Ausführungsverlauf.
+5. Stellen Sie dort die **Wiederholungsrichtlinie** auf **Keine** und das **Aktionstimeout** auf `PT2M`.
 
 Wer den Flow bearbeiten darf, kann den Schlüssel sehen. Geben Sie nur wenigen Personen dieses Recht. Die IT kann den Schlüssel jederzeit erneuern.
 
@@ -93,7 +94,7 @@ Wer den Flow bearbeiten darf, kann den Schlüssel sehen. Geben Sie nur wenigen P
 - Jede neue Datei startet einen Lauf. Nur der Lauf der letzten Datei prüft. So entsteht ein Bericht und nicht fünf.
 - Eine überschriebene Datei startet keinen Lauf. Für eine Korrektur löschen Sie die alte Datei und laden die neue hoch.
 - Fehlt eine Datei, wartet der Ordner. Der Flow erinnert niemanden.
-- Der Flow wartet höchstens zwei Minuten auf die Prüfung.
+- Der Flow wartet höchstens zwei Minuten auf die Prüfung und fragt nur einmal. Klappt das nicht, bekommt die verantwortliche Person eine E-Mail. Für einen neuen Versuch löschen Sie eine der fünf Dateien und laden sie wieder hoch.
 
 ## Platzhalter in `flow.json`
 

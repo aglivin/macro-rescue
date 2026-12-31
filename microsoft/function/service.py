@@ -5,6 +5,7 @@ import json
 import logging
 import re
 import tempfile
+import threading
 import zipfile
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -25,7 +26,7 @@ EXPECTED_FILES = (
 PROFILES = ("corrected", "legacy")
 MAX_BODY_BYTES = 20 * 1024 * 1024
 MODEL_SECONDS = 60
-MAX_UNPACKED_BYTES = 200 * 1024 * 1024
+MODEL_BATCH = 20
 PERIOD = re.compile(r"20\d{2}-Q[1-4]")
 
 log = logging.getLogger("macro_rescue.function")
@@ -76,14 +77,25 @@ def read_rules(path: Path, kind: type) -> list:
 
 def with_deadline(resolver: Callable, seconds: float = MODEL_SECONDS) -> Callable:
     def resolve(texts: list[tuple[SourceRef, str]]) -> list[BrandMatch]:
+        stopped = threading.Event()
+
+        def ask() -> list[BrandMatch]:
+            found: list[BrandMatch] = []
+            for start in range(0, len(texts), MODEL_BATCH):
+                if stopped.is_set():
+                    break
+                found += resolver(texts[start : start + MODEL_BATCH])
+            return found
+
         pool = ThreadPoolExecutor(max_workers=1)
         try:
-            return pool.submit(resolver, texts).result(timeout=seconds)
+            return pool.submit(ask).result(timeout=seconds)
         except TimeoutError:
             log.warning("model gave no answer within %s seconds", seconds)
             reason = "Modell hat nicht rechtzeitig geantwortet"
             return [BrandMatch(source, text, None, "review", 0.0, reason) for source, text in texts]
         finally:
+            stopped.set()
             pool.shutdown(wait=False, cancel_futures=True)
 
     return resolve
@@ -155,15 +167,8 @@ def _content(name: str, encoded: Any) -> bytes:
 
 
 def _check_workbook(name: str, content: bytes) -> None:
-    try:
-        with zipfile.ZipFile(io.BytesIO(content)) as book:
-            entries = book.infolist()
-    except zipfile.BadZipFile:
-        raise _unreadable(name, "Die Datei ist keine Excel-Datei (.xlsx).") from None
-    if "xl/workbook.xml" not in {entry.filename for entry in entries}:
+    if not zipfile.is_zipfile(io.BytesIO(content)) or b"xl/workbook.xml" not in content:
         raise _unreadable(name, "Die Datei ist keine Excel-Datei (.xlsx).")
-    if sum(entry.file_size for entry in entries) > MAX_UNPACKED_BYTES:
-        raise _unreadable(name, "Der Inhalt der Datei ist zu groß.")
 
 
 def _check(period: str, profile: str, files: dict[str, bytes], tools: Tools) -> dict[str, Any]:
