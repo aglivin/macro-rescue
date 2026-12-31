@@ -104,7 +104,7 @@ Beträge rechnet ausschließlich das Programm.
 - Das Makro lief in LibreOffice, nicht in Excel.
 - Die Daten sind erfunden. Echte Dateien bringen weitere Fälle.
 - Die Markenerkennung ist nicht fehlerfrei. Unklare Texte prüft ein Mensch.
-- Flow und Copilot-Agent wurden in keinen Microsoft-365-Tenant importiert. Die Azure-Funktion lief noch nicht in Azure.
+- Flow und Copilot-Agent wurden in keinen Microsoft-365-Tenant importiert. Die Azure-Funktion wurde in Azure getestet, aber nur mit erfundenen Daten.
 
 ## Selbst ausprobieren
 
