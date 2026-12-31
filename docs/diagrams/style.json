@@ -1,0 +1,62 @@
+{
+  "css": [
+    "svg { --bg: #0a0e16; --bg2: #0f1521; --card: #131b2a; --card2: #182235; --line: #243149; --txt: #dbe4f3; --mut: #8a9ab5; --dim: #5d6d88; --bronze: #d08a4f; --silver: #a9b7cc; --gold: #e8b931; --rt: #22d3ee; --gov: #a78bfa; --ci: #60a5fa; --az: #3b82f6; --orch: #818cf8; --tf: #b07cff; --ok: #34d399; --bad: #f87171; --warn: #fbbf24; --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }",
+    "* { box-sizing: border-box; }",
+    "svg { width: 100%; height: auto; display: block; }",
+    "svg .node { cursor: pointer; }",
+    "svg .node rect.box { fill: #16222a; stroke-width: 1.4; transition: 0.2s; }",
+    "svg .node text { pointer-events: none; }",
+    "svg .node .t { fill: #e7eff2; font-size: 15px; font-weight: 600; }",
+    "svg .node .s { fill: #a5b7c0; font-size: 12.5px; }",
+    "svg .edge { fill: none; stroke: #47606c; stroke-width: 1.5; transition: opacity 0.2s, stroke 0.2s; }",
+    "svg .edge.rt { stroke: rgb(27, 107, 125); }",
+    "svg .edge.gov { stroke: rgb(91, 74, 141); stroke-dasharray: 5, 4; }",
+    "svg .edge.ci { stroke: rgb(47, 79, 128); }",
+    "svg .edge.az { stroke: rgb(43, 90, 168); }",
+    "svg .edge.tf { stroke: rgb(98, 72, 150); }",
+    "svg .lanebg { fill: #121f26; stroke: #2b3c46; }",
+    "svg .lanelbl { fill: #7bcbd6; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }",
+    "@keyframes dash { ",
+    "  100% { stroke-dashoffset: -24; }",
+    "}",
+    "svg{font-family:-apple-system, \"system-ui\", \"Segoe UI\", Inter, Roboto, sans-serif}",
+    "svg .edge.anim { stroke-dasharray: 6 6; animation: dash 1.4s linear infinite; }",
+    "svg .edge.gov.anim { stroke-dasharray: 5 4; }",
+    "svg .node:hover rect.box { fill: #1d3840; }",
+    "svg .frame { fill: #0e1a2a; stroke: #2a3e5c; stroke-dasharray: 4 4; }"
+  ],
+  "background": "#0f191e",
+  "card_radius": 16,
+  "base_url": "https://github.com/aglivin/macro-rescue/",
+  "fonts": {
+    "title": 15,
+    "subtitle": 12.5,
+    "min_title": 15,
+    "min_subtitle": 12.5,
+    "char_width": 0.6,
+    "pad_left": 12,
+    "pad_right": 10
+  },
+  "kinds": {
+    "default": {
+      "class": "",
+      "dot": "#7bcbd6"
+    },
+    "rt": {
+      "class": "rt",
+      "dot": "#f3d566"
+    },
+    "gov": {
+      "class": "gov",
+      "dot": "#ee6a5f"
+    }
+  },
+  "colors": {
+    "old": "#d99a00",
+    "teal": "#7bcbd6",
+    "ok": "#3fb27f",
+    "miss": "#ee6a5f",
+    "human": "#f3d566",
+    "plain": "#9fb3bd"
+  }
+}
