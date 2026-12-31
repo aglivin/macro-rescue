@@ -22,7 +22,8 @@ PERIODS = ["2026-Q3", "2026-Q4"]
 def package(tmp_path):
     source = tmp_path / "macro_rescue"
     shutil.copytree(ROOT / "tests" / "site" / "stub", source)
-    shutil.copyfile(ROOT / "src" / "macro_rescue" / "contracts.py", source / "contracts.py")
+    for name in ("contracts.py", "errors.py"):
+        shutil.copyfile(ROOT / "src" / "macro_rescue" / name, source / name)
     (source / "brands").mkdir()
     for name in ("__init__.py", "llm.py", "brands.yaml"):
         (source / "brands" / name).touch()
@@ -60,6 +61,27 @@ def test_build_leaves_out_llm_and_truth(package, data, tmp_path):
     manifest = build_site.build(package, data, target)
     assert "macro_rescue/brands/llm.py" not in manifest["package"]
     assert list(target.rglob("truth.csv")) == []
+
+
+def test_package_runs_without_the_llm_and_the_reader(tmp_path):
+    manifest = build_site.build(ROOT / "src" / "macro_rescue", ROOT / "data", tmp_path / "py")
+    assert "macro_rescue/errors.py" in manifest["package"]
+    assert "macro_rescue/brands/evaluate.py" not in manifest["package"]
+    code = (
+        "import sys; sys.path.insert(0, sys.argv[1]);"
+        "sys.modules.update(pydantic=None, oletools=None, typer=None);"
+        "from pathlib import Path; from macro_rescue.engine import run;"
+        "from macro_rescue.report.excel import write;"
+        "assert sys.argv[1] in sys.modules['macro_rescue'].__file__;"
+        "write(run(Path(sys.argv[2])), [], Path(sys.argv[3]))"
+    )
+    arguments = [
+        tmp_path / "py" / "package",
+        tmp_path / "py" / "data" / "2026-Q4",
+        tmp_path / "r.xlsx",
+    ]
+    subprocess.run([sys.executable, "-c", code, *map(str, arguments)], check=True)
+    assert (tmp_path / "r.xlsx").is_file()
 
 
 def test_vendor_archives_hold_the_packages(package, data, tmp_path):

@@ -30,13 +30,13 @@ Alle Daten sind erfunden, auch die Marken.
 
 | Fehler | Auswirkung | Geänderte Felder im neuen Programm |
 |---|---|---|
-| Kalenderwoche | Spots vom Sonntag landen in der Folgewoche | <!-- n:fix_R01 -->tbd<!-- /n --> |
-| Markenerkennung | Der fremde Werbetreibende „Brennhofer“ zählt als Brenhof | <!-- n:fix_R03 -->tbd<!-- /n --> |
-| Storno | Aufträge mit Status „Storno“ zählen weiter mit | <!-- n:fix_R08 -->tbd<!-- /n --> |
-| Unlesbarer Betrag | Es wird still der Betrag der Zeile darüber übernommen | <!-- n:fix_R11 -->tbd<!-- /n --> |
+| Kalenderwoche | Spots vom Sonntag landen in der Folgewoche | <!-- n:fix_R01 -->51<!-- /n --> |
+| Markenerkennung | Der fremde Werbetreibende „Brennhofer“ zählt als Brenhof | <!-- n:fix_R03 -->54<!-- /n --> |
+| Storno | Aufträge mit Status „Storno“ zählen weiter mit | <!-- n:fix_R08 -->9<!-- /n --> |
+| Unlesbarer Betrag | Es wird still der Betrag der Zeile darüber übernommen | <!-- n:fix_R11 -->11<!-- /n --> |
 
-Felder, bei denen mehrere Korrekturen zusammenwirken: <!-- n:fix_overlap -->tbd<!-- /n -->.
-Insgesamt ändern sich <!-- n:changed -->tbd<!-- /n --> von <!-- n:compared -->tbd<!-- /n --> Feldern.
+Felder, bei denen mehrere Korrekturen zusammenwirken: <!-- n:fix_overlap -->9<!-- /n -->.
+Insgesamt ändern sich <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> Feldern.
 
 ## Der Nachweis
 
@@ -54,11 +54,11 @@ Erst danach wird korrigiert, jede Korrektur einzeln.
 | Ergebnis | Wert | Nachrechnen mit |
 |---|---|---|
 | Identische Felder je Quartal | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
-| Durch Korrekturen geänderte Felder | <!-- n:changed -->tbd<!-- /n --> von <!-- n:compared -->tbd<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
-| Marken, altes Makro: Präzision / Trefferquote | <!-- n:macro_precision -->tbd<!-- /n --> % / <!-- n:macro_recall -->tbd<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
-| Marken, Wörterbuch und Ähnlichkeit | <!-- n:dictionary_precision -->tbd<!-- /n --> % / <!-- n:dictionary_recall -->tbd<!-- /n --> % | derselbe Befehl |
-| Marken, zusätzlich Sprachmodell | <!-- n:llm_precision -->tbd<!-- /n --> % / <!-- n:llm_recall -->tbd<!-- /n --> % | derselbe Befehl |
-| Auffälligkeiten in Q4 (davon hoch) | <!-- n:findings_q4 -->tbd<!-- /n --> (<!-- n:findings_q4_high -->tbd<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
+| Durch Korrekturen geänderte Felder | <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Marken, altes Makro: Präzision / Trefferquote | <!-- n:macro_precision -->98,4<!-- /n --> % / <!-- n:macro_recall -->97,9<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
+| Marken, Wörterbuch und Ähnlichkeit | <!-- n:dictionary_precision -->100,0<!-- /n --> % / <!-- n:dictionary_recall -->99,5<!-- /n --> % | derselbe Befehl |
+| Marken, zusätzlich Sprachmodell | <!-- n:llm_precision -->100,0<!-- /n --> % / <!-- n:llm_recall -->99,6<!-- /n --> % | derselbe Befehl |
+| Auffälligkeiten in Q4 (davon hoch) | <!-- n:findings_q4 -->50<!-- /n --> (<!-- n:findings_q4_high -->10<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
 
 ## So läuft es künftig
 

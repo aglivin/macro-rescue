@@ -1,11 +1,13 @@
 import re
+from pathlib import Path
 
 import openpyxl
 import pytest
 
 from macro_rescue import InputError
-from macro_rescue.engine import run
+from macro_rescue.engine import compare_with_golden, run
 
+GOLDEN = Path(__file__).parents[2] / "legacy" / "golden" / "2026-Q4.csv"
 COLUMNS = {
     "mediaplan.xlsx": "Brutto",
     "agentur_report.xlsx": "Werbeabgabe",
@@ -81,13 +83,19 @@ def test_quarter_comes_from_the_title_when_the_folder_has_another_name(q4):
 
 
 @pytest.mark.parametrize(
-    ("column", "value", "name"),
-    [(2, "Tarkone", "Marke"), (3, "Radio", "Mediengattung"), (4, "12", "KW"), (4, "bald", "KW")],
+    ("column", "value", "reason"),
+    [
+        (2, "Tarkone", "Marke „Tarkone“ ist nicht bekannt."),
+        (3, "Radio", "Mediengattung „Radio“ ist nicht bekannt."),
+        (4, "12", "KW 12 liegt nicht in 2026-Q4."),
+        (4, "bald", "„bald“ ist keine Kalenderwoche."),
+    ],
 )
-def test_order_that_fits_no_cell_is_reported(q4, column, value, name):
+def test_order_that_fits_no_cell_is_kept_aside(q4, column, value, reason):
     q4.change_field("auftraege.csv", 5, column, value)
-    text = message(q4.folder)
-    assert text.startswith(f"auftraege.csv, Zeile 5, Spalte „{name}“:")
+    [skipped] = run(q4.folder).skipped
+    assert (skipped.source.file, skipped.source.row, skipped.reason) == ("auftraege.csv", 5, reason)
+    assert run(q4.folder, profile="legacy").skipped == ()
 
 
 def test_extra_separator_does_not_shift_columns(q4):
@@ -95,11 +103,40 @@ def test_extra_separator_does_not_shift_columns(q4):
     assert message(q4.folder).endswith("Die Zeile hat zu viele Spalten.")
 
 
-def test_bad_date_is_named(q4):
+@pytest.mark.parametrize("profile", ["legacy", "corrected"])
+def test_bad_date_does_not_stop_the_run(q4, profile):
     q4.change_field("werbetracking.csv", 3, 1, "gestern")
-    assert message(q4.folder) == (
-        "werbetracking.csv, Zeile 3, Spalte „Datum“: „gestern“ ist kein Datum."
-    )
+    result = run(q4.folder, profile=profile)
+    assert len(result.cells) == 672
+    expected = [("werbetracking.csv", 3, "„gestern“ ist kein Datum.")]
+    found = [(s.source.file, s.source.row, s.reason) for s in result.skipped]
+    assert found == (expected if profile == "corrected" else [])
+
+
+def test_delivered_quarters_have_no_skipped_rows(q3, q4):
+    assert run(q3.folder).skipped == run(q4.folder).skipped == ()
+
+
+def test_media_plan_of_the_whole_year_works(q3, q4):
+    expected = run(q4.folder)
+    old = openpyxl.load_workbook(q3.folder / "mediaplan.xlsx").worksheets[0]
+    earlier = [row for row in old.iter_rows(min_row=5, values_only=True) if row[4] and row[4] < 40]
+    book = openpyxl.load_workbook(q4.folder / "mediaplan.xlsx")
+    sheet = book.worksheets[0]
+    for row in earlier:
+        sheet.append(row)
+    for title in sheet.iter_rows(max_row=3):
+        for cell in title:
+            if cell.value and "2026-Q4" in str(cell.value):
+                cell.value = "Jahr 2026"
+    book.save(q4.folder / "mediaplan.xlsx")
+    result = run(q4.folder)
+    assert (result.cells, result.findings) == (expected.cells, expected.findings)
+    assert len(result.skipped) == len(earlier) > 150
+    assert {s.source.file for s in result.skipped} == {"mediaplan.xlsx"}
+    assert result.skipped[0].reason == "KW 27 liegt nicht in 2026-Q4."
+    legacy = run(q4.folder, profile="legacy")
+    assert compare_with_golden(legacy, GOLDEN)["different"] == 0
 
 
 def test_spaces_and_case_in_names_do_not_matter(q4):

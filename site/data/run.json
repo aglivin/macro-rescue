@@ -1,1 +1,31 @@
-{"model":"fixture","recorded_on":"2026-12-31","llm_calls":0,"tokens_in":0,"tokens_out":0,"rows_read":{"mediaplan.xlsx":190,"auftraege.csv":212,"werbetracking.csv":268,"agentur_report.xlsx":197,"online_sujets.csv":84},"seconds":0.4}
+{
+ "model": "gpt-5.4-mini",
+ "recorded_on": "2026-12-31",
+ "llm_calls": 46,
+ "tokens_in": 87056,
+ "tokens_out": 25689,
+ "rows_read": {
+  "2026-Q3": {
+   "mediaplan.xlsx": 227,
+   "auftraege.csv": 261,
+   "werbetracking.csv": 914,
+   "agentur_report.xlsx": 219,
+   "online_sujets.csv": 124
+  },
+  "2026-Q4": {
+   "mediaplan.xlsx": 270,
+   "auftraege.csv": 315,
+   "werbetracking.csv": 1034,
+   "agentur_report.xlsx": 262,
+   "online_sujets.csv": 130
+  }
+ },
+ "skipped": {
+  "2026-Q3": 0,
+  "2026-Q4": 0
+ },
+ "seconds": {
+  "2026-Q3": 0.224,
+  "2026-Q4": 0.248
+ }
+}

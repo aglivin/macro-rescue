@@ -7,3 +7,4 @@ dist/
 outbox/
 .DS_Store
 .playwright-mcp/
+inbox/

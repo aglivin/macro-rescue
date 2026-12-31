@@ -1,1 +1,3930 @@
-{"2026-Q3":[{"id":"Q3-001","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q3","brand":"Tarkona","media":"Kino","kw":30},"expected":2182.19,"actual":null,"deviation_pct":null,"text_de":"Tarkona ist für KW 30 beauftragt, fehlt aber im Agenturbericht.","text_en":"Tarkona is ordered for week 30 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":21,"excerpt":"Tarkona | Kino | KW 30 | Netto 2.182,19"},{"file":"auftraege.csv","sheet":null,"row":18,"excerpt":"A-1018;Tarkona;Kino;30;2.182,19;bestätigt"}]},{"id":"Q3-002","type":"abweichung","severity":"mittel","key":{"period":"2026-Q3","brand":"Tarkona","media":"Online","kw":36},"expected":2639.56,"actual":2138.04,"deviation_pct":-19.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":32,"excerpt":"Tarkona | Online | KW 36 | Netto 2.639,56"},{"file":"agentur_report.xlsx","sheet":"Report","row":30,"excerpt":"Tarkona | KW 36 | Online | Netto 2.138,04"}]},{"id":"Q3-003","type":"betrag_unlesbar","severity":"mittel","key":{"period":"2026-Q3","brand":"Sorvelin","media":"Hörfunk","kw":31},"expected":5294.76,"actual":null,"deviation_pct":null,"text_de":"Der Betrag für Sorvelin in KW 31 ist nicht lesbar.","text_en":"The amount for Sorvelin in week 31 cannot be read.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":38,"excerpt":"Sorvelin | Hörfunk | KW 31 | Netto 5.294,76"},{"file":"agentur_report.xlsx","sheet":"Report","row":36,"excerpt":"Sorvelin | KW 31 | Hörfunk | Netto k.A."}]},{"id":"Q3-004","type":"abweichung","severity":"mittel","key":{"period":"2026-Q3","brand":"Sorvelin","media":"Hörfunk","kw":33},"expected":6052.27,"actual":4902.34,"deviation_pct":-19.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":40,"excerpt":"Sorvelin | Hörfunk | KW 33 | Netto 6.052,27"},{"file":"agentur_report.xlsx","sheet":"Report","row":38,"excerpt":"Sorvelin | KW 33 | Hörfunk | Netto 4.902,34"}]},{"id":"Q3-005","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q3","brand":"Sorvelin","media":"Hörfunk","kw":34},"expected":null,"actual":6159.59,"deviation_pct":null,"text_de":"Sorvelin läuft in KW 34, es gibt keinen gültigen Auftrag.","text_en":"Sorvelin runs in week 34, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":41,"excerpt":"Sorvelin | Hörfunk | KW 34 | Netto 6.183,29"},{"file":"agentur_report.xlsx","sheet":"Report","row":39,"excerpt":"Sorvelin | KW 34 | Hörfunk | Netto 6.159,59"}]},{"id":"Q3-006","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q3","brand":"Sorvelin","media":"Print","kw":30},"expected":3399.91,"actual":null,"deviation_pct":null,"text_de":"Sorvelin ist für KW 30 beauftragt, fehlt aber im Agenturbericht.","text_en":"Sorvelin is ordered for week 30 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":42,"excerpt":"Sorvelin | Print | KW 30 | Netto 3.399,91"},{"file":"auftraege.csv","sheet":null,"row":39,"excerpt":"A-1039;Sorvelin;Print;30;3.399,91;bestätigt"}]},{"id":"Q3-007","type":"abweichung","severity":"mittel","key":{"period":"2026-Q3","brand":"Sorvelin","media":"Print","kw":31},"expected":5071.21,"actual":4107.68,"deviation_pct":-19.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":43,"excerpt":"Sorvelin | Print | KW 31 | Netto 5.071,21"},{"file":"agentur_report.xlsx","sheet":"Report","row":41,"excerpt":"Sorvelin | KW 31 | Print | Netto 4.107,68"}]},{"id":"Q3-008","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q3","brand":"Sorvelin","media":"Print","kw":33},"expected":null,"actual":3464.17,"deviation_pct":null,"text_de":"Sorvelin läuft in KW 33, es gibt keinen gültigen Auftrag.","text_en":"Sorvelin runs in week 33, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":45,"excerpt":"Sorvelin | Print | KW 33 | Netto 3.428,19"},{"file":"auftraege.csv","sheet":null,"row":42,"excerpt":"A-1042;Sorvelin;Print;33;3.428,19;Storno"},{"file":"agentur_report.xlsx","sheet":"Report","row":43,"excerpt":"Sorvelin | KW 33 | Print | Netto 3.464,17"}]},{"id":"Q3-009","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q3","brand":"Quellmar","media":"Hörfunk","kw":34},"expected":6126.86,"actual":null,"deviation_pct":null,"text_de":"Quellmar ist für KW 34 beauftragt, fehlt aber im Agenturbericht.","text_en":"Quellmar is ordered for week 34 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":62,"excerpt":"Quellmar | Hörfunk | KW 34 | Netto 6.126,86"},{"file":"auftraege.csv","sheet":null,"row":59,"excerpt":"A-1059;Quellmar;Hörfunk;34;6.126,86;bestätigt"}]},{"id":"Q3-010","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q3","brand":"Brenhof","media":"Außenwerbung","kw":34},"expected":null,"actual":5234.79,"deviation_pct":null,"text_de":"Brenhof läuft in KW 34, es gibt keinen gültigen Auftrag.","text_en":"Brenhof runs in week 34, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":84,"excerpt":"Brenhof | Außenwerbung | KW 34 | Netto 5.227,62"},{"file":"agentur_report.xlsx","sheet":"Report","row":82,"excerpt":"Brenhof | KW 34 | Außenwerbung | Netto 5.234,79"}]},{"id":"Q3-011","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q3","brand":"Feldora","media":"Hörfunk","kw":28},"expected":null,"actual":4179.2,"deviation_pct":null,"text_de":"Feldora läuft in KW 28, es gibt keinen gültigen Auftrag.","text_en":"Feldora runs in week 28, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":96,"excerpt":"Feldora | Hörfunk | KW 28 | Netto 4.217,69"},{"file":"auftraege.csv","sheet":null,"row":93,"excerpt":"A-1093;Feldora;Hörfunk;28;4.217,69;Storno"},{"file":"agentur_report.xlsx","sheet":"Report","row":94,"excerpt":"Feldora | KW 28 | Hörfunk | Netto 4.179,20"}]},{"id":"Q3-012","type":"abweichung","severity":"mittel","key":{"period":"2026-Q3","brand":"Feldora","media":"Hörfunk","kw":32},"expected":6298.74,"actual":5101.98,"deviation_pct":-19.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":100,"excerpt":"Feldora | Hörfunk | KW 32 | Netto 6.298,74"},{"file":"agentur_report.xlsx","sheet":"Report","row":98,"excerpt":"Feldora | KW 32 | Hörfunk | Netto 5.101,98"}]},{"id":"Q3-013","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q3","brand":"Feldora","media":"Hörfunk","kw":34},"expected":6515.0,"actual":null,"deviation_pct":null,"text_de":"Feldora ist für KW 34 beauftragt, fehlt aber im Agenturbericht.","text_en":"Feldora is ordered for week 34 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":102,"excerpt":"Feldora | Hörfunk | KW 34 | Netto 6.515,00"},{"file":"auftraege.csv","sheet":null,"row":99,"excerpt":"A-1099;Feldora;Hörfunk;34;6.515,00;bestätigt"}]},{"id":"Q3-014","type":"betrag_unlesbar","severity":"mittel","key":{"period":"2026-Q3","brand":"Almedo","media":"Kino","kw":33},"expected":3150.16,"actual":null,"deviation_pct":null,"text_de":"Der Betrag für Almedo in KW 33 ist nicht lesbar.","text_en":"The amount for Almedo in week 33 cannot be read.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":132,"excerpt":"Almedo | Kino | KW 33 | Netto 3.150,16"},{"file":"agentur_report.xlsx","sheet":"Report","row":130,"excerpt":"Almedo | KW 33 | Kino | Netto k.A."}]},{"id":"Q3-015","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q3","brand":"Almedo","media":"Online","kw":28},"expected":null,"actual":2924.32,"deviation_pct":null,"text_de":"Almedo läuft in KW 28, es gibt keinen gültigen Auftrag.","text_en":"Almedo runs in week 28, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":133,"excerpt":"Almedo | Online | KW 28 | Netto 2.922,16"},{"file":"auftraege.csv","sheet":null,"row":130,"excerpt":"A-1130;Almedo;Online;28;2.922,16;Storno"},{"file":"agentur_report.xlsx","sheet":"Report","row":131,"excerpt":"Almedo | KW 28 | Online | Netto 2.924,32"}]},{"id":"Q3-016","type":"abweichung","severity":"mittel","key":{"period":"2026-Q3","brand":"Brauwin","media":"Außenwerbung","kw":34},"expected":5783.23,"actual":7344.7,"deviation_pct":27.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":145,"excerpt":"Brauwin | Außenwerbung | KW 34 | Netto 5.783,23"},{"file":"agentur_report.xlsx","sheet":"Report","row":143,"excerpt":"Brauwin | KW 34 | Außenwerbung | Netto 7.344,70"}]}],"2026-Q4":[{"id":"Q4-001","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q4","brand":"Tarkona","media":"Kino","kw":42},"expected":null,"actual":2730.45,"deviation_pct":null,"text_de":"Tarkona läuft in KW 42, es gibt keinen gültigen Auftrag.","text_en":"Tarkona runs in week 42, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":11,"excerpt":"Tarkona | Kino | KW 42 | Netto 2.706,13"},{"file":"auftraege.csv","sheet":null,"row":8,"excerpt":"A-1008;Tarkona;Kino;42;2.706,13;Storno"},{"file":"agentur_report.xlsx","sheet":"Report","row":9,"excerpt":"Tarkona | KW 42 | Kino | Netto 2.730,45"}]},{"id":"Q4-002","type":"abweichung","severity":"niedrig","key":{"period":"2026-Q4","brand":"Tarkona","media":"Kino","kw":46},"expected":2739.1,"actual":3232.14,"deviation_pct":18.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":15,"excerpt":"Tarkona | Kino | KW 46 | Netto 2.739,10"},{"file":"agentur_report.xlsx","sheet":"Report","row":13,"excerpt":"Tarkona | KW 46 | Kino | Netto 3.232,14"}]},{"id":"Q4-003","type":"betrag_unlesbar","severity":"mittel","key":{"period":"2026-Q4","brand":"Sorvelin","media":"Außenwerbung","kw":45},"expected":5628.87,"actual":null,"deviation_pct":null,"text_de":"Der Betrag für Sorvelin in KW 45 ist nicht lesbar.","text_en":"The amount for Sorvelin in week 45 cannot be read.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":33,"excerpt":"Sorvelin | Außenwerbung | KW 45 | Netto 5.628,87"},{"file":"agentur_report.xlsx","sheet":"Report","row":31,"excerpt":"Sorvelin | KW 45 | Außenwerbung | Netto k.A."}]},{"id":"Q4-004","type":"abweichung","severity":"mittel","key":{"period":"2026-Q4","brand":"Sorvelin","media":"Online","kw":47},"expected":4020.76,"actual":5106.37,"deviation_pct":27.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":40,"excerpt":"Sorvelin | Online | KW 47 | Netto 4.020,76"},{"file":"agentur_report.xlsx","sheet":"Report","row":38,"excerpt":"Sorvelin | KW 47 | Online | Netto 5.106,37"}]},{"id":"Q4-005","type":"abweichung","severity":"mittel","key":{"period":"2026-Q4","brand":"Sorvelin","media":"Online","kw":48},"expected":3892.2,"actual":4943.09,"deviation_pct":27.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":41,"excerpt":"Sorvelin | Online | KW 48 | Netto 3.892,20"},{"file":"agentur_report.xlsx","sheet":"Report","row":39,"excerpt":"Sorvelin | KW 48 | Online | Netto 4.943,09"}]},{"id":"Q4-006","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q4","brand":"Quellmar","media":"Online","kw":46},"expected":4122.82,"actual":null,"deviation_pct":null,"text_de":"Quellmar ist für KW 46 beauftragt, fehlt aber im Agenturbericht.","text_en":"Quellmar is ordered for week 46 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":68,"excerpt":"Quellmar | Online | KW 46 | Netto 4.122,82"},{"file":"auftraege.csv","sheet":null,"row":65,"excerpt":"A-1065;Quellmar;Online;46;4.122,82;bestätigt"}]},{"id":"Q4-007","type":"abweichung","severity":"mittel","key":{"period":"2026-Q4","brand":"Brenhof","media":"Hörfunk","kw":48},"expected":6114.52,"actual":7215.13,"deviation_pct":18.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":81,"excerpt":"Brenhof | Hörfunk | KW 48 | Netto 6.114,52"},{"file":"agentur_report.xlsx","sheet":"Report","row":79,"excerpt":"Brenhof | KW 48 | Hörfunk | Netto 7.215,13"}]},{"id":"Q4-008","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q4","brand":"Brenhof","media":"Print","kw":47},"expected":null,"actual":3030.11,"deviation_pct":null,"text_de":"Brenhof läuft in KW 47, es gibt keinen gültigen Auftrag.","text_en":"Brenhof runs in week 47, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":84,"excerpt":"Brenhof | Print | KW 47 | Netto 3.004,63"},{"file":"auftraege.csv","sheet":null,"row":81,"excerpt":"A-1081;Brenhof;Print;47;3.004,63;Storno"},{"file":"agentur_report.xlsx","sheet":"Report","row":82,"excerpt":"Brenhof | KW 47 | Print | Netto 3.030,11"}]},{"id":"Q4-009","type":"betrag_unlesbar","severity":"mittel","key":{"period":"2026-Q4","brand":"Brenhof","media":"Außenwerbung","kw":43},"expected":5578.97,"actual":null,"deviation_pct":null,"text_de":"Der Betrag für Brenhof in KW 43 ist nicht lesbar.","text_en":"The amount for Brenhof in week 43 cannot be read.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":91,"excerpt":"Brenhof | Außenwerbung | KW 43 | Netto 5.578,97"},{"file":"agentur_report.xlsx","sheet":"Report","row":89,"excerpt":"Brenhof | KW 43 | Außenwerbung | Netto k.A."}]},{"id":"Q4-010","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q4","brand":"Brenhof","media":"Online","kw":41},"expected":null,"actual":2586.23,"deviation_pct":null,"text_de":"Brenhof läuft in KW 41, es gibt keinen gültigen Auftrag.","text_en":"Brenhof runs in week 41, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":94,"excerpt":"Brenhof | Online | KW 41 | Netto 2.603,03"},{"file":"auftraege.csv","sheet":null,"row":91,"excerpt":"A-1091;Brenhof;Online;41;2.603,03;Storno"},{"file":"agentur_report.xlsx","sheet":"Report","row":92,"excerpt":"Brenhof | KW 41 | Online | Netto 2.586,23"}]},{"id":"Q4-011","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q4","brand":"Feldora","media":"Hörfunk","kw":47},"expected":null,"actual":4424.4,"deviation_pct":null,"text_de":"Feldora läuft in KW 47, es gibt keinen gültigen Auftrag.","text_en":"Feldora runs in week 47, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":102,"excerpt":"Feldora | Hörfunk | KW 47 | Netto 4.361,95"},{"file":"agentur_report.xlsx","sheet":"Report","row":100,"excerpt":"Feldora | KW 47 | Hörfunk | Netto 4.424,40"}]},{"id":"Q4-012","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q4","brand":"Feldora","media":"Print","kw":41},"expected":4807.81,"actual":null,"deviation_pct":null,"text_de":"Feldora ist für KW 41 beauftragt, fehlt aber im Agenturbericht.","text_en":"Feldora is ordered for week 41 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":103,"excerpt":"Feldora | Print | KW 41 | Netto 4.807,81"},{"file":"auftraege.csv","sheet":null,"row":100,"excerpt":"A-1100;Feldora;Print;41;4.807,81;bestätigt"}]},{"id":"Q4-013","type":"abweichung","severity":"mittel","key":{"period":"2026-Q4","brand":"Feldora","media":"Print","kw":43},"expected":3522.29,"actual":4156.3,"deviation_pct":18.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":105,"excerpt":"Feldora | Print | KW 43 | Netto 3.522,29"},{"file":"agentur_report.xlsx","sheet":"Report","row":103,"excerpt":"Feldora | KW 43 | Print | Netto 4.156,30"}]},{"id":"Q4-014","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q4","brand":"Feldora","media":"Print","kw":46},"expected":3238.88,"actual":null,"deviation_pct":null,"text_de":"Feldora ist für KW 46 beauftragt, fehlt aber im Agenturbericht.","text_en":"Feldora is ordered for week 46 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":108,"excerpt":"Feldora | Print | KW 46 | Netto 3.238,88"},{"file":"auftraege.csv","sheet":null,"row":105,"excerpt":"A-1105;Feldora;Print;46;3.238,88;bestätigt"}]},{"id":"Q4-015","type":"betrag_unlesbar","severity":"mittel","key":{"period":"2026-Q4","brand":"Feldora","media":"Außenwerbung","kw":46},"expected":9842.16,"actual":null,"deviation_pct":null,"text_de":"Der Betrag für Feldora in KW 46 ist nicht lesbar.","text_en":"The amount for Feldora in week 46 cannot be read.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":111,"excerpt":"Feldora | Außenwerbung | KW 46 | Netto 9.842,16"},{"file":"agentur_report.xlsx","sheet":"Report","row":109,"excerpt":"Feldora | KW 46 | Außenwerbung | Netto k.A."}]},{"id":"Q4-016","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q4","brand":"Feldora","media":"Außenwerbung","kw":47},"expected":7341.94,"actual":null,"deviation_pct":null,"text_de":"Feldora ist für KW 47 beauftragt, fehlt aber im Agenturbericht.","text_en":"Feldora is ordered for week 47 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":112,"excerpt":"Feldora | Außenwerbung | KW 47 | Netto 7.341,94"},{"file":"auftraege.csv","sheet":null,"row":109,"excerpt":"A-1109;Feldora;Außenwerbung;47;7.341,94;bestätigt"}]},{"id":"Q4-017","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q4","brand":"Almedo","media":"Außenwerbung","kw":49},"expected":null,"actual":7880.63,"deviation_pct":null,"text_de":"Almedo läuft in KW 49, es gibt keinen gültigen Auftrag.","text_en":"Almedo runs in week 49, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":141,"excerpt":"Almedo | Außenwerbung | KW 49 | Netto 7.856,71"},{"file":"auftraege.csv","sheet":null,"row":138,"excerpt":"A-1138;Almedo;Außenwerbung;49;7.856,71;Storno"},{"file":"agentur_report.xlsx","sheet":"Report","row":139,"excerpt":"Almedo | KW 49 | Außenwerbung | Netto 7.880,63"}]},{"id":"Q4-018","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q4","brand":"Kestrin","media":"Kino","kw":51},"expected":2742.61,"actual":null,"deviation_pct":null,"text_de":"Kestrin ist für KW 51 beauftragt, fehlt aber im Agenturbericht.","text_en":"Kestrin is ordered for week 51 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":163,"excerpt":"Kestrin | Kino | KW 51 | Netto 2.742,61"},{"file":"auftraege.csv","sheet":null,"row":160,"excerpt":"A-1160;Kestrin;Kino;51;2.742,61;bestätigt"}]},{"id":"Q4-019","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q4","brand":"Brauwin","media":"TV","kw":45},"expected":15860.41,"actual":null,"deviation_pct":null,"text_de":"Brauwin ist für KW 45 beauftragt, fehlt aber im Agenturbericht.","text_en":"Brauwin is ordered for week 45 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":170,"excerpt":"Brauwin | TV | KW 45 | Netto 15.860,41"},{"file":"auftraege.csv","sheet":null,"row":167,"excerpt":"A-1167;Brauwin;TV;45;15.860,41;bestätigt"}]},{"id":"Q4-020","type":"nicht_beauftragt","severity":"hoch","key":{"period":"2026-Q4","brand":"Brauwin","media":"Hörfunk","kw":45},"expected":null,"actual":5052.43,"deviation_pct":null,"text_de":"Brauwin läuft in KW 45, es gibt keinen gültigen Auftrag.","text_en":"Brauwin runs in week 45, there is no valid order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":177,"excerpt":"Brauwin | Hörfunk | KW 45 | Netto 5.029,68"},{"file":"auftraege.csv","sheet":null,"row":174,"excerpt":"A-1174;Brauwin;Hörfunk;45;5.029,68;Storno"},{"file":"agentur_report.xlsx","sheet":"Report","row":175,"excerpt":"Brauwin | KW 45 | Hörfunk | Netto 5.052,43"}]},{"id":"Q4-021","type":"abweichung","severity":"mittel","key":{"period":"2026-Q4","brand":"Brauwin","media":"Print","kw":44},"expected":4276.06,"actual":5045.75,"deviation_pct":18.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":181,"excerpt":"Brauwin | Print | KW 44 | Netto 4.276,06"},{"file":"agentur_report.xlsx","sheet":"Report","row":179,"excerpt":"Brauwin | KW 44 | Print | Netto 5.045,75"}]},{"id":"Q4-022","type":"abweichung","severity":"mittel","key":{"period":"2026-Q4","brand":"Brauwin","media":"Kino","kw":44},"expected":3187.51,"actual":2581.88,"deviation_pct":-19.0,"text_de":"Der Agenturbericht weicht vom Auftrag ab.","text_en":"The agency report deviates from the order.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":187,"excerpt":"Brauwin | Kino | KW 44 | Netto 3.187,51"},{"file":"agentur_report.xlsx","sheet":"Report","row":185,"excerpt":"Brauwin | KW 44 | Kino | Netto 2.581,88"}]},{"id":"Q4-023","type":"fehlt_im_report","severity":"hoch","key":{"period":"2026-Q4","brand":"Brauwin","media":"Online","kw":45},"expected":4067.49,"actual":null,"deviation_pct":null,"text_de":"Brauwin ist für KW 45 beauftragt, fehlt aber im Agenturbericht.","text_en":"Brauwin is ordered for week 45 but missing in the agency report.","sources":[{"file":"mediaplan.xlsx","sheet":"Mediaplan","row":192,"excerpt":"Brauwin | Online | KW 45 | Netto 4.067,49"},{"file":"auftraege.csv","sheet":null,"row":189,"excerpt":"A-1189;Brauwin;Online;45;4.067,49;bestätigt"}]}]}
+{
+ "2026-Q3": [
+  {
+   "id": "2026-Q3-Almedo-TV-34-getrackt_nicht_gemeldet",
+   "type": "getrackt_nicht_gemeldet",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Almedo",
+    "media": "TV",
+    "kw": 34
+   },
+   "expected": 22410.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Almedo, TV, KW 34: Die Werbung ist gelaufen, steht aber weder im Agenturreport noch in den Aufträgen. Bekannt ist: laut Werbetracking 22.410 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Almedo, TV, week 34: The advertising ran, but it is neither in the agency report nor in the orders. Known amounts: tracked EUR 22,410. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 395,
+     "excerpt": "T26Q3-00394 | 17.08.2026 | TV | Bergblick TV | ALMEDO Chips Paprika, nur diese Woche | 9423,76"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 418,
+     "excerpt": "T26Q3-00417 | 18.08.2026 | TV | Bergblick TV | ALMEDO Chips Paprika, nur diese Woche | 6633,48"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 423,
+     "excerpt": "T26Q3-00422 | 19.08.2026 | TV | Bergblick TV | ALMEDO Chips Paprika, nur diese Woche | 5525,93"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 444,
+     "excerpt": "T26Q3-00443 | 20.08.2026 | TV | Bergblick TV | ALMEDO Chips Paprika, nur diese Woche | 6691,06"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 468,
+     "excerpt": "T26Q3-00467 | 22.08.2026 | TV | Bergblick TV | ALMEDO Chips Paprika, nur diese Woche | 6149,84"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Almedo-TV-33-nicht_geplant",
+   "type": "nicht_geplant",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Almedo",
+    "media": "TV",
+    "kw": 33
+   },
+   "expected": null,
+   "actual": 20373.0,
+   "deviation_pct": null,
+   "text_de": "Almedo, TV, KW 33: Im Mediaplan steht dafür kein Betrag. Bekannt ist: beauftragt 20.373 €, von der Agentur gemeldet 20.373 €, laut Werbetracking 20.176 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Almedo, TV, week 33: The media plan has no amount for this. Known amounts: ordered EUR 20,373, reported by the agency EUR 20,373, tracked EUR 20,176. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 117,
+     "excerpt": "A26Q3-0116 | 22.07.2026 | Almedo | TV | 33 | 19403,12 | bestellt"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 73,
+     "excerpt": "Almedo | 33 | TV | 6 | 19403.12 | 3424.08 | 970.16"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 298,
+     "excerpt": "T26Q3-00297 | 10.08.2026 | TV | Kanal Talwelle | Eigenmarke Almedo Cracker, Qualität aus der Region | 5394,93"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 306,
+     "excerpt": "T26Q3-00305 | 10.08.2026 | TV | Kanal Talwelle | Eigenmarke Almedo Cracker, Qualität aus der Region | 6368,85"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 317,
+     "excerpt": "T26Q3-00316 | 11.08.2026 | TV | Kanal Talwelle | Eigenmarke Almedo Cracker, Qualität aus der Region | 5381,23"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 329,
+     "excerpt": "T26Q3-00328 | 12.08.2026 | TV | Kanal Talwelle | Eigenmarke Almedo Cracker, Qualität aus der Region | 5756,40"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 360,
+     "excerpt": "T26Q3-00359 | 14.08.2026 | TV | Kanal Talwelle | Eigenmarke Almedo Cracker, Qualität aus der Region | 4423,13"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 372,
+     "excerpt": "T26Q3-00371 | 14.08.2026 | TV | Kanal Talwelle | Eigenmarke Almedo Cracker, Qualität aus der Region | 3668,53"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-TV-35-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "TV",
+    "kw": 35
+   },
+   "expected": 11645.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Feldora, TV, KW 35: Der Auftrag ist storniert. Bekannt ist: geplant 11.645 €. Beträge mit Werbeabgabe.",
+   "text_en": "Feldora, TV, week 35: The order was cancelled. Known amounts: planned EUR 11,645. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 111,
+     "excerpt": "Feldora Sommer 2026 | Feldora | TV | Regional Eins TV | 35 | 4 | 15350 | 0.15 | 13047.5"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 176,
+     "excerpt": "A26Q3-0175 | 03.08.2026 | Feldora | TV | 35 | 11090,38 | Storno"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Außenwerbung-31-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Außenwerbung",
+    "kw": 31
+   },
+   "expected": 8868.0,
+   "actual": 8868.0,
+   "deviation_pct": null,
+   "text_de": "Feldora, Außenwerbung, KW 31: Es gibt keinen gültigen Auftrag. Bekannt ist: von der Agentur gemeldet 8.868 €, geplant 8.868 €, laut Werbetracking 8.927 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, Outdoor, week 31: There is no valid order. Known amounts: reported by the agency EUR 8,868, planned EUR 8,868, tracked EUR 8,927. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 40,
+     "excerpt": "Feldora | 31 | Außenwerbung | 2 | 8445.6 | 1490.4 | 422.28"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 118,
+     "excerpt": "Feldora Sommer 2026 | Feldora | Außenwerbung | Citylight Zentrum | 31 | 2 | 10800 | 0.08 | 9936"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 194,
+     "excerpt": "T26Q3-00193 | 29.07.2026 | Außenwerbung | Citylight Zentrum | Feldora Blattsalat, 2 + 1 gratis | 6693,09"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 225,
+     "excerpt": "T26Q3-00224 | 01.08.2026 | Außenwerbung | Citylight Zentrum | Feldora Blattsalat, 2 + 1 gratis | 7019,28"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Außenwerbung-30-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Außenwerbung",
+    "kw": 30
+   },
+   "expected": 8739.0,
+   "actual": 8739.0,
+   "deviation_pct": null,
+   "text_de": "Feldora, Außenwerbung, KW 30: Es gibt keinen gültigen Auftrag. Bekannt ist: von der Agentur gemeldet 8.739 €, geplant 8.739 €, laut Werbetracking 8.681 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, Outdoor, week 30: There is no valid order. Known amounts: reported by the agency EUR 8,739, planned EUR 8,739, tracked EUR 8,681. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 28,
+     "excerpt": "Feldora | 30 | Außenwerbung | 2 | 8323.2 | 1468.8 | 416.16"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 117,
+     "excerpt": "Feldora Sommer 2026 | Feldora | Außenwerbung | Citylight Zentrum | 30 | 2 | 12240 | 0.2 | 9792"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 115,
+     "excerpt": "T26Q3-00114 | 20.07.2026 | Außenwerbung | Citylight Zentrum | Der neue Genuss: Feldora Karotten | 6977,04"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 132,
+     "excerpt": "T26Q3-00131 | 22.07.2026 | Außenwerbung | Citylight Zentrum | Der neue Genuss: Feldora Karotten | 6357,49"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Außenwerbung-32-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Außenwerbung",
+    "kw": 32
+   },
+   "expected": 8597.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Feldora, Außenwerbung, KW 32: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 8.597 €, geplant 8.597 €, laut Werbetracking 8.505 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, Outdoor, week 32: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 8,597, planned EUR 8,597, tracked EUR 8,505. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 31,
+     "excerpt": "A26Q3-0030 | 24.06.2026 | Feldora | Außenwerbung | 32 | 8187,54 | bestellt"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 119,
+     "excerpt": "Feldora Sommer 2026 | Feldora | Außenwerbung | Rolling Board Nord | 32 | 1 | 10470 | 0.08 | 9632.4"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 244,
+     "excerpt": "T26Q3-00243 | 03.08.2026 | Außenwerbung | Rolling Board Nord | Feldora Gemüse -25 % | 13064,84"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Außenwerbung-33-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Außenwerbung",
+    "kw": 33
+   },
+   "expected": 8318.0,
+   "actual": 8318.0,
+   "deviation_pct": null,
+   "text_de": "Feldora, Außenwerbung, KW 33: Es gibt keinen gültigen Auftrag. Bekannt ist: von der Agentur gemeldet 8.318 €, geplant 8.318 €, laut Werbetracking 8.442 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, Outdoor, week 33: There is no valid order. Known amounts: reported by the agency EUR 8,318, planned EUR 8,318, tracked EUR 8,442. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 78,
+     "excerpt": "Feldora | 33 | Außenwerbung | 3 | 7922 | 1398 | 396.1"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 120,
+     "excerpt": "Feldora Sommer 2026 | Feldora | Außenwerbung | Citylight Zentrum | 33 | 3 | 11650 | 0.2 | 9320"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 335,
+     "excerpt": "T26Q3-00334 | 12.08.2026 | Außenwerbung | Citylight Zentrum | Feldora Karotten, nur diese Woche | 4235,50"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 350,
+     "excerpt": "T26Q3-00349 | 13.08.2026 | Außenwerbung | Citylight Zentrum | Feldora Karotten, nur diese Woche | 4510,15"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 376,
+     "excerpt": "T26Q3-00375 | 15.08.2026 | Außenwerbung | Citylight Zentrum | Feldora Karotten, nur diese Woche | 4222,13"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Sorvelin-Außenwerbung-32-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Sorvelin",
+    "media": "Außenwerbung",
+    "kw": 32
+   },
+   "expected": 7014.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Sorvelin, Außenwerbung, KW 32: Der Auftrag ist storniert. Bekannt ist: geplant 7.014 €. Beträge mit Werbeabgabe.",
+   "text_en": "Sorvelin, Outdoor, week 32: The order was cancelled. Known amounts: planned EUR 7,014. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 48,
+     "excerpt": "Sorvelin Sommer 2026 | Sorvelin | Außenwerbung | Großfläche Ring | 32 | 3 | 8930 | 0.12 | 7858.4"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 76,
+     "excerpt": "A26Q3-0075 | 10.07.2026 | Sorvelin | Außenwerbung | 32 | 6679,64 | Storno"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Brauwin-Außenwerbung-30-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Brauwin",
+    "media": "Außenwerbung",
+    "kw": 30
+   },
+   "expected": 5925.0,
+   "actual": 5925.0,
+   "deviation_pct": null,
+   "text_de": "Brauwin, Außenwerbung, KW 30: Es gibt keinen gültigen Auftrag. Bekannt ist: von der Agentur gemeldet 5.925 €, geplant 5.925 €, laut Werbetracking 5.954 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Brauwin, Outdoor, week 30: There is no valid order. Known amounts: reported by the agency EUR 5,925, planned EUR 5,925, tracked EUR 5,954. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 26,
+     "excerpt": "Brauwin | 30 | Außenwerbung | 3 | 5642.72 | 995.77 | 282.14"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 209,
+     "excerpt": "Brauwin Sommer 2026 | Brauwin | Außenwerbung | Rolling Board Nord | 30 | 3 | 7810 | 0.15 | 6638.5"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 121,
+     "excerpt": "T26Q3-00120 | 21.07.2026 | Außenwerbung | Rolling Board Nord | Der neue Genuss: Brauwin Radler | 3468,05"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 139,
+     "excerpt": "T26Q3-00138 | 23.07.2026 | Außenwerbung | Rolling Board Nord | Der neue Genuss: Brauwin Radler | 2456,03"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 149,
+     "excerpt": "T26Q3-00148 | 24.07.2026 | Außenwerbung | Rolling Board Nord | Der neue Genuss: Brauwin Radler | 3222,28"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Sorvelin-Außenwerbung-38-getrackt_nicht_gemeldet",
+   "type": "getrackt_nicht_gemeldet",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Sorvelin",
+    "media": "Außenwerbung",
+    "kw": 38
+   },
+   "expected": 5831.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Sorvelin, Außenwerbung, KW 38: Die Werbung ist gelaufen, steht aber weder im Agenturreport noch in den Aufträgen. Bekannt ist: laut Werbetracking 5.831 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Sorvelin, Outdoor, week 38: The advertising ran, but it is neither in the agency report nor in the orders. Known amounts: tracked EUR 5,831. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 753,
+     "excerpt": "T26Q3-00752 | 15.09.2026 | Außenwerbung | Großfläche Ring | Eigenmarke SORVELIN Pflege, Qualität aus der Region | 5074,42"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 758,
+     "excerpt": "T26Q3-00757 | 15.09.2026 | Außenwerbung | Großfläche Ring | Eigenmarke SORVELIN Pflege, Qualität aus der Region | 3882,85"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Quellmar-TV-36-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Quellmar",
+    "media": "TV",
+    "kw": 36
+   },
+   "expected": 22941.0,
+   "actual": 20023.0,
+   "deviation_pct": -12.72,
+   "text_de": "Quellmar, TV, KW 36: Das Werbetracking liegt 12,7 % unter dem Agenturreport: 20.023 € statt 22.941 €. Erlaubt sind 5 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Texte mit unklarer Marke in dieser Woche: 1. Sie sind nicht mitgezählt. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Quellmar, TV, week 36: The advertising tracking is 12.7% below the agency report: EUR 20,023 instead of EUR 22,941. The tolerance is 5%. Note, unreadable amounts: 1. The total is incomplete. Texts with an unclear brand this week: 1. They are not counted. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 159,
+     "excerpt": "Quellmar | 36 | TV | 7 | 21848.4 | 3855.6 | 1092.42"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 568,
+     "excerpt": "T26Q3-00567 | 31.08.2026 | TV | Bergblick TV | Quellmar Sprudel, 2 + 1 gratis | 4911,91"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 579,
+     "excerpt": "T26Q3-00578 | 31.08.2026 | TV | Bergblick TV | Quellmar Sprudel, 2 + 1 gratis | 4786,36"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 602,
+     "excerpt": "T26Q3-00601 | 02.09.2026 | TV | Bergblick TV | Quellmar Sprudel, 2 + 1 gratis | 5445,31"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 628,
+     "excerpt": "T26Q3-00627 | 03.09.2026 | TV | Bergblick TV | Quellmar Sprudel, 2 + 1 gratis | 5115,11"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 632,
+     "excerpt": "T26Q3-00631 | 04.09.2026 | TV | Bergblick TV | Quellmar Sprudel, 2 + 1 gratis | 5120,24"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 640,
+     "excerpt": "T26Q3-00639 | 04.09.2026 | TV | Bergblick TV | Quellmar Sprudel, 2 + 1 gratis | 5378,17"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-TV-37-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "TV",
+    "kw": 37
+   },
+   "expected": 12366.0,
+   "actual": 9853.0,
+   "deviation_pct": -20.32,
+   "text_de": "Feldora, TV, KW 37: Das Werbetracking liegt 20,3 % unter dem Agenturreport: 9.853 € statt 12.366 €. Erlaubt sind 5 %. Texte mit unklarer Marke in dieser Woche: 1. Sie sind nicht mitgezählt. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, TV, week 37: The advertising tracking is 20.3% below the agency report: EUR 9,853 instead of EUR 12,366. The tolerance is 5%. Texts with an unclear brand this week: 1. They are not counted. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 173,
+     "excerpt": "Feldora | 37 | TV | 5 | 11776.92 | 2078.28 | 588.85"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 691,
+     "excerpt": "T26Q3-00690 | 09.09.2026 | TV | Kanal Talwelle | FELDORA Erbsen, nur diese Woche | 3464,30"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 693,
+     "excerpt": "T26Q3-00692 | 09.09.2026 | TV | Kanal Talwelle | FELDORA Erbsen, nur diese Woche | 4089,00"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 703,
+     "excerpt": "T26Q3-00702 | 10.09.2026 | TV | Kanal Talwelle | FELDORA Erbsen, nur diese Woche | 3922,54"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 734,
+     "excerpt": "T26Q3-00733 | 12.09.2026 | TV | Kanal Talwelle | FELDORA Erbsen, nur diese Woche | 3659,49"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Sorvelin-TV-37-abweichung-agency",
+   "type": "abweichung",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Sorvelin",
+    "media": "TV",
+    "kw": 37
+   },
+   "expected": 28886.0,
+   "actual": 26720.0,
+   "deviation_pct": -7.5,
+   "text_de": "Sorvelin, TV, KW 37: Der Agenturreport liegt 7,5 % unter dem Auftrag: 26.720 € statt 28.886 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe.",
+   "text_en": "Sorvelin, TV, week 37: The agency report is 7.5% below the order: EUR 26,720 instead of EUR 28,886. The tolerance is 5%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 205,
+     "excerpt": "A26Q3-0204 | 13.08.2026 | Sorvelin | TV | 37 | 27510,76 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 182,
+     "excerpt": "Sorvelin | 37 | TV | 5 | 25447.45 | 4490.73 | 1272.37"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Sorvelin-TV-37-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Sorvelin",
+    "media": "TV",
+    "kw": 37
+   },
+   "expected": 26720.0,
+   "actual": 28877.0,
+   "deviation_pct": 8.07,
+   "text_de": "Sorvelin, TV, KW 37: Das Werbetracking liegt 8,1 % über dem Agenturreport: 28.877 € statt 26.720 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Sorvelin, TV, week 37: The advertising tracking is 8.1% above the agency report: EUR 28,877 instead of EUR 26,720. The tolerance is 5%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 182,
+     "excerpt": "Sorvelin | 37 | TV | 5 | 25447.45 | 4490.73 | 1272.37"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 662,
+     "excerpt": "T26Q3-00661 | 07.09.2026 | TV | Bergblick TV | Sorvelin Pflege, 2 + 1 gratis | 6580,33"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 680,
+     "excerpt": "T26Q3-00679 | 08.09.2026 | TV | Bergblick TV | Sorvelin Pflege, 2 + 1 gratis | 10847,02"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 718,
+     "excerpt": "T26Q3-00717 | 11.09.2026 | TV | Bergblick TV | Sorvelin Pflege, 2 + 1 gratis | 6686,72"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 724,
+     "excerpt": "T26Q3-00723 | 11.09.2026 | TV | Bergblick TV | Sorvelin Pflege, 2 + 1 gratis | 9829,99"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 729,
+     "excerpt": "T26Q3-00728 | 12.09.2026 | TV | Bergblick TV | Sorvelin Pflege, 2 + 1 gratis | 10414,43"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Brenhof-Außenwerbung-38-nicht_geplant",
+   "type": "nicht_geplant",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Brenhof",
+    "media": "Außenwerbung",
+    "kw": 38
+   },
+   "expected": null,
+   "actual": 8630.0,
+   "deviation_pct": null,
+   "text_de": "Brenhof, Außenwerbung, KW 38: Im Mediaplan steht dafür kein Betrag. Bekannt ist: beauftragt 8.630 €, von der Agentur gemeldet 8.630 €, laut Werbetracking 8.619 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Brenhof, Outdoor, week 38: The media plan has no amount for this. Known amounts: ordered EUR 8,630, reported by the agency EUR 8,630, tracked EUR 8,619. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 224,
+     "excerpt": "A26Q3-0223 | 19.08.2026 | Brenhof | Außenwerbung | 38 | 3287,53 | fakturiert"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 247,
+     "excerpt": "A26Q3-0246 | 31.08.2026 | Brenhof | Außenwerbung | 38 | 4931,29 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 188,
+     "excerpt": "Brenhof | 38 | Außenwerbung | 1 | 8218.82 | 1450.38 | 410.94"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 768,
+     "excerpt": "T26Q3-00767 | 16.09.2026 | Außenwerbung | Großfläche Ring | Brenhof Joghurt, 2 + 1 gratis | 13239,42"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Print-40-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Print",
+    "kw": 40
+   },
+   "expected": 3637.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Kestrin, Print, KW 40: Der Auftrag ist storniert. Bekannt ist: geplant 3.637 €. Beträge mit Werbeabgabe.",
+   "text_en": "Kestrin, Print, week 40: The order was cancelled. Known amounts: planned EUR 3,637. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 166,
+     "excerpt": "Kestrin Herbst/Winter 2026 | Kestrin | Print | Abendblatt Mitte | 40 | 2 | 4430 | 0.08 | 4075.6"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 260,
+     "excerpt": "A26Q3-0259 | 12.09.2026 | Kestrin | Print | 40 | 3464,26 | Storno"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Sorvelin-Online-30-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Sorvelin",
+    "media": "Online",
+    "kw": 30
+   },
+   "expected": 3627.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Sorvelin, Online, KW 30: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 3.627 €, geplant 3.628 €, laut Werbetracking 2 Sujets.",
+   "text_en": "Sorvelin, Online, week 30: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 3,627, planned EUR 3,628, tracked 2 creatives.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 56,
+     "excerpt": "A26Q3-0055 | 03.07.2026 | Sorvelin | Online | 30 | 3627,00 | fakturiert"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 57,
+     "excerpt": "Sorvelin Sommer 2026 | Sorvelin | Online | Suchnetz | 30 | 2 | 4850 | 0.12 | 4268"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 18,
+     "excerpt": "S26Q3-00017 | 21.07.2026 | Suchnetz | Der neue Genuss: Sorvelin Duschgel | https://www.example.com/aktion/S26Q3-00017"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 21,
+     "excerpt": "S26Q3-00020 | 24.07.2026 | Suchnetz | Eigenmarke SORVELIN Pflege, Qualität aus der Region | https://www.example.com/aktion/S26Q3-00020"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Brauwin-Online-33-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Brauwin",
+    "media": "Online",
+    "kw": 33
+   },
+   "expected": 2978.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brauwin, Online, KW 33: Der Auftrag ist storniert. Bekannt ist: geplant 2.978 €.",
+   "text_en": "Brauwin, Online, week 33: The order was cancelled. Known amounts: planned EUR 2,978.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 215,
+     "excerpt": "Brauwin Sommer 2026 | Brauwin | Online | Videoportal | 33 | 2 | 4380 | 0.2 | 3504"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 87,
+     "excerpt": "A26Q3-0086 | 12.07.2026 | Brauwin | Online | 33 | 2978,00 | storniert"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Online-32-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Online",
+    "kw": 32
+   },
+   "expected": 2470.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Feldora, Online, KW 32: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 2.470 €, geplant 2.471 €, laut Werbetracking 3 Sujets.",
+   "text_en": "Feldora, Online, week 32: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 2,470, planned EUR 2,471, tracked 3 creatives.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 121,
+     "excerpt": "A26Q3-0120 | 22.07.2026 | Feldora | Online | 32 | 2470,50 | fakturiert"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 126,
+     "excerpt": "Feldora Sommer 2026 | Feldora | Online | Bannernetz | 32 | 3 | 3060 | 0.05 | 2907"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 41,
+     "excerpt": "S26Q3-00040 | 05.08.2026 | Bannernetz | Feldora Gemüse jetzt im Angebot | https://www.example.com/aktion/S26Q3-00040"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 43,
+     "excerpt": "S26Q3-00042 | 05.08.2026 | Bannernetz | Aktion! Feldora Gemüse zum Dauertiefpreis | https://www.example.com/aktion/S26Q3-00042"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 51,
+     "excerpt": "S26Q3-00050 | 08.08.2026 | Bannernetz | Eigenmarke Feldora Erbsen, Qualität aus der Region | https://www.example.com/aktion/S26Q3-00050"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Online-38-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Online",
+    "kw": 38
+   },
+   "expected": 2237.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Kestrin, Online, KW 38: Der Auftrag ist storniert. Bekannt ist: geplant 2.237 €.",
+   "text_en": "Kestrin, Online, week 38: The order was cancelled. Known amounts: planned EUR 2,237.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 195,
+     "excerpt": "Kestrin Sommer 2026 | Kestrin | Online | Bannernetz | 38 | 1 | 2860 | 0.08 | 2631.2"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 207,
+     "excerpt": "A26Q3-0206 | 14.08.2026 | Kestrin | Online | 38 | 2236,00 | storniert"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Online-34-nicht_geplant",
+   "type": "nicht_geplant",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Online",
+    "kw": 34
+   },
+   "expected": null,
+   "actual": 2189.0,
+   "deviation_pct": null,
+   "text_de": "Feldora, Online, KW 34: Im Mediaplan steht dafür kein Betrag. Bekannt ist: beauftragt 2.189 €, von der Agentur gemeldet 2.189 €, laut Werbetracking 2 Sujets.",
+   "text_en": "Feldora, Online, week 34: The media plan has no amount for this. Known amounts: ordered EUR 2,189, reported by the agency EUR 2,189, tracked 2 creatives.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 143,
+     "excerpt": "A26Q3-0142 | 27.07.2026 | Feldora | Online | 34 | 2189,00 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 104,
+     "excerpt": "Feldora | 34 | Online | 2 | 2189 | 386.29 | 0"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 64,
+     "excerpt": "S26Q3-00063 | 18.08.2026 | Videoportal | Aktion! Feldora Erbsen zum Dauertiefpreis | https://www.example.com/aktion/S26Q3-00063"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 74,
+     "excerpt": "S26Q3-00073 | 22.08.2026 | Videoportal | Der neue Genuss: Feldora Karotten | https://www.example.com/aktion/S26Q3-00073"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Online-31-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Online",
+    "kw": 31
+   },
+   "expected": 1982.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Feldora, Online, KW 31: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 1.982 €, geplant 1.981 €, laut Werbetracking 2 Sujets.",
+   "text_en": "Feldora, Online, week 31: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 1,982, planned EUR 1,981, tracked 2 creatives.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 89,
+     "excerpt": "A26Q3-0088 | 13.07.2026 | Feldora | Online | 31 | 1981,50 | fakturiert"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 125,
+     "excerpt": "Feldora Sommer 2026 | Feldora | Online | Videoportal | 31 | 2 | 2590 | 0.1 | 2331"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 25,
+     "excerpt": "S26Q3-00024 | 28.07.2026 | Videoportal | Feldora Gemüse, nur diese Woche | https://www.example.com/aktion/S26Q3-00024"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 34,
+     "excerpt": "S26Q3-00033 | 31.07.2026 | Videoportal | FELDORA Erbsen, nur diese Woche | https://www.example.com/aktion/S26Q3-00033"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-TV-36-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "TV",
+    "kw": 36
+   },
+   "expected": 14846.0,
+   "actual": 12881.0,
+   "deviation_pct": -13.24,
+   "text_de": "Feldora, TV, KW 36: Das Werbetracking liegt 13,2 % unter dem Agenturreport: 12.881 € statt 14.846 €. Erlaubt sind 5 %. Texte mit unklarer Marke in dieser Woche: 1. Sie sind nicht mitgezählt. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, TV, week 36: The advertising tracking is 13.2% below the agency report: EUR 12,881 instead of EUR 14,846. The tolerance is 5%. Texts with an unclear brand this week: 1. They are not counted. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 151,
+     "excerpt": "Feldora | 36 | TV | 8 | 14139.32 | 2495.17 | 706.97"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 578,
+     "excerpt": "T26Q3-00577 | 31.08.2026 | TV | Regional Eins TV | Feldora Gemüse -25 % | 2795,85"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 580,
+     "excerpt": "T26Q3-00579 | 01.09.2026 | TV | Regional Eins TV | Feldora Gemüse -25 % | 2249,37"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 589,
+     "excerpt": "T26Q3-00588 | 01.09.2026 | TV | Regional Eins TV | Feldora Gemüse -25 % | 3192,00"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 598,
+     "excerpt": "T26Q3-00597 | 02.09.2026 | TV | Regional Eins TV | Feldora Gemüse -25 % | 2350,21"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 607,
+     "excerpt": "T26Q3-00606 | 03.09.2026 | TV | Regional Eins TV | Feldora Gemüse -25 % | 3439,08"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 624,
+     "excerpt": "T26Q3-00623 | 03.09.2026 | TV | Regional Eins TV | Feldora Gemüse -25 % | 2512,75"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 644,
+     "excerpt": "T26Q3-00643 | 04.09.2026 | TV | Regional Eins TV | Feldora Gemüse -25 % | 3247,48"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Tarkona-Online-30-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Tarkona",
+    "media": "Online",
+    "kw": 30
+   },
+   "expected": 1853.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Tarkona, Online, KW 30: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 1.853 €, geplant 1.853 €, laut Werbetracking 1 Sujet.",
+   "text_en": "Tarkona, Online, week 30: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 1,853, planned EUR 1,853, tracked 1 creative.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 62,
+     "excerpt": "A26Q3-0061 | 05.07.2026 | Tarkona | Online | 30 | 1853,00 | bestellt"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 23,
+     "excerpt": "Tarkona Sommer 2026 | Tarkona | Online | Suchnetz | 30 | 1 | 2370 | 0.08 | 2180.4"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 19,
+     "excerpt": "S26Q3-00018 | 23.07.2026 | Suchnetz | Aktion! Tarkona Espresso zum Dauertiefpreis | https://www.example.com/aktion/S26Q3-00018"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Brenhof-Print-34-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Brenhof",
+    "media": "Print",
+    "kw": 34
+   },
+   "expected": 4820.0,
+   "actual": 3178.0,
+   "deviation_pct": -34.07,
+   "text_de": "Brenhof, Print, KW 34: Das Werbetracking liegt 34,1 % unter dem Agenturreport: 3.178 € statt 4.820 €. Erlaubt sind 10 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Brenhof, Print, week 34: The advertising tracking is 34.1% below the agency report: EUR 3,178 instead of EUR 4,820. The tolerance is 10%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 102,
+     "excerpt": "Brenhof | 34 | Print | 3 | 4590.01 | 810 | 229.5"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 417,
+     "excerpt": "T26Q3-00416 | 18.08.2026 | Print | Wochenkurier | Brenhof Bergkäse jetzt im Angebot | 2540,12"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 461,
+     "excerpt": "T26Q3-00460 | 21.08.2026 | Print | Wochenkurier | Brenhof Bergkäse jetzt im Angebot | 2340,86"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Brenhof-Online-33-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Brenhof",
+    "media": "Online",
+    "kw": 33
+   },
+   "expected": 1267.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brenhof, Online, KW 33: Der Auftrag ist storniert. Bekannt ist: geplant 1.267 €.",
+   "text_en": "Brenhof, Online, week 33: The order was cancelled. Known amounts: planned EUR 1,267.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 101,
+     "excerpt": "Brenhof Sommer 2026 | Brenhof | Online | Suchnetz | 33 | 1 | 1620 | 0.08 | 1490.4"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 151,
+     "excerpt": "A26Q3-0150 | 29.07.2026 | Brenhof | Online | 33 | 1266,50 | storniert"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Almedo-Hörfunk-39-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Almedo",
+    "media": "Hörfunk",
+    "kw": 39
+   },
+   "expected": 6902.0,
+   "actual": 5728.0,
+   "deviation_pct": -17.01,
+   "text_de": "Almedo, Hörfunk, KW 39: Das Werbetracking liegt 17,0 % unter dem Agenturreport: 5.728 € statt 6.902 €. Erlaubt sind 5 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Almedo, Radio, week 39: The advertising tracking is 17.0% below the agency report: EUR 5,728 instead of EUR 6,902. The tolerance is 5%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 198,
+     "excerpt": "Almedo | 39 | Hörfunk | 6 | 6573.05 | 1159.95 | 328.65"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 810,
+     "excerpt": "T26Q3-00809 | 21.09.2026 | Hörfunk | Radio Talwelle | Almedo Snacks -25 % | 1539,02"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 816,
+     "excerpt": "T26Q3-00815 | 21.09.2026 | Hörfunk | Radio Talwelle | Almedo Snacks -25 % | 1645,22"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 834,
+     "excerpt": "T26Q3-00833 | 23.09.2026 | Hörfunk | Radio Talwelle | Almedo Snacks -25 % | 2020,69"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 859,
+     "excerpt": "T26Q3-00858 | 25.09.2026 | Hörfunk | Radio Talwelle | Almedo Snacks -25 % | 1400,40"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 871,
+     "excerpt": "T26Q3-00870 | 27.09.2026 | Hörfunk | Radio Talwelle | Almedo Snacks -25 % | 2193,00"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Außenwerbung-34-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Außenwerbung",
+    "kw": 34
+   },
+   "expected": 8311.0,
+   "actual": 9408.0,
+   "deviation_pct": 13.2,
+   "text_de": "Feldora, Außenwerbung, KW 34: Das Werbetracking liegt 13,2 % über dem Agenturreport: 9.408 € statt 8.311 €. Erlaubt sind 10 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, Outdoor, week 34: The advertising tracking is 13.2% above the agency report: EUR 9,408 instead of EUR 8,311. The tolerance is 10%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 103,
+     "excerpt": "Feldora | 34 | Außenwerbung | 2 | 7914.84 | 1396.74 | 395.74"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 419,
+     "excerpt": "T26Q3-00418 | 18.08.2026 | Außenwerbung | Rolling Board Nord | FELDORA Gemüse, nur diese Woche | 7875,77"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 441,
+     "excerpt": "T26Q3-00440 | 20.08.2026 | Außenwerbung | Rolling Board Nord | FELDORA Gemüse, nur diese Woche | 6575,86"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Almedo-Hörfunk-40-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Almedo",
+    "media": "Hörfunk",
+    "kw": 40
+   },
+   "expected": 5940.0,
+   "actual": 4870.0,
+   "deviation_pct": -18.01,
+   "text_de": "Almedo, Hörfunk, KW 40: Das Werbetracking liegt 18,0 % unter dem Agenturreport: 4.870 € statt 5.940 €. Erlaubt sind 5 %. Texte mit unklarer Marke in dieser Woche: 2. Sie sind nicht mitgezählt. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Almedo, Radio, week 40: The advertising tracking is 18.0% below the agency report: EUR 4,870 instead of EUR 5,940. The tolerance is 5%. Texts with an unclear brand this week: 2. They are not counted. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 213,
+     "excerpt": "Almedo | 40 | Hörfunk | 6 | 5657.6 | 998.4 | 282.88"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 879,
+     "excerpt": "T26Q3-00878 | 28.09.2026 | Hörfunk | Radio Seeblick | Almedo Snacks, nur diese Woche | 1576,05"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 885,
+     "excerpt": "T26Q3-00884 | 29.09.2026 | Hörfunk | Radio Seeblick | Almedo Snacks, nur diese Woche | 1749,29"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 892,
+     "excerpt": "T26Q3-00891 | 29.09.2026 | Hörfunk | Radio Seeblick | Almedo Snacks, nur diese Woche | 1078,41"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 910,
+     "excerpt": "T26Q3-00909 | 30.09.2026 | Hörfunk | Radio Seeblick | Almedo Snacks, nur diese Woche | 1717,33"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 914,
+     "excerpt": "T26Q3-00913 | 30.09.2026 | Hörfunk | Radio Seeblick | Almedo Snacks, nur diese Woche | 1360,34"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Tarkona-TV-27-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Tarkona",
+    "media": "TV",
+    "kw": 27
+   },
+   "expected": 18171.0,
+   "actual": 19153.0,
+   "deviation_pct": 5.4,
+   "text_de": "Tarkona, TV, KW 27: Der Agenturreport liegt 5,4 % über dem Auftrag: 19.153 € statt 18.171 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe.",
+   "text_en": "Tarkona, TV, week 27: The agency report is 5.4% above the order: EUR 19,153 instead of EUR 18,171. The tolerance is 5%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 12,
+     "excerpt": "A26Q3-0011 | 07.06.2026 | Tarkona | TV | 27 | 17306,00 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 5,
+     "excerpt": "Tarkona | 27 | TV | 5 | 18240.52 | 3218.92 | 912.03"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Außenwerbung-34-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Außenwerbung",
+    "kw": 34
+   },
+   "expected": 9286.0,
+   "actual": 8311.0,
+   "deviation_pct": -10.5,
+   "text_de": "Feldora, Außenwerbung, KW 34: Der Agenturreport liegt 10,5 % unter dem Auftrag: 8.311 € statt 9.286 €. Erlaubt sind 10 %. Beträge mit Werbeabgabe.",
+   "text_en": "Feldora, Outdoor, week 34: The agency report is 10.5% below the order: EUR 8,311 instead of EUR 9,286. The tolerance is 10%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 120,
+     "excerpt": "A26Q3-0119 | 22.07.2026 | Feldora | Außenwerbung | 34 | 8843,40 | bestellt"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 103,
+     "excerpt": "Feldora | 34 | Außenwerbung | 2 | 7914.84 | 1396.74 | 395.74"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Almedo-Hörfunk-32-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Almedo",
+    "media": "Hörfunk",
+    "kw": 32
+   },
+   "expected": 7538.0,
+   "actual": 6608.0,
+   "deviation_pct": -12.34,
+   "text_de": "Almedo, Hörfunk, KW 32: Das Werbetracking liegt 12,3 % unter dem Agenturreport: 6.608 € statt 7.538 €. Erlaubt sind 5 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Almedo, Radio, week 32: The advertising tracking is 12.3% below the agency report: EUR 6,608 instead of EUR 7,538. The tolerance is 5%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 54,
+     "excerpt": "Almedo | 32 | Hörfunk | 8 | 7178.76 | 1266.84 | 358.94"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 234,
+     "excerpt": "T26Q3-00233 | 03.08.2026 | Hörfunk | Radio Talwelle | Almedo Cracker -25 % | 1419,42"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 237,
+     "excerpt": "T26Q3-00236 | 03.08.2026 | Hörfunk | Radio Talwelle | Almedo Cracker -25 % | 1624,04"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 251,
+     "excerpt": "T26Q3-00250 | 05.08.2026 | Hörfunk | Radio Talwelle | Almedo Cracker -25 % | 1174,51"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 271,
+     "excerpt": "T26Q3-00270 | 06.08.2026 | Hörfunk | Radio Talwelle | Almedo Cracker -25 % | 1376,83"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 272,
+     "excerpt": "T26Q3-00271 | 06.08.2026 | Hörfunk | Radio Talwelle | Almedo Cracker -25 % | 1559,18"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 273,
+     "excerpt": "T26Q3-00272 | 06.08.2026 | Hörfunk | Radio Talwelle | Almedo Cracker -25 % | 1450,66"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 294,
+     "excerpt": "T26Q3-00293 | 08.08.2026 | Hörfunk | Radio Talwelle | Almedo Cracker -25 % | 1545,50"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Brauwin-Hörfunk-40-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Brauwin",
+    "media": "Hörfunk",
+    "kw": 40
+   },
+   "expected": 5117.0,
+   "actual": 4345.0,
+   "deviation_pct": -15.09,
+   "text_de": "Brauwin, Hörfunk, KW 40: Das Werbetracking liegt 15,1 % unter dem Agenturreport: 4.345 € statt 5.117 €. Erlaubt sind 5 %. Texte mit unklarer Marke in dieser Woche: 2. Sie sind nicht mitgezählt. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Brauwin, Radio, week 40: The advertising tracking is 15.1% below the agency report: EUR 4,345 instead of EUR 5,117. The tolerance is 5%. Texts with an unclear brand this week: 2. They are not counted. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 214,
+     "excerpt": "Brauwin | 40 | Hörfunk | 6 | 4873.05 | 859.95 | 243.65"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 873,
+     "excerpt": "T26Q3-00872 | 28.09.2026 | Hörfunk | Radio Talwelle | Der neue Genuss: BRAUWIN Bier | 1471,92"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 877,
+     "excerpt": "T26Q3-00876 | 28.09.2026 | Hörfunk | Radio Talwelle | Der neue Genuss: BRAUWIN Bier | 1172,95"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 890,
+     "excerpt": "T26Q3-00889 | 29.09.2026 | Hörfunk | Radio Talwelle | Der neue Genuss: BRAUWIN Bier | 1256,02"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 891,
+     "excerpt": "T26Q3-00890 | 29.09.2026 | Hörfunk | Radio Talwelle | Der neue Genuss: BRAUWIN Bier | 1280,07"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 903,
+     "excerpt": "T26Q3-00902 | 30.09.2026 | Hörfunk | Radio Talwelle | Der neue Genuss: BRAUWIN Bier | 1493,28"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Quellmar-Print-31-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Quellmar",
+    "media": "Print",
+    "kw": 31
+   },
+   "expected": 5598.0,
+   "actual": 5010.0,
+   "deviation_pct": -10.5,
+   "text_de": "Quellmar, Print, KW 31: Der Agenturreport liegt 10,5 % unter dem Auftrag: 5.010 € statt 5.598 €. Erlaubt sind 10 %. Beträge mit Werbeabgabe.",
+   "text_en": "Quellmar, Print, week 31: The agency report is 10.5% below the order: EUR 5,010 instead of EUR 5,598. The tolerance is 10%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 23,
+     "excerpt": "A26Q3-0022 | 20.06.2026 | Quellmar | Print | 31 | 5331,20 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 46,
+     "excerpt": "Quellmar | 31 | Print | 1 | 4771.42 | 842.02 | 238.57"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Quellmar-Print-31-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Quellmar",
+    "media": "Print",
+    "kw": 31
+   },
+   "expected": 5010.0,
+   "actual": 5566.0,
+   "deviation_pct": 11.1,
+   "text_de": "Quellmar, Print, KW 31: Das Werbetracking liegt 11,1 % über dem Agenturreport: 5.566 € statt 5.010 €. Erlaubt sind 10 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Quellmar, Print, week 31: The advertising tracking is 11.1% above the agency report: EUR 5,566 instead of EUR 5,010. The tolerance is 10%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 46,
+     "excerpt": "Quellmar | 31 | Print | 1 | 4771.42 | 842.02 | 238.57"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 190,
+     "excerpt": "T26Q3-00189 | 29.07.2026 | Print | Das Hausmagazin | Eigenmarke Quellmar Mineralwasser still, Qualität aus der Region | 8550,61"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Kino-39-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Kino",
+    "kw": 39
+   },
+   "expected": 1736.0,
+   "actual": 1240.0,
+   "deviation_pct": -28.57,
+   "text_de": "Kestrin, Kino, KW 39: Das Werbetracking liegt 28,6 % unter dem Agenturreport: 1.240 € statt 1.736 €. Erlaubt sind 10 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, Cinema, week 39: The advertising tracking is 28.6% below the agency report: EUR 1,240 instead of EUR 1,736. The tolerance is 10%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 207,
+     "excerpt": "Kestrin | 39 | Kino | 4 | 1653.08 | 291.72 | 82.65"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 845,
+     "excerpt": "T26Q3-00844 | 24.09.2026 | Kino | Kinocenter Ost | Kestrin Reinigung -25 % | 553,54"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 863,
+     "excerpt": "T26Q3-00862 | 26.09.2026 | Kino | Kinocenter Ost | Kestrin Reinigung -25 % | 631,72"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 865,
+     "excerpt": "T26Q3-00864 | 26.09.2026 | Kino | Kinocenter Ost | Kestrin Reinigung -25 % | 719,82"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Kino-38-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Kino",
+    "kw": 38
+   },
+   "expected": 1441.0,
+   "actual": 1046.0,
+   "deviation_pct": -27.41,
+   "text_de": "Kestrin, Kino, KW 38: Das Werbetracking liegt 27,4 % unter dem Agenturreport: 1.046 € statt 1.441 €. Erlaubt sind 10 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, Cinema, week 38: The advertising tracking is 27.4% below the agency report: EUR 1,046 instead of EUR 1,441. The tolerance is 10%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 194,
+     "excerpt": "Kestrin | 38 | Kino | 3 | 1372.75 | 242.25 | 68.64"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 778,
+     "excerpt": "T26Q3-00777 | 17.09.2026 | Kino | Kinocenter Ost | Kestrin Spülmittel -25 % | 747,38"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 779,
+     "excerpt": "T26Q3-00778 | 17.09.2026 | Kino | Kinocenter Ost | Kestrin Spülmittel -25 % | 860,01"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Brauwin-Online-39-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Brauwin",
+    "media": "Online",
+    "kw": 39
+   },
+   "expected": 1736.0,
+   "actual": 1354.0,
+   "deviation_pct": -22.0,
+   "text_de": "Brauwin, Online, KW 39: Der Agenturreport liegt 22,0 % unter dem Auftrag: 1.354 € statt 1.736 €. Erlaubt sind 10 %.",
+   "text_en": "Brauwin, Online, week 39: The agency report is 22.0% below the order: EUR 1,354 instead of EUR 1,736. The tolerance is 10%.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 255,
+     "excerpt": "A26Q3-0254 | 05.09.2026 | Brauwin | Online | 39 | 1736,00 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 200,
+     "excerpt": "Brauwin | 39 | Online | 3 | 1354 | 238.94 | 0"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Hörfunk-39-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Hörfunk",
+    "kw": 39
+   },
+   "expected": 4624.0,
+   "actual": 4257.0,
+   "deviation_pct": -7.94,
+   "text_de": "Kestrin, Hörfunk, KW 39: Das Werbetracking liegt 7,9 % unter dem Agenturreport: 4.257 € statt 4.624 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, Radio, week 39: The advertising tracking is 7.9% below the agency report: EUR 4,257 instead of EUR 4,624. The tolerance is 5%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 206,
+     "excerpt": "Kestrin | 39 | Hörfunk | 5 | 4403.81 | 777.14 | 220.19"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 822,
+     "excerpt": "T26Q3-00821 | 22.09.2026 | Hörfunk | Welle Mitte | Aktion! Kestrin Spülmittel zum Dauertiefpreis | 1253,10"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 824,
+     "excerpt": "T26Q3-00823 | 22.09.2026 | Hörfunk | Welle Mitte | Aktion! Kestrin Spülmittel zum Dauertiefpreis | 1532,40"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 837,
+     "excerpt": "T26Q3-00836 | 24.09.2026 | Hörfunk | Welle Mitte | Aktion! Kestrin Spülmittel zum Dauertiefpreis | 1109,60"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 852,
+     "excerpt": "T26Q3-00851 | 25.09.2026 | Hörfunk | Welle Mitte | Aktion! Kestrin Spülmittel zum Dauertiefpreis | 1085,58"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 860,
+     "excerpt": "T26Q3-00859 | 26.09.2026 | Hörfunk | Welle Mitte | Aktion! Kestrin Spülmittel zum Dauertiefpreis | 1558,26"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Tarkona-Online-31-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Tarkona",
+    "media": "Online",
+    "kw": 31
+   },
+   "expected": 1618.0,
+   "actual": 1974.0,
+   "deviation_pct": 22.0,
+   "text_de": "Tarkona, Online, KW 31: Der Agenturreport liegt 22,0 % über dem Auftrag: 1.974 € statt 1.618 €. Erlaubt sind 10 %.",
+   "text_en": "Tarkona, Online, week 31: The agency report is 22.0% above the order: EUR 1,974 instead of EUR 1,618. The tolerance is 10%.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 27,
+     "excerpt": "A26Q3-0026 | 21.06.2026 | Tarkona | Online | 31 | 1618,00 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 50,
+     "excerpt": "Tarkona | 31 | Online | 3 | 1974 | 348.35 | 0"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Hörfunk-39-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Hörfunk",
+    "kw": 39
+   },
+   "expected": 4301.0,
+   "actual": 4624.0,
+   "deviation_pct": 7.51,
+   "text_de": "Kestrin, Hörfunk, KW 39: Der Agenturreport liegt 7,5 % über dem Auftrag: 4.624 € statt 4.301 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe.",
+   "text_en": "Kestrin, Radio, week 39: The agency report is 7.5% above the order: EUR 4,624 instead of EUR 4,301. The tolerance is 5%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 257,
+     "excerpt": "A26Q3-0256 | 06.09.2026 | Kestrin | Hörfunk | 39 | 4096,57 | bestellt"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 206,
+     "excerpt": "Kestrin | 39 | Hörfunk | 5 | 4403.81 | 777.14 | 220.19"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Feldora-Online-38-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Feldora",
+    "media": "Online",
+    "kw": 38
+   },
+   "expected": 1408.0,
+   "actual": 1717.0,
+   "deviation_pct": 21.95,
+   "text_de": "Feldora, Online, KW 38: Der Agenturreport liegt 21,9 % über dem Auftrag: 1.717 € statt 1.408 €. Erlaubt sind 10 %.",
+   "text_en": "Feldora, Online, week 38: The agency report is 21.9% above the order: EUR 1,717 instead of EUR 1,408. The tolerance is 10%.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 225,
+     "excerpt": "A26Q3-0224 | 19.08.2026 | Feldora | Online | 38 | 1407,50 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 190,
+     "excerpt": "Feldora | 38 | Online | 3 | 1717 | 303 | 0"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Almedo-Hörfunk-32-betrag_unlesbar-werbetracking.csv-258-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Almedo",
+    "media": "Hörfunk",
+    "kw": 32
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Almedo, Hörfunk, KW 32: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 258, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Almedo, Radio, week 32: The value “k.A.” is not readable (werbetracking.csv, row 258, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 258,
+     "excerpt": "T26Q3-00257 | 05.08.2026 | Hörfunk | Radio Talwelle | Almedo Cracker -25 % | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Almedo-Hörfunk-39-betrag_unlesbar-werbetracking.csv-862-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Almedo",
+    "media": "Hörfunk",
+    "kw": 39
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Almedo, Hörfunk, KW 39: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 862, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Almedo, Radio, week 39: The value “k.A.” is not readable (werbetracking.csv, row 862, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 862,
+     "excerpt": "T26Q3-00861 | 26.09.2026 | Hörfunk | Radio Talwelle | Almedo Snacks -25 % | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Brenhof-Print-34-betrag_unlesbar-werbetracking.csv-409-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Brenhof",
+    "media": "Print",
+    "kw": 34
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brenhof, Print, KW 34: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 409, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Brenhof, Print, week 34: The value “k.A.” is not readable (werbetracking.csv, row 409, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 409,
+     "excerpt": "T26Q3-00408 | 18.08.2026 | Print | Wochenkurier | Brenhof Bergkäse jetzt im Angebot | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Kino-38-betrag_unlesbar-werbetracking.csv-786-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Kino",
+    "kw": 38
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Kestrin, Kino, KW 38: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 786, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Kestrin, Cinema, week 38: The value “k.A.” is not readable (werbetracking.csv, row 786, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 786,
+     "excerpt": "T26Q3-00785 | 18.09.2026 | Kino | Kinocenter Ost | Kestrin Spülmittel -25 % | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Kino-39-betrag_unlesbar-werbetracking.csv-831-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Kino",
+    "kw": 39
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Kestrin, Kino, KW 39: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 831, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Kestrin, Cinema, week 39: The value “k.A.” is not readable (werbetracking.csv, row 831, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 831,
+     "excerpt": "T26Q3-00830 | 23.09.2026 | Kino | Kinocenter Ost | Kestrin Reinigung -25 % | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Quellmar-TV-36-betrag_unlesbar-werbetracking.csv-618-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Quellmar",
+    "media": "TV",
+    "kw": 36
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Quellmar, TV, KW 36: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 618, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Quellmar, TV, week 36: The value “k.A.” is not readable (werbetracking.csv, row 618, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 618,
+     "excerpt": "T26Q3-00617 | 03.09.2026 | TV | Bergblick TV | Quellmar Sprudel, 2 + 1 gratis | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Hörfunk-36-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "niedrig",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Hörfunk",
+    "kw": 36
+   },
+   "expected": 4451.0,
+   "actual": 4732.0,
+   "deviation_pct": 6.31,
+   "text_de": "Kestrin, Hörfunk, KW 36: Das Werbetracking liegt 6,3 % über dem Agenturreport: 4.732 € statt 4.451 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, Radio, week 36: The advertising tracking is 6.3% above the agency report: EUR 4,732 instead of EUR 4,451. The tolerance is 5%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 153,
+     "excerpt": "Kestrin | 36 | Hörfunk | 8 | 4238.58 | 747.98 | 211.93"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 571,
+     "excerpt": "T26Q3-00570 | 31.08.2026 | Hörfunk | Radio Seeblick | KESTRIN Reinigung, nur diese Woche | 1035,72"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 576,
+     "excerpt": "T26Q3-00575 | 31.08.2026 | Hörfunk | Radio Seeblick | KESTRIN Reinigung, nur diese Woche | 746,73"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 599,
+     "excerpt": "T26Q3-00598 | 02.09.2026 | Hörfunk | Radio Seeblick | KESTRIN Reinigung, nur diese Woche | 700,82"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 603,
+     "excerpt": "T26Q3-00602 | 02.09.2026 | Hörfunk | Radio Seeblick | KESTRIN Reinigung, nur diese Woche | 1072,18"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 614,
+     "excerpt": "T26Q3-00613 | 03.09.2026 | Hörfunk | Radio Seeblick | KESTRIN Reinigung, nur diese Woche | 715,10"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 621,
+     "excerpt": "T26Q3-00620 | 03.09.2026 | Hörfunk | Radio Seeblick | KESTRIN Reinigung, nur diese Woche | 1155,85"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 622,
+     "excerpt": "T26Q3-00621 | 03.09.2026 | Hörfunk | Radio Seeblick | KESTRIN Reinigung, nur diese Woche | 937,00"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 635,
+     "excerpt": "T26Q3-00634 | 04.09.2026 | Hörfunk | Radio Seeblick | KESTRIN Reinigung, nur diese Woche | 905,32"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q3-Kestrin-Hörfunk-36-abweichung-agency",
+   "type": "abweichung",
+   "severity": "niedrig",
+   "key": {
+    "period": "2026-Q3",
+    "brand": "Kestrin",
+    "media": "Hörfunk",
+    "kw": 36
+   },
+   "expected": 4705.0,
+   "actual": 4451.0,
+   "deviation_pct": -5.4,
+   "text_de": "Kestrin, Hörfunk, KW 36: Der Agenturreport liegt 5,4 % unter dem Auftrag: 4.451 € statt 4.705 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe.",
+   "text_en": "Kestrin, Radio, week 36: The agency report is 5.4% below the order: EUR 4,451 instead of EUR 4,705. The tolerance is 5%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 124,
+     "excerpt": "A26Q3-0123 | 23.07.2026 | Kestrin | Hörfunk | 36 | 1792,21 | bestellt"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 165,
+     "excerpt": "A26Q3-0164 | 01.08.2026 | Kestrin | Hörfunk | 36 | 2688,31 | bestellt"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 153,
+     "excerpt": "Kestrin | 36 | Hörfunk | 8 | 4238.58 | 747.98 | 211.93"
+    }
+   ]
+  }
+ ],
+ "2026-Q4": [
+  {
+   "id": "2026-Q4-Tarkona-TV-42-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Tarkona",
+    "media": "TV",
+    "kw": 42
+   },
+   "expected": 23800.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Tarkona, TV, KW 42: Der Auftrag ist storniert. Bekannt ist: geplant 23.800 €. Beträge mit Werbeabgabe.",
+   "text_en": "Tarkona, TV, week 42: The order was cancelled. Known amounts: planned EUR 23,800. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 6,
+     "excerpt": "Tarkona Herbst/Winter 2026 | Tarkona | TV | Bergblick TV | 42 | 8 | 29630 | 0.1 | 26667"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 11,
+     "excerpt": "A26Q4-0010 | 02.09.2026 | Tarkona | TV | 42 | 22666,95 | Storno"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-TV-49-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "TV",
+    "kw": 49
+   },
+   "expected": 17115.0,
+   "actual": 17115.0,
+   "deviation_pct": null,
+   "text_de": "Kestrin, TV, KW 49: Es gibt keinen gültigen Auftrag. Bekannt ist: von der Agentur gemeldet 17.115 €, geplant 17.115 €, laut Werbetracking 17.155 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, TV, week 49: There is no valid order. Known amounts: reported by the agency EUR 17,115, planned EUR 17,115, tracked EUR 17,155. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 204,
+     "excerpt": "Kestrin | 49 | TV | 5 | 16299.6 | 2876.4 | 814.98"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 216,
+     "excerpt": "Kestrin Herbst/Winter 2026 | Kestrin | TV | Regional Eins TV | 49 | 5 | 23970 | 0.2 | 19176"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 766,
+     "excerpt": "T26Q4-00765 | 30.11.2026 | TV | Regional Eins TV | Kestrin Allzweckreiniger, 2 + 1 gratis | 5105,15"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 768,
+     "excerpt": "T26Q4-00767 | 30.11.2026 | TV | Regional Eins TV | Kestrin Allzweckreiniger, 2 + 1 gratis | 5885,65"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 772,
+     "excerpt": "T26Q4-00771 | 01.12.2026 | TV | Regional Eins TV | Kestrin Allzweckreiniger, 2 + 1 gratis | 4766,19"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 812,
+     "excerpt": "T26Q4-00811 | 03.12.2026 | TV | Regional Eins TV | Kestrin Allzweckreiniger, 2 + 1 gratis | 5514,57"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 830,
+     "excerpt": "T26Q4-00829 | 04.12.2026 | TV | Regional Eins TV | Kestrin Allzweckreiniger, 2 + 1 gratis | 5079,60"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Tarkona-Außenwerbung-49-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Tarkona",
+    "media": "Außenwerbung",
+    "kw": 49
+   },
+   "expected": 10339.0,
+   "actual": 10339.0,
+   "deviation_pct": null,
+   "text_de": "Tarkona, Außenwerbung, KW 49: Es gibt keinen gültigen Auftrag. Bekannt ist: von der Agentur gemeldet 10.339 €, geplant 10.339 €, laut Werbetracking 10.194 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Tarkona, Outdoor, week 49: There is no valid order. Known amounts: reported by the agency EUR 10,339, planned EUR 10,339, tracked EUR 10,194. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 211,
+     "excerpt": "Tarkona | 49 | Außenwerbung | 3 | 9846.4 | 1737.6 | 492.32"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 38,
+     "excerpt": "Tarkona Herbst/Winter 2026 | Tarkona | Außenwerbung | Großfläche Ring | 49 | 3 | 14480 | 0.2 | 11584"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 753,
+     "excerpt": "T26Q4-00752 | 30.11.2026 | Außenwerbung | Großfläche Ring | Tarkona Kaffeebohnen, 2 + 1 gratis | 6488,69"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 761,
+     "excerpt": "T26Q4-00760 | 30.11.2026 | Außenwerbung | Großfläche Ring | Tarkona Kaffeebohnen, 2 + 1 gratis | 4779,70"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 841,
+     "excerpt": "T26Q4-00840 | 05.12.2026 | Außenwerbung | Großfläche Ring | Tarkona Kaffeebohnen, 2 + 1 gratis | 4390,80"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brenhof-Print-43-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brenhof",
+    "media": "Print",
+    "kw": 43
+   },
+   "expected": 6175.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brenhof, Print, KW 43: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 6.175 €, geplant 6.175 €, laut Werbetracking 6.130 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Brenhof, Print, week 43: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 6,175, planned EUR 6,175, tracked EUR 6,130. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 17,
+     "excerpt": "A26Q4-0016 | 09.09.2026 | Brenhof | Print | 43 | 5880,64 | bestellt"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 136,
+     "excerpt": "Brenhof Herbst/Winter 2026 | Brenhof | Print | Abendblatt Mitte | 43 | 1 | 7520 | 0.08 | 6918.4"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 177,
+     "excerpt": "T26Q4-00176 | 21.10.2026 | Print | Abendblatt Mitte | Brenhof Bergkäse, 2 + 1 gratis | 9416,51"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Sorvelin-Print-48-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Sorvelin",
+    "media": "Print",
+    "kw": 48
+   },
+   "expected": 6024.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Sorvelin, Print, KW 48: Der Auftrag ist storniert. Bekannt ist: geplant 6.024 €. Beträge mit Werbeabgabe.",
+   "text_en": "Sorvelin, Print, week 48: The order was cancelled. Known amounts: planned EUR 6,024. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 60,
+     "excerpt": "Sorvelin Herbst/Winter 2026 | Sorvelin | Print | Das Hausmagazin | 48 | 2 | 7670 | 0.12 | 6749.6"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 263,
+     "excerpt": "A26Q4-0262 | 09.11.2026 | Sorvelin | Print | 48 | 5737,16 | storniert"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Almedo-Print-50-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Almedo",
+    "media": "Print",
+    "kw": 50
+   },
+   "expected": 8411.0,
+   "actual": 3367.0,
+   "deviation_pct": -59.97,
+   "text_de": "Almedo, Print, KW 50: Das Werbetracking liegt 60,0 % unter dem Agenturreport: 3.367 € statt 8.411 €. Erlaubt sind 10 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Almedo, Print, week 50: The advertising tracking is 60.0% below the agency report: EUR 3,367 instead of EUR 8,411. The tolerance is 10%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 217,
+     "excerpt": "Almedo | 50 | Print | 2 | 8010.4 | 1413.6 | 400.52"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 855,
+     "excerpt": "T26Q4-00854 | 07.12.2026 | Print | Abendblatt Mitte | Eigenmarke Almedo Chips Paprika, Qualität aus der Region | 5171,38"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Tarkona-Print-48-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Tarkona",
+    "media": "Print",
+    "kw": 48
+   },
+   "expected": 5036.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Tarkona, Print, KW 48: Der Auftrag ist storniert. Bekannt ist: geplant 5.036 €. Beträge mit Werbeabgabe.",
+   "text_en": "Tarkona, Print, week 48: The order was cancelled. Known amounts: planned EUR 5,036. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 26,
+     "excerpt": "Tarkona Herbst/Winter 2026 | Tarkona | Print | Das Hausmagazin | 48 | 1 | 6270 | 0.1 | 5643"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 168,
+     "excerpt": "A26Q4-0167 | 16.10.2026 | Tarkona | Print | 48 | 4796,55 | Storno"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brauwin-TV-41-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brauwin",
+    "media": "TV",
+    "kw": 41
+   },
+   "expected": 23806.0,
+   "actual": 19416.0,
+   "deviation_pct": -18.44,
+   "text_de": "Brauwin, TV, KW 41: Das Werbetracking liegt 18,4 % unter dem Agenturreport: 19.416 € statt 23.806 €. Erlaubt sind 5 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Brauwin, TV, week 41: The advertising tracking is 18.4% below the agency report: EUR 19,416 instead of EUR 23,806. The tolerance is 5%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 10,
+     "excerpt": "Brauwin | 41 | TV | 7 | 22672.05 | 4000.95 | 1133.6"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 38,
+     "excerpt": "T26Q4-00037 | 05.10.2026 | TV | Regional Eins TV | BRAUWIN Bier jetzt im Angebot | 3555,37"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 50,
+     "excerpt": "T26Q4-00049 | 06.10.2026 | TV | Regional Eins TV | BRAUWIN Bier jetzt im Angebot | 4227,64"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 60,
+     "excerpt": "T26Q4-00059 | 08.10.2026 | TV | Regional Eins TV | BRAUWIN Bier jetzt im Angebot | 5376,52"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 72,
+     "excerpt": "T26Q4-00071 | 08.10.2026 | TV | Regional Eins TV | BRAUWIN Bier jetzt im Angebot | 5798,29"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 74,
+     "excerpt": "T26Q4-00073 | 09.10.2026 | TV | Regional Eins TV | BRAUWIN Bier jetzt im Angebot | 5164,91"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 89,
+     "excerpt": "T26Q4-00088 | 10.10.2026 | TV | Regional Eins TV | BRAUWIN Bier jetzt im Angebot | 5702,50"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Feldora-TV-47-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Feldora",
+    "media": "TV",
+    "kw": 47
+   },
+   "expected": 25390.0,
+   "actual": 21514.0,
+   "deviation_pct": -15.27,
+   "text_de": "Feldora, TV, KW 47: Das Werbetracking liegt 15,3 % unter dem Agenturreport: 21.514 € statt 25.390 €. Erlaubt sind 5 %. Texte mit unklarer Marke in dieser Woche: 1. Sie sind nicht mitgezählt. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, TV, week 47: The advertising tracking is 15.3% below the agency report: EUR 21,514 instead of EUR 25,390. The tolerance is 5%. Texts with an unclear brand this week: 1. They are not counted. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 154,
+     "excerpt": "Feldora | 47 | TV | 8 | 24180.8 | 4267.2 | 1209.04"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 563,
+     "excerpt": "T26Q4-00562 | 16.11.2026 | TV | Regional Eins TV | Feldora Gemüse, 2 + 1 gratis | 4302,01"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 566,
+     "excerpt": "T26Q4-00565 | 16.11.2026 | TV | Regional Eins TV | Feldora Gemüse, 2 + 1 gratis | 4645,81"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 574,
+     "excerpt": "T26Q4-00573 | 17.11.2026 | TV | Regional Eins TV | Feldora Gemüse, 2 + 1 gratis | 4722,17"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 594,
+     "excerpt": "T26Q4-00593 | 18.11.2026 | TV | Regional Eins TV | Feldora Gemüse, 2 + 1 gratis | 3824,58"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 595,
+     "excerpt": "T26Q4-00594 | 18.11.2026 | TV | Regional Eins TV | Feldora Gemüse, 2 + 1 gratis | 4518,22"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 608,
+     "excerpt": "T26Q4-00607 | 19.11.2026 | TV | Regional Eins TV | Feldora Gemüse, 2 + 1 gratis | 5126,36"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 611,
+     "excerpt": "T26Q4-00610 | 19.11.2026 | TV | Regional Eins TV | Feldora Gemüse, 2 + 1 gratis | 5907,95"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Feldora-TV-42-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "hoch",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Feldora",
+    "media": "TV",
+    "kw": 42
+   },
+   "expected": 19323.0,
+   "actual": 15622.0,
+   "deviation_pct": -19.15,
+   "text_de": "Feldora, TV, KW 42: Das Werbetracking liegt 19,2 % unter dem Agenturreport: 15.622 € statt 19.323 €. Erlaubt sind 5 %. Texte mit unklarer Marke in dieser Woche: 1. Sie sind nicht mitgezählt. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, TV, week 42: The advertising tracking is 19.2% below the agency report: EUR 15,622 instead of EUR 19,323. The tolerance is 5%. Texts with an unclear brand this week: 1. They are not counted. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 23,
+     "excerpt": "Feldora | 42 | TV | 5 | 18402.92 | 3247.57 | 920.15"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 109,
+     "excerpt": "T26Q4-00108 | 13.10.2026 | TV | Kanal Talwelle | Der neue Genuss: Feldora Gemüse | 6463,55"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 120,
+     "excerpt": "T26Q4-00119 | 15.10.2026 | TV | Kanal Talwelle | Der neue Genuss: Feldora Gemüse | 5941,12"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 122,
+     "excerpt": "T26Q4-00121 | 15.10.2026 | TV | Kanal Talwelle | Der neue Genuss: Feldora Gemüse | 5554,71"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 145,
+     "excerpt": "T26Q4-00144 | 18.10.2026 | TV | Kanal Talwelle | Der neue Genuss: Feldora Gemüse | 6038,26"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Tarkona-Kino-51-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Tarkona",
+    "media": "Kino",
+    "kw": 51
+   },
+   "expected": 4265.0,
+   "actual": 4265.0,
+   "deviation_pct": null,
+   "text_de": "Tarkona, Kino, KW 51: Es gibt keinen gültigen Auftrag. Bekannt ist: von der Agentur gemeldet 4.265 €, geplant 4.265 €, laut Werbetracking 4.224 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Tarkona, Cinema, week 51: There is no valid order. Known amounts: reported by the agency EUR 4,265, planned EUR 4,265, tracked EUR 4,224. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 250,
+     "excerpt": "Tarkona | 51 | Kino | 2 | 4062.15 | 716.85 | 203.11"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 47,
+     "excerpt": "Tarkona Herbst/Winter 2026 | Tarkona | Kino | Lichtspiel am Park | 51 | 2 | 5310 | 0.1 | 4779"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 938,
+     "excerpt": "T26Q4-00937 | 16.12.2026 | Kino | Lichtspiel am Park | TARKONA Kaffeebohnen, nur diese Woche | 2741,27"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 955,
+     "excerpt": "T26Q4-00954 | 17.12.2026 | Kino | Lichtspiel am Park | TARKONA Kaffeebohnen, nur diese Woche | 3746,66"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Almedo-Außenwerbung-41-nicht_geplant",
+   "type": "nicht_geplant",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Almedo",
+    "media": "Außenwerbung",
+    "kw": 41
+   },
+   "expected": null,
+   "actual": 3952.0,
+   "deviation_pct": null,
+   "text_de": "Almedo, Außenwerbung, KW 41: Im Mediaplan steht dafür kein Betrag. Bekannt ist: beauftragt 3.952 €, von der Agentur gemeldet 3.952 €, laut Werbetracking 3.975 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Almedo, Outdoor, week 41: The media plan has no amount for this. Known amounts: ordered EUR 3,952, reported by the agency EUR 3,952, tracked EUR 3,975. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 20,
+     "excerpt": "A26Q4-0019 | 10.09.2026 | Almedo | Außenwerbung | 41 | 1505,69 | fakturiert"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 56,
+     "excerpt": "A26Q4-0055 | 22.09.2026 | Almedo | Außenwerbung | 41 | 2258,53 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 7,
+     "excerpt": "Almedo | 41 | Außenwerbung | 1 | 3764.22 | 664.27 | 188.21"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 83,
+     "excerpt": "T26Q4-00082 | 10.10.2026 | Außenwerbung | Citylight Zentrum | Aktion! Almedo Nüsse zum Dauertiefpreis | 6105,52"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brauwin-Print-48-getrackt_nicht_gemeldet",
+   "type": "getrackt_nicht_gemeldet",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brauwin",
+    "media": "Print",
+    "kw": 48
+   },
+   "expected": 3628.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brauwin, Print, KW 48: Die Werbung ist gelaufen, steht aber weder im Agenturreport noch in den Aufträgen. Bekannt ist: laut Werbetracking 3.628 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Brauwin, Print, week 48: The advertising ran, but it is neither in the agency report nor in the orders. Known amounts: tracked EUR 3,628. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 714,
+     "excerpt": "T26Q4-00713 | 26.11.2026 | Print | Das Hausmagazin | Eigenmarke Brauwin Radler, Qualität aus der Region | 2544,92"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 736,
+     "excerpt": "T26Q4-00735 | 27.11.2026 | Print | Das Hausmagazin | Eigenmarke Brauwin Radler, Qualität aus der Region | 3028,59"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brauwin-Print-44-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brauwin",
+    "media": "Print",
+    "kw": 44
+   },
+   "expected": 3519.0,
+   "actual": 3519.0,
+   "deviation_pct": null,
+   "text_de": "Brauwin, Print, KW 44: Es gibt keinen gültigen Auftrag. Bekannt ist: von der Agentur gemeldet 3.519 €, geplant 3.519 €, laut Werbetracking 3.552 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Brauwin, Print, week 44: There is no valid order. Known amounts: reported by the agency EUR 3,519, planned EUR 3,519, tracked EUR 3,552. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 59,
+     "excerpt": "Brauwin | 44 | Print | 3 | 3351.12 | 591.37 | 167.56"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 242,
+     "excerpt": "Brauwin Herbst/Winter 2026 | Brauwin | Print | Wochenkurier | 44 | 3 | 4150 | 0.05 | 3942.5"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 263,
+     "excerpt": "T26Q4-00262 | 27.10.2026 | Print | Wochenkurier | BRAUWIN Pils jetzt im Angebot | 1841,60"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 305,
+     "excerpt": "T26Q4-00304 | 29.10.2026 | Print | Wochenkurier | BRAUWIN Pils jetzt im Angebot | 1950,40"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 316,
+     "excerpt": "T26Q4-00315 | 30.10.2026 | Print | Wochenkurier | BRAUWIN Pils jetzt im Angebot | 1664,30"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brauwin-Print-49-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brauwin",
+    "media": "Print",
+    "kw": 49
+   },
+   "expected": 3118.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brauwin, Print, KW 49: Der Auftrag ist storniert. Bekannt ist: geplant 3.118 €. Beträge mit Werbeabgabe.",
+   "text_en": "Brauwin, Print, week 49: The order was cancelled. Known amounts: planned EUR 3,118. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 246,
+     "excerpt": "Brauwin Herbst/Winter 2026 | Brauwin | Print | Wochenkurier | 49 | 1 | 3970 | 0.12 | 3493.6"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 244,
+     "excerpt": "A26Q4-0243 | 03.11.2026 | Brauwin | Print | 49 | 2969,56 | storniert"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Almedo-Online-43-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Almedo",
+    "media": "Online",
+    "kw": 43
+   },
+   "expected": 2917.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Almedo, Online, KW 43: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 2.917 €, geplant 2.917 €, laut Werbetracking 3 Sujets.",
+   "text_en": "Almedo, Online, week 43: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 2,917, planned EUR 2,917, tracked 3 creatives.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 70,
+     "excerpt": "A26Q4-0069 | 26.09.2026 | Almedo | Online | 43 | 2917,00 | fakturiert"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 208,
+     "excerpt": "Almedo Herbst/Winter 2026 | Almedo | Online | Videoportal | 43 | 3 | 3900 | 0.12 | 3432"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 14,
+     "excerpt": "S26Q4-00013 | 19.10.2026 | Videoportal | Aktion! Almedo Chips Paprika zum Dauertiefpreis | https://www.example.com/aktion/S26Q4-00013"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 15,
+     "excerpt": "S26Q4-00014 | 19.10.2026 | Videoportal | Almedo Nüsse jetzt im Angebot | https://www.example.com/aktion/S26Q4-00014"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 18,
+     "excerpt": "S26Q4-00017 | 20.10.2026 | Videoportal | Almedo Chips Paprika, nur diese Woche | https://www.example.com/aktion/S26Q4-00017"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Quellmar-Online-45-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Quellmar",
+    "media": "Online",
+    "kw": 45
+   },
+   "expected": 2440.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Quellmar, Online, KW 45: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 2.440 €, geplant 2.440 €, laut Werbetracking 3 Sujets.",
+   "text_en": "Quellmar, Online, week 45: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 2,440, planned EUR 2,440, tracked 3 creatives.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 87,
+     "excerpt": "A26Q4-0086 | 02.10.2026 | Quellmar | Online | 45 | 2439,50 | fakturiert"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 113,
+     "excerpt": "Quellmar Herbst/Winter 2026 | Quellmar | Online | Suchnetz | 45 | 3 | 3120 | 0.08 | 2870.4"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 35,
+     "excerpt": "S26Q4-00034 | 02.11.2026 | Suchnetz | Quellmar Mineralwasser still jetzt im Angebot | https://www.example.com/aktion/S26Q4-00034"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 40,
+     "excerpt": "S26Q4-00039 | 03.11.2026 | Suchnetz | Der neue Genuss: Quellmar Sprudel | https://www.example.com/aktion/S26Q4-00039"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 46,
+     "excerpt": "S26Q4-00045 | 06.11.2026 | Suchnetz | Eigenmarke QUELLMAR Mineralwasser, Qualität aus der Region | https://www.example.com/aktion/S26Q4-00045"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Quellmar-Online-46-nicht_geplant",
+   "type": "nicht_geplant",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Quellmar",
+    "media": "Online",
+    "kw": 46
+   },
+   "expected": null,
+   "actual": 2417.0,
+   "deviation_pct": null,
+   "text_de": "Quellmar, Online, KW 46: Im Mediaplan steht dafür kein Betrag. Bekannt ist: beauftragt 2.417 €, von der Agentur gemeldet 2.417 €, laut Werbetracking 2 Sujets.",
+   "text_en": "Quellmar, Online, week 46: The media plan has no amount for this. Known amounts: ordered EUR 2,417, reported by the agency EUR 2,417, tracked 2 creatives.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 120,
+     "excerpt": "A26Q4-0119 | 08.10.2026 | Quellmar | Online | 46 | 2417,00 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 131,
+     "excerpt": "Quellmar | 46 | Online | 2 | 2417 | 426.53 | 0"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 57,
+     "excerpt": "S26Q4-00056 | 13.11.2026 | Videoportal | Eigenmarke Quellmar Sprudel, Qualität aus der Region | https://www.example.com/aktion/S26Q4-00056"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 59,
+     "excerpt": "S26Q4-00058 | 14.11.2026 | Videoportal | Quellmar Mineralwasser still, nur diese Woche | https://www.example.com/aktion/S26Q4-00058"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Feldora-Online-49-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Feldora",
+    "media": "Online",
+    "kw": 49
+   },
+   "expected": 2277.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Feldora, Online, KW 49: Der Auftrag ist storniert. Bekannt ist: geplant 2.277 €.",
+   "text_en": "Feldora, Online, week 49: The order was cancelled. Known amounts: planned EUR 2,277.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 193,
+     "excerpt": "Feldora Herbst/Winter 2026 | Feldora | Online | Videoportal | 49 | 2 | 2820 | 0.05 | 2679"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 226,
+     "excerpt": "A26Q4-0225 | 30.10.2026 | Feldora | Online | 49 | 2277,50 | Storno"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brenhof-Online-52-nicht_beauftragt",
+   "type": "nicht_beauftragt",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brenhof",
+    "media": "Online",
+    "kw": 52
+   },
+   "expected": 2164.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brenhof, Online, KW 52: Der Auftrag ist storniert. Bekannt ist: geplant 2.164 €.",
+   "text_en": "Brenhof, Online, week 52: The order was cancelled. Known amounts: planned EUR 2,164.",
+   "sources": [
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 157,
+     "excerpt": "Brenhof Herbst/Winter 2026 | Brenhof | Online | Bannernetz | 52 | 3 | 2680 | 0.05 | 2546"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 296,
+     "excerpt": "A26Q4-0295 | 21.11.2026 | Brenhof | Online | 52 | 2164,50 | storniert"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brenhof-Online-53-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brenhof",
+    "media": "Online",
+    "kw": 53
+   },
+   "expected": 1989.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brenhof, Online, KW 53: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 1.989 €, geplant 1.990 €, laut Werbetracking 1 Sujet.",
+   "text_en": "Brenhof, Online, week 53: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 1,989, planned EUR 1,990, tracked 1 creative.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 302,
+     "excerpt": "A26Q4-0301 | 24.11.2026 | Brenhof | Online | 53 | 1989,00 | fakturiert"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 158,
+     "excerpt": "Brenhof Herbst/Winter 2026 | Brenhof | Online | Suchnetz | 53 | 1 | 2660 | 0.12 | 2340.8"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 130,
+     "excerpt": "S26Q4-00129 | 29.12.2026 | Suchnetz | Brenhof Bergkäse, 2 + 1 gratis | https://www.example.com/aktion/S26Q4-00129"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brauwin-Online-50-fehlt_im_report",
+   "type": "fehlt_im_report",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brauwin",
+    "media": "Online",
+    "kw": 50
+   },
+   "expected": 1897.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brauwin, Online, KW 50: Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen. Bekannt ist: beauftragt 1.897 €, geplant 1.897 €, laut Werbetracking 3 Sujets.",
+   "text_en": "Brauwin, Online, week 50: The order is missing in the agency report, please ask the agency. Known amounts: ordered EUR 1,897, planned EUR 1,897, tracked 3 creatives.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 217,
+     "excerpt": "A26Q4-0216 | 28.10.2026 | Brauwin | Online | 50 | 1897,00 | bestellt"
+    },
+    {
+     "file": "mediaplan.xlsx",
+     "sheet": "Mediaplan",
+     "row": 259,
+     "excerpt": "Brauwin Herbst/Winter 2026 | Brauwin | Online | Bannernetz | 50 | 3 | 2790 | 0.2 | 2232"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 107,
+     "excerpt": "S26Q4-00106 | 09.12.2026 | Bannernetz | Brauwin Märzen, nur diese Woche | https://www.example.com/aktion/S26Q4-00106"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 109,
+     "excerpt": "S26Q4-00108 | 10.12.2026 | Bannernetz | Brauwin Märzen, nur diese Woche | https://www.example.com/aktion/S26Q4-00108"
+    },
+    {
+     "file": "online_sujets.csv",
+     "sheet": null,
+     "row": 113,
+     "excerpt": "S26Q4-00112 | 12.12.2026 | Bannernetz | Der neue Genuss: Brauwin Pils | https://www.example.com/aktion/S26Q4-00112"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Feldora-Kino-49-getrackt_nicht_gemeldet",
+   "type": "getrackt_nicht_gemeldet",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Feldora",
+    "media": "Kino",
+    "kw": 49
+   },
+   "expected": 1610.0,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Feldora, Kino, KW 49: Die Werbung ist gelaufen, steht aber weder im Agenturreport noch in den Aufträgen. Bekannt ist: laut Werbetracking 1.610 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, Cinema, week 49: The advertising ran, but it is neither in the agency report nor in the orders. Known amounts: tracked EUR 1,610. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 764,
+     "excerpt": "T26Q4-00763 | 30.11.2026 | Kino | Kinocenter Ost | Der neue Genuss: FELDORA Gemüse | 844,61"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 775,
+     "excerpt": "T26Q4-00774 | 01.12.2026 | Kino | Kinocenter Ost | Der neue Genuss: FELDORA Gemüse | 825,66"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 801,
+     "excerpt": "T26Q4-00800 | 03.12.2026 | Kino | Kinocenter Ost | Der neue Genuss: FELDORA Gemüse | 802,71"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Tarkona-Hörfunk-43-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Tarkona",
+    "media": "Hörfunk",
+    "kw": 43
+   },
+   "expected": 6800.0,
+   "actual": 5252.0,
+   "deviation_pct": -22.76,
+   "text_de": "Tarkona, Hörfunk, KW 43: Das Werbetracking liegt 22,8 % unter dem Agenturreport: 5.252 € statt 6.800 €. Erlaubt sind 5 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Tarkona, Radio, week 43: The advertising tracking is 22.8% below the agency report: EUR 5,252 instead of EUR 6,800. The tolerance is 5%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 52,
+     "excerpt": "Tarkona | 43 | Hörfunk | 6 | 6476.15 | 1142.85 | 323.81"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 146,
+     "excerpt": "T26Q4-00145 | 19.10.2026 | Hörfunk | Radio Talwelle | Tarkona Kaffee -25 % | 1470,15"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 155,
+     "excerpt": "T26Q4-00154 | 19.10.2026 | Hörfunk | Radio Talwelle | Tarkona Kaffee -25 % | 1644,97"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 164,
+     "excerpt": "T26Q4-00163 | 20.10.2026 | Hörfunk | Radio Talwelle | Tarkona Kaffee -25 % | 1560,97"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 172,
+     "excerpt": "T26Q4-00171 | 20.10.2026 | Hörfunk | Radio Talwelle | Tarkona Kaffee -25 % | 1883,81"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 218,
+     "excerpt": "T26Q4-00217 | 23.10.2026 | Hörfunk | Radio Talwelle | Tarkona Kaffee -25 % | 1507,82"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Almedo-Außenwerbung-46-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Almedo",
+    "media": "Außenwerbung",
+    "kw": 46
+   },
+   "expected": 4521.0,
+   "actual": 3206.0,
+   "deviation_pct": -29.09,
+   "text_de": "Almedo, Außenwerbung, KW 46: Das Werbetracking liegt 29,1 % unter dem Agenturreport: 3.206 € statt 4.521 €. Erlaubt sind 10 %. Texte mit unklarer Marke in dieser Woche: 1. Sie sind nicht mitgezählt. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Almedo, Outdoor, week 46: The advertising tracking is 29.1% below the agency report: EUR 3,206 instead of EUR 4,521. The tolerance is 10%. Texts with an unclear brand this week: 1. They are not counted. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 113,
+     "excerpt": "Almedo | 46 | Außenwerbung | 3 | 4306.1 | 759.9 | 215.31"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 488,
+     "excerpt": "T26Q4-00487 | 12.11.2026 | Außenwerbung | Rolling Board Nord | Almedo Chips Paprika, 2 + 1 gratis | 2758,74"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 522,
+     "excerpt": "T26Q4-00521 | 13.11.2026 | Außenwerbung | Rolling Board Nord | Almedo Chips Paprika, 2 + 1 gratis | 2165,35"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-Kino-45-nicht_geplant",
+   "type": "nicht_geplant",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "Kino",
+    "kw": 45
+   },
+   "expected": null,
+   "actual": 1200.0,
+   "deviation_pct": null,
+   "text_de": "Kestrin, Kino, KW 45: Im Mediaplan steht dafür kein Betrag. Bekannt ist: beauftragt 1.200 €, von der Agentur gemeldet 1.200 €, laut Werbetracking 1.203 €. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, Cinema, week 45: The media plan has no amount for this. Known amounts: ordered EUR 1,200, reported by the agency EUR 1,200, tracked EUR 1,203. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 185,
+     "excerpt": "A26Q4-0184 | 20.10.2026 | Kestrin | Kino | 45 | 1142,40 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 99,
+     "excerpt": "Kestrin | 45 | Kino | 3 | 1142.4 | 201.6 | 57.12"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 338,
+     "excerpt": "T26Q4-00337 | 02.11.2026 | Kino | Lichtspiel am Park | Eigenmarke Kestrin Reinigung, Qualität aus der Region | 585,32"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 342,
+     "excerpt": "T26Q4-00341 | 02.11.2026 | Kino | Lichtspiel am Park | Eigenmarke Kestrin Reinigung, Qualität aus der Region | 742,11"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 412,
+     "excerpt": "T26Q4-00411 | 06.11.2026 | Kino | Lichtspiel am Park | Eigenmarke Kestrin Reinigung, Qualität aus der Region | 519,91"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Feldora-Hörfunk-41-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Feldora",
+    "media": "Hörfunk",
+    "kw": 41
+   },
+   "expected": 4905.0,
+   "actual": 3909.0,
+   "deviation_pct": -20.31,
+   "text_de": "Feldora, Hörfunk, KW 41: Das Werbetracking liegt 20,3 % unter dem Agenturreport: 3.909 € statt 4.905 €. Erlaubt sind 5 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, Radio, week 41: The advertising tracking is 20.3% below the agency report: EUR 3,909 instead of EUR 4,905. The tolerance is 5%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 11,
+     "excerpt": "Feldora | 41 | Hörfunk | 5 | 4671.6 | 824.4 | 233.58"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 55,
+     "excerpt": "T26Q4-00054 | 07.10.2026 | Hörfunk | Welle Mitte | Feldora Gemüse, 2 + 1 gratis | 1777,81"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 66,
+     "excerpt": "T26Q4-00065 | 08.10.2026 | Hörfunk | Welle Mitte | Feldora Gemüse, 2 + 1 gratis | 1692,11"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 81,
+     "excerpt": "T26Q4-00080 | 09.10.2026 | Hörfunk | Welle Mitte | Feldora Gemüse, 2 + 1 gratis | 1263,64"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 85,
+     "excerpt": "T26Q4-00084 | 10.10.2026 | Hörfunk | Welle Mitte | Feldora Gemüse, 2 + 1 gratis | 1271,43"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Almedo-Online-49-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Almedo",
+    "media": "Online",
+    "kw": 49
+   },
+   "expected": 4494.0,
+   "actual": 5483.0,
+   "deviation_pct": 22.01,
+   "text_de": "Almedo, Online, KW 49: Der Agenturreport liegt 22,0 % über dem Auftrag: 5.483 € statt 4.494 €. Erlaubt sind 10 %.",
+   "text_en": "Almedo, Online, week 49: The agency report is 22.0% above the order: EUR 5,483 instead of EUR 4,494. The tolerance is 10%.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 203,
+     "excerpt": "A26Q4-0202 | 25.10.2026 | Almedo | Online | 49 | 4494,50 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 194,
+     "excerpt": "Almedo | 49 | Online | 3 | 5483 | 967.59 | 0"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-TV-48-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "TV",
+    "kw": 48
+   },
+   "expected": 13539.0,
+   "actual": 14519.0,
+   "deviation_pct": 7.24,
+   "text_de": "Kestrin, TV, KW 48: Das Werbetracking liegt 7,2 % über dem Agenturreport: 14.519 € statt 13.539 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, TV, week 48: The advertising tracking is 7.2% above the agency report: EUR 14,519 instead of EUR 13,539. The tolerance is 5%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 183,
+     "excerpt": "Kestrin | 48 | TV | 6 | 12894.23 | 2275.45 | 644.71"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 668,
+     "excerpt": "T26Q4-00667 | 24.11.2026 | TV | Bergblick TV | Eigenmarke Kestrin Reinigung, Qualität aus der Region | 3176,37"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 706,
+     "excerpt": "T26Q4-00705 | 26.11.2026 | TV | Bergblick TV | Eigenmarke Kestrin Reinigung, Qualität aus der Region | 4546,54"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 708,
+     "excerpt": "T26Q4-00707 | 26.11.2026 | TV | Bergblick TV | Eigenmarke Kestrin Reinigung, Qualität aus der Region | 3840,80"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 717,
+     "excerpt": "T26Q4-00716 | 26.11.2026 | TV | Bergblick TV | Eigenmarke Kestrin Reinigung, Qualität aus der Region | 4210,56"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 724,
+     "excerpt": "T26Q4-00723 | 26.11.2026 | TV | Bergblick TV | Eigenmarke Kestrin Reinigung, Qualität aus der Region | 3045,73"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 725,
+     "excerpt": "T26Q4-00724 | 27.11.2026 | TV | Bergblick TV | Eigenmarke Kestrin Reinigung, Qualität aus der Region | 3483,26"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-TV-48-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "TV",
+    "kw": 48
+   },
+   "expected": 14312.0,
+   "actual": 13539.0,
+   "deviation_pct": -5.4,
+   "text_de": "Kestrin, TV, KW 48: Der Agenturreport liegt 5,4 % unter dem Auftrag: 13.539 € statt 14.312 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe.",
+   "text_en": "Kestrin, TV, week 48: The agency report is 5.4% below the order: EUR 13,539 instead of EUR 14,312. The tolerance is 5%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 254,
+     "excerpt": "A26Q4-0253 | 06.11.2026 | Kestrin | TV | 48 | 13630,26 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 183,
+     "excerpt": "Kestrin | 48 | TV | 6 | 12894.23 | 2275.45 | 644.71"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Sorvelin-Online-46-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Sorvelin",
+    "media": "Online",
+    "kw": 46
+   },
+   "expected": 3456.0,
+   "actual": 2695.0,
+   "deviation_pct": -22.02,
+   "text_de": "Sorvelin, Online, KW 46: Der Agenturreport liegt 22,0 % unter dem Auftrag: 2.695 € statt 3.456 €. Erlaubt sind 10 %.",
+   "text_en": "Sorvelin, Online, week 46: The agency report is 22.0% below the order: EUR 2,695 instead of EUR 3,456. The tolerance is 10%.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 208,
+     "excerpt": "A26Q4-0207 | 25.10.2026 | Sorvelin | Online | 46 | 3455,50 | bestellt"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 136,
+     "excerpt": "Sorvelin | 46 | Online | 2 | 2695 | 475.59 | 0"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-TV-52-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "TV",
+    "kw": 52
+   },
+   "expected": 9115.0,
+   "actual": 8417.0,
+   "deviation_pct": -7.66,
+   "text_de": "Kestrin, TV, KW 52: Das Werbetracking liegt 7,7 % unter dem Agenturreport: 8.417 € statt 9.115 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, TV, week 52: The advertising tracking is 7.7% below the agency report: EUR 8,417 instead of EUR 9,115. The tolerance is 5%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 256,
+     "excerpt": "Kestrin | 52 | TV | 7 | 8680.62 | 1531.87 | 434.03"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 976,
+     "excerpt": "T26Q4-00975 | 21.12.2026 | TV | Bergblick TV | Der neue Genuss: Kestrin Allzweckreiniger | 1954,29"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 977,
+     "excerpt": "T26Q4-00976 | 21.12.2026 | TV | Bergblick TV | Der neue Genuss: Kestrin Allzweckreiniger | 1496,04"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 981,
+     "excerpt": "T26Q4-00980 | 22.12.2026 | TV | Bergblick TV | Der neue Genuss: Kestrin Allzweckreiniger | 1520,54"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 982,
+     "excerpt": "T26Q4-00981 | 22.12.2026 | TV | Bergblick TV | Der neue Genuss: Kestrin Allzweckreiniger | 2361,41"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 984,
+     "excerpt": "T26Q4-00983 | 22.12.2026 | TV | Bergblick TV | Der neue Genuss: Kestrin Allzweckreiniger | 1932,80"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 998,
+     "excerpt": "T26Q4-00997 | 25.12.2026 | TV | Bergblick TV | Der neue Genuss: Kestrin Allzweckreiniger | 2149,81"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 1002,
+     "excerpt": "T26Q4-01001 | 25.12.2026 | TV | Bergblick TV | Der neue Genuss: Kestrin Allzweckreiniger | 1513,93"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-TV-52-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "TV",
+    "kw": 52
+   },
+   "expected": 8479.0,
+   "actual": 9115.0,
+   "deviation_pct": 7.5,
+   "text_de": "Kestrin, TV, KW 52: Der Agenturreport liegt 7,5 % über dem Auftrag: 9.115 € statt 8.479 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe.",
+   "text_en": "Kestrin, TV, week 52: The agency report is 7.5% above the order: EUR 9,115 instead of EUR 8,479. The tolerance is 5%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 268,
+     "excerpt": "A26Q4-0267 | 12.11.2026 | Kestrin | TV | 52 | 4845,00 | fakturiert"
+    },
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 297,
+     "excerpt": "A26Q4-0296 | 21.11.2026 | Kestrin | TV | 52 | 3230,00 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 256,
+     "excerpt": "Kestrin | 52 | TV | 7 | 8680.62 | 1531.87 | 434.03"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-Hörfunk-44-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "Hörfunk",
+    "kw": 44
+   },
+   "expected": 4375.0,
+   "actual": 3740.0,
+   "deviation_pct": -14.51,
+   "text_de": "Kestrin, Hörfunk, KW 44: Das Werbetracking liegt 14,5 % unter dem Agenturreport: 3.740 € statt 4.375 €. Erlaubt sind 5 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, Radio, week 44: The advertising tracking is 14.5% below the agency report: EUR 3,740 instead of EUR 4,375. The tolerance is 5%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 68,
+     "excerpt": "Kestrin | 44 | Hörfunk | 6 | 4166.7 | 735.3 | 208.34"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 262,
+     "excerpt": "T26Q4-00261 | 27.10.2026 | Hörfunk | Radio Seeblick | Kestrin Allzweckreiniger jetzt im Angebot | 1471,92"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 264,
+     "excerpt": "T26Q4-00263 | 27.10.2026 | Hörfunk | Radio Seeblick | Kestrin Allzweckreiniger jetzt im Angebot | 1249,17"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 290,
+     "excerpt": "T26Q4-00289 | 28.10.2026 | Hörfunk | Radio Seeblick | Kestrin Allzweckreiniger jetzt im Angebot | 1159,64"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 301,
+     "excerpt": "T26Q4-00300 | 29.10.2026 | Hörfunk | Radio Seeblick | Kestrin Allzweckreiniger jetzt im Angebot | 884,39"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 330,
+     "excerpt": "T26Q4-00329 | 31.10.2026 | Hörfunk | Radio Seeblick | Kestrin Allzweckreiniger jetzt im Angebot | 979,82"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Quellmar-Online-50-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Quellmar",
+    "media": "Online",
+    "kw": 50
+   },
+   "expected": 2706.0,
+   "actual": 3301.0,
+   "deviation_pct": 21.99,
+   "text_de": "Quellmar, Online, KW 50: Der Agenturreport liegt 22,0 % über dem Auftrag: 3.301 € statt 2.706 €. Erlaubt sind 10 %.",
+   "text_en": "Quellmar, Online, week 50: The agency report is 22.0% above the order: EUR 3,301 instead of EUR 2,706. The tolerance is 10%.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 299,
+     "excerpt": "A26Q4-0298 | 22.11.2026 | Quellmar | Online | 50 | 2705,50 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 228,
+     "excerpt": "Quellmar | 50 | Online | 2 | 3301 | 582.53 | 0"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Feldora-Außenwerbung-45-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Feldora",
+    "media": "Außenwerbung",
+    "kw": 45
+   },
+   "expected": 4745.0,
+   "actual": 5321.0,
+   "deviation_pct": 12.14,
+   "text_de": "Feldora, Außenwerbung, KW 45: Das Werbetracking liegt 12,1 % über dem Agenturreport: 5.321 € statt 4.745 €. Erlaubt sind 10 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, Outdoor, week 45: The advertising tracking is 12.1% above the agency report: EUR 5,321 instead of EUR 4,745. The tolerance is 10%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 94,
+     "excerpt": "Feldora | 45 | Außenwerbung | 1 | 4518.86 | 797.45 | 225.94"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 394,
+     "excerpt": "T26Q4-00393 | 05.11.2026 | Außenwerbung | Großfläche Ring | Feldora Karotten -25 % | 8173,03"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Feldora-Außenwerbung-45-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Feldora",
+    "media": "Außenwerbung",
+    "kw": 45
+   },
+   "expected": 5301.0,
+   "actual": 4745.0,
+   "deviation_pct": -10.49,
+   "text_de": "Feldora, Außenwerbung, KW 45: Der Agenturreport liegt 10,5 % unter dem Auftrag: 4.745 € statt 5.301 €. Erlaubt sind 10 %. Beträge mit Werbeabgabe.",
+   "text_en": "Feldora, Outdoor, week 45: The agency report is 10.5% below the order: EUR 4,745 instead of EUR 5,301. The tolerance is 10%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 176,
+     "excerpt": "A26Q4-0175 | 18.10.2026 | Feldora | Außenwerbung | 45 | 5049,00 | bestellt"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 94,
+     "excerpt": "Feldora | 45 | Außenwerbung | 1 | 4518.86 | 797.45 | 225.94"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Feldora-Kino-48-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Feldora",
+    "media": "Kino",
+    "kw": 48
+   },
+   "expected": 1708.0,
+   "actual": 1175.0,
+   "deviation_pct": -31.21,
+   "text_de": "Feldora, Kino, KW 48: Das Werbetracking liegt 31,2 % unter dem Agenturreport: 1.175 € statt 1.708 €. Erlaubt sind 10 %. Texte mit unklarer Marke in dieser Woche: 1. Sie sind nicht mitgezählt. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Feldora, Cinema, week 48: The advertising tracking is 31.2% below the agency report: EUR 1,175 instead of EUR 1,708. The tolerance is 10%. Texts with an unclear brand this week: 1. They are not counted. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 179,
+     "excerpt": "Feldora | 48 | Kino | 4 | 1626.56 | 287.04 | 81.33"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 666,
+     "excerpt": "T26Q4-00665 | 23.11.2026 | Kino | Kinocenter Ost | Feldora Blattsalat -25 % | 539,79"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 698,
+     "excerpt": "T26Q4-00697 | 25.11.2026 | Kino | Kinocenter Ost | Feldora Blattsalat -25 % | 755,71"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 746,
+     "excerpt": "T26Q4-00745 | 28.11.2026 | Kino | Kinocenter Ost | Feldora Blattsalat -25 % | 509,45"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Tarkona-Hörfunk-44-abweichung-agency",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Tarkona",
+    "media": "Hörfunk",
+    "kw": 44
+   },
+   "expected": 6001.0,
+   "actual": 6451.0,
+   "deviation_pct": 7.5,
+   "text_de": "Tarkona, Hörfunk, KW 44: Der Agenturreport liegt 7,5 % über dem Auftrag: 6.451 € statt 6.001 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe.",
+   "text_en": "Tarkona, Radio, week 44: The agency report is 7.5% above the order: EUR 6,451 instead of EUR 6,001. The tolerance is 5%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 114,
+     "excerpt": "A26Q4-0113 | 07.10.2026 | Tarkona | Hörfunk | 44 | 5714,97 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 79,
+     "excerpt": "Tarkona | 44 | Hörfunk | 4 | 6143.59 | 1084.16 | 307.18"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-Hörfunk-51-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "Hörfunk",
+    "kw": 51
+   },
+   "expected": 4092.0,
+   "actual": 3688.0,
+   "deviation_pct": -9.87,
+   "text_de": "Kestrin, Hörfunk, KW 51: Das Werbetracking liegt 9,9 % unter dem Agenturreport: 3.688 € statt 4.092 €. Erlaubt sind 5 %. Achtung, unlesbare Beträge: 1. Die Summe ist unvollständig. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Kestrin, Radio, week 51: The advertising tracking is 9.9% below the agency report: EUR 3,688 instead of EUR 4,092. The tolerance is 5%. Note, unreadable amounts: 1. The total is incomplete. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 244,
+     "excerpt": "Kestrin | 51 | Hörfunk | 8 | 3897.08 | 687.72 | 194.85"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 928,
+     "excerpt": "T26Q4-00927 | 14.12.2026 | Hörfunk | Radio Seeblick | Aktion! Kestrin Reinigung zum Dauertiefpreis | 568,85"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 936,
+     "excerpt": "T26Q4-00935 | 15.12.2026 | Hörfunk | Radio Seeblick | Aktion! Kestrin Reinigung zum Dauertiefpreis | 828,97"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 941,
+     "excerpt": "T26Q4-00940 | 16.12.2026 | Hörfunk | Radio Seeblick | Aktion! Kestrin Reinigung zum Dauertiefpreis | 914,86"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 942,
+     "excerpt": "T26Q4-00941 | 16.12.2026 | Hörfunk | Radio Seeblick | Aktion! Kestrin Reinigung zum Dauertiefpreis | 891,84"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 943,
+     "excerpt": "T26Q4-00942 | 16.12.2026 | Hörfunk | Radio Seeblick | Aktion! Kestrin Reinigung zum Dauertiefpreis | 782,98"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 946,
+     "excerpt": "T26Q4-00945 | 16.12.2026 | Hörfunk | Radio Seeblick | Aktion! Kestrin Reinigung zum Dauertiefpreis | 859,37"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 961,
+     "excerpt": "T26Q4-00960 | 18.12.2026 | Hörfunk | Radio Seeblick | Aktion! Kestrin Reinigung zum Dauertiefpreis | 818,72"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Tarkona-Hörfunk-44-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Tarkona",
+    "media": "Hörfunk",
+    "kw": 44
+   },
+   "expected": 6451.0,
+   "actual": 6078.0,
+   "deviation_pct": -5.78,
+   "text_de": "Tarkona, Hörfunk, KW 44: Das Werbetracking liegt 5,8 % unter dem Agenturreport: 6.078 € statt 6.451 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Tarkona, Radio, week 44: The advertising tracking is 5.8% below the agency report: EUR 6,078 instead of EUR 6,451. The tolerance is 5%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 79,
+     "excerpt": "Tarkona | 44 | Hörfunk | 4 | 6143.59 | 1084.16 | 307.18"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 248,
+     "excerpt": "T26Q4-00247 | 26.10.2026 | Hörfunk | Radio Seeblick | Der neue Genuss: Tarkona Kaffee | 2195,17"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 274,
+     "excerpt": "T26Q4-00273 | 27.10.2026 | Hörfunk | Radio Seeblick | Der neue Genuss: Tarkona Kaffee | 2811,14"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 300,
+     "excerpt": "T26Q4-00299 | 29.10.2026 | Hörfunk | Radio Seeblick | Der neue Genuss: Tarkona Kaffee | 2298,62"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 310,
+     "excerpt": "T26Q4-00309 | 30.10.2026 | Hörfunk | Radio Seeblick | Der neue Genuss: Tarkona Kaffee | 2031,54"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Almedo-Print-50-betrag_unlesbar-werbetracking.csv-883-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Almedo",
+    "media": "Print",
+    "kw": 50
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Almedo, Print, KW 50: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 883, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Almedo, Print, week 50: The value “k.A.” is not readable (werbetracking.csv, row 883, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 883,
+     "excerpt": "T26Q4-00882 | 10.12.2026 | Print | Abendblatt Mitte | Eigenmarke Almedo Chips Paprika, Qualität aus der Region | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brauwin-TV-41-betrag_unlesbar-werbetracking.csv-62-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brauwin",
+    "media": "TV",
+    "kw": 41
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Brauwin, TV, KW 41: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 62, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Brauwin, TV, week 41: The value “k.A.” is not readable (werbetracking.csv, row 62, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 62,
+     "excerpt": "T26Q4-00061 | 08.10.2026 | TV | Regional Eins TV | BRAUWIN Bier jetzt im Angebot | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Feldora-Hörfunk-41-betrag_unlesbar-werbetracking.csv-63-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Feldora",
+    "media": "Hörfunk",
+    "kw": 41
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Feldora, Hörfunk, KW 41: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 63, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Feldora, Radio, week 41: The value “k.A.” is not readable (werbetracking.csv, row 63, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 63,
+     "excerpt": "T26Q4-00062 | 08.10.2026 | Hörfunk | Welle Mitte | Feldora Gemüse, 2 + 1 gratis | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-Hörfunk-44-betrag_unlesbar-werbetracking.csv-313-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "Hörfunk",
+    "kw": 44
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Kestrin, Hörfunk, KW 44: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 313, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Kestrin, Radio, week 44: The value “k.A.” is not readable (werbetracking.csv, row 313, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 313,
+     "excerpt": "T26Q4-00312 | 30.10.2026 | Hörfunk | Radio Seeblick | Kestrin Allzweckreiniger jetzt im Angebot | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Kestrin-Hörfunk-51-betrag_unlesbar-werbetracking.csv-953-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Kestrin",
+    "media": "Hörfunk",
+    "kw": 51
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Kestrin, Hörfunk, KW 51: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 953, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Kestrin, Radio, week 51: The value “k.A.” is not readable (werbetracking.csv, row 953, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 953,
+     "excerpt": "T26Q4-00952 | 17.12.2026 | Hörfunk | Radio Seeblick | Aktion! Kestrin Reinigung zum Dauertiefpreis | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Tarkona-Hörfunk-43-betrag_unlesbar-werbetracking.csv-186-Bruttowerbewert",
+   "type": "betrag_unlesbar",
+   "severity": "mittel",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Tarkona",
+    "media": "Hörfunk",
+    "kw": 43
+   },
+   "expected": null,
+   "actual": null,
+   "deviation_pct": null,
+   "text_de": "Tarkona, Hörfunk, KW 43: Der Wert „k.A.“ ist nicht lesbar (werbetracking.csv, Zeile 186, Spalte „Bruttowerbewert“). Die Zeile ist nicht mitgezählt. Bitte den Betrag klären.",
+   "text_en": "Tarkona, Radio, week 43: The value “k.A.” is not readable (werbetracking.csv, row 186, column Bruttowerbewert). The row is not counted. Please clarify the amount.",
+   "sources": [
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 186,
+     "excerpt": "T26Q4-00185 | 21.10.2026 | Hörfunk | Radio Talwelle | Tarkona Kaffee -25 % | k.A."
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Brenhof-Hörfunk-50-abweichung-agency",
+   "type": "abweichung",
+   "severity": "niedrig",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Brenhof",
+    "media": "Hörfunk",
+    "kw": 50
+   },
+   "expected": 5262.0,
+   "actual": 4978.0,
+   "deviation_pct": -5.4,
+   "text_de": "Brenhof, Hörfunk, KW 50: Der Agenturreport liegt 5,4 % unter dem Auftrag: 4.978 € statt 5.262 €. Erlaubt sind 5 %. Beträge mit Werbeabgabe.",
+   "text_en": "Brenhof, Radio, week 50: The agency report is 5.4% below the order: EUR 4,978 instead of EUR 5,262. The tolerance is 5%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 295,
+     "excerpt": "A26Q4-0294 | 21.11.2026 | Brenhof | Hörfunk | 50 | 5011,60 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 218,
+     "excerpt": "Brenhof | 50 | Hörfunk | 4 | 4740.97 | 836.64 | 237.05"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Quellmar-Print-50-abweichung-tracking",
+   "type": "abweichung",
+   "severity": "niedrig",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Quellmar",
+    "media": "Print",
+    "kw": 50
+   },
+   "expected": 2656.0,
+   "actual": 2379.0,
+   "deviation_pct": -10.43,
+   "text_de": "Quellmar, Print, KW 50: Das Werbetracking liegt 10,4 % unter dem Agenturreport: 2.379 € statt 2.656 €. Erlaubt sind 10 %. Beträge mit Werbeabgabe. Werbetracking ist der Bruttowerbewert mal 0,62.",
+   "text_en": "Quellmar, Print, week 50: The advertising tracking is 10.4% below the agency report: EUR 2,379 instead of EUR 2,656. The tolerance is 10%. Amounts include the advertising levy. Tracked amounts are the gross value times 0.62.",
+   "sources": [
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 229,
+     "excerpt": "Quellmar | 50 | Print | 1 | 2529.21 | 446.33 | 126.46"
+    },
+    {
+     "file": "werbetracking.csv",
+     "sheet": null,
+     "row": 857,
+     "excerpt": "T26Q4-00856 | 08.12.2026 | Print | Das Hausmagazin | Quellmar Mineralwasser, nur diese Woche | 3654,87"
+    }
+   ]
+  },
+  {
+   "id": "2026-Q4-Quellmar-Print-50-abweichung-agency",
+   "type": "abweichung",
+   "severity": "niedrig",
+   "key": {
+    "period": "2026-Q4",
+    "brand": "Quellmar",
+    "media": "Print",
+    "kw": 50
+   },
+   "expected": 2403.0,
+   "actual": 2656.0,
+   "deviation_pct": 10.53,
+   "text_de": "Quellmar, Print, KW 50: Der Agenturreport liegt 10,5 % über dem Auftrag: 2.656 € statt 2.403 €. Erlaubt sind 10 %. Beträge mit Werbeabgabe.",
+   "text_en": "Quellmar, Print, week 50: The agency report is 10.5% above the order: EUR 2,656 instead of EUR 2,403. The tolerance is 10%. Amounts include the advertising levy.",
+   "sources": [
+    {
+     "file": "auftraege.csv",
+     "sheet": null,
+     "row": 262,
+     "excerpt": "A26Q4-0261 | 09.11.2026 | Quellmar | Print | 50 | 2288,88 | fakturiert"
+    },
+    {
+     "file": "agentur_report.xlsx",
+     "sheet": "Report",
+     "row": 229,
+     "excerpt": "Quellmar | 50 | Print | 1 | 2529.21 | 446.33 | 126.46"
+    }
+   ]
+  }
+ ]
+}

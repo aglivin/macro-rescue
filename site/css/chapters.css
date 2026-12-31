@@ -5,25 +5,31 @@
 .xl-formula { display: flex; align-items: center; border-bottom: 1px solid #cfd6d9; height: 28px; }
 .xl-name { width: 72px; padding: 0 10px; }
 .xl-fx { font-style: italic; color: #59646a; padding: 0 12px; border-inline: 1px solid #cfd6d9; margin-right: 10px; }
+.xl-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .xl-scroll { overflow: auto; min-height: 0; }
 .xl-scroll:focus-visible { outline-offset: -3px; }
-.xl-grid { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
-.xl-grid td, .xl-grid th { height: 21px; padding: 0 6px; border-right: 1px solid #dadfe1; border-bottom: 1px solid #dadfe1; white-space: nowrap; font-weight: 400; }
-.xl-head { background: #edf0f1; color: #4a5459; text-align: center; min-width: 32px; }
-thead .xl-head { position: sticky; top: 0; z-index: 1; }
-.xl-grid .xl-title { font-size: 17px; font-weight: 700; color: #b00; height: 32px; }
-.xl-macro { text-align: right; }
-.xl-macro span { display: inline-block; background: #e4e4e4; border: 2px outset #f2f2f2; padding: 1px 12px; font-weight: 700; }
-.xl-labels td { background: #bdd7ee; font-weight: 700; }
-.xl-number { text-align: right; cursor: cell; }
-.xl-ok { background: #92d050; }
-.xl-pruefen { background: #ffff00; }
-.xl-fehlt { background: #ff0000; color: #fff; }
-.xl-active { box-shadow: inset 0 0 0 2px #1d6b41; }
-.xl-tabs { display: flex; overflow-x: auto; background: #edf0f1; border-top: 1px solid #cfd6d9; padding-left: 40px; }
-.xl-tabs li { display: flex; align-items: center; gap: 6px; padding: 5px 13px; border-right: 1px solid #cfd6d9; white-space: nowrap; }
+.xl-grid { table-layout: fixed; width: 0; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.xl-grid col { width: var(--width); }
+.xl-grid td, .xl-grid th { height: 21px; padding: 0 4px; border-right: 1px solid #dadfe1; border-bottom: 1px solid #dadfe1; white-space: nowrap; font-weight: 400; }
+.xl-grid td { color: var(--colour); font-size: var(--size); cursor: cell; }
+.xl-plain td { border-color: transparent; }
+.xl-head { background: #edf0f1; color: #4a5459; text-align: center; }
+thead .xl-head { position: sticky; top: 0; z-index: 2; }
+tbody .xl-head { position: sticky; left: 0; z-index: 1; }
+thead .xl-head:first-child { left: 0; z-index: 3; }
+.xl-grid .xl-number { text-align: right; }
+.xl-grid .xl-bold { font-weight: 700; }
+.xl-grid .xl-filled { background: var(--fill); border-color: #7f8a8f; }
+.xl-clip { overflow: hidden; }
+.xl-grid .xl-active { box-shadow: inset 0 0 0 2px #1d6b41; }
+.xl-button { position: absolute; display: grid; place-items: center; width: 170px; height: 48px; background: #f0f0f0; border: 1px solid #8a9296; border-radius: 3px; color: #000; font-size: 14px; }
+.xl-more { position: sticky; left: 0; padding: 8px 12px; color: #59646a; }
+.xl-tabs { display: flex; overflow-x: auto; background: #edf0f1; border-top: 1px solid #cfd6d9; padding-left: 12px; }
+.xl-tabs li { flex: none; border-right: 1px solid #cfd6d9; box-shadow: inset 0 -3px var(--tab); }
+.xl-tabs button { display: flex; align-items: center; gap: 6px; padding: 5px 13px 7px; border: 0; background: none; font: inherit; white-space: nowrap; }
+.xl-tabs button:focus-visible { outline-offset: -3px; }
 .xl-tabs small { color: inherit; font-size: 12px; }
-.xl-tab-active { background: #fff; color: #1d6b41; font-weight: 700; box-shadow: inset 0 -3px #1d6b41; }
+.xl-tab-active { background: #fff; color: #1d6b41; font-weight: 700; }
 .xl-tab-hidden { background: repeating-linear-gradient(135deg, #fff1b8 0 7px, #ffe680 7px 14px); color: #1b1b1b; }
 .facts { display: grid; align-content: start; gap: 30px; padding-top: 6px; }
 .facts li { display: grid; gap: 5px; justify-items: start; }
@@ -56,7 +62,7 @@ thead .xl-head { position: sticky; top: 0; z-index: 1; }
 .call-edge { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
 .call-node rect { fill: var(--sheet); stroke: var(--line-strong); }
 .call-node text { fill: var(--ink); font: 12px var(--mono); }
-.rules { display: grid; grid-template-rows: auto minmax(0, 1fr); justify-items: start; gap: 12px; min-height: 0; }
+.rules { display: grid; grid-template-rows: auto auto minmax(0, 1fr); justify-items: start; gap: 12px; min-height: 0; }
 .rule-list { width: 100%; overflow: auto; min-height: 0; border-block: 1px solid var(--line); }
 .rule + .rule { border-top: 1px solid var(--line); }
 .rule-open { background: var(--sheet); box-shadow: inset 5px 0 var(--marker); }
@@ -70,6 +76,9 @@ thead .xl-head { position: sticky; top: 0; z-index: 1; }
 .kind-question .rule-kind { background: var(--check-soft); border-color: var(--check); }
 .kind-dead .rule-kind { border-style: dashed; color: var(--ink-soft); }
 .rule-body { padding: 0 14px 14px 16px; display: grid; gap: 8px; }
+.rule-review { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.rule-review dt { font-size: 13px; color: var(--ink-soft); }
+.rule-review dd { font-weight: 600; }
 .rule-foot { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; }
 .rule-foot span { color: var(--ink-soft); }
 
@@ -103,6 +112,7 @@ i.square-diff { background: var(--miss); opacity: 1; box-shadow: inset 0 0 0 2px
 .fix-count { display: grid; text-align: right; align-content: start; }
 .fix-count strong { font-size: 17px; }
 .fix-count span { font-size: 13px; color: var(--ink-soft); }
+.fix-shared .fix-text { grid-column: 2; font-size: 14px; color: var(--ink-soft); }
 .example { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 22px; font-size: 14px; margin-top: 3px; }
 .example-place { color: var(--ink-soft); }
 .example dl { display: flex; flex-wrap: wrap; gap: 4px 22px; }
@@ -229,6 +239,9 @@ i.square-diff { background: var(--miss); opacity: 1; box-shadow: inset 0 0 0 2px
   .finding-list { max-height: 460px; }
 }
 @media (max-width: 600px) {
+  .excel { font-size: 10px; }
+  .xl-grid col { width: calc(var(--width) * .5); }
+  .xl-grid td, .xl-grid th { padding: 0 2px; }
   .segmented button { padding: 6px 10px; }
   .fix { grid-template-columns: 44px minmax(0, 1fr); }
   .fix-count { grid-column: 2; text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }

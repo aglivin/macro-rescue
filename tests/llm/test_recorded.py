@@ -47,6 +47,16 @@ def test_recording_file_holds_model_date_tokens_and_answer(tmp_path):
     assert data["answer"] == {"capital": "Wien", "river": "Donau"}
 
 
+def test_client_remembers_the_recordings_it_used(tmp_path):
+    RecordingClient(FakeAzure(), tmp_path).ask(TASK, PROMPT, CapitalAnswer)
+    client = RecordedClient(tmp_path)
+    assert client.used == {}
+    for _ in range(2):
+        client.ask(TASK, PROMPT, CapitalAnswer)
+    [recording] = client.used.values()
+    assert recording["tokens_in"] == 30
+
+
 def test_missing_recording_says_what_to_do(tmp_path):
     with pytest.raises(MissingRecording, match=r"'example'.*Record it again"):
         RecordedClient(tmp_path).ask(TASK, PROMPT, CapitalAnswer)

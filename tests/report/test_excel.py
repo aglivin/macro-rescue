@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 from openpyxl import load_workbook
 from report_fakes import result, rules
@@ -34,6 +36,7 @@ def test_sheets(book):
         "Übersicht",
         "Auffälligkeiten",
         "Marken prüfen",
+        "Nicht zugeordnet",
         "Regeln",
         "Offene Fragen",
     ]
@@ -71,6 +74,20 @@ def test_findings_sorted_formatted_and_editable(book):
     assert sheet.page_setup.orientation == "landscape"
 
 
+def test_subtitle_names_the_rule_set_once(book):
+    assert book["Übersicht"]["A2"].value == (
+        "Prüfung mit korrigierten Regeln · 12 Quellzeilen gelesen"
+    )
+
+
+def test_skipped_rows_are_listed_with_reason_and_source(book):
+    sheet = book["Nicht zugeordnet"]
+    assert column(sheet, "Grund")[0].value == "KW 12 liegt nicht in 2026-Q4."
+    assert column(sheet, "Zeile")[0].value == 7
+    tile = header(book["Übersicht"], "Nicht zugeordnet")
+    assert book["Übersicht"].cell(tile.row - 1, tile.column).value == 1
+
+
 def test_input_text_never_becomes_a_formula(book):
     text = column(book["Auffälligkeiten"], "Beschreibung")[0]
     assert text.value == '=HYPERLINK("x")'
@@ -84,6 +101,17 @@ def test_review_rules_and_questions(book):
     assert column(book["Regeln"], "Modul")[0].value == "Modul1"
     assert column(book["Regeln"], "Zeilen")[0].value == "3–4"
     assert [c.value for c in column(book["Offene Fragen"], "Regel")] == ["R07"]
+
+
+def test_a_text_without_a_brand_shows_no_certainty(tmp_path):
+    source = result()
+    match = next(m for m in source.matches if m.method == "review")
+    write(
+        replace(source, matches=(replace(match, brand=None, score=1.0),)), [], tmp_path / "r.xlsx"
+    )
+    assert (
+        column(load_workbook(tmp_path / "r.xlsx")["Marken prüfen"], "Sicherheit")[0].value is None
+    )
 
 
 def test_empty_result_still_writes(tmp_path):

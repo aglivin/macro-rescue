@@ -42,20 +42,17 @@ export function createNavigation(list) {
     history.replaceState(null, "", url);
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const index = sections.indexOf(entry.target);
-        if (pending === null || pending === index) {
-          pending = null;
-          mark(index);
-        }
-      }
-    },
-    { rootMargin: "-45% 0px -55% 0px" },
-  );
-  sections.forEach((section) => observer.observe(section));
+  let frame = 0;
+  function follow() {
+    if (pending !== null || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      if (pending === null) settle();
+    });
+  }
+
+  for (const event of ["scroll", "resize"]) addEventListener(event, follow, { passive: true });
+  addEventListener("scrollend", settle, { passive: true });
   for (const event of ["wheel", "touchmove"]) {
     addEventListener(event, () => (pending = null), { passive: true });
   }
@@ -96,6 +93,7 @@ export function createNavigation(list) {
   function restore() {
     const index = CHAPTERS.indexOf(location.hash.slice(1));
     if (index > 0) sections[index].scrollIntoView({ behavior: "auto", block: "start" });
+    settle();
   }
 
   return { render, restore };

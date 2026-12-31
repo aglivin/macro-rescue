@@ -1,0 +1,18 @@
+{
+  "key": "53c755926493b000aa1f406c1c390f7a473c0f6159e93f106478d76f816adcf3",
+  "task": "brand_match",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 447,
+  "tokens_out": 64,
+  "answer": {
+    "items": [
+      {
+        "index": 0,
+        "brand": "Brenhof",
+        "reason": "Enthält das typische Produktwort „Vollmilch“ und passt zu Brenhof.",
+        "quote": "Vollmilch, 2 + 1 gratis"
+      }
+    ]
+  }
+}

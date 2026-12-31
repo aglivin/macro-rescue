@@ -155,9 +155,15 @@ export function createMacro(root) {
           { class: "rule-body" },
           h("p", null, rule[`what_${language}`]),
           h(
+            "dl",
+            { class: "rule-review" },
+            h("div", null, h("dt", null, t("c2_model")), h("dd", null, t(rule.model_kind ? `kind_${rule.model_kind}` : "c2_model_none"))),
+            h("div", null, h("dt", null, t("c2_person")), h("dd", null, `${t(`kind_${rule.kind}`)}, ${t(`decision_${rule.decision}`)}`)),
+          ),
+          rule.note && h("p", { class: "note", lang: "de" }, rule.note),
+          h(
             "p",
             { class: "rule-foot" },
-            h("strong", null, t(`decision_${rule.decision}`)),
             h("span", null, t(quoteMatches(rule, data.legacy.modules) ? "c2_verified" : "c2_unverified")),
           ),
         ),
@@ -178,6 +184,7 @@ export function createMacro(root) {
         state.kind = kind;
         state.render();
       }),
+      h("p", { class: "note" }, t("c2_share", { found: data.rules.filter((rule) => rule.model_kind).length, right: data.rules.filter((rule) => rule.model_kind === rule.kind).length, all: data.rules.length })),
       h(
         "ul",
         { class: "rule-list", "data-scroll": "rules" },

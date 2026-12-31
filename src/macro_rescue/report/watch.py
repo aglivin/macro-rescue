@@ -39,6 +39,10 @@ def free_path(out: Path, stem: str) -> Path:
     return path
 
 
+def already_done(folder: Path, report: str) -> str:
+    return f"{folder.name}: Inhalt bereits verarbeitet ({report})."
+
+
 class Watcher:
     def __init__(
         self,
@@ -87,7 +91,7 @@ class Watcher:
         digest = content_hash(folder)
         done = self._done()
         if digest in done:
-            self._once(folder, f"{folder.name}: Inhalt bereits verarbeitet ({done[digest]}).")
+            self._once(folder, already_done(folder, done[digest]))
             return
         if digest in self.failed:
             return
@@ -102,6 +106,6 @@ class Watcher:
             raise
         done[digest] = target.name
         self.state.write_text(json.dumps(done, indent=1) + "\n", encoding="utf-8")
-        self.said.pop(folder, None)
+        self.said[folder] = already_done(folder, target.name)
         self.say(f"{folder.name}: {summary}")
         self.say(f"Bericht: {target}")

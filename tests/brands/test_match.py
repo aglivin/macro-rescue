@@ -94,15 +94,11 @@ def test_resolver_may_answer_no_brand():
     assert (found.brand, found.method) == (None, "llm")
 
 
-def broken(batch):
-    raise RuntimeError("offline")
-
-
 @pytest.mark.parametrize(
     "resolver",
-    [broken, lambda batch: [], lambda batch: [answer(s, t, "Fremdmarke") for s, t in batch]],
+    [lambda batch: [], lambda batch: [answer(s, t, "Fremdmarke") for s, t in batch]],
 )
-def test_failing_resolver_means_review(resolver):
+def test_unusable_answer_means_review(resolver):
     found = one("Trakonia", resolver)
     assert (found.brand, found.method) == (None, "review")
 

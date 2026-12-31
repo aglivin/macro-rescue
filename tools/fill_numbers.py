@@ -3,6 +3,7 @@
 import csv
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,9 +48,15 @@ def comparison_numbers(data) -> dict:
     values = {f"fix_{rule}": fixes.get(rule) for rule in FIXES}
     values["fix_overlap"] = fixes.get("overlap", 0) + fixes.get("combined", 0) if data else None
     values["changed"] = data["total_changed"] if data else None
+    keys = (
+        [cell["key"]["period"] for entry in data["fixes"] for cell in entry.get("cells", ())]
+        if data
+        else []
+    )
+    changed = Counter(keys)
     values["compared"] = sum(row["cells"] for row in periods.values()) or None
     for short, period in QUARTERS.items():
-        values[f"changed_{short}"] = periods.get(period, {}).get("different")
+        values[f"changed_{short}"] = changed[period] if data else None
     return values
 
 
@@ -59,7 +66,7 @@ def brand_numbers(data) -> dict:
     for method, short in METHODS.items():
         row = rows.get(method, {})
         for measure in ("precision", "recall"):
-            values[f"{short}_{measure}"] = round(row[measure] * 100) if row else None
+            values[f"{short}_{measure}"] = round(row[measure] * 100, 1) if row else None
         for measure in ("missed", "false_hits", "to_review"):
             values[f"{short}_{measure}"] = row.get(measure)
     return values
@@ -108,6 +115,8 @@ def show(value, german: bool) -> str:
         return TBD
     if isinstance(value, int):
         return f"{value:,}".replace(",", "." if german else ",")
+    if isinstance(value, float):
+        return f"{value:.1f}".replace(".", "," if german else ".")
     return str(value)
 
 

@@ -1,4 +1,3 @@
-export const FIXES = ["R01", "R03", "R08", "R11"];
 export const STATUSES = ["ok", "pruefen", "fehlt", "leer"];
 export const SEVERITIES = ["hoch", "mittel", "niedrig"];
 export const KINDS = ["rule", "mistake", "question", "dead"];
@@ -51,25 +50,16 @@ export function changedMeasures(before, after) {
   );
 }
 
-export function changedCells(pair) {
-  const corrected = new Map(pair.corrected.map((cell) => [keyId(cell.key), cell]));
-  const result = new Map();
-  for (const cell of pair.legacy) {
-    const other = corrected.get(keyId(cell.key));
-    if (changedMeasures(cell, other ?? {}).length === 0) continue;
-    const rules = distinct([...cell.rules, ...(other?.rules ?? [])]);
-    const rule = FIXES.find((id) => rules.includes(id));
-    if (rule) result.set(keyId(cell.key), rule);
-  }
-  return result;
+export function isShared(fix) {
+  return Array.isArray(fix.rules);
 }
 
-export function attributionMatches(cells, fixes) {
-  const counts = new Map();
-  for (const pair of Object.values(cells)) {
-    for (const rule of changedCells(pair).values()) counts.set(rule, (counts.get(rule) ?? 0) + 1);
-  }
-  return fixes.every((fix) => (counts.get(fix.rule) ?? 0) === fix.cells_changed);
+export function attribution(fixes) {
+  return new Map(fixes.flatMap((fix) => fix.cells.map((cell) => [keyId(cell.key), cell.rules])));
+}
+
+export function correctedCells(changed, active) {
+  return new Set([...changed].filter(([, rules]) => rules.every((rule) => active.has(rule))).map(([id]) => id));
 }
 
 export function quoteMatches(rule, modules) {

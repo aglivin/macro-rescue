@@ -26,6 +26,7 @@ BOX = Border(left=LINE, right=LINE, top=LINE, bottom=LINE)
 TILE_TOP = Border(top=Side(style="thick", color=ACCENT))
 
 WRAP = Alignment(vertical="top", wrap_text=True)
+WRAP_TEXT = Alignment(horizontal="left", vertical="top", wrap_text=True, indent=1)
 WRAP_LEFT = Alignment(horizontal="left", vertical="top", wrap_text=True)
 CENTER = Alignment(horizontal="center", vertical="center")
 LEFT = Alignment(horizontal="left", vertical="center")

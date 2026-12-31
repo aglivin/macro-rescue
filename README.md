@@ -36,14 +36,14 @@ Four mistakes. Each one has a switch, so you see its effect alone.
 
 | Mistake | What goes wrong | Cells that change in the macro itself | Cells that change in the new engine |
 |---|---|---|---|
-| [R01](legacy/src/Modul1.bas) | A Sunday spot lands in the next calendar week | <!-- n:macro_R01 -->60<!-- /n --> | <!-- n:fix_R01 -->tbd<!-- /n --> |
-| [R03](legacy/src/Modul2.bas) | The foreign advertiser "Brennhofer" counts as the brand Brenhof | <!-- n:macro_R03 -->23<!-- /n --> | <!-- n:fix_R03 -->tbd<!-- /n --> |
-| [R08](legacy/src/Modul1.bas) | Orders marked `Storno` still count | <!-- n:macro_R08 -->12<!-- /n --> | <!-- n:fix_R08 -->tbd<!-- /n --> |
-| [R11](legacy/src/Modul1.bas) | An unreadable amount takes the value of the row above | <!-- n:macro_R11 -->12<!-- /n --> | <!-- n:fix_R11 -->tbd<!-- /n --> |
+| [R01](legacy/src/Modul1.bas) | A Sunday spot lands in the next calendar week | <!-- n:macro_R01 -->60<!-- /n --> | <!-- n:fix_R01 -->51<!-- /n --> |
+| [R03](legacy/src/Modul2.bas) | The foreign advertiser "Brennhofer" counts as the brand Brenhof | <!-- n:macro_R03 -->23<!-- /n --> | <!-- n:fix_R03 -->54<!-- /n --> |
+| [R08](legacy/src/Modul1.bas) | Orders marked `Storno` still count | <!-- n:macro_R08 -->12<!-- /n --> | <!-- n:fix_R08 -->9<!-- /n --> |
+| [R11](legacy/src/Modul1.bas) | An unreadable amount takes the value of the row above | <!-- n:macro_R11 -->12<!-- /n --> | <!-- n:fix_R11 -->11<!-- /n --> |
 
 - "In the macro itself": the line is changed in the VBA and the macro runs again. Both quarters.
 - "In the new engine": the fix is switched on alone. The R03 fix replaces the whole brand matching, so it can change more cells.
-- Cells that need more than one fix: <!-- n:fix_overlap -->tbd<!-- /n -->.
+- Cells that need more than one fix: <!-- n:fix_overlap -->9<!-- /n -->.
 
 ## Proof
 
@@ -58,14 +58,14 @@ The new engine first repeats the macro exactly, mistakes included.
 | Result | Value | Repeat it with |
 |---|---|---|
 | Cells identical to the macro, per quarter | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
-| Cells changed by the four fixes | <!-- n:changed -->tbd<!-- /n --> of <!-- n:compared -->tbd<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
-| Brand texts, macro: precision / recall | <!-- n:macro_precision -->tbd<!-- /n --> % / <!-- n:macro_recall -->tbd<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
-| Brand texts, dictionary and fuzzy | <!-- n:dictionary_precision -->tbd<!-- /n --> % / <!-- n:dictionary_recall -->tbd<!-- /n --> % | same command |
-| Brand texts, plus language model | <!-- n:llm_precision -->tbd<!-- /n --> % / <!-- n:llm_recall -->tbd<!-- /n --> % | same command |
-| Rules found by the reader | <!-- n:reader_found -->tbd<!-- /n --> of <!-- n:reader_rules_in_truth -->tbd<!-- /n --> | stored in `docs/reader-score.json` |
-| Findings in 2026-Q4 (high severity) | <!-- n:findings_q4 -->tbd<!-- /n --> (<!-- n:findings_q4_high -->tbd<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
+| Cells changed by the four fixes | <!-- n:changed -->134<!-- /n --> of <!-- n:compared -->1,344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Brand texts, macro: precision / recall | <!-- n:macro_precision -->98.4<!-- /n --> % / <!-- n:macro_recall -->97.9<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
+| Brand texts, dictionary and fuzzy | <!-- n:dictionary_precision -->100.0<!-- /n --> % / <!-- n:dictionary_recall -->99.5<!-- /n --> % | same command |
+| Brand texts, plus language model | <!-- n:llm_precision -->100.0<!-- /n --> % / <!-- n:llm_recall -->99.6<!-- /n --> % | same command |
+| Rules found by the reader | <!-- n:reader_found -->10<!-- /n --> of <!-- n:reader_rules_in_truth -->15<!-- /n --> | stored in `docs/reader-score.json` |
+| Findings in 2026-Q4 (high severity) | <!-- n:findings_q4 -->50<!-- /n --> (<!-- n:findings_q4_high -->10<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
 
-Model: <!-- n:model -->tbd<!-- /n -->, Azure OpenAI in the EU data zone, answers recorded on <!-- n:recorded_on -->tbd<!-- /n -->. CI replays them offline.
+Model: <!-- n:model -->gpt-5.4-mini<!-- /n -->, Azure OpenAI in the EU data zone, answers recorded on <!-- n:recorded_on -->2026-12-31<!-- /n -->. CI replays them offline.
 
 ## How it works
 

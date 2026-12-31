@@ -15,9 +15,18 @@ from macro_rescue.report.watch import Watcher
 app = typer.Typer(no_args_is_help=True)
 
 
+FIX_NAMES = {"overlap": "mehrere Korrekturen", "combined": "nur im Zusammenspiel"}
+
+
 class Profile(StrEnum):
     corrected = "corrected"
     legacy = "legacy"
+
+
+class Recorded(StrEnum):
+    all = "all"
+    rules = "rules"
+    brands = "brands"
 
 
 class Llm(StrEnum):
@@ -41,11 +50,15 @@ def german_errors():
         raise typer.Exit(1) from None
 
 
-def build_report(folder: Path, path: Path, profile: str, llm: str) -> str:
-    result = pipeline.run(folder, profile, llm)
-    rules, note = pipeline.optional_rules(llm)
+def known_rules() -> list:
+    rules, note = pipeline.optional_rules()
     if note:
         typer.echo(note)
+    return rules
+
+
+def build_report(folder: Path, path: Path, profile: str, llm: str, rules: list) -> str:
+    result = pipeline.run(folder, profile, llm)
     excel.write(result, rules, path)
     review = sum(m.method == "review" for m in result.matches)
     high = sum(f.severity == "hoch" for f in result.findings)
@@ -93,7 +106,7 @@ def run(
     """Check one quarter and write the Excel report."""
     with german_errors():
         path = out or Path("outbox") / f"Werbecontrolling_{folder.resolve().name}.xlsx"
-        typer.echo(build_report(folder, path, profile, llm))
+        typer.echo(build_report(folder, path, profile, llm, known_rules()))
         typer.echo(f"Bericht: {path}")
 
 
@@ -102,23 +115,33 @@ def compare(
     folders: Annotated[list[Path], typer.Argument(help="One or more quarter folders.")],
     llm: LlmOption = Llm.auto,
 ) -> None:
-    """Show which cells change between the old macro rules and the corrected rules."""
+    """Prove the engine against the macro and show what the corrected rules change."""
     with german_errors():
         resolver = pipeline.resolver(pipeline.client(llm))
         engine = pipeline.part("engine")
         for folder in folders:
             pipeline.check_inputs(folder)
-        summary = fixes.comparison(
-            {f.resolve().name: fixes.fix_runs(engine.run, f, resolver) for f in folders}
-        )
+        runs = {}
+        for folder in folders:
+            found = fixes.fix_runs(engine.run, folder, resolver)
+            runs[found["legacy"].period] = found
+        golden = {period: pipeline.proof(found["legacy"]) for period, found in runs.items()}
+        summary = fixes.comparison(runs, golden)
         for row in summary["periods"]:
-            typer.echo(f"{row['period']}: {row['different']} von {row['cells']} Feldern anders")
-        for entry in summary["fixes"]:
             typer.echo(
-                f"  {entry['rule']}: {entry['cells_changed']} Felder, "
+                f"{row['period']}: {row['equal']} von {row['cells']} Feldern gleich mit dem Makro, "
+                f"{row['different']} anders"
+            )
+        for period in (name for name, proof in golden.items() if proof is None):
+            typer.echo(f"{period}: kein gespeichertes Ergebnis des Makros vorhanden")
+        typer.echo("Änderung durch die Korrekturen:")
+        for entry in summary["fixes"]:
+            name = FIX_NAMES.get(entry["rule"], entry["rule"])
+            typer.echo(
+                f"  {name}: {entry['cells_changed']} Felder, "
                 f"{entry['status_changed']} mit neuem Status"
             )
-        typer.echo(f"Summe: {summary['total_changed']}")
+        typer.echo(f"Summe: {summary['total_changed']} Felder")
 
 
 @app.command()
@@ -127,7 +150,7 @@ def evaluate(folder: Quarter, llm: LlmOption = Llm.auto) -> None:
     with german_errors():
         pipeline.check_inputs(folder)
         resolver = pipeline.resolver(pipeline.client(llm))
-        data = pipeline.part("brands.evaluation").evaluate(folder, resolver=resolver)
+        data = pipeline.part("brands.evaluate").evaluate(folder, resolver=resolver)
         typer.echo("Methode              Präzision  Trefferquote  falsch  verpasst  prüfen")
         for row in data["evaluation"]:
             typer.echo(
@@ -149,10 +172,11 @@ def watch(
 ) -> None:
     """Wait for the input files and write the report without any click."""
     with german_errors():
+        rules = known_rules()
         watcher = Watcher(
             inbox,
             out,
-            lambda folder, path: build_report(folder, path, "corrected", llm),
+            lambda folder, path: build_report(folder, path, "corrected", llm, rules),
             typer.echo,
         )
     typer.echo(f"Überwache {inbox}. Berichte landen in {out}.")
@@ -170,7 +194,7 @@ def watch(
 @app.command("export-site")
 def export_site(
     target: Annotated[Path, typer.Argument(help="Target folder.")] = Path("site/data"),
-    llm: LlmOption = Llm.auto,
+    llm: LlmOption = Llm.recorded,
 ) -> None:
     """Write the JSON files of the demo site."""
     with german_errors():
@@ -181,16 +205,19 @@ def export_site(
 @app.command()
 def record(
     recordings: Annotated[Path, typer.Option(help="Folder for the answers.")] = pipeline.RECORDINGS,
+    only: Annotated[Recorded, typer.Option(help="Which questions to ask.")] = Recorded.all,
 ) -> None:
     """Ask the real model once and store the answers for offline runs."""
     with german_errors():
         llm = pipeline.part("llm")
         client = llm.RecordingClient(llm.AzureClient(), recordings)
-        rules = pipeline.read_rules(pipeline.WORKBOOK, client)
-        resolver = pipeline.resolver(client)
-        engine = pipeline.part("engine")
-        folders = sorted(p for p in Path("data").iterdir() if p.is_dir())
-        for folder in folders:
-            engine.run(folder, profile="corrected", resolver=resolver)
-        pipeline.part("brands.evaluation").evaluate(folders[-1], resolver=resolver)
-        typer.echo(f"{len(rules)} Regeln, {len(folders)} Quartale aufgezeichnet: {recordings}")
+        if only != Recorded.brands:
+            rules = pipeline.read_rules(pipeline.WORKBOOK, client)
+            typer.echo(f"{len(rules)} Regeln aufgezeichnet: {recordings}")
+        if only != Recorded.rules:
+            folders = sorted(p for p in Path("data").iterdir() if p.is_dir())
+            for folder in folders:
+                pipeline.part("brands.evaluate").evaluate(
+                    folder, resolver=pipeline.resolver(client)
+                )
+            typer.echo(f"Marken aus {len(folders)} Quartalen aufgezeichnet: {recordings}")

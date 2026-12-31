@@ -1,5 +1,5 @@
 import { h, icon, redraw, segmented, statusMark } from "./dom.js";
-import { mediaName, severity, sortMedia, sourceList } from "./findings.js";
+import { measured, mediaName, severity, sortMedia, sourceList } from "./findings.js";
 import { SEVERITIES, STATUSES, bySeverity, countBy, distinct, groupFindings, keyId, methodKind, weeksOf } from "./model.js";
 
 const STEP = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
@@ -155,7 +155,7 @@ export function createResult(root) {
     return h(
       "dl",
       { class: "amounts" },
-      measures.map((name) => h("div", null, h("dt", null, t(`measure_${name}`)), h("dd", null, f.euro(cell[name])))),
+      measures.map((name) => h("div", null, h("dt", null, t(`measure_${name}`)), h("dd", null, measured(name, cell[name], cell.key.media, { t, f })))),
     );
   }
 
@@ -186,7 +186,8 @@ export function createResult(root) {
     );
   }
 
-  function answer(brand, truth, t) {
+  function answer(brand, truth, t, open = false) {
+    if (open) return h("span", { class: "answer with-mark" }, statusMark("pruefen"), h("span", null, t("c4_open"), h("small", null, t("c4_open_note"))));
     const right = (brand || null) === (truth || null);
     return h(
       "span",
@@ -199,6 +200,17 @@ export function createResult(root) {
   function sourceText(source, t) {
     if (typeof source === "string") return source;
     return [source.file, source.sheet, t("c4_row", { row: source.row })].filter(Boolean).join(", ");
+  }
+
+  function why(item, t) {
+    const evidence = ["llm", "review"].includes(item.method);
+    return [t(`reason_${item.method}`), evidence && h("small", { lang: "de" }, item.reason)];
+  }
+
+  function settled(evaluation) {
+    const open = (method) => evaluation.find((row) => row.method === method).to_review;
+    const all = open("dictionary_fuzzy");
+    return { n: all - open("with_llm"), all };
   }
 
   function brands({ t, f, data }) {
@@ -223,8 +235,8 @@ export function createResult(root) {
                 null,
                 h("th", { scope: "row" }, item.text, h("small", null, sourceText(item.source, t))),
                 h("td", { "data-label": t("c4_macro") }, answer(item.macro, item.truth, t)),
-                h("td", { "data-label": t("c4_new") }, answer(item.with_llm, item.truth, t)),
-                h("td", { "data-label": t("c4_why"), class: "reason" }, item.reason),
+                h("td", { "data-label": t("c4_new") }, answer(item.with_llm, item.truth, t, item.method === "review")),
+                h("td", { "data-label": t("c4_why"), class: "reason" }, why(item, t)),
               ),
             ),
           ),
@@ -236,7 +248,7 @@ export function createResult(root) {
         h(
           "table",
           { class: "plain" },
-          h("caption", null, t("c4_evaluation")),
+          h("caption", null, t("c4_evaluation", { period: f.period(data.brands.period) })),
           h(
             "thead",
             null,
@@ -263,6 +275,7 @@ export function createResult(root) {
             ),
           ),
         ),
+        h("p", { class: "note" }, t("c4_eval_gain", settled(evaluation))),
         h("p", { class: "note" }, t("c4_eval_note")),
       ),
     );

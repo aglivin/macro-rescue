@@ -34,6 +34,16 @@ test("a quote must stand on the cited lines", () => {
   assert.equal(model.quoteMatches({ ...rule, module: "Modul9" }, modules), false);
 });
 
+test("a cell with two causes counts once both fixes are on", () => {
+  const fixes = [
+    { rule: "R01", cells: [{ key: key(41), rules: ["R01"] }] },
+    { rule: "overlap", cells: [{ key: key(42), rules: ["R01", "R11"] }] },
+  ];
+  const changed = model.attribution(fixes);
+  assert.deepEqual([...model.correctedCells(changed, new Set(["R01"]))], [model.keyId(key(41))]);
+  assert.equal(model.correctedCells(changed, new Set(["R01", "R11"])).size, 2);
+});
+
 test("call levels end for circular calls", () => {
   const calls = [{ from: "A", to: "B" }, { from: "B", to: "C" }, { from: "C", to: "B" }];
   assert.deepEqual([...model.callLevels(calls)], [["A", 0], ["B", 1], ["C", 2]]);
@@ -45,7 +55,12 @@ test("the site data fits together", async () => {
     ["legacy", "rules", "comparison", "cells", "findings", "brands"].map(read),
   );
   for (const rule of rules) assert.ok(model.quoteMatches(rule, legacy.modules), rule.id);
-  assert.deepEqual(comparison.fixes.map((fix) => fix.rule), model.FIXES);
+  const single = comparison.fixes.filter((fix) => !model.isShared(fix)).map((fix) => fix.rule);
+  const changed = model.attribution(comparison.fixes);
+  assert.equal(changed.size, comparison.total_changed);
+  assert.equal(model.correctedCells(changed, new Set(single)).size, comparison.total_changed);
+  const known = new Set(Object.values(cells).flatMap((pair) => pair.legacy.map((cell) => model.keyId(cell.key))));
+  for (const id of changed.keys()) assert.ok(known.has(id), id);
   assert.equal(model.sum(comparison.fixes.map((fix) => fix.cells_changed)), comparison.total_changed);
   assert.deepEqual(Object.keys(cells), Object.keys(findings));
   assert.deepEqual(comparison.periods.map((period) => period.period), Object.keys(cells));

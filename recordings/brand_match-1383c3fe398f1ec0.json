@@ -1,0 +1,18 @@
+{
+  "key": "1383c3fe398f1ec06a24c104387923b16d1d5307f94dabc317ae1b8d282d88f1",
+  "task": "brand_match",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 443,
+  "tokens_out": 60,
+  "answer": {
+    "items": [
+      {
+        "index": 0,
+        "brand": "Brenhof",
+        "reason": "Enthält das typische Produktwort \"Bergkäse\" für Milchprodukte.",
+        "quote": "Brennhof Bergkäse -25 %"
+      }
+    ]
+  }
+}

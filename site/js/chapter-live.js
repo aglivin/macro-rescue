@@ -225,11 +225,13 @@ export function createLive(root) {
     const findings = live ? live.result.findings : (data.findings[state.period] ?? []);
     const fresh = new Set(live?.baseline ? newFindings(findings, live.baseline) : []);
     const ordered = [...fresh, ...bySeverity(findings.filter((finding) => !fresh.has(finding)))];
-    const info = live ? live.result : data.run;
+    const rowsRead = live ? live.result.rows_read : data.run.rows_read[state.period];
+    const seconds = live ? live.result.seconds : data.run.seconds[state.period];
+    const skipped = live ? live.result.skipped.length : data.run.skipped[state.period];
     const total = t(live ? "c5_total" : "c5_total_stored", {
-      rows: f.whole(sum(Object.values(info.rows_read))),
+      rows: f.whole(sum(Object.values(rowsRead))),
       cells: live ? f.whole(live.result.cells.length) : "",
-      seconds: f.seconds(info.seconds),
+      seconds: f.seconds(seconds),
     });
     return h(
       "div",
@@ -248,7 +250,7 @@ export function createLive(root) {
           ),
           live?.baseline &&
             h("p", { class: `verdict-line ${fresh.size ? "verdict-found" : ""}`, role: "status" }, t(fresh.size ? "c5_new_one" : "c5_new_none")),
-          h("p", { class: "output-total" }, h("strong", null, t(findings.length === 1 ? "c5_findings_one" : "c5_findings", { n: findings.length })), " ", h("span", null, total)),
+          h("p", { class: "output-total" }, h("strong", null, t(findings.length === 1 ? "c5_findings_one" : "c5_findings", { n: findings.length })), " ", h("span", null, total), " ", h("span", null, t(skipped === 1 ? "c5_skipped_one" : "c5_skipped", { n: f.whole(skipped) }))),
           h("ul", { class: "finding-list", "data-scroll": "findings", tabindex: "0", "data-arrows": true }, ordered.map((finding) => findingItem(finding, fresh.has(finding), ctx))),
           live && h("p", { class: "note" }, t("c5_no_llm")),
         ),
