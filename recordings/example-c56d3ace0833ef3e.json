@@ -1,0 +1,12 @@
+{
+  "key": "c56d3ace0833ef3ec038e265896f1c13fa6508b47da7863c9c1c5c69c7682670",
+  "task": "example",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 61,
+  "tokens_out": 19,
+  "answer": {
+    "capital": "Vienna",
+    "river": "Danube"
+  }
+}
