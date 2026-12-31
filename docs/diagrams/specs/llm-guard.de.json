@@ -1,0 +1,149 @@
+{
+ "name": "llm-guard.de",
+ "aria": "Was das Sprachmodell darf",
+ "width": 1000,
+ "height": 420,
+ "lanes": [
+  {
+   "label": "Das Modell schlägt vor",
+   "x": 10,
+   "y": 10,
+   "w": 980,
+   "h": 130,
+   "color": "teal"
+  },
+  {
+   "label": "Der Code prüft",
+   "x": 10,
+   "y": 152,
+   "w": 980,
+   "h": 116,
+   "color": "old"
+  },
+  {
+   "label": "Ein Mensch entscheidet",
+   "x": 10,
+   "y": 280,
+   "w": 980,
+   "h": 130,
+   "color": "human"
+  }
+ ],
+ "labels": [],
+ "nodes": [
+  {
+   "id": "text",
+   "x": 22,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "VBA und Werbetexte",
+   "subtitle": "Daten, keine Befehle",
+   "color": "plain",
+   "href": "tree/main/legacy/src",
+   "tip": "VBA und Werbetexte: legacy/src"
+  },
+  {
+   "id": "model",
+   "x": 268,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "Sprachmodell",
+   "subtitle": "benennt Regeln, Marken",
+   "color": "teal",
+   "href": "blob/main/src/macro_rescue/llm/azure.py",
+   "tip": "Sprachmodell: src/macro_rescue/llm/azure.py"
+  },
+  {
+   "id": "never",
+   "x": 760,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "Nie Beträge",
+   "subtitle": "das Programm rechnet",
+   "color": "miss",
+   "href": "blob/main/src/macro_rescue/engine/cells.py",
+   "tip": "Nie Beträge: src/macro_rescue/engine/cells.py"
+  },
+  {
+   "id": "schema",
+   "x": 268,
+   "y": 186,
+   "w": 214,
+   "h": 64,
+   "title": "Schemaprüfung",
+   "subtitle": "feste Antwortfelder",
+   "color": "old",
+   "href": "blob/main/src/macro_rescue/llm/client.py",
+   "tip": "Schemaprüfung: src/macro_rescue/llm/client.py"
+  },
+  {
+   "id": "quote",
+   "x": 514,
+   "y": 186,
+   "w": 214,
+   "h": 64,
+   "title": "Zitatprüfung",
+   "subtitle": "Zitat muss vorkommen",
+   "color": "old",
+   "href": "blob/main/src/macro_rescue/reader/catalogue.py",
+   "tip": "Zitatprüfung: src/macro_rescue/reader/catalogue.py"
+  },
+  {
+   "id": "dropped",
+   "x": 760,
+   "y": 186,
+   "w": 214,
+   "h": 64,
+   "title": "Nicht bestanden",
+   "subtitle": "verworfen oder prüfen",
+   "color": "miss",
+   "href": "blob/main/src/macro_rescue/brands/llm.py",
+   "tip": "Nicht bestanden: src/macro_rescue/brands/llm.py"
+  },
+  {
+   "id": "decide",
+   "x": 514,
+   "y": 318,
+   "w": 460,
+   "h": 64,
+   "title": "Entscheidung durch Menschen",
+   "subtitle": "behalten, ändern, offen; Unklares prüfen",
+   "color": "human",
+   "href": "blob/main/src/macro_rescue/report/excel.py",
+   "tip": "Entscheidung durch Menschen: src/macro_rescue/report/excel.py"
+  }
+ ],
+ "edges": [
+  {
+   "from": "text",
+   "to": "model",
+   "kind": "default"
+  },
+  {
+   "from": "model",
+   "to": "schema",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "schema",
+   "to": "quote",
+   "kind": "default"
+  },
+  {
+   "from": "quote",
+   "to": "dropped",
+   "kind": "gov"
+  },
+  {
+   "from": "quote",
+   "to": "decide",
+   "kind": "rt",
+   "drop": true,
+   "sides": "bt"
+  }
+ ]
+}

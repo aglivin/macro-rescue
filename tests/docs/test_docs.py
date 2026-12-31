@@ -13,6 +13,7 @@ DOCUMENTS = [ROOT / "README.md", ROOT / "README.de.md", *sorted((ROOT / "docs").
 SVGS = sorted((ROOT / "docs").rglob("*.svg"))
 SPECS = sorted((ROOT / "docs" / "diagrams" / "specs").glob("*.json"))
 SVG_NS = "{http://www.w3.org/2000/svg}"
+DIAGRAMS = ("architecture", "proof", "microsoft", "llm-guard")
 
 spec_ = importlib.util.spec_from_file_location("fill_numbers", ROOT / "tools" / "fill_numbers.py")
 fill_numbers = importlib.util.module_from_spec(spec_)
@@ -40,7 +41,7 @@ def test_expected_documents_and_diagrams_exist():
     pages = "architecture method rules testing runbook limits decisions handover"
     wanted = {f"docs/{page}.md" for page in pages.split()}
     wanted |= {
-        f"docs/diagrams/{name}.svg" for name in ("architecture", "proof", "microsoft", "llm-guard")
+        f"docs/diagrams/{name}{language}.svg" for name in DIAGRAMS for language in ("", ".de")
     }
     wanted |= {"docs/assets/banner-light.svg", "docs/assets/banner-dark.svg", "README.de.md"}
     assert wanted <= names
@@ -133,3 +134,48 @@ def test_numbers_follow_the_language(tmp_path):
 def test_unknown_key_is_an_error():
     with pytest.raises(KeyError):
         fill_numbers.fill("<!-- n:nope -->1<!-- /n -->", {}, german=False)
+
+
+def layout(spec: dict) -> list:
+    return [(node["id"], node["x"], node["y"], node["href"]) for node in spec["nodes"]]
+
+
+@pytest.mark.parametrize("name", DIAGRAMS)
+def test_german_diagram_has_the_same_layout(name):
+    specs = ROOT / "docs" / "diagrams" / "specs"
+    english = json.loads((specs / f"{name}.json").read_text(encoding="utf-8"))
+    german = json.loads((specs / f"{name}.de.json").read_text(encoding="utf-8"))
+    assert layout(german) == layout(english)
+    assert german["edges"] == english["edges"]
+
+
+@pytest.mark.parametrize("path", SPECS, ids=lambda p: p.stem)
+def test_no_arrow_points_against_the_reading_direction(path):
+    spec = json.loads(path.read_text(encoding="utf-8"))
+    nodes = {node["id"]: node for node in spec["nodes"]}
+    for edge in spec["edges"]:
+        start, end = nodes[edge["from"]], nodes[edge["to"]]
+        dropped = edge.get("drop")
+        assert dropped or end["x"] >= start["x"], edge
+        assert end["y"] + end["h"] > start["y"], edge
+
+
+@pytest.mark.parametrize("path", SPECS, ids=lambda p: p.stem)
+def test_every_edge_has_an_arrow_head(path):
+    spec = json.loads(path.read_text(encoding="utf-8"))
+    svg = ET.fromstring((ROOT / "docs" / "diagrams" / f"{path.stem}.svg").read_text("utf-8"))
+    edges = [p for p in svg.iter(f"{SVG_NS}path") if "edge" in p.get("class", "").split()]
+    assert len(edges) == len(spec["edges"])
+    assert all(p.get("marker-end", "").startswith("url(#head") for p in edges)
+
+
+@pytest.mark.parametrize("name, suffix", [("README.md", ""), ("README.de.md", ".de")])
+def test_readme_shows_the_diagrams_in_its_language(name, suffix):
+    text = (ROOT / name).read_text(encoding="utf-8")
+    for diagram in DIAGRAMS:
+        assert f"docs/diagrams/{diagram}{suffix}.svg" in text
+
+
+def test_architecture_comes_before_the_first_section():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert text.index("docs/diagrams/architecture.svg") < text.index("## The problem")

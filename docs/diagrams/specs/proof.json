@@ -1,6 +1,6 @@
 {
  "name": "proof",
- "aria": "How the new engine is proven against the old macro",
+ "aria": "How the new engine is proven",
  "width": 1000,
  "height": 520,
  "lanes": [
@@ -88,8 +88,8 @@
    "title": "Engine, legacy",
    "subtitle": "no fix switched on",
    "color": "teal",
-   "href": "blob/main/src/macro_rescue/engine/rules.yaml",
-   "tip": "Engine, legacy: src/macro_rescue/engine/rules.yaml"
+   "href": "tree/main/src/macro_rescue/engine",
+   "tip": "Engine, legacy: src/macro_rescue/engine"
   },
   {
    "id": "compare",
@@ -153,9 +153,9 @@
   },
   {
    "id": "diff",
-   "x": 268,
+   "x": 22,
    "y": 424,
-   "w": 460,
+   "w": 952,
    "h": 64,
    "title": "Every changed cell is attributed",
    "subtitle": "legacy versus corrected, per rule",
@@ -195,25 +195,29 @@
    "from": "r01",
    "to": "diff",
    "kind": "default",
-   "sides": "bl"
+   "drop": true,
+   "sides": "bt"
   },
   {
    "from": "r03",
    "to": "diff",
    "kind": "default",
+   "drop": true,
    "sides": "bt"
   },
   {
    "from": "r08",
    "to": "diff",
    "kind": "default",
+   "drop": true,
    "sides": "bt"
   },
   {
    "from": "r11",
    "to": "diff",
    "kind": "default",
-   "sides": "br"
+   "drop": true,
+   "sides": "bt"
   }
  ]
 }

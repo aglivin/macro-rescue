@@ -15,6 +15,12 @@ All data is synthetic and all brands are invented.
 
 **[Live demo](https://aglivin.github.io/macro-rescue/)** · **[Deutsch](README.de.md)**
 
+**5 minute tour:** 1 [old macro](legacy/src/Modul2.bas) → 2 [proof test](tests/engine/test_golden.py) → 3 [rules](src/macro_rescue/engine/rules.yaml) → 4 [findings code](src/macro_rescue/engine/findings.py) → 5 [Microsoft layer](microsoft/README.md) → 6 [runbook](docs/runbook.md)
+
+[![From the old workbook to findings](docs/diagrams/architecture.svg)](docs/diagrams/architecture.svg?raw=true)
+
+Click the diagram, then click a box to open the code.
+
 <!-- demo recording: docs/assets/demo.gif -->
 
 ## The problem
@@ -44,7 +50,7 @@ Four mistakes. Each one has a switch, so you see its effect alone.
 The new engine first repeats the macro exactly, mistakes included.
 
 - 2026-Q3: <!-- n:golden_q3 -->672<!-- /n --> of <!-- n:golden_q3 -->672<!-- /n --> cells are identical.
-- 2026-Q4: <!-- n:golden_q4 -->672<!-- /n --> of <!-- n:golden_q4 -->672<!-- /n --> cells are identical. This quarter was not used to build the engine.
+- 2026-Q4: <!-- n:golden_q4 -->672<!-- /n --> of <!-- n:golden_q4 -->672<!-- /n --> cells are identical.
 - The expected result comes from the macro itself. It was executed in **LibreOffice** (26.8 on macOS, 26.2 on Ubuntu in CI), **not in Microsoft Excel**.
 
 ## Results
@@ -64,10 +70,6 @@ Model: <!-- n:model -->tbd<!-- /n -->, Azure OpenAI in the EU data zone, answers
 ## How it works
 
 Click a diagram, then click a box to open the code.
-
-### From the workbook to the findings
-
-[![Architecture](docs/diagrams/architecture.svg)](docs/diagrams/architecture.svg?raw=true)
 
 ### The proof
 

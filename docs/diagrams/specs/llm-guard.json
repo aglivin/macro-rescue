@@ -1,6 +1,6 @@
 {
  "name": "llm-guard",
- "aria": "What the language model may do and how it is checked",
+ "aria": "What the language model may do",
  "width": 1000,
  "height": 420,
  "lanes": [
@@ -69,7 +69,7 @@
   },
   {
    "id": "schema",
-   "x": 22,
+   "x": 268,
    "y": 186,
    "w": 214,
    "h": 64,
@@ -81,27 +81,15 @@
   },
   {
    "id": "quote",
-   "x": 268,
-   "y": 186,
-   "w": 214,
-   "h": 64,
-   "title": "Rule quote check",
-   "subtitle": "quote must be in code",
-   "color": "old",
-   "href": "blob/main/src/macro_rescue/reader/catalogue.py",
-   "tip": "Rule quote check: src/macro_rescue/reader/catalogue.py"
-  },
-  {
-   "id": "brand",
    "x": 514,
    "y": 186,
    "w": 214,
    "h": 64,
-   "title": "Brand check",
-   "subtitle": "quote must be in text",
+   "title": "Quote check",
+   "subtitle": "quote must be in source",
    "color": "old",
-   "href": "blob/main/src/macro_rescue/brands/llm.py",
-   "tip": "Brand check: src/macro_rescue/brands/llm.py"
+   "href": "blob/main/src/macro_rescue/reader/catalogue.py",
+   "tip": "Quote check: src/macro_rescue/reader/catalogue.py"
   },
   {
    "id": "dropped",
@@ -117,7 +105,7 @@
   },
   {
    "id": "decide",
-   "x": 268,
+   "x": 514,
    "y": 318,
    "w": 460,
    "h": 64,
@@ -141,19 +129,12 @@
    "sides": "bt"
   },
   {
-   "from": "model",
+   "from": "schema",
    "to": "quote",
-   "kind": "default",
-   "sides": "bt"
+   "kind": "default"
   },
   {
-   "from": "model",
-   "to": "brand",
-   "kind": "default",
-   "sides": "bt"
-  },
-  {
-   "from": "brand",
+   "from": "quote",
    "to": "dropped",
    "kind": "gov"
   },
@@ -161,12 +142,7 @@
    "from": "quote",
    "to": "decide",
    "kind": "rt",
-   "sides": "bt"
-  },
-  {
-   "from": "brand",
-   "to": "decide",
-   "kind": "rt",
+   "drop": true,
    "sides": "bt"
   }
  ]

@@ -7,6 +7,12 @@
 
 **[Live-Demo](https://aglivin.github.io/macro-rescue/)** · **[English](README.md)**
 
+**In 5 Minuten:** 1 [altes Makro](legacy/src/Modul2.bas) → 2 [Nachweis-Test](tests/engine/test_golden.py) → 3 [Regeln](src/macro_rescue/engine/rules.yaml) → 4 [Auffälligkeiten](src/macro_rescue/engine/findings.py) → 5 [Microsoft-Teil](microsoft/README.md) → 6 [Betriebsanleitung](docs/runbook.md)
+
+[![Von der alten Mappe zu den Auffälligkeiten](docs/diagrams/architecture.de.svg)](docs/diagrams/architecture.de.svg?raw=true)
+
+Zuerst auf das Bild klicken, dann auf ein Feld: So öffnet sich der Code.
+
 Die Werbeausgaben der Eigenmarken wurden bei einem Händler mit einer Excel-Mappe samt Makro kontrolliert.
 Wer sie gebaut hat, ist nicht mehr da. Eine Beschreibung gibt es nicht.
 
@@ -38,12 +44,25 @@ Zuerst rechnet das neue Programm exakt wie das Makro, mit allen Fehlern.
 Erst danach wird korrigiert, jede Korrektur einzeln.
 
 - Q3 2026: <!-- n:golden_q3 -->672<!-- /n --> von <!-- n:golden_q3 -->672<!-- /n --> Feldern identisch.
-- Q4 2026: <!-- n:golden_q4 -->672<!-- /n --> von <!-- n:golden_q4 -->672<!-- /n --> Feldern identisch. Dieses Quartal diente nur zur Kontrolle.
+- Q4 2026: <!-- n:golden_q4 -->672<!-- /n --> von <!-- n:golden_q4 -->672<!-- /n --> Feldern identisch.
 - Ausgeführt wurde das Makro in **LibreOffice**, nicht in Microsoft Excel.
+
+[![Nachweis](docs/diagrams/proof.de.svg)](docs/diagrams/proof.de.svg?raw=true)
+
+## Ergebnisse
+
+| Ergebnis | Wert | Nachrechnen mit |
+|---|---|---|
+| Identische Felder je Quartal | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
+| Durch Korrekturen geänderte Felder | <!-- n:changed -->tbd<!-- /n --> von <!-- n:compared -->tbd<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Marken, altes Makro: Präzision / Trefferquote | <!-- n:macro_precision -->tbd<!-- /n --> % / <!-- n:macro_recall -->tbd<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
+| Marken, Wörterbuch und Ähnlichkeit | <!-- n:dictionary_precision -->tbd<!-- /n --> % / <!-- n:dictionary_recall -->tbd<!-- /n --> % | derselbe Befehl |
+| Marken, zusätzlich Sprachmodell | <!-- n:llm_precision -->tbd<!-- /n --> % / <!-- n:llm_recall -->tbd<!-- /n --> % | derselbe Befehl |
+| Auffälligkeiten in Q4 (davon hoch) | <!-- n:findings_q4 -->tbd<!-- /n --> (<!-- n:findings_q4_high -->tbd<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
 
 ## So läuft es künftig
 
-[![Ablauf auf dem Microsoft-Stack](docs/diagrams/microsoft.svg)](docs/diagrams/microsoft.svg?raw=true)
+[![Ablauf auf dem Microsoft-Stack](docs/diagrams/microsoft.de.svg)](docs/diagrams/microsoft.de.svg?raw=true)
 
 1. Die fünf Dateien des Quartals kommen in einen SharePoint-Ordner.
 2. Der Bericht entsteht von selbst.
@@ -55,6 +74,8 @@ Der Flow und der Copilot-Agent liegen als Pakete bereit. Sie wurden noch **in ke
 
 ## Was das Sprachmodell darf
 
+[![Prüfung des Sprachmodells](docs/diagrams/llm-guard.de.svg)](docs/diagrams/llm-guard.de.svg?raw=true)
+
 Es benennt Regeln und beurteilt unklare Schreibweisen von Marken.
 Jede Antwort wird im Code gegen die Quelle geprüft.
 Beträge rechnet ausschließlich das Programm.
@@ -63,6 +84,25 @@ Beträge rechnet ausschließlich das Programm.
 
 - Woher kommt der Faktor 0,62 auf den Bruttowerbewert?
 - Warum wird Kestrin vor KW 36 ausgenommen?
+
+## Grenzen
+
+- Das Makro lief in LibreOffice, nicht in Excel.
+- Die Daten sind erfunden. Echte Dateien bringen weitere Fälle.
+- Die Markenerkennung ist nicht fehlerfrei. Unklare Texte prüft ein Mensch.
+- Flow, Copilot-Agent und Azure-Funktion sind nicht in einer Kundenumgebung getestet.
+
+## Selbst ausprobieren
+
+Benötigt wird nur [uv](https://docs.astral.sh/uv/), kein Azure-Konto.
+
+```shell
+git clone https://github.com/aglivin/macro-rescue && cd macro-rescue
+uv sync
+uv run macro-rescue run data/2026-Q4 --out outbox/bericht.xlsx
+```
+
+Danach den Excel-Bericht im Ordner `outbox` öffnen.
 
 ## Weiterlesen
 

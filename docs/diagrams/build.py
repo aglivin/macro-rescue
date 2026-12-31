@@ -77,6 +77,8 @@ def edge_path(edge, nodes):
     a, b = nodes[edge["from"]], nodes[edge["to"]]
     sides = edge.get("sides") or "".join(pick_sides(a, b))
     p1, p2 = anchor(a, sides[0]), anchor(b, sides[1])
+    if edge.get("drop"):
+        p2 = (p1[0], p2[1])
     if "ctrl" in edge:
         c1, c2 = (edge["ctrl"][0], edge["ctrl"][1]), (edge["ctrl"][2], edge["ctrl"][3])
     else:
@@ -115,6 +117,20 @@ def render_node(node, style):
     )
 
 
+def head_id(kind):
+    return f'head-{kind["class"] or "default"}'
+
+
+def render_heads(style):
+    markers = [
+        f'<marker id="{head_id(kind)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" '
+        f'markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">'
+        f'<path d="M0,0 L10,5 L0,10 z" fill="{kind["dot"]}"/></marker>'
+        for kind in style["kinds"].values()
+    ]
+    return "<defs>" + "".join(markers) + "</defs>"
+
+
 def render_edges(spec, nodes, style):
     paths, dots = [], []
     for index, edge in enumerate(spec["edges"]):
@@ -123,7 +139,7 @@ def render_edges(spec, nodes, style):
         classes = " ".join(part for part in ["edge", kind["class"], "anim" if animated else ""] if part)
         d = edge_path(edge, nodes)
         ends = f'data-f={quoteattr(edge["from"])} data-t={quoteattr(edge["to"])}'
-        paths.append(f'<path d="{d}" class="{classes}" {ends}/>')
+        paths.append(f'<path d="{d}" class="{classes}" marker-end="url(#{head_id(kind)})" {ends}/>')
         if not animated:
             continue
         dur = 2.4 + 0.3 * (index % 8)
@@ -152,6 +168,7 @@ def build(spec, style):
         for f in spec.get("frames", [])
     ]
     parts += [f'<text x="{t["x"]}" y="{t["y"]}" class="lanelbl">{escape(t["text"])}</text>' for t in spec.get("labels", [])]
+    parts.append(render_heads(style))
     parts.append(render_edges(spec, nodes, style))
     parts.append("<g>" + "".join(render_node(node, style) for node in nodes_list) + "</g>")
     parts.append("</svg>")

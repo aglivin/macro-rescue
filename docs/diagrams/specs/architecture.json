@@ -1,53 +1,41 @@
 {
  "name": "architecture",
- "aria": "From the old workbook to findings for colleagues",
- "width": 1000,
- "height": 540,
+ "aria": "From the old workbook to findings",
+ "width": 1244,
+ "height": 566,
  "lanes": [
   {
-   "label": "1  Read the old workbook",
+   "label": "Once: read the old workbook",
    "x": 10,
    "y": 10,
-   "w": 980,
+   "w": 1224,
    "h": 130,
    "color": "old"
   },
   {
-   "label": "2  Run the new engine",
+   "label": "Every quarter: check",
    "x": 10,
    "y": 152,
-   "w": 980,
-   "h": 240,
+   "w": 1224,
+   "h": 140,
    "color": "teal"
   },
   {
-   "label": "3  Colleagues work with findings",
+   "label": "Colleagues",
    "x": 10,
-   "y": 404,
-   "w": 980,
-   "h": 126,
+   "y": 304,
+   "w": 1224,
+   "h": 250,
    "color": "ok"
   }
  ],
  "labels": [],
  "nodes": [
   {
-   "id": "sources",
+   "id": "book",
    "x": 22,
    "y": 48,
-   "w": 214,
-   "h": 64,
-   "title": "Five input files",
-   "subtitle": "data/2026-Q4",
-   "color": "plain",
-   "href": "tree/main/data",
-   "tip": "Five input files: data"
-  },
-  {
-   "id": "book",
-   "x": 268,
-   "y": 48,
-   "w": 214,
+   "w": 158,
    "h": 64,
    "title": "Old workbook",
    "subtitle": "VBA macro, .xlsm",
@@ -57,120 +45,138 @@
   },
   {
    "id": "reader",
-   "x": 514,
+   "x": 198,
    "y": 48,
-   "w": 214,
+   "w": 158,
    "h": 64,
    "title": "Macro reader",
-   "subtitle": "code, calls, sheets",
+   "subtitle": "code, sheets",
    "color": "teal",
    "href": "tree/main/src/macro_rescue/reader",
    "tip": "Macro reader: src/macro_rescue/reader"
   },
   {
    "id": "catalogue",
-   "x": 760,
+   "x": 374,
    "y": 48,
-   "w": 214,
+   "w": 158,
    "h": 64,
    "title": "Rule catalogue",
-   "subtitle": "quote and line per rule",
+   "subtitle": "quote and line",
    "color": "teal",
    "href": "blob/main/src/macro_rescue/reader/catalogue.py",
    "tip": "Rule catalogue: src/macro_rescue/reader/catalogue.py"
   },
   {
+   "id": "person",
+   "x": 550,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "Person decides",
+   "subtitle": "keep, fix, open",
+   "color": "human",
+   "href": "blob/main/docs/rules.md",
+   "tip": "Person decides: docs/rules.md"
+  },
+  {
+   "id": "rules",
+   "x": 726,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "rules.yaml",
+   "subtitle": "rates, tolerances",
+   "color": "human",
+   "href": "blob/main/src/macro_rescue/engine/rules.yaml",
+   "tip": "rules.yaml: src/macro_rescue/engine/rules.yaml"
+  },
+  {
+   "id": "sources",
+   "x": 22,
+   "y": 196,
+   "w": 158,
+   "h": 64,
+   "title": "Five inputs",
+   "subtitle": "data/2026-Q4",
+   "color": "plain",
+   "href": "tree/main/data",
+   "tip": "Five inputs: data"
+  },
+  {
    "id": "brands",
-   "x": 268,
-   "y": 190,
-   "w": 214,
+   "x": 374,
+   "y": 196,
+   "w": 158,
    "h": 64,
    "title": "Brand matching",
-   "subtitle": "dictionary, fuzzy, model",
+   "subtitle": "rules, then model",
    "color": "teal",
    "href": "tree/main/src/macro_rescue/brands",
    "tip": "Brand matching: src/macro_rescue/brands"
   },
   {
    "id": "engine",
-   "x": 514,
-   "y": 290,
-   "w": 214,
+   "x": 726,
+   "y": 196,
+   "w": 158,
    "h": 64,
    "title": "Engine",
-   "subtitle": "plain Python, no model",
+   "subtitle": "Python, no model",
    "color": "teal",
    "href": "tree/main/src/macro_rescue/engine",
    "tip": "Engine: src/macro_rescue/engine"
   },
   {
-   "id": "rules",
-   "x": 760,
-   "y": 290,
-   "w": 214,
-   "h": 64,
-   "title": "rules.yaml",
-   "subtitle": "rates and tolerances",
-   "color": "human",
-   "href": "blob/main/src/macro_rescue/engine/rules.yaml",
-   "tip": "rules.yaml: src/macro_rescue/engine/rules.yaml"
-  },
-  {
    "id": "findings",
-   "x": 268,
-   "y": 290,
-   "w": 214,
+   "x": 902,
+   "y": 196,
+   "w": 158,
    "h": 64,
    "title": "Findings",
-   "subtitle": "each cites its source row",
+   "subtitle": "with source row",
    "color": "teal",
    "href": "blob/main/src/macro_rescue/engine/findings.py",
    "tip": "Findings: src/macro_rescue/engine/findings.py"
   },
   {
    "id": "excel",
-   "x": 268,
-   "y": 442,
-   "w": 214,
+   "x": 902,
+   "y": 348,
+   "w": 158,
    "h": 64,
    "title": "Excel report",
-   "subtitle": "for the colleagues",
+   "subtitle": "for colleagues",
    "color": "ok",
    "href": "blob/main/src/macro_rescue/report/excel.py",
    "tip": "Excel report: src/macro_rescue/report/excel.py"
   },
   {
-   "id": "copilot",
-   "x": 514,
-   "y": 442,
-   "w": 214,
-   "h": 64,
-   "title": "Copilot agent",
-   "subtitle": "explains, does no maths",
-   "color": "ok",
-   "href": "blob/main/microsoft/copilot-agent/declarativeAgent.json",
-   "tip": "Copilot agent: microsoft/copilot-agent/declarativeAgent.json"
-  },
-  {
    "id": "teams",
-   "x": 22,
-   "y": 442,
-   "w": 214,
+   "x": 1078,
+   "y": 348,
+   "w": 158,
    "h": 64,
    "title": "Teams message",
-   "subtitle": "number of findings",
+   "subtitle": "count and link",
    "color": "ok",
    "href": "blob/main/microsoft/power-automate/flow.json",
    "tip": "Teams message: microsoft/power-automate/flow.json"
+  },
+  {
+   "id": "copilot",
+   "x": 1078,
+   "y": 458,
+   "w": 158,
+   "h": 64,
+   "title": "Copilot agent",
+   "subtitle": "does no maths",
+   "color": "ok",
+   "href": "blob/main/microsoft/copilot-agent/declarativeAgent.json",
+   "tip": "Copilot agent: microsoft/copilot-agent/declarativeAgent.json"
   }
  ],
  "edges": [
-  {
-   "from": "sources",
-   "to": "brands",
-   "kind": "default",
-   "sides": "bl"
-  },
   {
    "from": "book",
    "to": "reader",
@@ -183,20 +189,29 @@
   },
   {
    "from": "catalogue",
+   "to": "person",
+   "kind": "default"
+  },
+  {
+   "from": "person",
    "to": "rules",
-   "kind": "default",
-   "sides": "bt"
+   "kind": "default"
   },
   {
    "from": "rules",
    "to": "engine",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "sources",
+   "to": "brands",
    "kind": "default"
   },
   {
    "from": "brands",
    "to": "engine",
-   "kind": "default",
-   "sides": "rt"
+   "kind": "default"
   },
   {
    "from": "engine",
@@ -211,13 +226,14 @@
   },
   {
    "from": "excel",
-   "to": "copilot",
+   "to": "teams",
    "kind": "default"
   },
   {
    "from": "excel",
-   "to": "teams",
-   "kind": "default"
+   "to": "copilot",
+   "kind": "default",
+   "sides": "bl"
   }
  ]
 }
