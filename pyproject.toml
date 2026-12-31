@@ -19,7 +19,12 @@ azure = ["azure-identity", "openai"]
 macro-rescue = "macro_rescue.cli:app"
 
 [dependency-groups]
-dev = ["jsonschema", "pytest", "ruff"]
+dev = [
+    "jsonschema",
+    "pytest",
+    "ruff",
+    "xlsxwriter>=3.3.7",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/macro_rescue"]
