@@ -1,0 +1,32 @@
+{
+  "key": "043095ddad9ac479e9e3691fa469cdb3ee9add717ec75a6cbf60812b438742ad",
+  "task": "rule_check",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1919,
+  "tokens_out": 629,
+  "answer": {
+    "texts": [
+      {
+        "number": 1,
+        "wrong": [
+          {
+            "field": "what",
+            "claim": "... und färbt die erste Spalte dort grün, bei mehr als 3 % Abweichung rot und bei Sollwert 0 gelb.",
+            "evidence": "Die erste Spalte wird zwar zuerst grün gesetzt. Bei mehr als 3 % Abweichung wird sie rot. Bei Sollwert 0 wird sie ebenfalls rot gesetzt, nicht gelb."
+          }
+        ],
+        "corrected": {
+          "title_de": "Abgleich von Auftrag und Agentur",
+          "title_en": "Reconciliation of order and agency",
+          "what_de": "Die Prozedur sammelt in den Daten des Blatts „Auftrag“ die Netto-Beträge je Kombination aus Marke, Mediengattung und KW. Dann vergleicht sie diese Summe mit dem Netto-Wert im Blatt „Agentur“ für dieselbe Kombination und färbt die erste Spalte dort grün, bei mehr als 3 % Abweichung rot und bei Sollwert 0 rot. Am Ende erscheint die Meldung „fertig alt“. Feste Werte darin sind die Toleranz von 3 % und die Farbcodes 4, 6 und 3.",
+          "what_en": "The procedure collects the net amounts in the “Auftrag” sheet by the combination of brand, media type, and week number. It then compares this total with the net value in the “Agentur” sheet for the same combination and colors the first column there green, red if the deviation is more than 3%, and red if the target value is 0. At the end, the message “fertig alt” appears. Fixed values in it are the 3% tolerance and the color codes 4, 6, and 3.",
+          "reason_de": "",
+          "reason_en": "",
+          "example_de": "",
+          "example_en": ""
+        }
+      }
+    ]
+  }
+}

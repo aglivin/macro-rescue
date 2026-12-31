@@ -1,13 +1,13 @@
 from macro_rescue.reader import build_catalogue, coverage, extract, to_markdown
+from macro_rescue.reader.locate import Place
 
-from .helpers import SMALL, FakeClient, book, item
+from .helpers import SMALL, FakeClient, book, item, verdict
 
 
 def test_gaps_shrink_with_rules():
     small = extract(SMALL)
     before = coverage(small, [])
-    rules = build_catalogue(small, FakeClient(Haupt=[item(11, 13, "If betrag >= 50")])).rules
-    after = coverage(small, rules)
+    after = coverage(small, [Place("Haupt", 11, 13)])
     assert (before.total, before.explained) == (12, 0)
     assert (after.total, after.explained) == (12, 3)
     assert {gap.module for gap in before.gaps} == {"Haupt"}
@@ -26,30 +26,36 @@ def test_assignment_through_a_function_is_listed():
 
 def test_markdown_sections():
     small = extract(SMALL)
-    answers = [
-        item(12, 12, "If betrag >= 50"),
-        item(13, 13, 'DatePart("ww"', kind="mistake", title="Woche | <b>falsch</b>"),
-        item(13, 13, "gibt es nicht", title="Erfunden"),
-    ]
-    client = FakeClient(Haupt=answers, Alt=[item(4, 4, "tol = 0.03", title="Alte Grenze")])
+    client = FakeClient(
+        {
+            "Start": [
+                item(12, 12, "If betrag >= 50"),
+                item(12, 12, "gibt es nicht", title="Erfunden"),
+                item(9, 9, "For r = 2 To 20", title="Zeilen lesen", group="technisch"),
+            ]
+        },
+        {13: verdict("mistake", "Woche | <b>falsch</b>")},
+    )
     text = to_markdown(small, build_catalogue(small, client))
     assert text.startswith("# Regelkatalog\n")
     for expected in (
         "Knopf „Los & weiter“ auf Daten startet `Start`",
         "| tmp | stark ausgeblendet | `B` | - |",
-        "## Regeln\n\n### K01 Mindestbetrag",
-        "Quelle: Haupt, Zeile 12\n\n```vb\nIf betrag >= 50\n```",
-        "## Fehler im Makro\n\n### K02 Woche \\| \\<b\\>falsch\\</b\\>",
-        "## Toter Code\n\n### K03 Alte Grenze",
+        "## Vorschlag: Regeln\n\n### K01 Mindestbetrag",
+        "- Quelle: Haupt, Zeile 12\n\n```vb\nIf betrag >= 50\n```",
+        "## Vorschlag: Fehler im Makro\n\n### K02 Woche \\| \\<b\\>falsch\\</b\\>",
+        "- Beispiel: Aus 49 wird nichts.",
+        "## Vorschlag: toter Code\n\n### K03 Alte Fassung",
+        "## Technischer Ablauf\n\n- Zeilen lesen",
         "- `StartAlt`: Alt, Zeilen 2-6",
         "## Nicht erklärt",
-        "| Erfunden | Haupt, Zeile 13 | Zitat steht nicht auf den genannten Zeilen |",
-        "- Verworfene Antworten des Modells: 1",
+        "| Erfunden | Haupt, Zeile 12 | Zitat steht nicht in der Prozedur |",
+        "- Verworfene Vorschläge des Modells: 1",
     ):
         assert expected in text
 
 
 def test_quote_cannot_leave_its_code_block():
     workbook = book('Sub Los()\nx = "```"\nIf x = "```" Then y = 1\nEnd Sub')
-    report = build_catalogue(workbook, FakeClient(M=[item(3, 3, 'If x = "```" Then')]))
+    report = build_catalogue(workbook, FakeClient({"Los": [item(3, 3, 'If x = "```" Then')]}))
     assert '````vb\nIf x = "```" Then\n````' in to_markdown(workbook, report)

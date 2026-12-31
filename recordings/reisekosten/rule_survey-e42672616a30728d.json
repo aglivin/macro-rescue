@@ -1,0 +1,22 @@
+{
+  "key": "e42672616a30728df45b23e1561ca9ab37493606193b32cb4a72c4e7eb3e5dec",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 871,
+  "tokens_out": 301,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Währungskurs nachschlagen",
+        "title_en": "Look up currency rate",
+        "what_de": "Für die angegebene Währung wird der Kurs aus der Tabelle „Kurse“ gesucht. Es wird nur ein exakter Treffer in den Spalten A bis B verwendet. Wenn kein Treffer geliefert wird, bleibt der Kurs bei 1.",
+        "what_en": "The rate for the given currency is looked up in the “Kurse” table. Only an exact match in columns A to B is used. If no match is returned, the rate stays at 1.",
+        "group": "fachlich",
+        "line_from": 32,
+        "line_to": 36,
+        "quote": "Function Kurs(waehrung)\n    Kurs = 1\n    On Error Resume Next\n    Kurs = Application.WorksheetFunction.VLookup(waehrung, Worksheets(\"Kurse\").Range(\"A2:B20\"), 2, False)\nEnd Function"
+      }
+    ]
+  }
+}

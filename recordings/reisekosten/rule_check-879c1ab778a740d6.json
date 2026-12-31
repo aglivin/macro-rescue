@@ -1,0 +1,52 @@
+{
+  "key": "879c1ab778a740d6d78f7a15aba871bb4f40f22f7987587167af3abee8a55fda",
+  "task": "rule_check",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1820,
+  "tokens_out": 883,
+  "answer": {
+    "texts": [
+      {
+        "number": 1,
+        "wrong": [
+          {
+            "field": "example",
+            "claim": "Wenn in „Stunden“ 12 steht, setzt der Code den Betrag auf 26,4. Stehen 8 Stunden dort, nimmt er 17.",
+            "evidence": "Bei 12 Stunden setzt der Code den Betrag auf 26,4. Bei 8 Stunden wird der Betrag auf 8 × 2,2 gesetzt, also 17,6. Der zweite Beispielwert stimmt daher nicht."
+          }
+        ],
+        "corrected": {
+          "title_de": "Obergrenze für Stunden",
+          "title_en": "Upper limit for hours",
+          "what_de": "Bei mehr als 11 Stunden wird ein fester Betrag angesetzt. Bei 4 bis 11 Stunden steigt der Betrag mit der Spalte „Stunden“.",
+          "what_en": "For more than 11 hours, a fixed amount is used. For 4 to 11 hours, the amount increases with the „Hours“ column.",
+          "reason_de": "Aus der Stelle ist klar erkennbar, wie die Berechnung abläuft. Eine andere realistische Eingabe führt nicht erkennbar zu einem falschen Ergebnis; die feste Grenze von 11 Stunden ist nur nicht begründet.",
+          "reason_en": "The calculation is clear from the code. No realistic input shows an evidently wrong result; the fixed limit of 11 hours is just not explained.",
+          "example_de": "Wenn in „Stunden“ 12 steht, setzt der Code den Betrag auf 26,4. Stehen 8 Stunden dort, nimmt er 17,6.",
+          "example_en": "If „Hours“ is 12, the code sets the amount to 26.4. If it is 8 hours, it uses 17.6."
+        }
+      },
+      {
+        "number": 2,
+        "wrong": [
+          {
+            "field": "example",
+            "claim": "Eingabe: Stunden = 3, Zielort = kein Rom. Ergebnis: kein Betrag für diese Zeile. Bei Stunden = 4 wird ein Betrag von 8 berechnet.",
+            "evidence": "Bei 3 Stunden bleibt der Betrag unverändert bei 0, also entsteht kein Betrag. Bei 4 Stunden wird der Betrag auf 4 × 2,2 gesetzt, also 8,8. Der Beispielwert 8 stimmt nicht."
+          }
+        ],
+        "corrected": {
+          "title_de": "Grenzwert für Teilbetrag",
+          "title_en": "Threshold for partial amount",
+          "what_de": "Ab mehr als drei Stunden wird ein stundenabhängiger Betrag berechnet. Bis drei Stunden bleibt der Betrag unverändert.",
+          "what_en": "For more than three hours, an amount based on hours is calculated. Up to three hours, the amount stays unchanged.",
+          "reason_de": "Aus dem Code ist klar, dass hier eine Untergrenze für den Stundenanspruch gesetzt wird. Die genaue Höhe der Grenze ist nicht begründet, aber ihre Wirkung ist eindeutig.",
+          "reason_en": "The code clearly sets a lower limit for the hourly allowance here. The exact height of the limit is not justified, but its effect is clear.",
+          "example_de": "Eingabe: Stunden = 3, Zielort = kein Rom. Ergebnis: kein Betrag für diese Zeile. Bei Stunden = 4 wird ein Betrag von 8,8 berechnet.",
+          "example_en": "Input: Hours = 3, Destination = not Rome. Result: no amount for this line. With Hours = 4, an amount of 8.8 is calculated."
+        }
+      }
+    ]
+  }
+}

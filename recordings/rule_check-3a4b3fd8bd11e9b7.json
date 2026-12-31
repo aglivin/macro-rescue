@@ -1,0 +1,42 @@
+{
+  "key": "3a4b3fd8bd11e9b753dc949a805f6a68bce8a90046d05896e951100917a79eb5",
+  "task": "rule_check",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 3198,
+  "tokens_out": 952,
+  "answer": {
+    "texts": [
+      {
+        "number": 1,
+        "wrong": [
+          {
+            "field": "what",
+            "claim": "Danach wird der so berechnete Wert mit der Spalte für die Agentur verglichen und bei Bedarf zurückgeschrieben.",
+            "evidence": "Der Code vergleicht den berechneten Tracking-Wert nicht mit der Spalte für die Agentur. Er schreibt die Werte nur zurück, wenn sie größer als 0 sind. Die Ampel wird danach nur farblich gesetzt."
+          }
+        ],
+        "corrected": {
+          "title_de": "Tracking-Faktor unklar",
+          "title_en": "Tracking factor unclear",
+          "what_de": "Hier wird der Wert aus der Spalte für die Bruttowerbewertung bei nicht-Online-Medien mit einem festen Faktor und zusätzlich mit der Abgabe angepasst. Danach wird der so berechnete Wert in die Spalte für Tracking zurückgeschrieben.",
+          "what_en": "Here the value from the gross ad value column is adjusted for non-online media with a fixed factor and then with the levy. The resulting value is then written back to the tracking column.",
+          "reason_de": "Aus dem Tabellenaufbau ist erkennbar, dass hier ein Tracking-Wert für den Abgleich vorbereitet wird. Warum dafür genau der feste Faktor 0,62 verwendet wird, ist aus den Spalten und dem Code nicht erklärbar; dafür braucht es Fachwissen.",
+          "reason_en": "The sheet layout shows that a tracking value is being prepared for reconciliation. Why the fixed factor 0.62 is used here is not explainable from the columns and the code alone; this needs business knowledge.",
+          "example_de": "Wenn in der Spalte für die Bruttowerbewertung bei einem Nicht-Online-Medium ein Wert steht, wird er zuerst mit 0,62 und dann mit der Abgabe multipliziert und gerundet. Der Code speichert diesen angepassten Wert in der Spalte für Tracking.",
+          "example_en": "If the gross ad value column contains a value for a non-online medium, the code multiplies it first by 0.62 and then by the levy, and rounds it. The adjusted value is then stored in the tracking column."
+        }
+      },
+      {
+        "number": 2,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 3,
+        "wrong": [],
+        "corrected": null
+      }
+    ]
+  }
+}

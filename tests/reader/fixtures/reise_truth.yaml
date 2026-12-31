@@ -1,0 +1,9 @@
+rules:
+- {id: T01, kind: rule, title: Kilometre rate, module: Reise, line_from: 9, line_to: 9, quote: "kosten = ws.Cells(r, 6).Value * 0.42"}
+- {id: T02, kind: question, title: Seven percent cut above 14, module: Reise, line_from: 14, line_to: 14, quote: "If ws.Cells(r, 8).Value > 14 Then kosten = kosten * 0.93"}
+- {id: T03, kind: rule, title: Mark above 500, module: Reise, line_from: 17, line_to: 17, quote: "If aus.Cells(r, 2).Value > 500 Then aus.Cells(r, 3).Interior.ColorIndex = 6"}
+- {id: T04, kind: mistake, title: Allowance loses the cents, module: Reise, line_from: 22, line_to: 22, quote: "Dim betrag As Integer"}
+- {id: T05, kind: rule, title: Daily allowance by hours, module: Reise, line_from: 23, line_to: 26, quote: "If stunden > 11 Then"}
+- {id: T06, kind: mistake, title: Part of a place name, module: Reise, line_from: 28, line_to: 28, quote: "If InStr(ort, \"Rom\") > 0 Then betrag = betrag + 12"}
+- {id: T07, kind: mistake, title: Unknown currency counts as rate 1, module: Reise, line_from: 34, line_to: 35, quote: "On Error Resume Next"}
+- {id: T08, kind: dead, title: Old version, module: Reise, line_from: 38, line_to: 42, quote: "Sub AbrechnungOhneTagegeld()"}

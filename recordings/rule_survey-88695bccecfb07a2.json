@@ -1,0 +1,42 @@
+{
+  "key": "88695bccecfb07a2b0f94847750c0fe433fd46487bb2a39fb6921b7c817da579",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1543,
+  "tokens_out": 820,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Netto mit Rabatt und Abgabe",
+        "title_en": "Net with discount and levy",
+        "what_de": "Aus Brutto und Rabatt wird ein Netto je Zeile berechnet. Dafür wird Brutto mit dem um den Rabatt verminderten Anteil und zusätzlich mit dem Faktor 0,85 multipliziert.",
+        "what_en": "Net per row is calculated from gross and discount. Gross is multiplied by the share remaining after discount and additionally by the factor 0.85.",
+        "group": "fachlich",
+        "line_from": 41,
+        "line_to": 43,
+        "quote": "        brutto = ws.Cells(r, 7).Value\n        rabatt = ws.Cells(r, 8).Value\n        netto = brutto * (1 - rabatt) * 0.85"
+      },
+      {
+        "title_de": "Zuordnung nach Marke, Medium, KW",
+        "title_en": "Assignment by brand, medium, week",
+        "what_de": "Die Zielzeile wird über Marke, Mediengattung und Kalenderwoche aus dem Plan gesucht. Nur wenn dafür eine Zeile gefunden wird, wird der Wert weiterverarbeitet.",
+        "what_en": "The target row is searched by brand, media type, and calendar week from the plan. Only if a row is found is the value processed further.",
+        "group": "fachlich",
+        "line_from": 44,
+        "line_to": 45,
+        "quote": "        z = Zeile(ws.Cells(r, 2).Value, ws.Cells(r, 3).Value, ws.Cells(r, 5).Value)\n        If z > 0 Then"
+      },
+      {
+        "title_de": "Netto in Abgleich summieren",
+        "title_en": "Sum net into reconciliation",
+        "what_de": "Für jede Zeile des Plans wird die Zielzeile im Abgleich angesprochen und der berechnete Netto-Wert auf die bestehende Summe in Spalte D aufgeschlagen. Die Schleife läuft von der fünften Zeile bis zur letzten belegten Zeile im Plan.",
+        "what_en": "For each plan row, the target row in the reconciliation sheet is addressed and the calculated net value is added to the existing sum in column D. The loop runs from row 5 to the last used row in the plan.",
+        "group": "technisch",
+        "line_from": 39,
+        "line_to": 48,
+        "quote": "    letzte = ws.Cells(65536, 1).End(xlUp).Row\n    For r = 5 To letzte\n        ...\n        If z > 0 Then\n            ab.Cells(z, 4).Value = ab.Cells(z, 4).Value + netto\n        End If\n    Next r"
+      }
+    ]
+  }
+}

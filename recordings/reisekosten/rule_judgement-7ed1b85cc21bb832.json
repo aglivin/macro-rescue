@@ -1,0 +1,19 @@
+{
+  "key": "7ed1b85cc21bb832e6d4bc75aee5773ea0007372f6454b1eec16c6986a59c2c3",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 958,
+  "tokens_out": 627,
+  "answer": {
+    "title_de": "Betrag als Ganzzahl",
+    "title_en": "Amount as whole number",
+    "what_de": "Hier wird der Tagesgeldbetrag in einer Ganzzahl gespeichert. Dezimalstellen gehen dabei verloren, obwohl im Code Beträge mit Nachkommastellen berechnet werden.",
+    "what_en": "The per diem amount is stored as a whole number here. Decimal places are lost, although the code calculates amounts with decimals.",
+    "reason_de": "Bei üblichen Eingaben mit Stunden über 3 oder über 11 entstehen Dezimalbeträge. Diese werden beim Speichern gekürzt, zum Beispiel 26,4 zu 26 oder 8,8 zu 8, also ein anderes Ergebnis als der Code erkennbar berechnet.",
+    "reason_en": "With normal inputs above 3 hours or above 11 hours, decimal amounts are produced. When stored, they are cut off, for example 26.4 becomes 26 or 8.8 becomes 8, so the result differs from what the code clearly calculates.",
+    "example_de": "Eingabe: Stunden = 12, Zielort ohne „Rom“. Der Code berechnet 26,4 und speichert 26.",
+    "example_en": "Input: Hours = 12, destination without “Rome”. The code calculates 26.4 and stores 26.",
+    "verdict": "mistake"
+  }
+}

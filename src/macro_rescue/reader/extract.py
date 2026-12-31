@@ -1,11 +1,15 @@
 import html
 import posixpath
 import re
+from dataclasses import replace
+from itertools import pairwise
 from pathlib import Path
 from xml.etree import ElementTree
 from zipfile import BadZipFile, ZipFile
 
 from oletools.olevba import VBA_Parser
+from openpyxl import load_workbook
+from openpyxl.utils import get_column_letter
 
 from .workbook import Button, Module, Sheet, Workbook
 
@@ -79,6 +83,28 @@ def _sheets(archive: ZipFile) -> tuple[list[Sheet], list[Button], set[str]]:
     return sheets, buttons, functions
 
 
+def _header(rows: list[tuple]) -> tuple[tuple[str, str], ...]:
+    for row, below in pairwise([*rows, ()]):
+        texts = [(get_column_letter(n), v) for n, v in enumerate(row, 1) if isinstance(v, str)]
+        if len(texts) < 2:
+            continue
+        others = [value for value in below if value is not None]
+        is_list = others and all(isinstance(value, str) for value in others)
+        return () if is_list else tuple((letter, " ".join(v.split())) for letter, v in texts)
+    return ()
+
+
+def _with_headers(xlsm: Path, sheets: list[Sheet]) -> list[Sheet]:
+    book = load_workbook(xlsm, read_only=True, data_only=True)
+    try:
+        return [
+            replace(s, headers=_header(list(book[s.name].iter_rows(max_row=10, values_only=True))))
+            for s in sheets
+        ]
+    finally:
+        book.close()
+
+
 def _kind(file_name: str, code: str) -> str:
     if file_name.endswith(".frm"):
         return "form"
@@ -115,6 +141,7 @@ def extract(xlsm: Path) -> Workbook:
         raise ReaderError(f"{xlsm.name}: keine lesbare Excel-Datei (.xlsm)") from error
     if not has_macros:
         raise ReaderError(f"{xlsm.name}: enthält keine Makros")
+    sheets = _with_headers(xlsm, sheets)
     return Workbook(
         xlsm.name, tuple(_modules(xlsm)), tuple(sheets), tuple(buttons), frozenset(functions)
     )

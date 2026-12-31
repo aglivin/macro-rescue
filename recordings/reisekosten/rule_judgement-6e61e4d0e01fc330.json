@@ -1,0 +1,19 @@
+{
+  "key": "6e61e4d0e01fc330c055336b8261a611d8ba24d786e1f0e6aee01a38ccde8e54",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 942,
+  "tokens_out": 362,
+  "answer": {
+    "title_de": "Grenzwert für Teilbetrag",
+    "title_en": "Threshold for partial amount",
+    "what_de": "Ab mehr als drei Stunden wird ein stundenabhängiger Betrag berechnet. Bis drei Stunden bleibt der Betrag unverändert.",
+    "what_en": "For more than three hours, an amount based on hours is calculated. Up to three hours, the amount stays unchanged.",
+    "reason_de": "Aus dem Code ist klar, dass hier eine Untergrenze für den Stundenanspruch gesetzt wird. Die genaue Höhe der Grenze ist nicht begründet, aber ihre Wirkung ist eindeutig.",
+    "reason_en": "The code clearly sets a lower limit for the hourly allowance here. The exact height of the limit is not justified, but its effect is clear.",
+    "example_de": "Eingabe: Stunden = 3, Zielort = kein Rom. Ergebnis: kein Betrag für diese Zeile. Bei Stunden = 4 wird ein Betrag von 8,8 berechnet.",
+    "example_en": "Input: Hours = 3, Destination = not Rome. Result: no amount for this line. With Hours = 4, an amount of 8.8 is calculated.",
+    "verdict": "rule"
+  }
+}

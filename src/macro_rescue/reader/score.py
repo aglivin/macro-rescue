@@ -7,6 +7,7 @@ import yaml
 
 from ..contracts import Contract, Rule
 from .analysis import analyse
+from .locate import Place
 from .workbook import Workbook
 
 TELLING = (
@@ -22,13 +23,6 @@ TELLING = (
     "round_half_even",
     "dead_procedure",
 )
-
-
-@dataclass(frozen=True)
-class Place(Contract):
-    module: str
-    line_from: int
-    line_to: int
 
 
 @dataclass(frozen=True)
@@ -48,7 +42,10 @@ def load_truth(path: Path) -> list[Truth]:
             entry["title"],
             entry["kind"],
             entry["quote"],
-            (Place(entry["module"], entry["line_from"], entry["line_to"]),),
+            (
+                Place(entry["module"], entry["line_from"], entry["line_to"]),
+                *(Place(entry["module"], n, n) for n in entry.get("also_lines", [])),
+            ),
         )
         for entry in entries
     ]

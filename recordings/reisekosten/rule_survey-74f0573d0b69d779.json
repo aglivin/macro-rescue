@@ -1,0 +1,32 @@
+{
+  "key": "74f0573d0b69d779ac85c29cf16cc32b678cb4c41f4a402bd530d0fbe76067ca",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 897,
+  "tokens_out": 372,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Pauschale nach Stunden",
+        "title_en": "Flat rate by hours",
+        "what_de": "Bei mehr als 11 Stunden gibt es 26,4. Bei mehr als 3 Stunden bis 11 Stunden wird mit 2,2 je Stunde gerechnet. 3 Stunden oder weniger ergeben keinen Betrag.",
+        "what_en": "More than 11 hours gives 26.4. More than 3 hours up to 11 hours are calculated at 2.2 per hour. 3 hours or less produce no amount.",
+        "group": "fachlich",
+        "line_from": 23,
+        "line_to": 27,
+        "quote": "If stunden > 11 Then\n        betrag = 26.4\n    ElseIf stunden > 3 Then\n        betrag = stunden * 2.2\n    End If"
+      },
+      {
+        "title_de": "Zuschlag für Rom",
+        "title_en": "Surcharge for Rome",
+        "what_de": "Enthält der Zielort den Text „Rom“, wird zum Betrag 12 addiert. Der Zuschlag gilt zusätzlich zur vorher berechneten Pauschale.",
+        "what_en": "If the destination contains the text \"Rom\", 12 is added to the amount. The surcharge applies in addition to the previously calculated flat rate.",
+        "group": "fachlich",
+        "line_from": 28,
+        "line_to": 28,
+        "quote": "If InStr(ort, \"Rom\") > 0 Then betrag = betrag + 12"
+      }
+    ]
+  }
+}

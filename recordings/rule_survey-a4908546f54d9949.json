@@ -1,0 +1,32 @@
+{
+  "key": "a4908546f54d9949fb8e95537cedd3e1aa545bbbdd0fa350dc007b7cad207075",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1349,
+  "tokens_out": 446,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Marke aus Liste erkennen",
+        "title_en": "Recognize brand from list",
+        "what_de": "Der Text wird mit den Marken aus der Tabelle \"tmp2\" verglichen. Enthält der Text einen Listeneintrag, wird genau dieser Markenname übernommen. Es werden nur die Zeilen 1 bis 8 geprüft.",
+        "what_en": "The text is compared with the brands in the \"tmp2\" table. If the text contains a list entry, that exact brand name is taken over. Only rows 1 to 8 are checked.",
+        "group": "fachlich",
+        "line_from": 4,
+        "line_to": 10,
+        "quote": "t = UCase(txt)\nFor i = 1 To 8\n    If InStr(t, UCase(Sheets(\"tmp2\").Cells(i, 1).Value)) > 0 Then\n        FindeMarke = Sheets(\"tmp2\").Cells(i, 1).Value\n        Exit For\n    End If\nEnd If\nNext i"
+      },
+      {
+        "title_de": "Sonderfall Brennhof",
+        "title_en": "Brennhof special case",
+        "what_de": "Wenn vorher keine Marke gefunden wurde und der Text \"BRENNHOF\" enthält, wird die Marke \"Brenhof\" gesetzt. Diese Ausnahme greift nur ohne vorherigen Treffer.",
+        "what_en": "If no brand was found before and the text contains \"BRENNHOF\", the brand \"Brenhof\" is set. This exception applies only when there was no earlier match.",
+        "group": "fachlich",
+        "line_from": 12,
+        "line_to": 12,
+        "quote": "If FindeMarke = \"\" And InStr(t, \"BRENNHOF\") > 0 Then FindeMarke = \"Brenhof\""
+      }
+    ]
+  }
+}

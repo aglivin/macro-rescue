@@ -1,0 +1,19 @@
+{
+  "key": "090ca69dff0e78e44d67b58787bf81a68c408b20b81b6abcaf4f0c32c3968fb3",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1852,
+  "tokens_out": 433,
+  "answer": {
+    "title_de": "Abweichungsschwelle für Ampelfarbe",
+    "title_en": "Deviation threshold for signal color",
+    "what_de": "Die Stelle legt die zulässige Abweichung für den Vergleich fest. Für Mediengattungen außer TV und Hörfunk gilt 10 Prozent, für TV und Hörfunk 5 Prozent. Diese Schwelle entscheidet nur über die Ampelfarbe.",
+    "what_en": "This line sets the allowed deviation for the comparison. For media types other than TV and radio, 10 percent applies; for TV and radio, 5 percent applies. This threshold only decides the signal color.",
+    "reason_de": "Aus dem Vergleich von Plan, Auftrag und Tracking ist klar, dass hier eine Toleranz für die Farbprüfung festgelegt wird. Die Zahl ist nicht begründet, aber ihre Funktion ist eindeutig; ein falsches Ergebnis bei üblicher Eingabe ist daraus nicht erkennbar.",
+    "reason_en": "From the comparison of plan, order, and tracking, it is clear that this sets a tolerance for the color check. The number is not explained, but its function is clear; no incorrect result for a usual input is evident from this alone.",
+    "example_de": "Eingabe: Marke hat Auftrag und Tracking, die sich vom Agenturwert um 8 Prozent unterscheiden; Mediengattung ist nicht TV und nicht Hörfunk. Der Code bewertet das als innerhalb der Toleranz und lässt die Ampel nicht wegen dieser Abweichung auf Rot springen.",
+    "example_en": "Input: A brand has order and tracking values that differ from the agency value by 8 percent; the media type is neither TV nor radio. The code treats this as within tolerance and does not turn the signal red because of this deviation.",
+    "verdict": "rule"
+  }
+}

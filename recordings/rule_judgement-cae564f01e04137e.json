@@ -1,0 +1,19 @@
+{
+  "key": "cae564f01e04137ec18f0836fccc27b7d07730fa6420dcbecdd7df1836a8e5b4",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1923,
+  "tokens_out": 558,
+  "answer": {
+    "title_de": "Sonderfall ohne Erklärung",
+    "title_en": "Special case without explanation",
+    "what_de": "Bei der Marke „Kestrin“ und Kalenderwoche unter 36 werden die Werte in den Spalten Plan bis Tracking gelöscht. Danach wird diese Zeile bei der Ampelprüfung übersprungen.",
+    "what_en": "For the brand „Kestrin“ and calendar week below 36, the values in the columns Plan through Tracking are cleared. After that, this row is skipped in the traffic-light check.",
+    "reason_de": "Aus Markennamen, Überschriften und Ablauf ist nicht erkennbar, warum nur für diese Marke und nur vor Kalenderwoche 36 anders verfahren wird. Eine übliche Eingabe mit „Kestrin“ und KW 35 zeigt nur den Sonderfall, aber nicht den Zweck oder ob das Ergebnis richtig ist.",
+    "reason_en": "From the brand name, headers, and flow, it is not clear why only this brand and only before calendar week 36 are treated differently. A normal input with „Kestrin“ and week 35 only shows the special handling, but not its purpose or whether the result is correct.",
+    "example_de": "Eingabe: Marke „Kestrin“, KW 35, mit vorhandenen Werten in Plan, Auftrag, Agentur und Tracking. Der Code löscht die Spalten D bis G und prüft diese Zeile nicht weiter.",
+    "example_en": "Input: brand „Kestrin“, week 35, with values present in Plan, Auftrag, Agentur, and Tracking. The code clears columns D to G and does not continue checking this row.",
+    "verdict": "question"
+  }
+}

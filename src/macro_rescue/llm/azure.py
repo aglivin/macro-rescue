@@ -59,9 +59,11 @@ class AzureClient:
         from azure.core.exceptions import AzureError
         from openai import OpenAIError
 
+        effort = getattr(schema, "effort", None)
+        options = {"reasoning": {"effort": effort}} if effort else {}
         try:
             return self._openai.responses.parse(
-                model=self.model, input=prompt, text_format=schema, store=False
+                model=self.model, input=prompt, text_format=schema, store=False, **options
             )
         except ValidationError as error:
             raise LlmUnavailable(f"Task '{task}': answer does not match the schema") from error

@@ -1,0 +1,19 @@
+{
+  "key": "57d9d77f68c8c9b60b51308e19f32008d00b9f18fc4d9f12bd95a4f539a9c1cf",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1891,
+  "tokens_out": 679,
+  "answer": {
+    "title_de": "KW ohne ISO-Regel",
+    "title_en": "Week number without ISO rule",
+    "what_de": "Aus dem Datum in der Spalte Datum wird die Kalenderwoche ermittelt. Dieser Wert wird in die Spalte KW geschrieben und später für den Abgleich verwendet.",
+    "what_en": "The calendar week is taken from the date in the Date column. This value is written to the KW column and later used for matching.",
+    "reason_de": "Die Stelle verwendet nur die Standard-Wochenzählung. Bei üblichen Datumswerten kann sie von der in Europa üblichen ISO-Kalenderwoche abweichen, zum Beispiel am Jahresanfang.",
+    "reason_en": "This line uses the default week numbering. For ordinary dates it can differ from the ISO calendar week commonly used in Europe, for example at the start of a year.",
+    "example_de": "Datum 04.01.2026: Der Code schreibt die Kalenderwoche nach der Standardzählung in die Spalte KW. Für den Abgleich kann dadurch eine andere Woche stehen als die übliche ISO-Kalenderwoche.",
+    "example_en": "Date 04/01/2026: The code writes the week number using the default numbering into the KW column. For matching, this can be a different week than the usual ISO calendar week.",
+    "verdict": "mistake"
+  }
+}

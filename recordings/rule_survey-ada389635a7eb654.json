@@ -1,0 +1,62 @@
+{
+  "key": "ada389635a7eb6546ba2db6e00039be9b2b584fc1c0a63cb0baf9b5253021c5a",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1563,
+  "tokens_out": 1040,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Stornierte Aufträge ignorieren",
+        "title_en": "Ignore cancelled orders",
+        "what_de": "Aufträge mit dem Status „storniert“ werden nicht weiterverarbeitet. Nur alle anderen Zeilen können das Ergebnis beeinflussen.",
+        "what_en": "Orders with status “storniert” are not processed further. Only all other rows can affect the result.",
+        "group": "fachlich",
+        "line_from": 56,
+        "line_to": 64,
+        "quote": "        If ws.Cells(r, 7).Value <> \"storniert\" Then\n            betrag = ws.Cells(r, 6).Value\n            If betrag >= 50 Then\n                z = Zeile(ws.Cells(r, 3).Value, ws.Cells(r, 4).Value, ws.Cells(r, 5).Value)\n                If z > 0 Then\n                    ab.Cells(z, 5).Value = ab.Cells(z, 5).Value + betrag\n                End If\n            End If\n        End If"
+      },
+      {
+        "title_de": "Kleinbeträge ausschließen",
+        "title_en": "Exclude small amounts",
+        "what_de": "Nur Beträge ab 50 werden berücksichtigt. Kleinere Werte werden nicht in die Zielspalte übernommen.",
+        "what_en": "Only amounts from 50 upward are considered. Smaller values are not transferred to the target column.",
+        "group": "fachlich",
+        "line_from": 57,
+        "line_to": 63,
+        "quote": "            betrag = ws.Cells(r, 6).Value\n            If betrag >= 50 Then\n                z = Zeile(ws.Cells(r, 3).Value, ws.Cells(r, 4).Value, ws.Cells(r, 5).Value)\n                If z > 0 Then\n                    ab.Cells(z, 5).Value = ab.Cells(z, 5).Value + betrag\n                End If\n            End If"
+      },
+      {
+        "title_de": "Nach Marke Medium KW zuordnen",
+        "title_en": "Assign by brand medium week",
+        "what_de": "Die Zeile im Abgleich wird über Marke, Mediengattung und Kalenderwoche gesucht. Nur bei einem Treffer wird der Betrag in die Spalte „Netto“ des Abgleichs addiert.",
+        "what_en": "The row in the comparison sheet is searched by brand, media type, and calendar week. Only when a match is found is the amount added to the “Netto” column in the comparison sheet.",
+        "group": "fachlich",
+        "line_from": 59,
+        "line_to": 61,
+        "quote": "                z = Zeile(ws.Cells(r, 3).Value, ws.Cells(r, 4).Value, ws.Cells(r, 5).Value)\n                If z > 0 Then\n                    ab.Cells(z, 5).Value = ab.Cells(z, 5).Value + betrag\n                End If"
+      },
+      {
+        "title_de": "Aufträge durchlaufen",
+        "title_en": "Process order rows",
+        "what_de": "Es wird die letzte belegte Zeile im Blatt „Auftrag“ gesucht. Danach werden alle Datenzeilen ab Zeile 2 nacheinander geprüft.",
+        "what_en": "The last filled row in the “Auftrag” sheet is determined. Then all data rows from row 2 onward are checked one by one.",
+        "group": "technisch",
+        "line_from": 54,
+        "line_to": 55,
+        "quote": "        letzte = ws.Cells(65536, 1).End(xlUp).Row\n        For r = 2 To letzte"
+      },
+      {
+        "title_de": "Zielblatt und Quellblatt setzen",
+        "title_en": "Set target and source sheets",
+        "what_de": "Als Quelle wird das Blatt „Auftrag“ verwendet. Als Ziel wird das Blatt „Abgleich“ verwendet.",
+        "what_en": "The “Auftrag” sheet is used as the source. The “Abgleich” sheet is used as the target.",
+        "group": "technisch",
+        "line_from": 52,
+        "line_to": 53,
+        "quote": "    Set ab = Worksheets(\"Abgleich\")\n    Set ws = Worksheets(\"Auftrag\")"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "key": "634b2a5457d1cbf42c00776602dcab80285d8b4086046f424d01dc65930b49f8",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1910,
+  "tokens_out": 546,
+  "answer": {
+    "title_de": "Sonderwert ohne fachlichen Grund",
+    "title_en": "Special value without business reason",
+    "what_de": "Bei Mediengattung „TV“ und „Hörfunk“ gilt für die Ampel eine engere Abweichungsgrenze. Dadurch wird ein Datensatz bei diesen beiden Medien schneller als abweichend markiert als bei anderen Mediengattungen.",
+    "what_en": "For media type “TV” and “Hörfunk”, the traffic light uses a tighter deviation limit. As a result, a record in these two media types is marked as deviating sooner than for other media types.",
+    "reason_de": "Aus den Spaltenüberschriften und dem Code ist erkennbar, dass hier nur die Prüfschwelle für die Farbmarkierung geändert wird. Warum gerade diese beiden Mediengattungen 0,05 statt 0,1 bekommen, ist ohne fachlichen Hintergrund nicht ableitbar.",
+    "reason_en": "From the column headings and the code, it is clear that only the threshold for the color check is changed here. Why exactly these two media types get 0.05 instead of 0.1 cannot be derived without business context.",
+    "example_de": "Wenn in „Medium“ exakt „TV“ steht, wird für die Abweichungsprüfung die Grenze 0,05 verwendet. Steht dort ein anderer Text, wird die Grenze 0,1 verwendet.",
+    "example_en": "If “Medium” is exactly “TV”, the deviation check uses the 0.05 limit. If the entry is different, the 0.1 limit is used.",
+    "verdict": "question"
+  }
+}

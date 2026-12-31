@@ -1,0 +1,19 @@
+{
+  "key": "daede7c11491995b8aeda0250f2fe486f2f3b189c9636cc7811444c6744d9df1",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1337,
+  "tokens_out": 565,
+  "answer": {
+    "title_de": "Exakter Textvergleich für Verkehrsmittel",
+    "title_en": "Exact text check for transport",
+    "what_de": "In der Spalte Verkehrsmittel wird nur bei genau „PKW“ die Kilometerpauschale genutzt. Bei genau „Bahn“ werden die Ticketkosten übernommen; andere Einträge bekommen dafür keinen Betrag aus diesen beiden Zweigen.",
+    "what_en": "In the transport column, the mileage rate is used only for the exact text “PKW”. For the exact text “Bahn”, the ticket cost is taken; other entries get no amount from these two branches.",
+    "reason_de": "Aus den Spaltenüberschriften und dem Code ist klar, dass hier zwischen Verkehrsmitteln unterschieden wird. Dass nur genau diese Schreibweise zählt, ist als Regel erkennbar und keine fehlerhafte Berechnung.",
+    "reason_en": "From the column headings and the code, it is clear that different transport types are treated separately. It is recognizable as a rule that only this exact spelling counts, not a wrong calculation.",
+    "example_de": "Eingabe in Verkehrsmittel: „PKW“. Dann wird der Betrag aus Kilometer × 0,42 berechnet. Eingabe: „pkw“ oder „PKW “. Dann greift dieser Zweig nicht; aus diesen beiden Fällen wird hier kein Kilometerbetrag gebildet.",
+    "example_en": "Input in Transport: “PKW”. Then the amount is calculated as kilometers × 0.42. Input: “pkw” or “PKW ”. Then this branch does not apply; no mileage amount is created from these cases here.",
+    "verdict": "rule"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "key": "0c68894280dd595a8b14339d8b68eb23a6bd4bfcd9bd56e2491f3734dcb2cbef",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 941,
+  "tokens_out": 447,
+  "answer": {
+    "title_de": "Obergrenze für Stunden",
+    "title_en": "Upper limit for hours",
+    "what_de": "Bei mehr als 11 Stunden wird ein fester Betrag angesetzt. Bei 4 bis 11 Stunden steigt der Betrag mit der Spalte „Stunden“.",
+    "what_en": "For more than 11 hours, a fixed amount is used. For 4 to 11 hours, the amount increases with the „Hours“ column.",
+    "reason_de": "Aus der Stelle ist klar erkennbar, wie die Berechnung abläuft. Eine andere realistische Eingabe führt nicht erkennbar zu einem falschen Ergebnis; die feste Grenze von 11 Stunden ist nur nicht begründet.",
+    "reason_en": "The calculation is clear from the code. No realistic input shows an evidently wrong result; the fixed limit of 11 hours is just not explained.",
+    "example_de": "Wenn in „Stunden“ 12 steht, setzt der Code den Betrag auf 26,4. Stehen 8 Stunden dort, nimmt er 17,6.",
+    "example_en": "If „Hours“ is 12, the code sets the amount to 26.4. If it is 8 hours, it uses 17.6.",
+    "verdict": "rule"
+  }
+}
