@@ -1,0 +1,37 @@
+{
+  "declarative-agent-v1.9.json": {
+    "url": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+    "license": "MIT, https://github.com/microsoft/json-schemas",
+    "sha256_of_original": "102abde77894ed0d30c5e097a1b17181a16527865fdcd2f824e2578799abd3a5",
+    "change": "whitespace removed",
+    "retrieved": "2026-12-31"
+  },
+  "plugin-v2.4.json": {
+    "url": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "license": "MIT, https://github.com/microsoft/json-schemas",
+    "sha256_of_original": "ea3016aa4917e1b714454a6a7be9444f8aa7a1923cba0a42343a6fd234a0eb00",
+    "change": "whitespace removed",
+    "retrieved": "2026-12-31"
+  },
+  "teams-v1.31.json": {
+    "url": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+    "license": "MIT, https://github.com/microsoft/json-schemas",
+    "sha256_of_original": "240d4cf3c285b4106bc767cb08daf2a71d833b3e5d20dd078ec4ae7611572ebc",
+    "change": "whitespace removed",
+    "retrieved": "2026-12-31"
+  },
+  "workflowdefinition-2016-06-01.json": {
+    "url": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json",
+    "license": "MIT, https://github.com/Azure/azure-resource-manager-schemas",
+    "sha256_of_original": "7795118ae8a8dcfe7bdf0b84229be08cde8bc7ebd9eeac9e6c372746c520499d",
+    "change": "whitespace removed",
+    "retrieved": "2026-12-31"
+  },
+  "openapi-3.0-2024-10-18.json": {
+    "url": "https://spec.openapis.org/oas/3.0/schema/2024-10-18",
+    "license": "Apache-2.0, https://github.com/OAI/OpenAPI-Specification",
+    "sha256_of_original": "2385f5bbb8c37878daae73baeabe7f34b2f022a4a8c049329ee61f71796f039c",
+    "change": "whitespace removed",
+    "retrieved": "2026-12-31"
+  }
+}

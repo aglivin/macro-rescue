@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "version": "1.0.0",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "developer": {
+    "name": "macro-rescue",
+    "websiteUrl": "https://github.com/aglivin/macro-rescue",
+    "privacyUrl": "https://github.com/aglivin/macro-rescue",
+    "termsOfUseUrl": "https://github.com/aglivin/macro-rescue/blob/main/LICENSE"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Werbecontrolling Prüfung",
+    "full": "Werbecontrolling Prüfung: Auffälligkeiten verstehen"
+  },
+  "description": {
+    "short": "Erklärt die Auffälligkeiten aus dem Prüfbericht mit Quelle.",
+    "full": "Der Agent liest die fertigen Prüfberichte im Berichtsordner. Er erklärt Auffälligkeiten und Regeln und nennt Datei, Blatt und Zeile. Er rechnet nicht."
+  },
+  "accentColor": "#1F4E79",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "werbecontrolling",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}

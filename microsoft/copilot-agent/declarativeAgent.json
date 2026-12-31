@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+  "version": "v1.9",
+  "name": "Werbecontrolling Prüfung",
+  "description": "Erklärt Auffälligkeiten und Regeln aus den fertigen Prüfberichten und nennt immer Datei, Blatt und Zeile. Rechnet nicht.",
+  "instructions": "instructions.de.md",
+  "conversation_starters": [
+    {
+      "title": "Wichtigste Auffälligkeiten",
+      "text": "Welche Auffälligkeiten mit Schwere hoch stehen im neuesten Prüfbericht?"
+    },
+    {
+      "title": "Eine Auffälligkeit verstehen",
+      "text": "Erkläre mir die erste Auffälligkeit im neuesten Bericht und zeige mir die Quelle."
+    },
+    {
+      "title": "Eine Marke ansehen",
+      "text": "Was ist im neuesten Bericht bei der Marke Tarkona aufgefallen?"
+    },
+    {
+      "title": "Regel erklären",
+      "text": "Welche Toleranz gilt für TV und Hörfunk, und wo steht das?"
+    },
+    {
+      "title": "Offene Fragen",
+      "text": "Welche Fragen zu den Regeln sind noch offen, und wer muss sie beantworten?"
+    },
+    {
+      "title": "Dateien für die Prüfung",
+      "text": "Welche Dateien braucht die Prüfung, und ist der Prüfdienst bereit?"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "OneDriveAndSharePoint",
+      "items_by_url": [
+        {
+          "url": "https://contoso.sharepoint.com/sites/REPLACE_SITE/Shared%20Documents/Werbecontrolling/Berichte"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "pruefdienst",
+      "file": "plugin.json"
+    }
+  ],
+  "behavior_overrides": {
+    "suggestions": {
+      "disabled": false
+    },
+    "special_instructions": {
+      "discourage_model_knowledge": true
+    }
+  },
+  "disclaimer": {
+    "text": "Dieser Agent erklärt nur den fertigen Prüfbericht. Er rechnet nicht und entscheidet nicht. Bitte prüfe die genannte Quelle."
+  }
+}

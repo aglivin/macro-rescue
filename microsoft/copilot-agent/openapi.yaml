@@ -1,0 +1,226 @@
+openapi: 3.0.3
+info:
+  title: Werbecontrolling Prüfdienst
+  description: Prüft die fünf Dateien eines Quartals mit festen Regeln und liefert Auffälligkeiten mit Quelle.
+  version: 1.0.0
+servers:
+  - url: https://REPLACE_FUNCTION.azurewebsites.net/api
+security:
+  - functionKey: []
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Zeigt, ob der Prüfdienst bereit ist und welche Dateien er braucht.
+      responses:
+        "200":
+          description: Der Dienst ist bereit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "401":
+          description: Der Schlüssel fehlt oder ist falsch.
+        "503":
+          description: Der Dienst läuft, aber die Prüfregeln sind nicht geladen.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /reconcile:
+    post:
+      operationId: reconcileQuarter
+      summary: Prüft ein Quartal und liefert Auffälligkeiten und den Excel-Bericht.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReconcileRequest"
+      responses:
+        "200":
+          description: Die Prüfung ist fertig.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReconcileResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          description: Der Schlüssel fehlt oder ist falsch.
+        "413":
+          $ref: "#/components/responses/Error"
+        "422":
+          $ref: "#/components/responses/Error"
+        "500":
+          $ref: "#/components/responses/Error"
+components:
+  securitySchemes:
+    functionKey:
+      type: apiKey
+      in: header
+      name: x-functions-key
+  responses:
+    Error:
+      description: Die Prüfung war nicht möglich. Die Meldung ist auf Deutsch.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    FileName:
+      type: string
+      enum: [mediaplan.xlsx, auftraege.csv, werbetracking.csv, agentur_report.xlsx, online_sujets.csv]
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status, expected_files, rules, model_configured]
+      properties:
+        status:
+          type: string
+          enum: [ok, nicht_bereit]
+        expected_files:
+          type: array
+          items:
+            $ref: "#/components/schemas/FileName"
+        rules:
+          type: integer
+        model_configured:
+          type: boolean
+    ReconcileRequest:
+      type: object
+      required: [period, files]
+      properties:
+        period:
+          type: string
+          pattern: "^20[0-9]{2}-Q[1-4]$"
+          example: 2026-Q4
+        profile:
+          type: string
+          enum: [corrected, legacy]
+          default: corrected
+        files:
+          type: array
+          minItems: 5
+          maxItems: 5
+          items:
+            type: object
+            required: [name, content_base64]
+            properties:
+              name:
+                $ref: "#/components/schemas/FileName"
+              content_base64:
+                type: string
+                format: byte
+    Source:
+      type: object
+      additionalProperties: false
+      required: [file, sheet, row, excerpt]
+      properties:
+        file:
+          type: string
+        sheet:
+          type: string
+          nullable: true
+        row:
+          type: integer
+        excerpt:
+          type: string
+    Finding:
+      type: object
+      additionalProperties: false
+      required:
+        [id, type, severity, key, expected, actual, deviation_pct, text_de, text_en, sources]
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum:
+            - fehlt_im_report
+            - nicht_beauftragt
+            - nicht_geplant
+            - getrackt_nicht_gemeldet
+            - abweichung
+            - betrag_unlesbar
+        severity:
+          type: string
+          enum: [hoch, mittel, niedrig]
+        key:
+          type: object
+          additionalProperties: false
+          required: [period, brand, media, kw]
+          properties:
+            period:
+              type: string
+            brand:
+              type: string
+            media:
+              type: string
+            kw:
+              type: integer
+        expected:
+          type: number
+          nullable: true
+        actual:
+          type: number
+          nullable: true
+        deviation_pct:
+          type: number
+          nullable: true
+        text_de:
+          type: string
+        text_en:
+          type: string
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/Source"
+    ReconcileResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - period
+        - profile
+        - finding_count
+        - findings
+        - rows_read
+        - model_used
+        - report_name
+        - report_base64
+      properties:
+        period:
+          type: string
+        profile:
+          type: string
+        finding_count:
+          type: integer
+        findings:
+          type: array
+          items:
+            $ref: "#/components/schemas/Finding"
+        rows_read:
+          type: object
+          additionalProperties:
+            type: integer
+        model_used:
+          type: boolean
+        report_name:
+          type: string
+        report_base64:
+          type: string
+          format: byte
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message]
+          properties:
+            code:
+              type: string
+            message:
+              type: string

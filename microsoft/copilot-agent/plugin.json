@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "v2.4",
+  "name_for_human": "Prüfdienst",
+  "namespace": "pruefdienst",
+  "description_for_human": "Zeigt, ob der Prüfdienst bereit ist und welche Dateien er braucht.",
+  "description_for_model": "Status of the reconciliation service. Use it only when the user asks whether the service is ready or which input files a quarter needs. It returns no findings and no amounts. Findings are in the Excel reports in SharePoint.",
+  "functions": [
+    {
+      "name": "getHealth",
+      "description": "Returns whether the service is ready, the names of the five expected input files and the number of loaded rules.",
+      "states": {
+        "responding": {
+          "instructions": [
+            "Answer in German.",
+            "List the file names exactly as returned.",
+            "Do not present the result as a finding."
+          ]
+        }
+      },
+      "capabilities": {
+        "security_info": {
+          "data_handling": ["GetPrivateData"]
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "ApiKeyPluginVault",
+        "reference_id": "REPLACE_AUTH_REGISTRATION_ID"
+      },
+      "spec": {
+        "url": "openapi.yaml"
+      },
+      "run_for_functions": ["getHealth"]
+    }
+  ]
+}
