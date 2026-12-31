@@ -60,7 +60,7 @@ class CellFindings:
             return None
         parts = ("order", "plan", "tracking")
         texts = self._texts(
-            "Der Auftrag fehlt im Agenturreport, bitte bei der Agentur nachfragen.",
+            "Der Auftrag fehlt im Agenturbericht, bitte bei der Agentur nachfragen.",
             "The order is missing in the agency report, please ask the agency.",
             *parts,
         )
@@ -73,7 +73,7 @@ class CellFindings:
         value = 0.0 if self.online else self.tracking
         parts = ("tracking", "plan")
         texts = self._texts(
-            "Die Werbung ist gelaufen, steht aber weder im Agenturreport noch in den Aufträgen.",
+            "Die Werbung ist gelaufen, steht aber weder im Agenturbericht noch in den Aufträgen.",
             "The advertising ran, but it is neither in the agency report nor in the orders.",
             *parts,
         )

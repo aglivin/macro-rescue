@@ -53,6 +53,7 @@ class Watcher:
     ):
         self.inbox, self.out, self.process, self.say = inbox, out, process, say
         self.state = out / STATE_FILE
+        self.done: dict[str, str] = {}
         self.failed: set[str] = set()
         self.said: dict[Path, str] = {}
         inbox.mkdir(parents=True, exist_ok=True)
@@ -60,16 +61,27 @@ class Watcher:
 
     def _done(self) -> dict[str, str]:
         try:
-            return json.loads(self.state.read_text(encoding="utf-8"))
+            saved = json.loads(self.state.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            return {}
+            saved = {}
+        return (saved if isinstance(saved, dict) else {}) | self.done
+
+    def _save(self) -> None:
+        try:
+            self.state.write_text(json.dumps(self._done(), indent=1) + "\n", encoding="utf-8")
+        except OSError:
+            raise OSError(
+                f"{STATE_FILE} ist nicht beschreibbar. "
+                "Nach einem Neustart entsteht der Bericht noch einmal."
+            ) from None
 
     def _once(self, folder: Path, message: str) -> None:
         if self.said.get(folder) != message:
             self.said[folder] = message
             self.say(message)
 
-    def poll(self, settle: float) -> None:
+    def poll(self, settle: float) -> bool:
+        succeeded = True
         folders = quarter_folders(self.inbox)
         before = {folder: sizes(folder) for folder in folders}
         time.sleep(settle)
@@ -77,7 +89,9 @@ class Watcher:
             try:
                 self._handle(folder, before[folder])
             except Exception as error:
+                succeeded = False
                 self._once(folder, f"{folder.name}: Fehler – {error}")
+        return succeeded
 
     def _handle(self, folder: Path, before: dict[str, int]) -> None:
         now = sizes(folder)
@@ -104,8 +118,8 @@ class Watcher:
             self.failed.add(digest)
             partial.unlink(missing_ok=True)
             raise
-        done[digest] = target.name
-        self.state.write_text(json.dumps(done, indent=1) + "\n", encoding="utf-8")
+        self.done[digest] = target.name
         self.said[folder] = already_done(folder, target.name)
         self.say(f"{folder.name}: {summary}")
         self.say(f"Bericht: {target}")
+        self._save()
