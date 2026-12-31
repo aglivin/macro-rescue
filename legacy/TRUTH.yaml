@@ -6,7 +6,8 @@ rules:
   line_from: 77
   line_to: 77
   quote: kw = DatePart("ww", ws.Cells(r, 2).Value)
-  also_lines: []
+  also_lines:
+  - 97
   effect: 'The week starts on Sunday: a Sunday spot is counted one week too late. The same call is used
     for online creatives.'
 - id: R02
@@ -91,7 +92,8 @@ rules:
   line_from: 74
   line_to: 74
   quote: If betrag >= 50 Then
-  also_lines: []
+  also_lines:
+  - 58
   effect: Orders and tracking rows below 50 are ignored; agency and plan rows are not filtered.
 - id: R10
   title: Colour is the status

@@ -34,6 +34,7 @@ def test_truth_quote_stands_on_its_lines(rule):
     lines = read_sources()[rule["module"]].split("\n")
     cited = lines[rule["line_from"] - 1 : rule["line_to"]]
     assert "\n".join(line.strip() for line in cited) == rule["quote"]
+    assert all(lines[number - 1].strip() == rule["quote"] for number in rule["also_lines"])
 
 
 @pytest.mark.parametrize("period", WEEKS)
