@@ -55,10 +55,10 @@ test("the site data fits together", async () => {
     ["legacy", "rules", "comparison", "cells", "findings", "brands"].map(read),
   );
   for (const rule of rules) assert.ok(model.quoteMatches(rule, legacy.modules), rule.id);
-  assert.deepEqual(comparison.fixes.map((fix) => fix.rule).filter((rule) => !model.SHARED.includes(rule)), model.FIXES);
+  const single = comparison.fixes.filter((fix) => !model.isShared(fix)).map((fix) => fix.rule);
   const changed = model.attribution(comparison.fixes);
   assert.equal(changed.size, comparison.total_changed);
-  assert.equal(model.correctedCells(changed, new Set(model.FIXES)).size, comparison.total_changed);
+  assert.equal(model.correctedCells(changed, new Set(single)).size, comparison.total_changed);
   const known = new Set(Object.values(cells).flatMap((pair) => pair.legacy.map((cell) => model.keyId(cell.key))));
   for (const id of changed.keys()) assert.ok(known.has(id), id);
   assert.equal(model.sum(comparison.fixes.map((fix) => fix.cells_changed)), comparison.total_changed);

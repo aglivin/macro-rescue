@@ -1,5 +1,6 @@
 import json
 import shutil
+from dataclasses import fields
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -30,7 +31,8 @@ def check(folder: str):
 def report(result, rules: list[dict], path: str) -> str:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
-    write(result, [Rule(**rule) for rule in rules], target)
+    names = [field.name for field in fields(Rule)]
+    write(result, [Rule(**{name: rule[name] for name in names}) for rule in rules], target)
     return path
 
 

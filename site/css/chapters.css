@@ -62,7 +62,7 @@ thead .xl-head:first-child { left: 0; z-index: 3; }
 .call-edge { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
 .call-node rect { fill: var(--sheet); stroke: var(--line-strong); }
 .call-node text { fill: var(--ink); font: 12px var(--mono); }
-.rules { display: grid; grid-template-rows: auto minmax(0, 1fr); justify-items: start; gap: 12px; min-height: 0; }
+.rules { display: grid; grid-template-rows: auto auto minmax(0, 1fr); justify-items: start; gap: 12px; min-height: 0; }
 .rule-list { width: 100%; overflow: auto; min-height: 0; border-block: 1px solid var(--line); }
 .rule + .rule { border-top: 1px solid var(--line); }
 .rule-open { background: var(--sheet); box-shadow: inset 5px 0 var(--marker); }
@@ -76,6 +76,9 @@ thead .xl-head:first-child { left: 0; z-index: 3; }
 .kind-question .rule-kind { background: var(--check-soft); border-color: var(--check); }
 .kind-dead .rule-kind { border-style: dashed; color: var(--ink-soft); }
 .rule-body { padding: 0 14px 14px 16px; display: grid; gap: 8px; }
+.rule-review { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.rule-review dt { font-size: 13px; color: var(--ink-soft); }
+.rule-review dd { font-weight: 600; }
 .rule-foot { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; }
 .rule-foot span { color: var(--ink-soft); }
 

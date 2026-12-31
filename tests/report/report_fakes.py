@@ -12,6 +12,7 @@ from macro_rescue.contracts import (
     Skipped,
     SourceRef,
 )
+from macro_rescue.reader.review import ReviewedRule
 
 FILES = (
     "mediaplan.xlsx",
@@ -59,6 +60,14 @@ def result(period="2026-Q4", profile="corrected"):
     skipped = (Skipped(SOURCE, f"KW 12 liegt nicht in {period}."),)
     rows = {"auftraege.csv": 12}
     return RunResult(period, profile, cells, findings, matches, rows, 0.5, skipped)
+
+
+def reviewed(root, client):
+    first, second = rules()
+    return [
+        ReviewedRule(first, ("K10",), "rule", "Notiz"),
+        ReviewedRule(second, (), None, "Von Hand"),
+    ]
 
 
 class Engine:
@@ -126,7 +135,7 @@ def install(monkeypatch, with_llm=True):
            catalogue=lambda workbook, client: rules())  # fmt: skip
     module("macro_rescue.llm", RecordedClient=Recorded, AzureClient=object,
            RecordingClient=lambda client, folder: Recorded(folder))  # fmt: skip
-    monkeypatch.setattr("macro_rescue.report.pipeline.RULES", lambda root, client: rules())
+    monkeypatch.setattr("macro_rescue.report.pipeline.reviewed", reviewed)
     monkeypatch.setattr("macro_rescue.report.site.workbook_view", lambda xlsm: {"tmp2": {}})
     monkeypatch.setattr("macro_rescue.report.site.button_cells", lambda xlsm: {})
     module("macro_rescue.brands.llm", make_resolver=lambda client: ("resolver", client))
@@ -150,5 +159,6 @@ def project(root):
     (root / "legacy" / "golden").mkdir()
     for period in ("2026-Q3", "2026-Q4"):
         (root / "legacy" / "golden" / f"{period}.csv").write_text("x")
+    (root / "legacy" / "review.yaml").write_text("x")
     (root / "recordings").mkdir()
     return root

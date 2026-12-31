@@ -1,6 +1,6 @@
 import { h, redraw, statusMark } from "./dom.js";
 import { measured, mediaName } from "./findings.js";
-import { SHARED, attribution, changedMeasures, correctedCells, differences, keyId } from "./model.js";
+import { attribution, changedMeasures, correctedCells, differences, isShared, keyId } from "./model.js";
 
 const squareSize = (count) => `${Math.max(8, Math.min(20, Math.sqrt(85000 / count) - 2)).toFixed(1)}px`;
 
@@ -109,8 +109,8 @@ export function createProof(root) {
       h(
         "div",
         { class: "fix-text" },
-        h("label", { for: id }, t(`fix_${fix.rule}`)),
-        h("p", null, rule?.[`what_${language}`]),
+        h("label", { for: id }, rule?.[`title_${language}`] ?? fix[`title_${language}`] ?? fix.rule),
+        h("p", null, rule?.[`what_${language}`] ?? fix[`what_${language}`], language === "de" && rule?.note && ` ${rule.note}`),
       ),
       h(
         "p",
@@ -134,7 +134,7 @@ export function createProof(root) {
   function fixes(ctx, changed, corrected) {
     const { t, f, data } = ctx;
     const { fixes: list, total_changed: total } = data.comparison;
-    const single = list.filter((fix) => !SHARED.includes(fix.rule));
+    const single = list.filter((fix) => !isShared(fix));
     const all = state.on.size === single.length;
     const isOn = (fix) => (fix.rules ?? [fix.rule]).every((rule) => state.on.has(rule));
     return h(

@@ -26,6 +26,11 @@ def _legacy(workbook: dict, xlsm: Path) -> dict:
     return kept | {"sheets": sheets, "buttons": buttons}
 
 
+def _rule(entry) -> dict:
+    review = {"proposals": list(entry.proposals), "model_kind": entry.model_kind}
+    return entry.rule.to_dict() | review | {"note": entry.note}
+
+
 def _run(corrected: dict, records: list[dict]) -> dict:
     return {
         **llm_usage(records),
@@ -54,12 +59,12 @@ def export(target: Path, root: Path = Path(), llm: str = "recorded") -> None:
     if unproven:
         raise FileNotFoundError(f"Ergebnis des Makros fehlt: {', '.join(unproven)}")
     xlsm = root / pipeline.WORKBOOK
-    rules = pipeline.RULES(root, llm_client)
+    rules = pipeline.reviewed(root, llm_client)
     brands = pipeline.part("brands.evaluate").evaluate(folders[-1], resolver=resolver)
     corrected = {period: found["corrected"] for period, found in runs.items()}
     files = {
         "legacy.json": _legacy(pipeline.part("reader").extract(xlsm).to_dict(), xlsm),
-        "rules.json": [rule.to_dict() for rule in rules],
+        "rules.json": [_rule(entry) for entry in rules],
         "comparison.json": compare.comparison(runs, golden),
         "cells.json": {
             period: {

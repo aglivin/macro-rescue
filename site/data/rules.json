@@ -1,197 +1,272 @@
 [
  {
   "id": "R01",
-  "title_de": "Kalenderwoche beginnt am Sonntag",
-  "title_en": "Calendar week with the VBA default start of week",
-  "what_de": "Die Woche beginnt im Makro am Sonntag. Ein Spot vom Sonntag zählt deshalb eine Woche zu spät. Das gilt auch für Online-Sujets.",
-  "what_en": "The week starts on Sunday: a Sunday spot is counted one week too late. The same call is used for online creatives.",
+  "title_de": "KW ohne ISO-Regel",
+  "title_en": "Week number without ISO rule",
+  "what_de": "Aus dem Datum in der Spalte Datum wird die Kalenderwoche ermittelt. Dieser Wert wird in die Spalte KW geschrieben und später für den Abgleich verwendet.",
+  "what_en": "The calendar week is taken from the date in the Date column. This value is written to the KW column and later used for matching.",
   "kind": "mistake",
   "module": "Modul1",
   "line_from": 77,
   "line_to": 77,
   "quote": "kw = DatePart(\"ww\", ws.Cells(r, 2).Value)",
-  "decision": "fixed"
+  "decision": "fixed",
+  "proposals": [
+   "K10",
+   "K11"
+  ],
+  "model_kind": "mistake",
+  "note": "Die neue Fassung rechnet mit der ISO-Kalenderwoche."
  },
  {
   "id": "R02",
-  "title_de": "Marke kommt aus einer versteckten Liste",
-  "title_en": "Brand comes from a hidden list",
-  "what_de": "Das Makro sucht die Markennamen des versteckten Blatts tmp2 im Text. Bei zwei Marken gewinnt die erste in der Liste.",
-  "what_en": "Case-insensitive substring search in the very hidden sheet tmp2; the first brand in list order wins when a text names two brands.",
+  "title_de": "Marke aus Liste erkennen",
+  "title_en": "Recognize brand from list",
+  "what_de": "Der Text wird mit den Marken aus der Tabelle \"tmp2\" verglichen. Enthält der Text einen Listeneintrag, wird genau dieser Markenname übernommen. Es werden nur die Zeilen 1 bis 8 geprüft.",
+  "what_en": "The text is compared with the brands in the \"tmp2\" table. If the text contains a list entry, that exact brand name is taken over. Only rows 1 to 8 are checked.",
   "kind": "rule",
   "module": "Modul2",
-  "line_from": 5,
-  "line_to": 8,
-  "quote": "For i = 1 To 8\nIf InStr(t, UCase(Sheets(\"tmp2\").Cells(i, 1).Value)) > 0 Then\nFindeMarke = Sheets(\"tmp2\").Cells(i, 1).Value\nExit For",
-  "decision": "kept"
+  "line_from": 4,
+  "line_to": 9,
+  "quote": "t = UCase(txt)\nFor i = 1 To 8\n    If InStr(t, UCase(Sheets(\"tmp2\").Cells(i, 1).Value)) > 0 Then\n        FindeMarke = Sheets(\"tmp2\").Cells(i, 1).Value\n        Exit For\n    End If",
+  "decision": "kept",
+  "proposals": [
+   "K16"
+  ],
+  "model_kind": "rule",
+  "note": "Die Liste steht im versteckten Blatt tmp2."
  },
  {
   "id": "R03",
-  "title_de": "Sonderfall Brennhof",
+  "title_de": "Zusätzliche Schreibweise für Brenhof",
   "title_en": "Extra spelling for Brenhof",
-  "what_de": "Findet die Liste nichts, zählt jeder Text mit „Brennhof“ als Brenhof. So zählt auch der fremde Werber Brennhofer mit.",
-  "what_en": "Only when the list has no hit: the foreign advertiser Brennhofer is counted as Brenhof.",
+  "what_de": "Ohne Treffer in der Markenliste wird jeder Text mit \"BRENNHOF\" der Marke Brenhof zugeordnet. Das trifft auch den fremden Werbetreibenden Brennhofer.",
+  "what_en": "Without a hit in the brand list, every text with \"BRENNHOF\" is assigned to the brand Brenhof. This also catches the foreign advertiser Brennhofer.",
   "kind": "mistake",
   "module": "Modul2",
   "line_from": 12,
   "line_to": 12,
   "quote": "If FindeMarke = \"\" And InStr(t, \"BRENNHOF\") > 0 Then FindeMarke = \"Brenhof\"",
-  "decision": "fixed"
+  "decision": "fixed",
+  "proposals": [
+   "K17"
+  ],
+  "model_kind": "rule",
+  "note": "Das Modell sah hier eine Regel. Der Teiltreffer ordnet auch fremde Werbetreibende zu."
  },
  {
   "id": "R04",
-  "title_de": "Toleranz je Medium",
-  "title_en": "Tolerance by medium",
-  "what_de": "Bei TV und Hörfunk sind 5 % Abweichung erlaubt, sonst 10 %.",
-  "what_en": "A deviation is accepted up to and including 5 % for TV and Hörfunk and 10 % for all other media.",
+  "title_de": "Abweichungsschwelle für Ampelfarbe",
+  "title_en": "Deviation threshold for signal color",
+  "what_de": "Die Stelle legt die zulässige Abweichung für den Vergleich fest. Für Mediengattungen außer TV und Hörfunk gilt 10 Prozent, für TV und Hörfunk 5 Prozent. Diese Schwelle entscheidet nur über die Ampelfarbe.",
+  "what_en": "This line sets the allowed deviation for the comparison. For media types other than TV and radio, 10 percent applies; for TV and radio, 5 percent applies. This threshold only decides the signal color.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 60,
-  "line_to": 61,
-  "quote": "tol = 0.1\nIf g = \"TV\" Or g = \"Hörfunk\" Then tol = 0.05",
-  "decision": "kept"
+  "line_to": 60,
+  "quote": "tol = 0.1",
+  "decision": "kept",
+  "proposals": [
+   "K23",
+   "K24",
+   "K25"
+  ],
+  "model_kind": "rule",
+  "note": "Die drei Vorschläge beschreiben dieselbe Toleranz und ihre Wirkung."
  },
  {
   "id": "R05",
-  "title_de": "Netto der Agentur",
+  "title_de": "Agenturnetto im Plan",
   "title_en": "Agency net of the plan",
-  "what_de": "Vom Brutto gehen der Rabatt und 15 % Agenturprovision ab. Die Spalte Netto im Mediaplan wird nicht benutzt.",
-  "what_en": "The plan amount is gross after discount minus 15 % agency commission; the column Netto of the media plan is not used.",
+  "what_de": "Der Planbetrag ist Brutto nach Rabatt minus 15 % Agenturprovision. Die Spalte Netto im Blatt Plan wird nicht benutzt.",
+  "what_en": "The plan amount is gross after discount minus 15 % agency commission. The column Netto on the sheet Plan is not used.",
   "kind": "rule",
   "module": "Modul1",
   "line_from": 43,
   "line_to": 43,
   "quote": "netto = brutto * (1 - rabatt) * 0.85",
-  "decision": "kept"
+  "decision": "kept",
+  "proposals": [
+   "K01"
+  ],
+  "model_kind": "question",
+  "note": "Das Modell fragte nach dem Grund. Die 15 % sind die Agenturprovision."
  },
  {
   "id": "R06",
-  "title_de": "Werbeabgabe",
-  "title_en": "Werbeabgabe",
-  "what_de": "Auf Plan, Auftrag und Tracking kommen 5 % Werbeabgabe. Online ist ausgenommen.",
-  "what_en": "Plan, order and tracking get 5 % Werbeabgabe, Online does not; the agency amount uses the levy as reported.",
+  "title_de": "Online ohne Aufschlag",
+  "title_en": "Online without surcharge",
+  "what_de": "Für Mediengattung wird ein Aufschlag festgelegt. Bei \"Online\" bleibt er bei 1, sonst wird 1,05 verwendet. Danach werden die Werte für Plan und Auftrag mit diesem Aufschlag gerechnet; der Tracking-Wert wird bei Online direkt übernommen.",
+  "what_en": "A surcharge is set based on the media type. For \"Online\" it stays at 1, otherwise 1.05 is used. Plan and order values are then calculated with this surcharge; the tracking value is taken over directly for Online.",
   "kind": "rule",
   "module": "Modul2",
-  "line_from": 44,
+  "line_from": 45,
   "line_to": 45,
-  "quote": "abgabe = 1.05\nIf g = \"Online\" Then abgabe = 1",
-  "decision": "kept"
+  "quote": "If g = \"Online\" Then abgabe = 1",
+  "decision": "kept",
+  "proposals": [
+   "K21",
+   "K20"
+  ],
+  "model_kind": "rule",
+  "note": "Der Zuschlag von 5 % ist die Werbeabgabe."
  },
  {
   "id": "R07",
-  "title_de": "Faktor 0,62 auf das Tracking",
-  "title_en": "Factor 0.62 on tracked gross",
-  "what_de": "Der Bruttowerbewert wird mit 0,62 multipliziert, bevor er mit der Agentur verglichen wird. Die Herkunft der Zahl ist unbekannt.",
-  "what_en": "The tracked gross value is multiplied by 0.62 before it is compared with the agency amount. Nobody knows the origin.",
+  "title_de": "Faktor 0,62 auf Tracking",
+  "title_en": "Factor 0.62 on tracking",
+  "what_de": "Der Bruttowerbewert wird außer bei Online mit 0,62 und der Werbeabgabe multipliziert und dann gerundet. Woher die 0,62 kommt, ist nicht dokumentiert.",
+  "what_en": "Except for Online, the gross advertising value is multiplied by 0.62 and the levy and then rounded. The origin of 0.62 is not documented.",
   "kind": "question",
   "module": "Modul2",
   "line_from": 53,
   "line_to": 53,
   "quote": "tr = Round(ab.Cells(r, 7).Value * 0.62 * abgabe, 0)",
-  "decision": "open"
+  "decision": "open",
+  "proposals": [],
+  "model_kind": null,
+  "note": "Das Modell nannte die Stelle, die Prüfung verwarf den Text. Die Herkunft der 0,62 ist unbekannt."
  },
  {
   "id": "R08",
-  "title_de": "Stornierte Aufträge",
-  "title_en": "Cancelled orders",
-  "what_de": "Nur das genaue Wort „storniert“ wird erkannt. Aufträge mit dem Status „Storno“ zählen weiter mit.",
-  "what_en": "Only the exact text storniert is ignored; orders with status Storno still count.",
+  "title_de": "Nur exakter Storno-Text",
+  "title_en": "Only exact canceled text",
+  "what_de": "In der Spalte „Status“ werden alle Zeilen geprüft, außer wenn genau „storniert“ eingetragen ist. Der Nettobetrag aus der Spalte „Netto“ wird dann auf den passenden Eintrag im Abgleich in die Spalte „Auftrag“ addiert.",
+  "what_en": "All rows in the “Status” column are checked except when the exact text “storniert” is entered. The net amount from the “Netto” column is then added to the matching entry in the reconciliation sheet in the “Auftrag” column.",
   "kind": "mistake",
   "module": "Modul1",
   "line_from": 56,
   "line_to": 56,
   "quote": "If ws.Cells(r, 7).Value <> \"storniert\" Then",
-  "decision": "fixed"
+  "decision": "fixed",
+  "proposals": [
+   "K03",
+   "K04"
+  ],
+  "model_kind": "mistake",
+  "note": "Auch der Status Storno gilt jetzt als storniert."
  },
  {
   "id": "R09",
-  "title_de": "Mindestbetrag",
-  "title_en": "Minimum amount",
-  "what_de": "Aufträge und Tracking-Zeilen unter 50 Euro werden nicht gezählt.",
-  "what_en": "Orders and tracking rows below 50 are ignored; agency and plan rows are not filtered.",
+  "title_de": "Mindestbetrag 50",
+  "title_en": "Minimum amount 50",
+  "what_de": "Aufträge und Tracking-Zeilen unter 50 zählen nicht. Plan und Agentur haben keine Grenze.",
+  "what_en": "Orders and tracking rows below 50 do not count. Plan and agency rows have no limit.",
   "kind": "rule",
   "module": "Modul1",
-  "line_from": 74,
-  "line_to": 74,
-  "quote": "If betrag >= 50 Then",
-  "decision": "kept"
+  "line_from": 73,
+  "line_to": 78,
+  "quote": "If IsNumeric(ws.Cells(r, 6).Value) Then betrag = ws.Cells(r, 6).Value\n        If betrag >= 50 Then\n            m = FindeMarke(ws.Cells(r, 5).Value)\n            If m <> \"\" Then\n                kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n                ws.Cells(r, 8).Value = kw",
+  "decision": "kept",
+  "proposals": [
+   "K08",
+   "K05"
+  ],
+  "model_kind": "rule",
+  "note": "Die Grenze gilt für Auftrag und Tracking."
  },
  {
   "id": "R10",
   "title_de": "Die Farbe ist der Status",
-  "title_en": "Colour is the status",
-  "what_de": "Das Ergebnis steht nur als Zellfarbe im Blatt: Grün passt, Gelb prüfen, Rot fehlt.",
-  "what_en": "The result exists only as a cell colour: 4 green ok, 6 yellow check, 3 red missing.",
+  "title_en": "The colour is the status",
+  "what_de": "Das Ergebnis steht nur als Zellfarbe im Blatt Abgleich: Grün ist in Ordnung, Gelb ist zu prüfen, Rot fehlt.",
+  "what_en": "The result exists only as a cell colour on the sheet Abgleich: green is ok, yellow needs a check, red is missing.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 80,
   "line_to": 80,
   "quote": "ab.Cells(r, 8).Interior.ColorIndex = farbe",
-  "decision": "kept"
+  "decision": "kept",
+  "proposals": [],
+  "model_kind": null,
+  "note": "Vom Modell nicht vorgeschlagen, von Hand ergänzt."
  },
  {
   "id": "R11",
-  "title_de": "Betrag wird nie zurückgesetzt",
-  "title_en": "Amount is never reset",
-  "what_de": "Ist ein Betrag nicht lesbar, rechnet das Makro mit dem Betrag der Zeile davor weiter.",
-  "what_en": "An unreadable tracking amount keeps the last numeric amount of the rows above, whichever brand it belongs to.",
+  "title_de": "Wert bleibt aus Vorzeile",
+  "title_en": "Value stays from previous row",
+  "what_de": "In der Spalte mit dem Bruttowerbewert wird nur bei einer Zahl ein neuer Betrag übernommen. Steht dort kein Zahlwert, bleibt der alte Betrag aus der vorherigen Zeile erhalten und kann in der nächsten Prüfung weiterwirken.",
+  "what_en": "In the column with the gross value, a new amount is taken over only if the cell contains a number. If the cell does not contain a number, the previous amount from the earlier row remains and can be used in the next check.",
   "kind": "mistake",
   "module": "Modul1",
   "line_from": 73,
   "line_to": 73,
   "quote": "If IsNumeric(ws.Cells(r, 6).Value) Then betrag = ws.Cells(r, 6).Value",
-  "decision": "fixed"
+  "decision": "fixed",
+  "proposals": [
+   "K07"
+  ],
+  "model_kind": "mistake",
+  "note": "Ein unlesbarer Betrag wird jetzt gemeldet und nicht mehr ersetzt."
  },
  {
   "id": "R12",
-  "title_de": "Kestrin vor KW 36",
-  "title_en": "Kestrin before week 36",
-  "what_de": "Alle Beträge von Kestrin vor Woche 36 werden gelöscht. Der Grund ist unbekannt.",
-  "what_en": "All amounts of Kestrin before week 36 are deleted and the cell has no status.",
+  "title_de": "Sonderfall ohne Erklärung",
+  "title_en": "Special case without explanation",
+  "what_de": "Bei der Marke „Kestrin“ und Kalenderwoche unter 36 werden die Werte in den Spalten Plan bis Tracking gelöscht. Danach wird diese Zeile bei der Ampelprüfung übersprungen.",
+  "what_en": "For the brand „Kestrin“ and calendar week below 36, the values in the columns Plan through Tracking are cleared. After that, this row is skipped in the traffic-light check.",
   "kind": "question",
   "module": "Modul2",
   "line_from": 40,
-  "line_to": 42,
-  "quote": "If m = \"Kestrin\" And kw < 36 Then\nab.Range(\"D\" & r & \":G\" & r).ClearContents\nGoTo weiter",
-  "decision": "open"
+  "line_to": 40,
+  "quote": "If m = \"Kestrin\" And kw < 36 Then",
+  "decision": "open",
+  "proposals": [
+   "K19"
+  ],
+  "model_kind": "question",
+  "note": "Die Fachabteilung muss den Grund nennen."
  },
  {
   "id": "R13",
-  "title_de": "Liste „erledigt“",
-  "title_en": "List of finished cells",
-  "what_de": "Die Liste liest die Farbe der Zelle zurück. Grün wird zu „erledigt“.",
-  "what_en": "The list on the sheet Status reads the cell colour back: green becomes erledigt.",
+  "title_de": "Farben werden Statusen zugeordnet",
+  "title_en": "Colors are assigned statuses",
+  "what_de": "Grün in Spalte H steht für „erledigt“, Gelb für „prüfen“ und Rot für „fehlt“. Nur wenn eine dieser Farben vorliegt, bekommt die Zeile einen Status und wird in die Liste übernommen.",
+  "what_en": "Green in column H means \"erledigt\", yellow means \"prüfen\", and red means \"fehlt\". Only when one of these colors is present does the row receive a status and get included in the list.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 92,
-  "line_to": 94,
-  "quote": "farbe = ab.Cells(r, 8).Interior.ColorIndex\ns = \"\"\nIf farbe = 4 Then s = \"erledigt\"",
-  "decision": "kept"
+  "line_to": 99,
+  "quote": "farbe = ab.Cells(r, 8).Interior.ColorIndex\n        s = \"\"\n        If farbe = 4 Then s = \"erledigt\"\n        If farbe = 6 Then s = \"prüfen\"\n        If farbe = 3 Then s = \"fehlt\"\n        If s <> \"\" Then\n            st.Cells(z, 1).Value = ab.Cells(r, 1).Value\n            st.Cells(z, 2).Value = ab.Cells(r, 2).Value",
+  "decision": "kept",
+  "proposals": [
+   "K26"
+  ],
+  "model_kind": "rule",
+  "note": ""
  },
  {
   "id": "R14",
-  "title_de": "Rundung",
+  "title_de": "Rundung wie in VBA",
   "title_en": "VBA rounding",
-  "what_de": "Die Summe einer Zelle wird vor dem Vergleich auf ganze Euro gerundet, bei ,5 zur geraden Zahl.",
-  "what_en": "The sum of a cell is rounded to whole euros, half to even, before the comparison.",
+  "what_de": "Die Summen je Zeile werden vor dem Vergleich auf ganze Euro gerundet. Halbe Werte gehen zur geraden Zahl.",
+  "what_en": "The sums of a row are rounded to whole euros before the comparison. Halves go to the even number.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 46,
-  "line_to": 48,
-  "quote": "pl = Round(ab.Cells(r, 4).Value * abgabe, 0)\nau = Round(ab.Cells(r, 5).Value * abgabe, 0)\nag = Round(ab.Cells(r, 6).Value, 0)",
-  "decision": "kept"
+  "line_to": 46,
+  "quote": "pl = Round(ab.Cells(r, 4).Value * abgabe, 0)",
+  "decision": "kept",
+  "proposals": [
+   "K22"
+  ],
+  "model_kind": "rule",
+  "note": "Gilt für alle Beträge, nicht nur für den Plan."
  },
  {
   "id": "R15",
-  "title_de": "Alte Fassung in Modul3",
-  "title_en": "Old version",
-  "what_de": "Modul3 enthält eine ältere Fassung mit 3 % Toleranz. Sie wird nie aufgerufen.",
-  "what_en": "Modul3 is never called; it holds an older version with a tolerance of 3 %. No effect.",
+  "title_de": "Alte Fassung des Abgleichs",
+  "title_en": "Old version of the reconciliation",
+  "what_de": "Modul3 wird nie aufgerufen. Es enthält eine ältere Fassung mit 3 % Toleranz.",
+  "what_en": "Modul3 is never called. It holds an older version with a tolerance of 3 %.",
   "kind": "dead",
   "module": "Modul3",
   "line_from": 19,
   "line_to": 19,
   "quote": "tol = 0.03",
-  "decision": "removed"
+  "decision": "removed",
+  "proposals": [],
+  "model_kind": null,
+  "note": "Die Prüfung verwarf den Text des Modells, von Hand ergänzt."
  }
 ]

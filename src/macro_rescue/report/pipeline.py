@@ -1,8 +1,6 @@
 from importlib import import_module
 from pathlib import Path
 
-from macro_rescue.report.temporary_rules import temporary_rules_from_truth
-
 INPUT_FILES = (
     "mediaplan.xlsx",
     "auftraege.csv",
@@ -13,6 +11,7 @@ INPUT_FILES = (
 WORKBOOK = Path("legacy") / "Werbecontrolling_v7_final_NEU.xlsm"
 RECORDINGS = Path("recordings")
 GOLDEN = Path("legacy") / "golden"
+REVIEW = Path("legacy") / "review.yaml"
 
 
 def part(name: str):
@@ -69,25 +68,15 @@ def read_rules(xlsm: Path, llm_client) -> list:
     return reader.catalogue(reader.extract(xlsm), llm_client)
 
 
-def _temporary(root: Path, llm_client) -> list:
-    return temporary_rules_from_truth(root / "legacy" / "TRUTH.yaml")
-
-
-def _reviewed(root: Path, llm_client) -> list:
+def reviewed(root: Path, llm_client) -> list:
+    """Combine the proposals of the model with the decisions of the person."""
     reader = part("reader")
     workbook = reader.extract(root / WORKBOOK)
-    review = reader.load_review(root / "legacy" / "review.yaml")
-    return reader.final_rules(workbook, reader.build_catalogue(workbook, llm_client), review)
+    report = reader.build_catalogue(workbook, llm_client)
+    return reader.reviewed_rules(workbook, report, reader.load_review(root / REVIEW))
 
 
-RULES = _temporary
-
-
-def optional_rules(llm: str = "auto") -> tuple[list, str | None]:
-    try:
-        llm_client = client("recorded" if llm == "off" else llm)
-        if not WORKBOOK.is_file() or llm_client is None:
-            return [], f"Regelkatalog ausgelassen: {WORKBOOK} oder Aufzeichnungen fehlen."
-        return RULES(Path(), llm_client), None
-    except Exception as error:
-        return [], f"Regelkatalog ausgelassen: {error}"
+def optional_rules() -> tuple[list, str | None]:
+    if not (WORKBOOK.is_file() and REVIEW.is_file() and RECORDINGS.is_dir()):
+        return [], f"Regelkatalog ausgelassen: {WORKBOOK} oder Aufzeichnungen fehlen."
+    return [entry.rule for entry in reviewed(Path(), client("recorded"))], None

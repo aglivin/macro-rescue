@@ -4,10 +4,8 @@ from pathlib import Path
 import pytest
 from report_fakes import install, project
 
-from macro_rescue.reader import extract
 from macro_rescue.report import compare, site
 from macro_rescue.report.sheets import button_cells, workbook_view
-from macro_rescue.report.temporary_rules import temporary_rules_from_truth
 
 ROOT = Path(__file__).parents[2]
 
@@ -97,9 +95,16 @@ def test_button_stands_where_the_file_has_it():
     assert places == {"AbgleichStarten": {"row": 4, "column": 5}}
 
 
-def test_temporary_rules_fit_the_macro():
-    workbook = extract(ROOT / "legacy" / "Werbecontrolling_v7_final_NEU.xlsm")
-    rules = temporary_rules_from_truth(ROOT / "legacy" / "TRUTH.yaml")
-    assert [rule.id for rule in rules] == [f"R{number:02}" for number in range(1, 16)]
-    for rule in rules:
-        assert rule.quote.splitlines()[0] in workbook.module(rule.module).lines[rule.line_from - 1]
+def test_rules_show_the_proposal_and_the_decision():
+    rules = {r["id"]: r for r in json.loads((ROOT / "site/data/rules.json").read_text("utf-8"))}
+    assert (rules["R03"]["model_kind"], rules["R03"]["kind"]) == ("rule", "mistake")
+    assert rules["R10"]["proposals"] == []
+    assert rules["R10"]["model_kind"] is None
+    assert rules["R10"]["note"]
+
+
+def test_only_recordings_used_by_the_demo_are_counted():
+    run = json.loads((ROOT / "site/data/run.json").read_text("utf-8"))
+    files = [*(ROOT / "recordings").glob("rule_*"), *(ROOT / "recordings").glob("brand_*")]
+    assert run["llm_calls"] == len(files)
+    assert run["tokens_in"] == sum(json.loads(f.read_text("utf-8"))["tokens_in"] for f in files)

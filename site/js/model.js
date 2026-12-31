@@ -1,5 +1,3 @@
-export const FIXES = ["R01", "R03", "R08", "R11"];
-export const SHARED = ["overlap", "combined"];
 export const STATUSES = ["ok", "pruefen", "fehlt", "leer"];
 export const SEVERITIES = ["hoch", "mittel", "niedrig"];
 export const KINDS = ["rule", "mistake", "question", "dead"];
@@ -50,6 +48,10 @@ export function changedMeasures(before, after) {
   return MEASURES.filter((name) => (before[name] ?? null) !== (after?.[name] ?? null)).map(
     (measure) => ({ measure, before: before[measure] ?? null, after: after?.[measure] ?? null }),
   );
+}
+
+export function isShared(fix) {
+  return Array.isArray(fix.rules);
 }
 
 export function attribution(fixes) {

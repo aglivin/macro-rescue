@@ -1,9 +1,9 @@
 {
  "model": "gpt-5.4-mini",
  "recorded_on": "2026-12-31",
- "llm_calls": 2,
- "tokens_in": 890,
- "tokens_out": 124,
+ "llm_calls": 46,
+ "tokens_in": 87056,
+ "tokens_out": 25689,
  "rows_read": {
   "2026-Q3": {
    "mediaplan.xlsx": 227,
@@ -25,7 +25,7 @@
   "2026-Q4": 0
  },
  "seconds": {
-  "2026-Q3": 0.255,
-  "2026-Q4": 0.258
+  "2026-Q3": 0.224,
+  "2026-Q4": 0.248
  }
 }

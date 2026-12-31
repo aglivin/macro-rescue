@@ -50,11 +50,15 @@ def german_errors():
         raise typer.Exit(1) from None
 
 
-def build_report(folder: Path, path: Path, profile: str, llm: str) -> str:
-    result = pipeline.run(folder, profile, llm)
-    rules, note = pipeline.optional_rules(llm)
+def known_rules() -> list:
+    rules, note = pipeline.optional_rules()
     if note:
         typer.echo(note)
+    return rules
+
+
+def build_report(folder: Path, path: Path, profile: str, llm: str, rules: list) -> str:
+    result = pipeline.run(folder, profile, llm)
     excel.write(result, rules, path)
     review = sum(m.method == "review" for m in result.matches)
     high = sum(f.severity == "hoch" for f in result.findings)
@@ -102,7 +106,7 @@ def run(
     """Check one quarter and write the Excel report."""
     with german_errors():
         path = out or Path("outbox") / f"Werbecontrolling_{folder.resolve().name}.xlsx"
-        typer.echo(build_report(folder, path, profile, llm))
+        typer.echo(build_report(folder, path, profile, llm, known_rules()))
         typer.echo(f"Bericht: {path}")
 
 
@@ -168,10 +172,11 @@ def watch(
 ) -> None:
     """Wait for the input files and write the report without any click."""
     with german_errors():
+        rules = known_rules()
         watcher = Watcher(
             inbox,
             out,
-            lambda folder, path: build_report(folder, path, "corrected", llm),
+            lambda folder, path: build_report(folder, path, "corrected", llm, rules),
             typer.echo,
         )
     typer.echo(f"Überwache {inbox}. Berichte landen in {out}.")
