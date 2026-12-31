@@ -34,6 +34,7 @@ def test_sheets(book):
         "Übersicht",
         "Auffälligkeiten",
         "Marken prüfen",
+        "Nicht zugeordnet",
         "Regeln",
         "Offene Fragen",
     ]
@@ -69,6 +70,20 @@ def test_findings_sorted_formatted_and_editable(book):
     assert sheet.auto_filter.ref
     assert sheet.data_validations.dataValidation
     assert sheet.page_setup.orientation == "landscape"
+
+
+def test_subtitle_names_the_rule_set_once(book):
+    assert book["Übersicht"]["A2"].value == (
+        "Prüfung mit korrigierten Regeln · 12 Quellzeilen gelesen"
+    )
+
+
+def test_skipped_rows_are_listed_with_reason_and_source(book):
+    sheet = book["Nicht zugeordnet"]
+    assert column(sheet, "Grund")[0].value == "KW 12 liegt nicht in 2026-Q4."
+    assert column(sheet, "Zeile")[0].value == 7
+    tile = header(book["Übersicht"], "Nicht zugeordnet")
+    assert book["Übersicht"].cell(tile.row - 1, tile.column).value == 1
 
 
 def test_input_text_never_becomes_a_formula(book):

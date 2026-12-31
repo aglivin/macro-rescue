@@ -43,4 +43,5 @@ def run(
         matches=tuple(collected.matches),
         rows_read=inputs.rows_read,
         seconds=time.perf_counter() - started,
+        skipped=tuple(collected.skipped),
     )

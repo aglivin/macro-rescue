@@ -4,7 +4,6 @@ import pytest
 
 from macro_rescue.engine import run
 from macro_rescue.engine.weeks import iso_week, macro_week, quarter
-from macro_rescue.errors import InputError
 
 
 @pytest.mark.parametrize(
@@ -56,10 +55,7 @@ def test_last_sunday_of_a_border_week_is_not_lost(q3, pick):
 
 
 @pytest.mark.parametrize("day", ["05.10.2025", "04.01.2027"])
-def test_spot_outside_the_quarter_is_reported_and_not_lost(q4, day):
+def test_spot_outside_the_quarter_is_kept_aside(q4, day):
     row = q4.append("werbetracking.csv", f"T-X;{day};Kino;Kinocenter Ost;Sorvelin Shampoo;9000,00")
-    with pytest.raises(InputError) as error:
-        run(q4.folder)
-    assert str(error.value) == (
-        f"werbetracking.csv, Zeile {row}, Spalte „Datum“: {day} liegt nicht in 2026-Q4."
-    )
+    [skipped] = run(q4.folder).skipped
+    assert (skipped.source.row, skipped.reason) == (row, f"{day} liegt nicht in 2026-Q4.")

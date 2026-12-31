@@ -10,6 +10,7 @@ from macro_rescue.contracts import (
     Finding,
     Rule,
     RunResult,
+    Skipped,
     SourceRef,
 )
 
@@ -56,7 +57,9 @@ def result(period="2026-Q4", profile="corrected"):
         BrandMatch(SOURCE, "Tarkonna\x07 Gold", "Tarkona", "review", 0.71, "unsicher"),
         BrandMatch(SOURCE, "Sorvelin", "Sorvelin", "dictionary", 1.0, "exact"),
     )
-    return RunResult(period, profile, cells, findings, matches, {"auftraege.csv": 12}, 0.5)
+    skipped = (Skipped(SOURCE, f"KW 12 liegt nicht in {period}."),)
+    rows = {"auftraege.csv": 12}
+    return RunResult(period, profile, cells, findings, matches, rows, 0.5, skipped)
 
 
 class Engine:
@@ -81,7 +84,7 @@ class Engine:
         cells = tuple(cell("Tarkona", "TV", kw, v, "ok", folder.name) for kw, v in agency.items())
         base = result(folder.name, profile)
         return RunResult(folder.name, profile, cells, base.findings, base.matches,
-                         base.rows_read, 0.5)  # fmt: skip
+                         base.rows_read, 0.5, base.skipped)  # fmt: skip
 
 
 class Workbook:

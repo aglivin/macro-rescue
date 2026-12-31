@@ -84,6 +84,12 @@ class BrandMatch(Contract):
 
 
 @dataclass(frozen=True)
+class Skipped(Contract):
+    source: SourceRef
+    reason: str
+
+
+@dataclass(frozen=True)
 class RunResult(Contract):
     period: str
     profile: str
@@ -92,3 +98,4 @@ class RunResult(Contract):
     matches: tuple[BrandMatch, ...]
     rows_read: dict[str, int]
     seconds: float
+    skipped: tuple[Skipped, ...] = ()

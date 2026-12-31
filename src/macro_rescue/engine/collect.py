@@ -1,12 +1,13 @@
 from collections import Counter
 from collections.abc import Callable
+from contextlib import suppress
 from dataclasses import dataclass, field
 
 from ..brands import match
 from ..brands.vocabulary import fold
-from ..contracts import BrandMatch, SourceRef
+from ..contracts import BrandMatch, Skipped, SourceRef
 from .amounts import parse_amount, parse_share
-from .load import Inputs, Row
+from .load import Inputs, Row, RowProblem
 from .rulebook import brands, media, rulebook
 from .weeks import Quarter, iso_week, macro_week
 
@@ -67,6 +68,7 @@ class Collector:
             for week in quarter.weeks
         }
         self.matches: list[BrandMatch] = []
+        self.skipped: list[Skipped] = []
         self.unclear: Counter[tuple[str, int]] = Counter()
         self.known = {
             "Marke": {fold(name): name for name in brands()},
@@ -91,14 +93,23 @@ class Collector:
             return str(row.values[column])
         name = self.known[column].get(fold(row.text(column)))
         if name is None:
-            raise row.problem(column, f"„{row.text(column)}“ ist nicht bekannt.")
+            raise row.problem(f"{column} „{row.text(column)}“ ist nicht bekannt.")
         return name
 
+    def _skip(self, problem: RowProblem) -> None:
+        if self.strict:
+            self.skipped.append(Skipped(problem.source, problem.reason))
+
     def _slot(self, row: Row) -> Slot | None:
-        week = row.week()
-        if self.strict and week not in self.quarter.weeks:
-            raise row.problem("KW", f"KW {week} liegt nicht in {self.quarter.period}.")
-        return self.slots.get((self._name(row, "Marke"), self._name(row, "Mediengattung"), week))
+        try:
+            week = row.week()
+            if self.strict and week not in self.quarter.weeks:
+                raise row.problem(f"KW {week} liegt nicht in {self.quarter.period}.")
+            place = self._name(row, "Marke"), self._name(row, "Mediengattung"), week
+        except RowProblem as problem:
+            self._skip(problem)
+            return None
+        return self.slots.get(place)
 
     def _amount(
         self, slot: Slot, part: str, row: Row, column: str, parse: Callable = parse_amount
@@ -182,7 +193,8 @@ class Collector:
         self.matches = match([(row.source, text) for row, text in spots], resolver)
         for (row, _), result in zip(spots, self.matches, strict=True):
             if result.method == "review":
-                self.unclear[self._medium(row), iso_week(row.day())] += 1
+                with suppress(RowProblem):
+                    self.unclear[self._medium(row), iso_week(row.day())] += 1
         return [result.brand or "" for result in self.matches]
 
     def _medium(self, row: Row) -> str:
@@ -192,11 +204,16 @@ class Collector:
         old_brand, extra = macro_brand(text)
         if not (brand or old_brand):
             return None
-        day, medium = row.day(), self._medium(row)
         fixed_week = "R01" in self.fixes
-        inside = self.quarter.contains(day)
-        if brand and self.strict and not inside:
-            raise row.problem("Datum", f"{day:%d.%m.%Y} liegt nicht in {self.quarter.period}.")
+        try:
+            day, medium = row.day(), self._medium(row)
+            inside = self.quarter.contains(day)
+            if self.strict and not inside:
+                raise row.problem(f"{day:%d.%m.%Y} liegt nicht in {self.quarter.period}.")
+        except RowProblem as problem:
+            if brand:
+                self._skip(problem)
+            return None
         week = iso_week(day) if fixed_week else macro_week(day)
         if extra or brand != old_brand:
             self._touch("R03", (brand, medium, week), (old_brand, medium, week))

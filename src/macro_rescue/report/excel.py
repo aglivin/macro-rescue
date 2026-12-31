@@ -33,6 +33,7 @@ def write(result: RunResult, rules: list[Rule], path: Path) -> None:
     _overview(book.active, result)
     _findings(book.create_sheet("Auffälligkeiten"), result)
     _brands(book.create_sheet("Marken prüfen"), result)
+    _skipped(book.create_sheet("Nicht zugeordnet"), result)
     _rules(book.create_sheet("Regeln"), rules)
     _questions(book.create_sheet("Offene Fragen"), rules)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -56,7 +57,7 @@ def _overview(sheet, result: RunResult) -> None:
     _title(
         sheet,
         f"Werbecontrolling {result.period}",
-        f"Prüfung mit {PROFILES.get(result.profile, result.profile)} · {rows} Quellzeilen gelesen",
+        f"{PROFILES.get(result.profile, result.profile)} · {rows} Quellzeilen gelesen",
     )
     s.widths(sheet, [18] + [9.5] * max(len(weeks), 13))
     _tiles(sheet, result)
@@ -77,6 +78,7 @@ def _tiles(sheet, result: RunResult) -> None:
         ("Felder PRÜFEN", sum(c.status == "pruefen" for c in result.cells), "0"),
         ("Differenzvolumen", volume, s.EURO_ROUND),
         ("Markentexte zu prüfen", sum(m.method == "review" for m in result.matches), "0"),
+        ("Nicht zugeordnet", len(result.skipped), "0"),
     )
     for index, (label, value, number_format) in enumerate(tiles):
         first = 1 if index == 0 else index * 2
@@ -271,6 +273,38 @@ def _brands(sheet, result: RunResult) -> None:
     brands = sorted({c.key.brand for c in result.cells})
     if brands:
         _dropdown(sheet, 8, last, (*brands, "keine Eigenmarke"))
+
+
+def _skipped(sheet, result: RunResult) -> None:
+    columns = [
+        ("Grund", 44, None),
+        ("Quelldatei", 21, None),
+        ("Blatt", 11, None),
+        ("Zeile", 7, "0"),
+        ("Inhalt der Zeile", 80, None),
+        ("Bearbeitet von", 15, "input"),
+        ("Erledigt am", 12, "input"),
+    ]
+    rows = [
+        [
+            item.reason,
+            item.source.file,
+            item.source.sheet,
+            item.source.row,
+            item.source.excerpt,
+            None,
+            None,
+        ]
+        for item in result.skipped
+    ]
+    subtitle = "Diese Zeilen sind nicht mitgezählt, zum Beispiel wegen Woche, Marke oder Medium."
+    _table(
+        sheet,
+        "Nicht zugeordnet",
+        subtitle if rows else "Alle Zeilen sind zugeordnet.",
+        columns,
+        rows,
+    )
 
 
 def _lines(rule: Rule) -> str:

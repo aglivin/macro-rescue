@@ -64,6 +64,14 @@ CREATIVES = Layout(
 LAYOUTS = (PLAN, ORDERS, TRACKING, AGENCY, CREATIVES)
 
 
+class RowProblem(Exception):
+    """A single row cannot be placed; the run goes on without it."""
+
+    def __init__(self, source: SourceRef, reason: str):
+        super().__init__(reason)
+        self.source, self.reason = source, reason
+
+
 @dataclass(frozen=True)
 class Row:
     source: SourceRef
@@ -73,14 +81,13 @@ class Row:
     def text(self, column: str) -> str:
         return clean(self.values[column])
 
-    def problem(self, column: str, reason: str) -> InputError:
-        place = f"{self.source.file}, Zeile {self.source.row}, Spalte „{column}“"
-        return InputError(f"{place}: {reason}")
+    def problem(self, reason: str) -> RowProblem:
+        return RowProblem(self.source, reason)
 
     def week(self) -> int:
         number = parse_amount(re.sub(r"^KW\s*", "", self.text("KW"), flags=re.IGNORECASE))
         if number is None or number != int(number):
-            raise self.problem("KW", f"„{self.text('KW')}“ ist keine Kalenderwoche.")
+            raise self.problem(f"„{self.text('KW')}“ ist keine Kalenderwoche.")
         return int(number)
 
     def day(self) -> dt.date:
@@ -92,7 +99,7 @@ class Row:
                 return dt.datetime.strptime(self.text("Datum"), pattern).date()
             except ValueError:
                 continue
-        raise self.problem("Datum", f"„{self.text('Datum')}“ ist kein Datum.")
+        raise self.problem(f"„{self.text('Datum')}“ ist kein Datum.")
 
 
 @dataclass(frozen=True)
