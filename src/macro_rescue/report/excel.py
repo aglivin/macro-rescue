@@ -140,10 +140,11 @@ def _table(sheet, title: str, subtitle: str, columns: list[tuple], rows: list[li
     head = 4
     s.widths(sheet, [width for _, width, _ in columns])
     for column, (name, _, _) in enumerate(columns, 1):
-        s.put(sheet, head, column, name, s.HEAD, fill=s.HEAD_FILL, alignment=s.WRAP)
+        s.put(sheet, head, column, name, s.HEAD, fill=s.HEAD_FILL, alignment=s.WRAP_TEXT)
     for row, values in enumerate(rows, head + 1):
         for column, (value, (_, _, kind)) in enumerate(zip(values, columns, strict=True), 1):
-            cell = s.put(sheet, row, column, value, border=s.GRID, alignment=s.WRAP)
+            layout = s.WRAP if isinstance(value, int | float) else s.WRAP_TEXT
+            cell = s.put(sheet, row, column, value, border=s.GRID, alignment=layout)
             if kind == "input":
                 cell.fill = s.INPUT_FILL
                 cell.border = s.BOX
@@ -253,7 +254,7 @@ def _brands(sheet, result: RunResult) -> None:
         [
             m.text,
             m.brand or "–",
-            m.score,
+            m.score if m.brand else None,
             m.reason,
             m.source.file,
             m.source.sheet,

@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 from openpyxl import load_workbook
 from report_fakes import result, rules
@@ -99,6 +101,17 @@ def test_review_rules_and_questions(book):
     assert column(book["Regeln"], "Modul")[0].value == "Modul1"
     assert column(book["Regeln"], "Zeilen")[0].value == "3–4"
     assert [c.value for c in column(book["Offene Fragen"], "Regel")] == ["R07"]
+
+
+def test_a_text_without_a_brand_shows_no_certainty(tmp_path):
+    source = result()
+    match = next(m for m in source.matches if m.method == "review")
+    write(
+        replace(source, matches=(replace(match, brand=None, score=1.0),)), [], tmp_path / "r.xlsx"
+    )
+    assert (
+        column(load_workbook(tmp_path / "r.xlsx")["Marken prüfen"], "Sicherheit")[0].value is None
+    )
 
 
 def test_empty_result_still_writes(tmp_path):
