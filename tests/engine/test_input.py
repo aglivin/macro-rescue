@@ -160,3 +160,41 @@ def test_unknown_profile_and_fix_are_rejected(q4):
         run(q4.folder, profile="new")
     with pytest.raises(ValueError, match="R99"):
         run(q4.folder, fixes=frozenset({"R99"}))
+
+
+@pytest.mark.parametrize(("discount", "keep"), [(1.2, -0.2), (-0.1, 1.1)])
+def test_discount_outside_the_range_counts_like_in_the_macro(q4, pick, discount, keep):
+    q4.set_cell("mediaplan.xlsx", "H5", discount)
+    sheet = openpyxl.load_workbook(q4.folder / "mediaplan.xlsx").worksheets[0]
+    _, brand, media, _, kw, _, gross, *_ = [cell.value for cell in sheet[5]]
+    levy = 1 if media == "Online" else 1.05
+    legacy = run(q4.folder, profile="legacy")
+    net = gross * keep * 0.85
+    expected = round(net * levy) if net > 0 else net
+    assert pick(legacy, brand, media, kw).plan == pytest.approx(expected)
+    assert not any(f.sources[0].row == 5 and f.type == "betrag_unlesbar" for f in legacy.findings)
+    strict = run(q4.folder)
+    assert pick(strict, brand, media, kw).plan is None
+    assert [
+        f.sources[0].row
+        for f in strict.findings
+        if f.type == "betrag_unlesbar" and f.sources[0].file == "mediaplan.xlsx"
+    ] == [5]
+
+
+def test_online_row_in_the_tracking_file_adds_no_euros_to_the_count(q4, pick):
+    before = run(q4.folder)
+    old = run(q4.folder, profile="legacy")
+    row = q4.append("werbetracking.csv", "T-X;15.12.2026;Online;Suchnetz;Sorvelin Shampoo;9000,00")
+    result = run(q4.folder)
+    assert result.cells == before.cells
+    [skipped] = result.skipped
+    assert (skipped.source.file, skipped.source.row) == ("werbetracking.csv", row)
+    assert skipped.reason == (
+        "Online wird nach Sujets gezählt, nicht nach Euro. "
+        "Der Betrag im Werbetracking ist nicht mitgezählt."
+    )
+    legacy = run(q4.folder, profile="legacy")
+    key = "Sorvelin", "Online", 51
+    assert pick(legacy, *key).tracking == (pick(old, *key).tracking or 0) + 9000
+    assert legacy.skipped == ()

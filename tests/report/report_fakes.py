@@ -21,7 +21,7 @@ FILES = (
     "agentur_report.xlsx",
     "online_sujets.csv",
 )
-FIXES = frozenset({"R01", "R03", "R08", "R11"})
+FIXES = frozenset({"R01", "R03", "M01", "R08", "R11"})
 
 SOURCE = SourceRef("auftraege.csv", None, 7, "A7;Tarkona;TV")
 SHEET_SOURCE = SourceRef("agentur_report.xlsx", "Report", 12, "Tarkona 41 TV")

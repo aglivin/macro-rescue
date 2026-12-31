@@ -137,10 +137,10 @@ def off_half(value: float, *factors: float) -> float:
 
 
 class Quarter:
-    def __init__(self, period: str) -> None:
+    def __init__(self, period: str, seed: int = SEED) -> None:
         self.period = period
         self.start, self.end = QUARTERS[period]
-        self.rng = random.Random(f"{SEED}-{period}")
+        self.rng = random.Random(f"{seed}-{period}")
         self.weeks = list(range(week_of(self.start), week_of(self.end) + 1))
         self.code = f"{period[2:4]}{period[-2:]}"
         self.plan: list[tuple] = []
@@ -295,7 +295,7 @@ class Quarter:
             and (spot.brand, spot.media, spot.week) not in self.traps
             and (spot.brand != "Kestrin" or spot.week >= 36)
         ]
-        for n in self.rng.sample(options, count):
+        for n in self.rng.sample(options, min(count, len(options))):
             spots[n] = replace(change(spots[n]), trap=trap)
 
     def _misspell(self, spot: Spot) -> Spot:
@@ -380,8 +380,8 @@ def numbered(spots: list[Spot], prefix: str, rng: random.Random) -> list[tuple[s
     return [(f"{prefix}-{number:05d}", spot) for number, spot in enumerate(mixed, 1)]
 
 
-def write_quarter(period: str, folder: Path) -> None:
-    quarter = Quarter(period)
+def write_quarter(period: str, folder: Path, seed: int = SEED) -> None:
+    quarter = Quarter(period, seed)
     folder.mkdir(parents=True, exist_ok=True)
     head = ("Kampagne", "Marke", "Mediengattung", "Werbeträger", "KW", "Schaltungen")
     title = [("Mediaplan Eigenmarken",), (f"Quartal {period}",), ("Beträge in EUR, ohne Abgaben",)]
@@ -428,9 +428,10 @@ def write_quarter(period: str, folder: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", type=Path, default=ROOT / "data")
-    target = parser.parse_args().target
+    parser.add_argument("--seed", type=int, default=SEED)
+    options = parser.parse_args()
     for period in QUARTERS:
-        write_quarter(period, target / period)
+        write_quarter(period, options.target / period, options.seed)
 
 
 if __name__ == "__main__":

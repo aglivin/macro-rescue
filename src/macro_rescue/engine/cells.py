@@ -19,12 +19,14 @@ def _status(medium: str, plan: float, order: float, agency: float, tracking: flo
     return OK
 
 
-def _touched(slot: Slot, medium: str, rounded: dict[str, float], status: str) -> set[str]:
+def _touched(
+    slot: Slot, medium: str, rounded: dict[str, float], status: str, fixes: frozenset[str]
+) -> set[str]:
     filled = {part for part, value in slot.sums.items() if value}
     offline = medium != ONLINE
     compared = rounded["order"] or (rounded["tracking"] and offline)
     checks = {
-        "R02": "tracking" in filled,
+        "R02": "tracking" in filled and "M01" not in fixes,
         "R04": rounded["agency"] and compared,
         "R05": "plan" in filled,
         "R06": levy_factor(medium) != 1 and filled - {"agency"},
@@ -50,7 +52,7 @@ def _rounded(slot: Slot, medium: str) -> dict[str, float]:
     }
 
 
-def evaluate(key: CellKey, slot: Slot) -> Cell:
+def evaluate(key: CellKey, slot: Slot, fixes: frozenset[str]) -> Cell:
     empty = rulebook()["R10"]["empty_status"]
     skip = rulebook()["R12"]
     if key.brand == skip["brand"] and key.kw < skip["before_week"]:
@@ -61,5 +63,5 @@ def evaluate(key: CellKey, slot: Slot) -> Cell:
     if not any(rounded.values()):
         return Cell(key, **shown, status=empty, rules=tuple(sorted(slot.rules)))
     status = _status(key.media, **rounded)
-    rules = slot.rules | _touched(slot, key.media, rounded, status)
+    rules = slot.rules | _touched(slot, key.media, rounded, status, fixes)
     return Cell(key, **shown, status=status, rules=tuple(sorted(rules)))
