@@ -29,7 +29,7 @@ BRANDS = {
 MEDIA = {
     "TV": (18000, (4, 8), ("Bergblick TV", "Kanal Talwelle", "Regional Eins TV")),
     "Hörfunk": (5200, (4, 8), ("Radio Talwelle", "Welle Mitte", "Radio Seeblick")),
-    "Print": (4300, (1, 3), ("Abendblatt Mitte", "Wochenkurier", "Das Hausmagazin")),
+    "Print": (4300, (1, 3), ("Abendblatt Mitte", "Talwelle Woche", "Das Hausmagazin")),
     "Außenwerbung": (6500, (1, 3), ("Citylight Zentrum", "Großfläche Ring", "Rolling Board Nord")),
     "Kino": (1800, (2, 4), ("Lichtspiel am Park", "Kinocenter Ost")),
     "Online": (2400, (1, 3), ("Suchnetz", "Videoportal", "Bannernetz")),
