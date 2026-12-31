@@ -44,8 +44,8 @@ Vier Fehler sind korrigiert und ein Verfahren ist verbessert.
 | Unlesbarer Betrag | Das Makro übernimmt stillschweigend den Betrag der Zeile darüber | <!-- n:fix_R11 -->11<!-- /n --> |
 | Neue Markenerkennung | Kein Fehler, sondern ein besseres Verfahren: Andere Schreibweisen findet das Makro nicht | <!-- n:fix_M01 -->35<!-- /n --> |
 
-Zellen mit mehr als einem Grund: <!-- n:fix_overlap -->12<!-- /n -->.
-Insgesamt ändern sich <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> Zellen.
+Zellen mit mehr als einem Grund: <!-- n:fix_overlap -->11<!-- /n -->.
+Insgesamt ändern sich <!-- n:changed -->133<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> Zellen.
 
 ## Der Nachweis
 
@@ -65,7 +65,7 @@ Erst danach wird korrigiert, jede Korrektur einzeln.
 |---|---|---|
 | Identische Zellen je Quartal | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
 | Falsche Ampeln: Makro / neuer Ablauf | <!-- n:quality_macro -->109<!-- /n --> / <!-- n:quality_new -->8<!-- /n --> von <!-- n:quality_cells -->1.344<!-- /n --> | `uv run pytest -q tests/report/test_quality.py` |
-| Durch die vier Korrekturen und das neue Verfahren geänderte Zellen | <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Durch die vier Korrekturen und das neue Verfahren geänderte Zellen | <!-- n:changed -->133<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
 | Marken, altes Makro: Präzision / Trefferquote | <!-- n:macro_precision -->98,4<!-- /n --> % / <!-- n:macro_recall -->97,9<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
 | Marken, Wörterbuch und Ähnlichkeit | <!-- n:dictionary_precision -->100,0<!-- /n --> % / <!-- n:dictionary_recall -->99,5<!-- /n --> % | derselbe Befehl |
 | Marken, zusätzlich Sprachmodell | <!-- n:llm_precision -->100,0<!-- /n --> % / <!-- n:llm_recall -->99,6<!-- /n --> % | derselbe Befehl |
@@ -90,6 +90,8 @@ Der Flow und der Copilot-Agent liegen als Pakete bereit. Sie wurden noch **in ke
 
 Es benennt Regeln und beurteilt unklare Schreibweisen von Marken.
 Jede Antwort wird im Code gegen die Quelle geprüft.
+Belegt das Zitat die Marke nicht, entscheidet ein Mensch.
+Der Excel-Bericht zeigt alle Texte, die das Modell entschieden hat, im Blatt „Vom Modell entschieden“.
 Beträge rechnet ausschließlich das Programm.
 
 ## Offen für den Fachbereich

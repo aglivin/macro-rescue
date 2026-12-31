@@ -48,7 +48,7 @@ The reference uses the same rules and tolerances. It does not test whether those
 
 - "In the macro itself": the line is changed in the VBA and the macro runs again. Both quarters.
 - "In the new engine": cells that change for this one reason only. M01 is the new brand recognition and replaces the fixed list of the macro.
-- Cells with more than one reason: <!-- n:fix_overlap -->12<!-- /n -->.
+- Cells with more than one reason: <!-- n:fix_overlap -->11<!-- /n -->.
 
 ## Proof
 
@@ -65,7 +65,7 @@ The new engine first repeats the macro exactly, mistakes included.
 |---|---|---|
 | Cells identical to the macro, per quarter | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
 | Wrong traffic lights: macro / new process | <!-- n:quality_macro -->109<!-- /n --> / <!-- n:quality_new -->8<!-- /n --> of <!-- n:quality_cells -->1,344<!-- /n --> | `uv run pytest -q tests/report/test_quality.py` |
-| Cells changed by the four corrections and the new method | <!-- n:changed -->134<!-- /n --> of <!-- n:compared -->1,344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Cells changed by the four corrections and the new method | <!-- n:changed -->133<!-- /n --> of <!-- n:compared -->1,344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
 | Brand texts, macro: precision / recall | <!-- n:macro_precision -->98.4<!-- /n --> % / <!-- n:macro_recall -->97.9<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
 | Brand texts, dictionary and fuzzy | <!-- n:dictionary_precision -->100.0<!-- /n --> % / <!-- n:dictionary_recall -->99.5<!-- /n --> % | same command |
 | Brand texts, plus language model | <!-- n:llm_precision -->100.0<!-- /n --> % / <!-- n:llm_recall -->99.6<!-- /n --> % | same command |
@@ -127,6 +127,9 @@ Licences and limits: [microsoft/README.md](microsoft/README.md).
 | Name and explain a rule it can quote | Calculate or decide an amount |
 | Decide an unclear brand spelling and quote it | Add a rule without a matching code line |
 | | Close a finding or an open question |
+
+A quote that does not show the brand is rejected and the text goes to a person.
+The report lists every text the model decided in the sheet `Vom Modell entschieden`.
 
 Details: [docs/rules.md](docs/rules.md).
 

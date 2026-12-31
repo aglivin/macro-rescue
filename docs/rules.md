@@ -6,7 +6,7 @@
 |---|---|---|
 | Amounts, tolerances, status | rules in code | [`engine/`](../src/macro_rescue/engine/), golden test |
 | Clear brand spelling | dictionary and fuzzy score | [`brands/`](../src/macro_rescue/brands/) |
-| Unclear brand spelling | language model | quote must be in the text, brand must be in the list, else review |
+| Unclear brand spelling | language model | quote must be in the text and show the brand, brand must be in the list, else review; the report lists each decision in the sheet `Vom Modell entschieden` |
 | Name and explanation of a macro rule | language model | quoted code must exist in the module |
 | Keep, fix or remove a rule | person | recorded in the catalogue |
 | Is a finding a real error | person | the finding names file, sheet and row |
