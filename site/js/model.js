@@ -54,6 +54,18 @@ export function isShared(fix) {
   return Array.isArray(fix.rules);
 }
 
+export function switched(active, rule, on, fixes) {
+  const next = new Set(active);
+  if (on) {
+    next.add(rule);
+    for (const base of fixes.find((fix) => fix.rule === rule).requires) next.add(base);
+  } else {
+    next.delete(rule);
+    for (const fix of fixes) if (fix.requires?.includes(rule)) next.delete(fix.rule);
+  }
+  return next;
+}
+
 export function attribution(fixes) {
   return new Map(fixes.flatMap((fix) => fix.cells.map((cell) => [keyId(cell.key), cell.rules])));
 }

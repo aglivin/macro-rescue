@@ -66,6 +66,4 @@ def make_resolver():
 def load_rules() -> list:
     from macro_rescue.contracts import Rule
 
-    if not RULES_FILE.is_file():
-        return []
-    return [Rule(**item) for item in json.loads(RULES_FILE.read_text(encoding="utf-8"))]
+    return service.read_rules(RULES_FILE, Rule)

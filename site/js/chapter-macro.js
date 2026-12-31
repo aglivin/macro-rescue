@@ -157,10 +157,10 @@ export function createMacro(root) {
           h(
             "dl",
             { class: "rule-review" },
-            h("div", null, h("dt", null, t("c2_model")), h("dd", null, t(rule.model_kind ? `kind_${rule.model_kind}` : "c2_model_none"))),
+            h("div", null, h("dt", null, t("c2_model")), h("dd", null, rule.model_kind ? `${rule[`model_title_${language}`]} (${t(`kind_${rule.model_kind}`)})` : t("c2_model_none"))),
             h("div", null, h("dt", null, t("c2_person")), h("dd", null, `${t(`kind_${rule.kind}`)}, ${t(`decision_${rule.decision}`)}`)),
           ),
-          rule.note && h("p", { class: "note", lang: "de" }, rule.note),
+          language === "de" && rule.note && h("p", { class: "note" }, rule.note),
           h(
             "p",
             { class: "rule-foot" },
@@ -173,6 +173,7 @@ export function createMacro(root) {
   function rules(ctx) {
     const { t, data } = ctx;
     const counts = countBy(data.rules, (rule) => rule.kind);
+    const proposed = data.rules.filter((rule) => rule.model_kind);
     const options = [
       { value: "all", label: t("c2_all"), note: data.rules.length },
       ...KINDS.filter((kind) => counts.has(kind)).map((kind) => ({ value: kind, label: t(`kind_${kind}`), note: counts.get(kind) })),
@@ -184,7 +185,7 @@ export function createMacro(root) {
         state.kind = kind;
         state.render();
       }),
-      h("p", { class: "note" }, t("c2_share", { found: data.rules.filter((rule) => rule.model_kind).length, right: data.rules.filter((rule) => rule.model_kind === rule.kind).length, all: data.rules.length })),
+      h("p", { class: "note" }, t("c2_share", { found: proposed.length, all: data.rules.length, right: proposed.filter((rule) => rule.model_kind === rule.kind).length, added: data.rules.length - proposed.length })),
       h(
         "ul",
         { class: "rule-list", "data-scroll": "rules" },

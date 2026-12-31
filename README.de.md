@@ -26,16 +26,24 @@ Alle Daten sind erfunden, auch die Marken.
 - Die Regeln stehen im VBA-Code und in einem versteckten Blatt.
 - Niemand kann sagen, ob die Zahlen stimmen.
 
-## Was im Makro falsch ist
+[![Die Demo: Problem, Makro, Beweis, Ergebnis und ein Lauf im Browser](docs/assets/demo.de.gif)](https://aglivin.github.io/macro-rescue/)
 
-| Fehler | Auswirkung | Geänderte Felder im neuen Programm |
+## Was sich ändert
+
+**Das alte Makro setzt <!-- n:quality_macro -->109<!-- /n --> von <!-- n:quality_cells -->1.344<!-- /n --> Ampeln falsch. Der neue Ablauf <!-- n:quality_new -->8<!-- /n -->, und jede davon steht auf der Liste zur Durchsicht.**
+Falsch heißt: Mit der richtigen Marke in jedem Text und ohne die vier Fehler käme eine andere Farbe heraus. Die richtige Marke ist bekannt, weil die Daten erfunden sind.
+
+Vier Fehler sind korrigiert und ein Verfahren ist verbessert.
+
+| Änderung | Was im Makro schiefgeht | Geänderte Felder im neuen Programm |
 |---|---|---|
 | Kalenderwoche | Spots vom Sonntag landen in der Folgewoche | <!-- n:fix_R01 -->51<!-- /n --> |
-| Markenerkennung | Der fremde Werbetreibende „Brennhofer“ zählt als Brenhof | <!-- n:fix_R03 -->54<!-- /n --> |
+| Sonderfall BRENNHOF | Der fremde Werbetreibende „Brennhofer“ zählt als Brenhof | <!-- n:fix_R03 -->16<!-- /n --> |
 | Storno | Aufträge mit Status „Storno“ zählen weiter mit | <!-- n:fix_R08 -->9<!-- /n --> |
 | Unlesbarer Betrag | Es wird still der Betrag der Zeile darüber übernommen | <!-- n:fix_R11 -->11<!-- /n --> |
+| Neue Markenerkennung | Kein Fehler, sondern ein besseres Verfahren: Andere Schreibweisen findet das Makro nicht | <!-- n:fix_M01 -->35<!-- /n --> |
 
-Felder, bei denen mehrere Korrekturen zusammenwirken: <!-- n:fix_overlap -->9<!-- /n -->.
+Felder mit mehr als einem Grund: <!-- n:fix_overlap -->12<!-- /n -->.
 Insgesamt ändern sich <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> Feldern.
 
 ## Der Nachweis
@@ -46,6 +54,7 @@ Erst danach wird korrigiert, jede Korrektur einzeln.
 - Q3 2026: <!-- n:golden_q3 -->672<!-- /n --> von <!-- n:golden_q3 -->672<!-- /n --> Feldern identisch.
 - Q4 2026: <!-- n:golden_q4 -->672<!-- /n --> von <!-- n:golden_q4 -->672<!-- /n --> Feldern identisch.
 - Ausgeführt wurde das Makro in **LibreOffice**, nicht in Microsoft Excel.
+- Bei jedem CI-Lauf entsteht zusätzlich ein Quartal aus einem neuen Zufallswert. Das echte Makro rechnet es, und jedes Feld wird verglichen: [Test](tests/legacy/test_random_quarter.py).
 
 [![Nachweis](docs/diagrams/proof.de.svg)](docs/diagrams/proof.de.svg?raw=true)
 
@@ -54,7 +63,8 @@ Erst danach wird korrigiert, jede Korrektur einzeln.
 | Ergebnis | Wert | Nachrechnen mit |
 |---|---|---|
 | Identische Felder je Quartal | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
-| Durch Korrekturen geänderte Felder | <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Falsche Ampeln: Makro / neuer Ablauf | <!-- n:quality_macro -->109<!-- /n --> / <!-- n:quality_new -->8<!-- /n --> von <!-- n:quality_cells -->1.344<!-- /n --> | `uv run pytest -q tests/report/test_quality.py` |
+| Durch die vier Korrekturen und das neue Verfahren geänderte Felder | <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
 | Marken, altes Makro: Präzision / Trefferquote | <!-- n:macro_precision -->98,4<!-- /n --> % / <!-- n:macro_recall -->97,9<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
 | Marken, Wörterbuch und Ähnlichkeit | <!-- n:dictionary_precision -->100,0<!-- /n --> % / <!-- n:dictionary_recall -->99,5<!-- /n --> % | derselbe Befehl |
 | Marken, zusätzlich Sprachmodell | <!-- n:llm_precision -->100,0<!-- /n --> % / <!-- n:llm_recall -->99,6<!-- /n --> % | derselbe Befehl |
@@ -103,6 +113,18 @@ uv run macro-rescue run data/2026-Q4 --out outbox/bericht.xlsx
 ```
 
 Danach den Excel-Bericht im Ordner `outbox` öffnen.
+
+[![Excel-Bericht mit den Auffälligkeiten eines Quartals](docs/assets/report.png)](docs/assets/report.png?raw=true)
+
+Für eine Vorführung am Mac:
+
+```shell
+./demo.sh
+./demo.sh watch
+```
+
+- `./demo.sh` startet die Website und öffnet den Browser.
+- `./demo.sh watch` öffnet einen leeren Eingang und Ausgang. Die fünf Dateien aus `data/2026-Q4` in den Eingang kopieren, dann erscheint der Bericht.
 
 ## Weiterlesen
 

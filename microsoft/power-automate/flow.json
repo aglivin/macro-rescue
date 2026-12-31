@@ -344,7 +344,7 @@
                       "location": "Channel",
                       "body/recipient/groupId": "@parameters('TeamsTeamId')",
                       "body/recipient/channelId": "@parameters('TeamsChannelId')",
-                      "body/messageBody": "<p>Werbecontrolling @{outputs('Quartal')}: @{body('Bericht_anfordern')?['finding_count']} Auffälligkeiten.</p><p><a href=\"@{outputs('Bericht_Link')?['body/{Link}']}\">Bericht öffnen</a></p>"
+                      "body/messageBody": "<p>Werbecontrolling @{outputs('Quartal')}: @{body('Bericht_anfordern')?['finding_count']} Auffälligkeiten, @{body('Bericht_anfordern')?['skipped_count']} Zeilen nicht zugeordnet.</p><p><a href=\"@{outputs('Bericht_Link')?['body/{Link}']}\">Bericht öffnen</a></p>"
                     },
                     "authentication": "@parameters('$authentication')"
                   }

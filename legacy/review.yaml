@@ -11,28 +11,39 @@ rules:
     quote: "kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n                ws.Cells(r, 8).Value = kw\n \
       \               ws.Cells(r, 9).Value = m\n                z = Zeile(m, ws.Cells(r, 3).Value, kw)\n\
       \                If z > 0 Then"
-  note: Die neue Fassung rechnet mit der ISO-Kalenderwoche.
+  title_de: Sonntage landen in der falschen Woche
+  title_en: Sundays land in the wrong week
+  what_de: Das Makro beginnt die Woche am Sonntag. Ein Spot vom Sonntag zählt deshalb erst in der Folgewoche.
+  what_en: The macro starts the week on Sunday. A spot aired on a Sunday therefore counts in the following
+    week.
+  note: Die Woche beginnt jetzt am Montag, wie in der ISO-Kalenderwoche.
 - id: R02
   kind: rule
-  decision: kept
+  decision: replaced
   proposals:
   - id: K16
     quote: "t = UCase(txt)\nFor i = 1 To 8\n    If InStr(t, UCase(Sheets(\"tmp2\").Cells(i, 1).Value))\
       \ > 0 Then\n        FindeMarke = Sheets(\"tmp2\").Cells(i, 1).Value\n        Exit For\n    End If"
-  note: Die Liste steht im versteckten Blatt tmp2.
+  title_de: Marke über eine feste Liste erkennen
+  title_en: Recognise the brand from a fixed list
+  what_de: Das Makro sucht die acht Markennamen aus dem versteckten Blatt tmp2 im Text. Der erste Treffer
+    gilt, Tippfehler erkennt es nicht.
+  what_en: The macro looks for the eight brand names of the hidden sheet tmp2 in the text. The first hit
+    counts, typing errors are not recognised.
+  note: Ersetzt durch M01, die neue Markenerkennung.
 - id: R03
   kind: mistake
   decision: fixed
   proposals:
   - id: K17
     quote: If FindeMarke = "" And InStr(t, "BRENNHOF") > 0 Then FindeMarke = "Brenhof"
-  title_de: Zusätzliche Schreibweise für Brenhof
-  title_en: Extra spelling for Brenhof
-  what_de: Ohne Treffer in der Markenliste wird jeder Text mit "BRENNHOF" der Marke Brenhof zugeordnet.
-    Das trifft auch den fremden Werbetreibenden Brennhofer.
-  what_en: Without a hit in the brand list, every text with "BRENNHOF" is assigned to the brand Brenhof.
-    This also catches the foreign advertiser Brennhofer.
-  note: Das Modell sah hier eine Regel. Der Teiltreffer ordnet auch fremde Werbetreibende zu.
+  title_de: Brennhofer zählt als Brenhof
+  title_en: Brennhofer counts as Brenhof
+  what_de: Jeder Text mit „BRENNHOF“ zählt zur Marke Brenhof. So rechnet das Makro auch den fremden Werbetreibenden
+    Brennhofer mit.
+  what_en: Every text with “BRENNHOF” counts for the brand Brenhof. So the macro also includes the foreign
+    advertiser Brennhofer.
+  note: Das Modell hielt die Stelle für eine Regel. Die Person hat sie als Fehler eingestuft und entfernt.
 - id: R04
   kind: rule
   decision: kept
@@ -44,6 +55,10 @@ rules:
       \   If au > 0 Or tr > 0 Then\n        farbe = 3\n    Else\n        farbe = 6\n    End If\nElse"
   - id: K25
     quote: If g = "TV" Or g = "Hörfunk" Then tol = 0.05
+  title_de: Toleranz 10 %, bei TV und Hörfunk 5 %
+  title_en: Tolerance 10 %, for TV and radio 5 %
+  what_de: Bis zu dieser Abweichung ist die Ampel grün. Darüber wird sie gelb.
+  what_en: Up to this deviation the traffic light is green. Above it turns yellow.
   note: Die drei Vorschläge beschreiben dieselbe Toleranz und ihre Wirkung.
 - id: R05
   kind: rule
@@ -51,8 +66,8 @@ rules:
   proposals:
   - id: K01
     quote: netto = brutto * (1 - rabatt) * 0.85
-  title_de: Agenturnetto im Plan
-  title_en: Agency net of the plan
+  title_de: Agenturprovision von 15 %
+  title_en: Agency commission of 15 %
   what_de: Der Planbetrag ist Brutto nach Rabatt minus 15 % Agenturprovision. Die Spalte Netto im Blatt
     Plan wird nicht benutzt.
   what_en: The plan amount is gross after discount minus 15 % agency commission. The column Netto on the
@@ -66,16 +81,20 @@ rules:
     quote: If g = "Online" Then abgabe = 1
   - id: K20
     quote: abgabe = 1.05
+  title_de: Werbeabgabe von 5 %, Online ausgenommen
+  title_en: Advertising levy of 5 %, Online exempt
+  what_de: Auf Plan, Auftrag und Tracking kommen 5 % Werbeabgabe. Für Online fällt sie nicht an.
+  what_en: Plan, order and tracking are increased by the 5 % advertising levy. Online is exempt.
   note: Der Zuschlag von 5 % ist die Werbeabgabe.
 - id: R07
   kind: question
   decision: open
-  title_de: Faktor 0,62 auf Tracking
-  title_en: Factor 0.62 on tracking
-  what_de: Der Bruttowerbewert wird außer bei Online mit 0,62 und der Werbeabgabe multipliziert und dann
-    gerundet. Woher die 0,62 kommt, ist nicht dokumentiert.
-  what_en: Except for Online, the gross advertising value is multiplied by 0.62 and the levy and then
-    rounded. The origin of 0.62 is not documented.
+  title_de: Faktor 0,62 ohne Begründung
+  title_en: Factor 0.62 without a reason
+  what_de: Der Bruttowerbewert wird mit 0,62 multipliziert, außer bei Online. Woher die Zahl kommt, ist
+    nicht dokumentiert.
+  what_en: The gross advertising value is multiplied by 0.62, except for Online. The origin of the number
+    is not documented.
   module: Modul2
   line_from: 53
   quote: tr = Round(ab.Cells(r, 7).Value * 0.62 * abgabe, 0)
@@ -91,6 +110,11 @@ rules:
       \            If betrag >= 50 Then\n                z = Zeile(ws.Cells(r, 3).Value, ws.Cells(r, 4).Value,\
       \ ws.Cells(r, 5).Value)\n                If z > 0 Then\n                    ab.Cells(z, 5).Value\
       \ = ab.Cells(z, 5).Value + betrag\n                End If\n            End If\n        End If"
+  title_de: Stornierte Aufträge zählen mit
+  title_en: Cancelled orders still count
+  what_de: Das Makro erkennt nur das Wort „storniert“. Aufträge mit dem Status „Storno“ rechnet es weiter
+    mit.
+  what_en: The macro only knows the word “storniert”. Orders with the status “Storno” still count.
   note: Auch der Status Storno gilt jetzt als storniert.
 - id: R09
   kind: rule
@@ -103,20 +127,20 @@ rules:
       \ = kw"
   - id: K05
     quote: If betrag >= 50 Then
-  title_de: Mindestbetrag 50
-  title_en: Minimum amount 50
-  what_de: Aufträge und Tracking-Zeilen unter 50 zählen nicht. Plan und Agentur haben keine Grenze.
-  what_en: Orders and tracking rows below 50 do not count. Plan and agency rows have no limit.
+  title_de: Beträge unter 50 Euro zählen nicht
+  title_en: Amounts below 50 euros do not count
+  what_de: Aufträge und Tracking-Zeilen unter 50 Euro bleiben außen vor. Plan und Agenturbericht haben
+    keine Grenze.
+  what_en: Orders and tracking rows below 50 euros are left out. Plan and agency report have no limit.
   note: Die Grenze gilt für Auftrag und Tracking.
 - id: R10
   kind: rule
   decision: kept
-  title_de: Die Farbe ist der Status
-  title_en: The colour is the status
-  what_de: 'Das Ergebnis steht nur als Zellfarbe im Blatt Abgleich: Grün ist in Ordnung, Gelb ist zu prüfen,
-    Rot fehlt.'
-  what_en: 'The result exists only as a cell colour on the sheet Abgleich: green is ok, yellow needs a
-    check, red is missing.'
+  title_de: Die Farbe ist das Ergebnis
+  title_en: The colour is the result
+  what_de: Grün heißt in Ordnung, Gelb prüfen, Rot fehlt. Das Ergebnis steht nur als Farbe im Blatt Abgleich.
+  what_en: Green means fine, yellow means check, red means missing. The result exists only as a colour
+    on the sheet Abgleich.
   module: Modul2
   line_from: 80
   quote: ab.Cells(r, 8).Interior.ColorIndex = farbe
@@ -127,6 +151,12 @@ rules:
   proposals:
   - id: K07
     quote: If IsNumeric(ws.Cells(r, 6).Value) Then betrag = ws.Cells(r, 6).Value
+  title_de: Unlesbarer Betrag übernimmt die Zeile darüber
+  title_en: Unreadable amount copies the row above
+  what_de: Steht im Tracking Text statt einer Zahl, rechnet das Makro mit dem Betrag der vorigen Zeile.
+    Eine Meldung gibt es nicht.
+  what_en: If tracking holds a text instead of a number, the macro uses the amount of the previous row.
+    There is no message.
   note: Ein unlesbarer Betrag wird jetzt gemeldet und nicht mehr ersetzt.
 - id: R12
   kind: question
@@ -134,6 +164,12 @@ rules:
   proposals:
   - id: K19
     quote: If m = "Kestrin" And kw < 36 Then
+  title_de: Ausnahme für Kestrin vor KW 36
+  title_en: Exception for Kestrin before week 36
+  what_de: Vor KW 36 löscht das Makro alle Beträge der Marke Kestrin und prüft sie nicht. Der Grund ist
+    nicht dokumentiert.
+  what_en: Before week 36 the macro deletes all amounts of the brand Kestrin and does not check them.
+    The reason is not documented.
   note: Die Fachabteilung muss den Grund nennen.
 - id: R13
   kind: rule
@@ -144,6 +180,11 @@ rules:
       \ = \"erledigt\"\n        If farbe = 6 Then s = \"prüfen\"\n        If farbe = 3 Then s = \"fehlt\"\
       \n        If s <> \"\" Then\n            st.Cells(z, 1).Value = ab.Cells(r, 1).Value\n         \
       \   st.Cells(z, 2).Value = ab.Cells(r, 2).Value"
+  title_de: Aus der Farbe wird ein Status in der Liste
+  title_en: The colour becomes a status in the list
+  what_de: Grün wird zu „erledigt“, Gelb zu „prüfen“ und Rot zu „fehlt“. Zellen ohne Farbe kommen nicht
+    in die Liste.
+  what_en: Green becomes “erledigt”, yellow “prüfen” and red “fehlt”. Cells without a colour are not listed.
   note: ''
 - id: R14
   kind: rule
@@ -151,19 +192,21 @@ rules:
   proposals:
   - id: K22
     quote: pl = Round(ab.Cells(r, 4).Value * abgabe, 0)
-  title_de: Rundung wie in VBA
-  title_en: VBA rounding
-  what_de: Die Summen je Zeile werden vor dem Vergleich auf ganze Euro gerundet. Halbe Werte gehen zur
-    geraden Zahl.
-  what_en: The sums of a row are rounded to whole euros before the comparison. Halves go to the even number.
+  title_de: Beträge werden auf ganze Euro gerundet
+  title_en: Amounts are rounded to whole euros
+  what_de: 'Gerundet wird vor dem Vergleich. Genau halbe Beträge gehen zur geraden Zahl: Aus 2,50 wird
+    2.'
+  what_en: 'Rounding happens before the comparison. Exact halves go to the even number: 2.50 becomes 2.'
   note: Gilt für alle Beträge, nicht nur für den Plan.
 - id: R15
   kind: dead
   decision: removed
-  title_de: Alte Fassung des Abgleichs
-  title_en: Old version of the reconciliation
-  what_de: Modul3 wird nie aufgerufen. Es enthält eine ältere Fassung mit 3 % Toleranz.
-  what_en: Modul3 is never called. It holds an older version with a tolerance of 3 %.
+  title_de: Alte Fassung, die niemand mehr startet
+  title_en: Old version that nobody starts any more
+  what_de: Modul3 enthält eine ältere Fassung des Abgleichs mit 3 % Toleranz. Kein Knopf und kein anderes
+    Makro ruft sie auf.
+  what_en: Modul3 holds an older version of the reconciliation with a tolerance of 3 %. No button and
+    no other macro calls it.
   module: Modul3
   line_from: 19
   quote: tol = 0.03

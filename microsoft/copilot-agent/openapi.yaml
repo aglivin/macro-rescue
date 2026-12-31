@@ -176,6 +176,15 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Source"
+    SkippedRow:
+      type: object
+      additionalProperties: false
+      required: [source, reason]
+      properties:
+        source:
+          $ref: "#/components/schemas/Source"
+        reason:
+          type: string
     ReconcileResponse:
       type: object
       additionalProperties: false
@@ -184,6 +193,8 @@ components:
         - profile
         - finding_count
         - findings
+        - skipped_count
+        - skipped
         - rows_read
         - model_used
         - report_name
@@ -199,6 +210,13 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Finding"
+        skipped_count:
+          type: integer
+          description: Zeilen, die zu keiner Zelle passen und nicht mitgezählt sind.
+        skipped:
+          type: array
+          items:
+            $ref: "#/components/schemas/SkippedRow"
         rows_read:
           type: object
           additionalProperties:

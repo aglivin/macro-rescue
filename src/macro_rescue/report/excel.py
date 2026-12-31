@@ -19,7 +19,13 @@ TYPES = {
 }
 SEVERITIES = ("hoch", "mittel", "niedrig")
 KINDS = {"rule": "Regel", "mistake": "Fehler", "question": "Offene Frage", "dead": "Toter Code"}
-DECISIONS = {"kept": "Übernommen", "fixed": "Korrigiert", "open": "Offen", "removed": "Entfernt"}
+DECISIONS = {
+    "kept": "Übernommen",
+    "fixed": "Korrigiert",
+    "replaced": "Ersetzt",
+    "open": "Offen",
+    "removed": "Entfernt",
+}
 PROFILES = {
     "corrected": "Prüfung mit korrigierten Regeln",
     "legacy": "Prüfung mit den Regeln des alten Makros",

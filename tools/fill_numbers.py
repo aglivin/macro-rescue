@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = re.compile(r"(<!-- n:(\w+) -->)(.*?)(<!-- /n -->)")
-FIXES = ("R01", "R03", "R08", "R11")
+FIXES = ("R01", "R03", "M01", "R08", "R11")
 QUARTERS = {"q3": "2026-Q3", "q4": "2026-Q4"}
 METHODS = {"macro": "macro", "dictionary_fuzzy": "dictionary", "with_llm": "llm"}
 READER = ("rules_in_truth", "found", "wrong_kind", "missed", "rejected", "false_alarms")
@@ -78,7 +78,14 @@ def reader_numbers(data) -> dict:
     for name in READER:
         value = run.get(name)
         values[f"reader_{name}"] = len(value) if isinstance(value, list) else value
+    found, wrong = values["reader_found"], values["reader_wrong_kind"]
+    values["reader_proposed"] = None if found is None else found + wrong
     return values
+
+
+def quality_numbers(data) -> dict:
+    names = {"cells": "cells", "macro": "macro_wrong", "new": "corrected_wrong"}
+    return {f"quality_{short}": data and data[name] for short, name in names.items()}
 
 
 def run_numbers(findings, run) -> dict:
@@ -105,6 +112,7 @@ def numbers(root: Path) -> dict:
         **macro_numbers(root),
         **comparison_numbers(site("comparison.json")),
         **brand_numbers(site("brands.json")),
+        **quality_numbers(site("quality.json")),
         **reader_numbers(read_json(root / "docs" / "reader-score.json")),
         **run_numbers(site("findings.json"), run if real else None),
     }

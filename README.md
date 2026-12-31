@@ -21,7 +21,7 @@ All data is synthetic and all brands are invented.
 
 Click the diagram, then click a box to open the code.
 
-<!-- demo recording: docs/assets/demo.gif -->
+[![The demo site: problem, macro, proof, result and a live run](docs/assets/demo.gif)](https://aglivin.github.io/macro-rescue/)
 
 ## The problem
 
@@ -30,20 +30,24 @@ Click the diagram, then click a box to open the code.
 - The rules live in VBA code and in a hidden sheet.
 - Nobody can say whether the numbers are right.
 
-## What it finds in the macro
+## What it changes
 
-Four mistakes. Each one has a switch, so you see its effect alone.
+Four corrected mistakes and one improved method. Each one has a switch, so you see its effect alone.
 
-| Mistake | What goes wrong | Cells that change in the macro itself | Cells that change in the new engine |
+**The old macro sets <!-- n:quality_macro -->109<!-- /n --> of <!-- n:quality_cells -->1,344<!-- /n --> traffic lights wrong. The new process <!-- n:quality_new -->8<!-- /n -->, and each of them is on the review list.**
+Wrong means: with the right brand in every text and without the four mistakes, the colour would be different. The right brand is known because the data is synthetic.
+
+| Change | What goes wrong in the macro | Cells that change in the macro itself | Cells that change in the new engine |
 |---|---|---|---|
 | [R01](legacy/src/Modul1.bas) | A Sunday spot lands in the next calendar week | <!-- n:macro_R01 -->60<!-- /n --> | <!-- n:fix_R01 -->51<!-- /n --> |
-| [R03](legacy/src/Modul2.bas) | The foreign advertiser "Brennhofer" counts as the brand Brenhof | <!-- n:macro_R03 -->23<!-- /n --> | <!-- n:fix_R03 -->54<!-- /n --> |
+| [R03](legacy/src/Modul2.bas) | The foreign advertiser "Brennhofer" counts as the brand Brenhof | <!-- n:macro_R03 -->23<!-- /n --> | <!-- n:fix_R03 -->16<!-- /n --> |
 | [R08](legacy/src/Modul1.bas) | Orders marked `Storno` still count | <!-- n:macro_R08 -->12<!-- /n --> | <!-- n:fix_R08 -->9<!-- /n --> |
 | [R11](legacy/src/Modul1.bas) | An unreadable amount takes the value of the row above | <!-- n:macro_R11 -->12<!-- /n --> | <!-- n:fix_R11 -->11<!-- /n --> |
+| [M01](src/macro_rescue/brands/) | Improved method, not a mistake: other spellings of a brand are not found | – | <!-- n:fix_M01 -->35<!-- /n --> |
 
 - "In the macro itself": the line is changed in the VBA and the macro runs again. Both quarters.
-- "In the new engine": the fix is switched on alone. The R03 fix replaces the whole brand matching, so it can change more cells.
-- Cells that need more than one fix: <!-- n:fix_overlap -->9<!-- /n -->.
+- "In the new engine": cells that change for this one reason only. M01 is the new brand recognition and replaces the fixed list of the macro.
+- Cells with more than one reason: <!-- n:fix_overlap -->12<!-- /n -->.
 
 ## Proof
 
@@ -52,17 +56,19 @@ The new engine first repeats the macro exactly, mistakes included.
 - 2026-Q3: <!-- n:golden_q3 -->672<!-- /n --> of <!-- n:golden_q3 -->672<!-- /n --> cells are identical.
 - 2026-Q4: <!-- n:golden_q4 -->672<!-- /n --> of <!-- n:golden_q4 -->672<!-- /n --> cells are identical.
 - The expected result comes from the macro itself. It was executed in **LibreOffice** (26.8 on macOS, 26.2 on Ubuntu in CI), **not in Microsoft Excel**.
+- CI also creates a quarter from a new random seed at every run, executes the real macro and compares every cell: [test](tests/legacy/test_random_quarter.py).
 
 ## Results
 
 | Result | Value | Repeat it with |
 |---|---|---|
 | Cells identical to the macro, per quarter | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
-| Cells changed by the four fixes | <!-- n:changed -->134<!-- /n --> of <!-- n:compared -->1,344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Wrong traffic lights: macro / new process | <!-- n:quality_macro -->109<!-- /n --> / <!-- n:quality_new -->8<!-- /n --> of <!-- n:quality_cells -->1,344<!-- /n --> | `uv run pytest -q tests/report/test_quality.py` |
+| Cells changed by the four corrections and the new method | <!-- n:changed -->134<!-- /n --> of <!-- n:compared -->1,344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
 | Brand texts, macro: precision / recall | <!-- n:macro_precision -->98.4<!-- /n --> % / <!-- n:macro_recall -->97.9<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
 | Brand texts, dictionary and fuzzy | <!-- n:dictionary_precision -->100.0<!-- /n --> % / <!-- n:dictionary_recall -->99.5<!-- /n --> % | same command |
 | Brand texts, plus language model | <!-- n:llm_precision -->100.0<!-- /n --> % / <!-- n:llm_recall -->99.6<!-- /n --> % | same command |
-| Rules found by the reader | <!-- n:reader_found -->10<!-- /n --> of <!-- n:reader_rules_in_truth -->15<!-- /n --> | stored in `docs/reader-score.json` |
+| Rules proposed by the model / judged correctly | <!-- n:reader_proposed -->12<!-- /n --> / <!-- n:reader_found -->10<!-- /n --> of <!-- n:reader_rules_in_truth -->15<!-- /n --> | stored in `docs/reader-score.json` |
 | Findings in 2026-Q4 (high severity) | <!-- n:findings_q4 -->50<!-- /n --> (<!-- n:findings_q4_high -->10<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
 
 Model: <!-- n:model -->gpt-5.4-mini<!-- /n -->, Azure OpenAI in the EU data zone, answers recorded on <!-- n:recorded_on -->2026-12-31<!-- /n -->. CI replays them offline.
@@ -88,6 +94,18 @@ uv run macro-rescue watch inbox --out outbox --once
 ```
 
 Open the Excel report in `outbox`. Without `--once` the program waits for new files.
+
+[![Excel report with the findings of a quarter](docs/assets/report.png)](docs/assets/report.png?raw=true)
+
+For a live demo on a Mac:
+
+```shell
+./demo.sh
+./demo.sh watch
+```
+
+- `./demo.sh` starts the site on a free port and opens the browser.
+- `./demo.sh watch` opens an empty inbox and outbox. Copy the five files of `data/2026-Q4` into the inbox and the report appears.
 
 ## On the Microsoft stack
 
