@@ -1,0 +1,19 @@
+{
+  "key": "cad2c9e4fb9c47870292da2faf176065a37e020a01ea9787c7a0e8e67b1d4c69",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1889,
+  "tokens_out": 444,
+  "answer": {
+    "title_de": "Rundung auf ganze Zahl",
+    "title_en": "Rounding to whole numbers",
+    "what_de": "Der Wert in Spalte D wird mit dem Abgabefaktor multipliziert und auf eine ganze Zahl gerundet. Danach wird dieser gerundete Wert in Spalte D zurückgeschrieben, wenn er größer als 0 ist.",
+    "what_en": "The value in column D is multiplied by the fee factor and rounded to a whole number. The rounded value is then written back to column D if it is greater than 0.",
+    "reason_de": "Aus dem Code ist klar, dass hier ein angepasster Planwert gebildet und später für die Ampelprüfung genutzt wird. Dass bei halben Werten eine bestimmte Rundungsart verwendet wird, ist hier nicht als kaufmännische Rundung erkennbar, daher kein Fehlerverdacht.",
+    "reason_en": "The code clearly shows that an adjusted plan value is created and later used for the traffic-light check. A specific rounding rule for exact half values is not shown as commercial rounding here, so this is not a mistake.",
+    "example_de": "Spalte D = 1 und Spalte G ist nicht „Online“. Der Wert wird mit 1,05 multipliziert und auf eine ganze Zahl gerundet, also als gerundeter Planwert in Spalte D weiterverwendet.",
+    "example_en": "Column D = 1 and column G is not \"Online\". The value is multiplied by 1.05 and rounded to a whole number, so the rounded plan value is then used in column D.",
+    "verdict": "rule"
+  }
+}

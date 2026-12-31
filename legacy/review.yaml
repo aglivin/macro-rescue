@@ -1,0 +1,208 @@
+reviewed_by: demo
+reviewed_on: '2026-12-31'
+rules:
+- id: R01
+  kind: mistake
+  decision: fixed
+  proposals:
+  - id: K10
+    quote: kw = DatePart("ww", ws.Cells(r, 2).Value)
+  - id: K11
+    quote: "kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n                ws.Cells(r, 8).Value = kw\n \
+      \               ws.Cells(r, 9).Value = m\n                z = Zeile(m, ws.Cells(r, 3).Value, kw)\n\
+      \                If z > 0 Then"
+  note: Die neue Fassung rechnet mit der ISO-Kalenderwoche.
+- id: R02
+  kind: rule
+  decision: kept
+  proposals:
+  - id: K16
+    quote: "t = UCase(txt)\nFor i = 1 To 8\n    If InStr(t, UCase(Sheets(\"tmp2\").Cells(i, 1).Value))\
+      \ > 0 Then\n        FindeMarke = Sheets(\"tmp2\").Cells(i, 1).Value\n        Exit For\n    End If"
+  note: Die Liste steht im versteckten Blatt tmp2.
+- id: R03
+  kind: mistake
+  decision: fixed
+  proposals:
+  - id: K17
+    quote: If FindeMarke = "" And InStr(t, "BRENNHOF") > 0 Then FindeMarke = "Brenhof"
+  title_de: Zusätzliche Schreibweise für Brenhof
+  title_en: Extra spelling for Brenhof
+  what_de: Ohne Treffer in der Markenliste wird jeder Text mit "BRENNHOF" der Marke Brenhof zugeordnet.
+    Das trifft auch den fremden Werbetreibenden Brennhofer.
+  what_en: Without a hit in the brand list, every text with "BRENNHOF" is assigned to the brand Brenhof.
+    This also catches the foreign advertiser Brennhofer.
+  note: Das Modell sah hier eine Regel. Der Teiltreffer ordnet auch fremde Werbetreibende zu.
+- id: R04
+  kind: rule
+  decision: kept
+  proposals:
+  - id: K23
+    quote: tol = 0.1
+  - id: K24
+    quote: "tol = 0.1\nIf g = \"TV\" Or g = \"Hörfunk\" Then tol = 0.05\nfarbe = 4\nIf ag = 0 Then\n \
+      \   If au > 0 Or tr > 0 Then\n        farbe = 3\n    Else\n        farbe = 6\n    End If\nElse"
+  - id: K25
+    quote: If g = "TV" Or g = "Hörfunk" Then tol = 0.05
+  note: Die drei Vorschläge beschreiben dieselbe Toleranz und ihre Wirkung.
+- id: R05
+  kind: rule
+  decision: kept
+  proposals:
+  - id: K01
+    quote: netto = brutto * (1 - rabatt) * 0.85
+  title_de: Agenturnetto im Plan
+  title_en: Agency net of the plan
+  what_de: Der Planbetrag ist Brutto nach Rabatt minus 15 % Agenturprovision. Die Spalte Netto im Blatt
+    Plan wird nicht benutzt.
+  what_en: The plan amount is gross after discount minus 15 % agency commission. The column Netto on the
+    sheet Plan is not used.
+  note: Das Modell fragte nach dem Grund. Die 15 % sind die Agenturprovision.
+- id: R06
+  kind: rule
+  decision: kept
+  proposals:
+  - id: K21
+    quote: If g = "Online" Then abgabe = 1
+  - id: K20
+    quote: abgabe = 1.05
+  note: Der Zuschlag von 5 % ist die Werbeabgabe.
+- id: R07
+  kind: question
+  decision: open
+  title_de: Faktor 0,62 auf Tracking
+  title_en: Factor 0.62 on tracking
+  what_de: Der Bruttowerbewert wird außer bei Online mit 0,62 und der Werbeabgabe multipliziert und dann
+    gerundet. Woher die 0,62 kommt, ist nicht dokumentiert.
+  what_en: Except for Online, the gross advertising value is multiplied by 0.62 and the levy and then
+    rounded. The origin of 0.62 is not documented.
+  module: Modul2
+  line_from: 53
+  quote: tr = Round(ab.Cells(r, 7).Value * 0.62 * abgabe, 0)
+  note: Das Modell nannte die Stelle, die Prüfung verwarf den Text. Die Herkunft der 0,62 ist unbekannt.
+- id: R08
+  kind: mistake
+  decision: fixed
+  proposals:
+  - id: K03
+    quote: If ws.Cells(r, 7).Value <> "storniert" Then
+  - id: K04
+    quote: "If ws.Cells(r, 7).Value <> \"storniert\" Then\n            betrag = ws.Cells(r, 6).Value\n\
+      \            If betrag >= 50 Then\n                z = Zeile(ws.Cells(r, 3).Value, ws.Cells(r, 4).Value,\
+      \ ws.Cells(r, 5).Value)\n                If z > 0 Then\n                    ab.Cells(z, 5).Value\
+      \ = ab.Cells(z, 5).Value + betrag\n                End If\n            End If\n        End If"
+  note: Auch der Status Storno gilt jetzt als storniert.
+- id: R09
+  kind: rule
+  decision: kept
+  proposals:
+  - id: K08
+    quote: "If IsNumeric(ws.Cells(r, 6).Value) Then betrag = ws.Cells(r, 6).Value\n        If betrag >=\
+      \ 50 Then\n            m = FindeMarke(ws.Cells(r, 5).Value)\n            If m <> \"\" Then\n   \
+      \             kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n                ws.Cells(r, 8).Value\
+      \ = kw"
+  - id: K05
+    quote: If betrag >= 50 Then
+  title_de: Mindestbetrag 50
+  title_en: Minimum amount 50
+  what_de: Aufträge und Tracking-Zeilen unter 50 zählen nicht. Plan und Agentur haben keine Grenze.
+  what_en: Orders and tracking rows below 50 do not count. Plan and agency rows have no limit.
+  note: Die Grenze gilt für Auftrag und Tracking.
+- id: R10
+  kind: rule
+  decision: kept
+  title_de: Die Farbe ist der Status
+  title_en: The colour is the status
+  what_de: 'Das Ergebnis steht nur als Zellfarbe im Blatt Abgleich: Grün ist in Ordnung, Gelb ist zu prüfen,
+    Rot fehlt.'
+  what_en: 'The result exists only as a cell colour on the sheet Abgleich: green is ok, yellow needs a
+    check, red is missing.'
+  module: Modul2
+  line_from: 80
+  quote: ab.Cells(r, 8).Interior.ColorIndex = farbe
+  note: Vom Modell nicht vorgeschlagen, von Hand ergänzt.
+- id: R11
+  kind: mistake
+  decision: fixed
+  proposals:
+  - id: K07
+    quote: If IsNumeric(ws.Cells(r, 6).Value) Then betrag = ws.Cells(r, 6).Value
+  note: Ein unlesbarer Betrag wird jetzt gemeldet und nicht mehr ersetzt.
+- id: R12
+  kind: question
+  decision: open
+  proposals:
+  - id: K19
+    quote: If m = "Kestrin" And kw < 36 Then
+  note: Die Fachabteilung muss den Grund nennen.
+- id: R13
+  kind: rule
+  decision: kept
+  proposals:
+  - id: K26
+    quote: "farbe = ab.Cells(r, 8).Interior.ColorIndex\n        s = \"\"\n        If farbe = 4 Then s\
+      \ = \"erledigt\"\n        If farbe = 6 Then s = \"prüfen\"\n        If farbe = 3 Then s = \"fehlt\"\
+      \n        If s <> \"\" Then\n            st.Cells(z, 1).Value = ab.Cells(r, 1).Value\n         \
+      \   st.Cells(z, 2).Value = ab.Cells(r, 2).Value"
+  note: ''
+- id: R14
+  kind: rule
+  decision: kept
+  proposals:
+  - id: K22
+    quote: pl = Round(ab.Cells(r, 4).Value * abgabe, 0)
+  title_de: Rundung wie in VBA
+  title_en: VBA rounding
+  what_de: Die Summen je Zeile werden vor dem Vergleich auf ganze Euro gerundet. Halbe Werte gehen zur
+    geraden Zahl.
+  what_en: The sums of a row are rounded to whole euros before the comparison. Halves go to the even number.
+  note: Gilt für alle Beträge, nicht nur für den Plan.
+- id: R15
+  kind: dead
+  decision: removed
+  title_de: Alte Fassung des Abgleichs
+  title_en: Old version of the reconciliation
+  what_de: Modul3 wird nie aufgerufen. Es enthält eine ältere Fassung mit 3 % Toleranz.
+  what_en: Modul3 is never called. It holds an older version with a tolerance of 3 %.
+  module: Modul3
+  line_from: 19
+  quote: tol = 0.03
+  note: Die Prüfung verwarf den Text des Modells, von Hand ergänzt.
+dismissed:
+- id: K02
+  quote: "z = Zeile(ws.Cells(r, 2).Value, ws.Cells(r, 3).Value, ws.Cells(r, 5).Value)\n        If z >\
+    \ 0 Then"
+  reason: Technische Suche der Zielzeile
+- id: K06
+  quote: "z = Zeile(ws.Cells(r, 3).Value, ws.Cells(r, 4).Value, ws.Cells(r, 5).Value)\n              \
+    \  If z > 0 Then\n                    ab.Cells(z, 5).Value = ab.Cells(z, 5).Value + betrag\n     \
+    \           End If"
+  reason: Technische Suche der Zielzeile
+- id: K09
+  quote: "m = FindeMarke(ws.Cells(r, 5).Value)\n            If m <> \"\" Then\n                kw = DatePart(\"\
+    ww\", ws.Cells(r, 2).Value)\n                ws.Cells(r, 8).Value = kw\n                ws.Cells(r,\
+    \ 9).Value = m\n                z = Zeile(m, ws.Cells(r, 3).Value, kw)"
+  reason: Folge von R02
+- id: K12
+  quote: "z = Zeile(m, ws.Cells(r, 3).Value, kw)\n                If z > 0 Then\n                    ab.Cells(z,\
+    \ 7).Value = ab.Cells(z, 7).Value + betrag\n                End If\n            End If"
+  reason: Technische Summierung
+- id: K13
+  quote: "m = FindeMarke(ws.Cells(r, 4).Value)\n        If m <> \"\" Then"
+  reason: Folge von R02
+- id: K14
+  quote: "kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n            ws.Cells(r, 7).Value = kw\n       \
+    \     ws.Cells(r, 8).Value = m"
+  reason: Folge von R01
+- id: K15
+  quote: "z = Zeile(ws.Cells(r, 1).Value, ws.Cells(r, 3).Value, ws.Cells(r, 2).Value)\nIf z > 0 Then\n\
+    \    ab.Cells(z, 6).Value = ab.Cells(z, 6).Value + ws.Cells(r, 5).Value + ws.Cells(r, 7).Value\nEnd\
+    \ If"
+  reason: Technische Summierung
+- id: K18
+  quote: 'von = Sheets("Start").Range("C5").Value
+
+    bis = Sheets("Start").Range("C6").Value
+
+    If kw < von Or kw > bis Then Exit Function'
+  reason: Einstellung im Blatt Start, keine eigene Regel

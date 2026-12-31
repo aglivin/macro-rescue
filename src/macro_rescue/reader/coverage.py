@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from ..contracts import Contract, Rule
 from .analysis import analyse, output_statements
+from .locate import Place
 from .vba import names
 from .workbook import Workbook
 
@@ -60,15 +61,12 @@ def points(workbook: Workbook) -> list[Gap]:
     return sorted(found.values(), key=lambda gap: (order[gap.module], gap.line_from))
 
 
-def coverage(workbook: Workbook, rules: Iterable[Rule]) -> Coverage:
-    cited = [(rule.module, rule.line_from, rule.line_to) for rule in rules]
+def coverage(workbook: Workbook, places: Iterable[Place | Rule]) -> Coverage:
+    cited = list(places)
     every = points(workbook)
     gaps = tuple(
         point
         for point in every
-        if not any(
-            module == point.module and start <= point.line_to and point.line_from <= end
-            for module, start, end in cited
-        )
+        if not any(Place(point.module, point.line_from, point.line_to).overlaps(p) for p in cited)
     )
     return Coverage(len(every), len(every) - len(gaps), gaps)

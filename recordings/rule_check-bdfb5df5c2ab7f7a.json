@@ -1,0 +1,92 @@
+{
+  "key": "bdfb5df5c2ab7f7a77fa9d7f2fb6505db771eee67e8d6b7fb17cd9c306faaacc",
+  "task": "rule_check",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 2815,
+  "tokens_out": 1650,
+  "answer": {
+    "texts": [
+      {
+        "number": 1,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 2,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 3,
+        "wrong": [
+          {
+            "field": "what",
+            "claim": "Die Zeile im Abgleich wird über Marke, Mediengattung und Kalenderwoche gesucht.",
+            "evidence": "Der Code sucht keine Zeile im Blatt „Abgleich“. Er liest Marke, Mediengattung und Kalenderwoche aus der Zeile im Blatt „Auftrag“ und bestimmt damit eine Zielzeile über das Blatt „tmp2“ und den Bereich im Blatt „Start“."
+          },
+          {
+            "field": "what",
+            "claim": "Nur bei einem Treffer wird der Betrag in die Spalte „Netto“ des Abgleichs addiert.",
+            "evidence": "Bei einem Treffer wird der Betrag in die Spalte „Auftrag“ im Blatt „Abgleich“ addiert, also in Spalte E, nicht in „Netto“."
+          }
+        ],
+        "corrected": {
+          "title_de": "Nach Marke Medium KW zuordnen",
+          "title_en": "Assign by brand medium week",
+          "what_de": "Die Zielzeile wird über Marke, Mediengattung und Kalenderwoche bestimmt. Nur bei einem Treffer wird der Betrag in die Spalte „Auftrag“ des Abgleichs addiert.",
+          "what_en": "The target row is determined by brand, media type, and calendar week. Only when a match is found is the amount added to the “Auftrag” column in the comparison sheet.",
+          "reason_de": "",
+          "reason_en": "",
+          "example_de": "",
+          "example_en": ""
+        }
+      },
+      {
+        "number": 4,
+        "wrong": [
+          {
+            "field": "what",
+            "claim": "In der Spalte „Status“ werden alle Zeilen gezählt, außer wenn genau „storniert“ eingetragen ist.",
+            "evidence": "Der Code zählt keine Zeilen. Er geht jede Zeile durch und überspringt nur die Zeile, wenn in „Status“ genau „storniert“ steht."
+          },
+          {
+            "field": "what",
+            "claim": "Der Nettobetrag aus der Spalte „Netto“ wird dann auf den passenden Eintrag im Abgleich addiert.",
+            "evidence": "Der Betrag aus „Netto“ wird in die Spalte „Auftrag“ im Blatt „Abgleich“ addiert, nicht in „Netto“."
+          }
+        ],
+        "corrected": {
+          "title_de": "Nur exakter Storno-Text",
+          "title_en": "Only exact canceled text",
+          "what_de": "In der Spalte „Status“ werden alle Zeilen geprüft, außer wenn genau „storniert“ eingetragen ist. Der Nettobetrag aus der Spalte „Netto“ wird dann auf den passenden Eintrag im Abgleich in die Spalte „Auftrag“ addiert.",
+          "what_en": "All rows in the “Status” column are checked except when the exact text “storniert” is entered. The net amount from the “Netto” column is then added to the matching entry in the reconciliation sheet in the “Auftrag” column.",
+          "reason_de": "Das ist ein Fehler. Übliche andere Einträge für denselben Zustand, etwa „Storno“, „Storniert“ oder „abgesagt“, werden weiter mitgezählt und verfälschen den Abgleich.",
+          "reason_en": "This is a mistake. Common other entries for the same state, such as “Storno”, “Storniert”, or “abgesagt”, are still counted and distort the reconciliation.",
+          "example_de": "In „Status“ steht „Storno“ und in „Netto“ steht 100. Der Betrag wird trotzdem in den Abgleich übernommen, obwohl die Zeile offenbar ausgeschlossen werden soll.",
+          "example_en": "The “Status” cell contains “Storno” and the “Netto” cell contains 100. The amount is still transferred into the reconciliation, even though the row is apparently meant to be excluded."
+        }
+      },
+      {
+        "number": 5,
+        "wrong": [
+          {
+            "field": "what",
+            "claim": "Nur bei einem Netto unter der Spalte „Netto“ von mindestens 50 wird der Betrag in den Abgleich unter „Plan“ addiert.",
+            "evidence": "Der Code prüft den Betrag aus „Netto“ auf mindestens 50, und bei einem Treffer wird er in den Abgleich in die Spalte „Auftrag“ addiert, nicht in „Plan“."
+          }
+        ],
+        "corrected": {
+          "title_de": "Schwelle ohne Zweck",
+          "title_en": "Threshold without purpose",
+          "what_de": "Nicht stornierte Aufträge werden geprüft. Nur bei einem Netto von mindestens 50 wird der Betrag in den Abgleich unter „Auftrag“ addiert.",
+          "what_en": "Orders that are not cancelled are checked. Only when the value in the column „Netto“ is at least 50 is it added to the reconciliation under „Auftrag“.",
+          "reason_de": "Aus den Überschriften ist nur erkennbar, dass ein Auftragsbetrag verarbeitet wird. Warum Beträge unter 50 ausgeschlossen sind, lässt sich aus Code und Tabellenköpfen nicht ableiten.",
+          "reason_en": "From the headings it is only clear that an order amount is being processed. Why amounts below 50 are excluded cannot be derived from the code and table headers.",
+          "example_de": "Eingabe: „Status“ leer, „Netto“ = 30, dazu passende „Marke“, „Mediengattung“ und „KW“. Der Betrag wird nicht in „Auftrag“ übernommen.",
+          "example_en": "Input: „Status“ empty, „Netto“ = 30, with matching „Marke“, „Mediengattung“ and „KW“. The amount is not transferred to „Auftrag\"."
+        }
+      }
+    ]
+  }
+}

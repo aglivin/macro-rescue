@@ -1,0 +1,19 @@
+{
+  "key": "b9c7ecf3755346fe4ef8e62013ff42a3642aff97994bf97eeaf78fdee66c08c2",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 903,
+  "tokens_out": 610,
+  "answer": {
+    "title_de": "Fehler wird still übergangen",
+    "title_en": "Error is silently ignored",
+    "what_de": "Ab hier werden Laufzeitfehler bei der Suche in der Kurs-Tabelle nicht gemeldet. Wenn die Suche scheitert, bleibt der vorherige Wert 1 stehen und wird als Ergebnis zurückgegeben.",
+    "what_en": "From here on, runtime errors during the lookup in the exchange-rate table are not reported. If the lookup fails, the previous value 1 remains and is returned as the result.",
+    "reason_de": "Aus dem Code ist nicht ersichtlich, ob 1 als bewusster Ersatzwert gemeint ist oder ob ein fehlender Treffer überhaupt vorkommen soll. Daher lässt sich kein sicher falsches Ergebnis für eine übliche Eingabe belegen.",
+    "reason_en": "The code does not show whether 1 is meant as a deliberate fallback or whether a missing match is expected at all. So no clearly wrong result for a usual input can be proven here.",
+    "example_de": "Eingabe: Währung steht in der Tabelle nicht. Dann schlägt die Suche fehl, der Fehler wird übergangen und als Kurs bleibt 1 stehen.",
+    "example_en": "Input: the currency is not listed in the table. Then the lookup fails, the error is ignored, and the rate stays 1.",
+    "verdict": "question"
+  }
+}

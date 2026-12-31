@@ -1,0 +1,19 @@
+{
+  "key": "c593982c3e617f220f02d4bcdc6af1968f4ddce11140b5f52962a398dfd0b10e",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1877,
+  "tokens_out": 446,
+  "answer": {
+    "title_de": "Online ohne Aufschlag",
+    "title_en": "Online without surcharge",
+    "what_de": "Für Mediengattung wird ein Aufschlag festgelegt. Bei \"Online\" bleibt er bei 1, sonst wird 1,05 verwendet. Danach werden die Werte für Plan und Auftrag mit diesem Aufschlag gerechnet; der Tracking-Wert wird bei Online direkt übernommen.",
+    "what_en": "A surcharge is set based on the media type. For \"Online\" it stays at 1, otherwise 1.05 is used. Plan and order values are then calculated with this surcharge; the tracking value is taken over directly for Online.",
+    "reason_de": "Aus den Spaltennamen ist erkennbar, dass es um die Auswertung nach Medium geht. Die Sonderbehandlung für Online ist im Code klar sichtbar und hat eine nachvollziehbare Wirkung; ein falsches Ergebnis ist aus dieser Stelle nicht ableitbar.",
+    "reason_en": "The column headings show that the code evaluates by medium. The special case for Online is explicit in the code and has a clear effect; no wrong result can be derived from this line alone.",
+    "example_de": "Eingabe in der Zeile: Medium = Online, Plan = 100. Dann wird für diese Zeile mit dem Faktor 1 gerechnet und der Planwert bleibt 100 statt mit Aufschlag erhöht zu werden.",
+    "example_en": "Input in the row: Medium = Online, Plan = 100. Then this row is calculated with factor 1, so the plan value stays 100 instead of being increased by a surcharge.",
+    "verdict": "rule"
+  }
+}

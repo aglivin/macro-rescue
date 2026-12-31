@@ -1,0 +1,19 @@
+{
+  "key": "bc0d8982e8d8413d44e491d04f060c8880a0144ca468a5522220643fe6f03598",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1456,
+  "tokens_out": 580,
+  "answer": {
+    "title_de": "Zeilenposition mit festem Offset",
+    "title_en": "Row position with fixed offset",
+    "what_de": "Die Stelle berechnet eine Zeilennummer aus Marke, Medium und Kalenderwoche. Die feste 5 verschiebt den Beginn auf eine spätere Zeile, die 6 steht für die feste Anzahl der Mediengruppen je Marke.",
+    "what_en": "This line calculates a row number from brand, medium, and calendar week. The fixed 5 shifts the start to a later row, and the 6 represents the fixed number of media groups per brand.",
+    "reason_de": "Aus dem Code ist klar, dass hier nur eine Position in einem Raster berechnet wird. Es zeigt sich keine übliche Eingabe, bei der dadurch ein falsches Ergebnis entsteht; die festen Zahlen passen zur Struktur der Schleife und zur Zeilenaufteilung.",
+    "reason_en": "The code clearly shows that this only calculates a position in a grid. There is no usual input that makes this produce the wrong result; the fixed numbers fit the loop structure and row layout.",
+    "example_de": "Beispiel: Marke und Medium werden in den Suchlisten gefunden, und die Kalenderwoche liegt im erlaubten Bereich. Dann liefert die Stelle eine Zeilennummer für genau diese Kombination; die 5 sorgt nur dafür, dass erst nach den Kopfzeilen gezählt wird.",
+    "example_en": "Example: a brand and medium are found in the lookup lists, and the calendar week is within the allowed range. Then this line returns a row number for exactly that combination; the 5 only ensures counting starts after the header rows.",
+    "verdict": "technical"
+  }
+}

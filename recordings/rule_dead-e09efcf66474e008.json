@@ -1,0 +1,14 @@
+{
+  "key": "e09efcf66474e0088499948b90219e713015272ff756794a26d5de2b15ecc99c",
+  "task": "rule_dead",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1166,
+  "tokens_out": 357,
+  "answer": {
+    "title_de": "Abgleich von Auftrag und Agentur",
+    "title_en": "Reconciliation of order and agency",
+    "what_de": "Die Prozedur sammelt in den Daten des Blatts „Auftrag“ die Netto-Beträge je Kombination aus Marke, Mediengattung und KW. Dann vergleicht sie diese Summe mit dem Netto-Wert im Blatt „Agentur“ für dieselbe Kombination und färbt die erste Spalte dort grün, bei mehr als 3 % Abweichung rot und bei Sollwert 0 gelb. Am Ende erscheint die Meldung „fertig alt“. Feste Werte darin sind die Toleranz von 3 % und die Farbcodes 4, 6 und 3.",
+    "what_en": "The procedure collects the net amounts in the “Auftrag” sheet by the combination of brand, media type, and week number. It then compares this total with the net value in the “Agentur” sheet for the same combination and colors the first column there green, red if the deviation is more than 3%, and yellow if the target value is 0. At the end, the message “fertig alt” appears. Fixed values in it are the 3% tolerance and the color codes 4, 6, and 3."
+  }
+}

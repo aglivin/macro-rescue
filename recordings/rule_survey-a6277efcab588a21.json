@@ -1,0 +1,32 @@
+{
+  "key": "a6277efcab588a21a67243df33076c523e0644fa3d0bfa06ccc81771702de212",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1753,
+  "tokens_out": 693,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Statusliste leeren und aufbauen",
+        "title_en": "Clear and build status list",
+        "what_de": "Die Liste auf dem Blatt „Status“ wird im Bereich A4:D2000 geleert. Danach werden nur Zeilen aus „Abgleich“ ab Zeile 5 bis zur letzten belegten Zeile geprüft. Treffer werden ab Zeile 4 nacheinander auf das Blatt „Status“ geschrieben.",
+        "what_en": "The list on sheet \"Status\" is cleared in range A4:D2000. Then only rows from \"Abgleich\" from row 5 to the last used row are checked. Matches are written one after another to sheet \"Status\" starting in row 4.",
+        "group": "technisch",
+        "line_from": 88,
+        "line_to": 104,
+        "quote": "    st.Range(\"A4:D2000\").ClearContents\n    letzte = ab.Cells(65536, 1).End(xlUp).Row\n    z = 4\n    For r = 5 To letzte\n        farbe = ab.Cells(r, 8).Interior.ColorIndex\n        s = \"\"\n        If s <> \"\" Then\n            st.Cells(z, 1).Value = ab.Cells(r, 1).Value"
+      },
+      {
+        "title_de": "Farben werden Statusen zugeordnet",
+        "title_en": "Colors are assigned statuses",
+        "what_de": "Grün in Spalte H steht für „erledigt“, Gelb für „prüfen“ und Rot für „fehlt“. Nur wenn eine dieser Farben vorliegt, bekommt die Zeile einen Status und wird in die Liste übernommen.",
+        "what_en": "Green in column H means \"erledigt\", yellow means \"prüfen\", and red means \"fehlt\". Only when one of these colors is present does the row receive a status and get included in the list.",
+        "group": "fachlich",
+        "line_from": 92,
+        "line_to": 103,
+        "quote": "        farbe = ab.Cells(r, 8).Interior.ColorIndex\n        s = \"\"\n        If farbe = 4 Then s = \"erledigt\"\n        If farbe = 6 Then s = \"prüfen\"\n        If farbe = 3 Then s = \"fehlt\"\n        If s <> \"\" Then\n            st.Cells(z, 1).Value = ab.Cells(r, 1).Value\n            st.Cells(z, 2).Value = ab.Cells(r, 2).Value"
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "Werbecontrolling": {
+    "last_run": {
+      "date": "2026-12-31",
+      "rules_in_truth": 15,
+      "found": [
+        "R01",
+        "R02",
+        "R04",
+        "R06",
+        "R08",
+        "R09",
+        "R11",
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "wrong_kind": [
+        "R03",
+        "R05"
+      ],
+      "missed": [
+        "R07",
+        "R10",
+        "R15"
+      ],
+      "rejected": 3,
+      "false_alarms": 3,
+      "proposals": 26,
+      "technical": 13,
+      "explained": 80,
+      "places": 101,
+      "calls": 44,
+      "tokens_in": 86166,
+      "tokens_out": 25565,
+      "model": "gpt-5.4-mini",
+      "replayed_calls": 36,
+      "seconds": null
+    },
+    "runs": 3,
+    "spread": {
+      "found": {
+        "min": 9,
+        "max": 12
+      },
+      "wrong_kind": {
+        "min": 2,
+        "max": 5
+      },
+      "missed": {
+        "min": 1,
+        "max": 3
+      },
+      "rejected": {
+        "min": 0,
+        "max": 3
+      },
+      "false_alarms": {
+        "min": 0,
+        "max": 3
+      },
+      "proposals": {
+        "min": 25,
+        "max": 29
+      },
+      "technical": {
+        "min": 10,
+        "max": 14
+      }
+    }
+  },
+  "Reisekosten": {
+    "last_run": {
+      "date": "2026-12-31",
+      "rules_in_truth": 8,
+      "found": [
+        "T01",
+        "T02",
+        "T04",
+        "T05",
+        "T08"
+      ],
+      "wrong_kind": [
+        "T03",
+        "T06",
+        "T07"
+      ],
+      "missed": [],
+      "rejected": 0,
+      "false_alarms": 1,
+      "proposals": 12,
+      "technical": 2,
+      "explained": 14,
+      "places": 18,
+      "calls": 25,
+      "tokens_in": 34227,
+      "tokens_out": 12885,
+      "model": "gpt-5.4-mini",
+      "replayed_calls": 0,
+      "seconds": 27.2
+    },
+    "runs": 3,
+    "spread": {
+      "found": {
+        "min": 5,
+        "max": 7
+      },
+      "wrong_kind": {
+        "min": 1,
+        "max": 3
+      },
+      "missed": {
+        "min": 0,
+        "max": 0
+      },
+      "rejected": {
+        "min": 0,
+        "max": 1
+      },
+      "false_alarms": {
+        "min": 1,
+        "max": 2
+      },
+      "proposals": {
+        "min": 12,
+        "max": 14
+      },
+      "technical": {
+        "min": 0,
+        "max": 3
+      }
+    }
+  }
+}

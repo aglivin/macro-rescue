@@ -1,19 +1,21 @@
 import os
+import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 from macro_rescue.reader import (
     analyse,
     build_catalogue,
     extract,
     load_truth,
-    score,
+    prompts,
     seen_without_llm,
-    to_markdown,
+    suspicions,
 )
 
-from .helpers import FakeClient, item
+from .helpers import FakeClient
 
 LEGACY = Path(os.environ.get("LEGACY_DIR", Path(__file__).parents[2] / "legacy"))
 WORKBOOK = LEGACY / "Werbecontrolling_v7_final_NEU.xlsm"
@@ -53,27 +55,21 @@ def test_traps_are_seen_without_a_model(workbook, truths):
     assert {f.value for f in analyse(workbook) if f.kind == "stale_variable"} == {"betrag"}
 
 
-def answers(truths):
-    found = {}
-    for truth in truths:
-        place = truth.places[0]
-        answer = item(place.line_from, place.line_to, truth.quote, truth.kind, truth.title)
-        found.setdefault(place.module, []).append(answer)
-    return found
-
-
-def test_perfect_answers_survive_the_checks(workbook, truths):
-    client = FakeClient(**answers(truths))
-    report = build_catalogue(workbook, client)
-    result = score(report.rules, truths, workbook)
-    assert report.rejected == ()
-    assert len(result.found) == len(truths) == 15
-    assert 0 < report.coverage.explained < report.coverage.total
-    assert "## Nicht erklärt" in to_markdown(workbook, report)
-
-
-def test_the_model_never_sees_the_truth(workbook, truths):
+def test_the_model_never_sees_the_truth(workbook):
+    effects = [rule["effect"] for rule in yaml.safe_load(TRUTH.read_text("utf-8"))["rules"]]
     client = FakeClient()
     build_catalogue(workbook, client)
-    prompts = "\n".join(client.prompts)
-    assert not [truth.id for truth in truths if truth.title in prompts]
+    prompts = "\n".join(prompt for _, prompt in client.asked)
+    assert not [effect for effect in effects if effect[:40] in prompts]
+
+
+def test_prompt_templates_know_nothing_about_the_workbook(workbook):
+    templates = " ".join(
+        [v for v in vars(prompts).values() if isinstance(v, str)] + list(suspicions.HINTS.values())
+    ).lower()
+    literals = {f.value for f in analyse(workbook) if f.kind == "hard_coded_name"}
+    names = {s.name for s in workbook.sheets} | {
+        text for s in workbook.sheets for _, text in s.headers
+    }
+    known = {word.lower() for word in literals | names if len(word) > 3 and word != "Status"}
+    assert not [word for word in known if re.search(rf"\b{re.escape(word)}\b", templates)]

@@ -1,0 +1,22 @@
+{
+  "key": "3c54092bbd56d8578a4e332534fb4a9723385fe34da4ab5d7f67b5c3b279275a",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1283,
+  "tokens_out": 258,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Ablauf ausführen und Abschluss markieren",
+        "title_en": "Run process and mark completion",
+        "what_de": "Die Prozedur schaltet die Bildschirmaktualisierung aus, führt die einzelnen Verarbeitungsschritte in dieser Reihenfolge aus und schaltet sie danach wieder ein. Am Ende wird auf dem Blatt Start in Zelle C9 „fertig“ eingetragen.",
+        "what_en": "The procedure turns off screen updating, runs the individual processing steps in this order, and turns screen updating back on afterward. At the end, it writes “fertig” into cell C9 on the Start sheet.",
+        "group": "technisch",
+        "line_from": 4,
+        "line_to": 14,
+        "quote": "Application.ScreenUpdating = False\nVorbereiten\nPlanHolen\nAuftragHolen\nTrackingHolen\nOnlineHolen\nAgenturHolen\nAmpelSetzen"
+      }
+    ]
+  }
+}

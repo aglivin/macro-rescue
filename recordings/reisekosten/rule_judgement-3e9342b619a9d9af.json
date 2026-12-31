@@ -1,0 +1,19 @@
+{
+  "key": "3e9342b619a9d9af53973ffe57d290634ebf36499088edbd61d044e3db5f7095",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 913,
+  "tokens_out": 321,
+  "answer": {
+    "title_de": "Fester Rückgabespaltenwert",
+    "title_en": "Fixed return column",
+    "what_de": "Aus der Währung wird im Blatt „Kurse“ der passende Kurs gesucht. Die Zahl 2 legt fest, dass der Wert aus der zweiten Spalte der Tabelle genommen wird.",
+    "what_en": "The currency is looked up in the sheet “Kurse” to find the matching rate. The number 2 fixes that the value is taken from the second column of the table.",
+    "reason_de": "Die Tabelle hat die Spalten „Währung“ und „Kurs“. Deshalb ist die 2 hier eindeutig die Spalte mit dem Kurs. Ein anderes übliches Eingabebeispiel zeigt keinen falschen Wert, sondern nur die erwartete Zuordnung.",
+    "reason_en": "The table has the columns “Währung” and “Kurs”. So the 2 clearly refers to the rate column. A usual input does not produce a wrong value here, only the expected assignment.",
+    "example_de": "Eingabe: Währung = „EUR“. Der Code sucht „EUR“ in der Tabelle „Kurse“ und gibt den Wert aus Spalte B zurück.",
+    "example_en": "Input: currency = “EUR”. The code looks up “EUR” in the “Kurse” table and returns the value from column B.",
+    "verdict": "rule"
+  }
+}

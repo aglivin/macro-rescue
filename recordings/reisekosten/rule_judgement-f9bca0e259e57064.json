@@ -1,0 +1,19 @@
+{
+  "key": "f9bca0e259e57064b5f7f079aba2bd9ad5d753779b7197eccc4816d6d19a1b60",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 942,
+  "tokens_out": 506,
+  "answer": {
+    "title_de": "Ganzzahl kürzt Pauschale",
+    "title_en": "Integer truncates flat rate",
+    "what_de": "Bei mehr als 11 Stunden wird ein fester Betrag gesetzt. Danach kann für den Zielort noch ein Zuschlag dazukommen.",
+    "what_en": "For more than 11 hours, a fixed amount is set. A destination surcharge can then be added.",
+    "reason_de": "Hier ist eine übliche Eingabe mit mehr als 11 Stunden betroffen. Der Betrag soll sichtbar 26,4 sein, wird aber in einer Ganzzahl-Variable gespeichert und dadurch nicht als Dezimalbetrag geführt.",
+    "reason_en": "This affects a normal input with more than 11 hours. The amount is clearly meant to be 26.4, but it is stored in an integer variable and therefore is not kept as a decimal amount.",
+    "example_de": "Eingabe: Stunden = 12, Zielort = \"Berlin\". Der Code setzt den Betrag auf 26,4, speichert ihn aber ohne Dezimalstellen. Damit kommt nicht der erkennbar gemeinte Betrag 26,4 heraus.",
+    "example_en": "Input: Hours = 12, destination = \"Berlin\". The code sets the amount to 26.4, but stores it without decimal places. So the clearly intended amount 26.4 does not come out.",
+    "verdict": "mistake"
+  }
+}

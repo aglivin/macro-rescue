@@ -1,0 +1,42 @@
+{
+  "key": "2ba82a81a81e5f7a9183dfb0a5b0506cbbd47b4b539e58b1596b609c7edb11d1",
+  "task": "rule_check",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 4049,
+  "tokens_out": 669,
+  "answer": {
+    "texts": [
+      {
+        "number": 1,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 2,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 3,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 4,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 5,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 6,
+        "wrong": [],
+        "corrected": null
+      }
+    ]
+  }
+}
