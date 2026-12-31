@@ -1,0 +1,64 @@
+import pytest
+from pydantic import ValidationError
+
+from macro_rescue.brands import match
+from macro_rescue.brands.llm import make_resolver
+
+from .helpers import texts_of
+
+
+class FakeClient:
+    def __init__(self, *items):
+        self.items = items
+        self.calls = []
+
+    def ask(self, task, prompt, schema):
+        self.calls.append((task, prompt, schema))
+        return schema.model_validate({"items": list(self.items)})
+
+
+def item(index, brand, quote):
+    return {"index": index, "brand": brand, "reason": "Schreibfehler", "quote": quote}
+
+
+def test_verified_quote_is_accepted():
+    client = FakeClient(item(0, "Tarkona", "Trakonia"), item(1, "keine", "Brennhof"))
+    found = match(texts_of("Trakonia neu", "Brennhof"), make_resolver(client))
+    assert [(m.brand, m.method) for m in found] == [("Tarkona", "llm"), (None, "llm")]
+    assert found[0].reason == "Schreibfehler"
+    assert len(client.calls) == 1
+    assert "Trakonia neu" in client.calls[0][1]
+
+
+@pytest.mark.parametrize("answer", [item(0, "Tarkona", "Tarkona"), item(0, "Tarkona", " ")])
+def test_quote_not_in_text_is_review(answer):
+    found = match(texts_of("Trakonia"), make_resolver(FakeClient(answer)))[0]
+    assert (found.brand, found.method) == (None, "review")
+
+
+def test_missing_and_duplicate_index_are_review():
+    client = FakeClient(item(0, "Tarkona", "Trakonia"), item(0, "keine", "Trakonia"))
+    found = match(texts_of("Trakonia", "Brennhof"), make_resolver(client))
+    assert [m.method for m in found] == ["review", "review"]
+
+
+def test_unknown_brand_is_refused_by_the_schema():
+    client = FakeClient(item(0, "Fremdmarke", "Trakonia"))
+    resolver = make_resolver(client)
+    assert match(texts_of("Trakonia"), resolver)[0].method == "review"
+    schema = client.calls[0][2]
+    with pytest.raises(ValidationError):
+        schema.model_validate({"items": [item(0, "Fremdmarke", "x")]})
+
+
+def test_texts_are_batched_and_one_bad_batch_keeps_the_others():
+    class Flaky(FakeClient):
+        def ask(self, task, prompt, schema):
+            if not self.calls:
+                self.calls.append(None)
+                raise RuntimeError("timeout")
+            return super().ask(task, prompt, schema)
+
+    client = Flaky(item(0, "Tarkona", "Trakonia"))
+    found = match(texts_of("Trakonia", "Trakonia"), make_resolver(client, batch_size=1))
+    assert [m.method for m in found] == ["review", "llm"]
