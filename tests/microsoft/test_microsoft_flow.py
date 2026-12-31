@@ -98,3 +98,11 @@ def test_report_folder_is_outside_the_inbox(definition):
     parameters = definition["parameters"]
     inbox = parameters["InboxFolder"]["defaultValue"]
     assert not parameters["ReportFolder"]["defaultValue"].startswith(inbox)
+
+
+def test_flow_asks_once_and_waits_two_minutes(definition, root):
+    step = {name: action for name, action, _ in walk(definition["actions"])}["Bericht_anfordern"]
+    assert step["inputs"]["retryPolicy"] == {"type": "none"}
+    assert step["limit"] == {"timeout": "PT2M"}
+    guide = (root / "microsoft/power-automate/README.md").read_text("utf-8")
+    assert "höchstens zwei Minuten" in guide

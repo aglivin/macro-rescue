@@ -9,7 +9,7 @@
 | Reader uses a language model | it can miss or misread a rule | a person reviews the catalogue against the code |
 | Flow and Copilot agent not imported into a tenant | setup can fail or look different | import in a test environment first |
 | Function tested in Azure with synthetic data only | real files are larger and have other errors | send two real quarters and compare with the local run |
-| The model can answer differently for the same text | one finding more or less | review the brand texts, add clear spellings to the dictionary |
+| The model can answer differently for the same text | the same quarter can show 50 or 51 findings, because the model sometimes decides `keine` for one text | also check the sheet `Vom Modell entschieden`, add clear spellings to the dictionary |
 | Copilot agent searches large sheets partly | it can miss rows | the sheet `Auffälligkeiten` is the full list |
 | One shared function key | a leaked key gives access | Entra authentication in front of the function |
-| Function accepts 20 MB per call | large files are refused | split the input or raise the limit |
+| Input is limited: 20 MB per call, 20 MB unpacked in total, 20,000 rows and 100 columns per table, about 70,000 filled cells per workbook | larger files are refused with a message, there is no half result | split the input, or raise the limits together with the instance memory |

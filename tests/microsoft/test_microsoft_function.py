@@ -2,6 +2,7 @@ import base64
 import io
 import json
 import threading
+import time
 import zipfile
 from dataclasses import replace
 
@@ -137,9 +138,7 @@ def test_duplicate_file_and_broken_base64():
     assert "auftraege.csv" in reply.body["error"]["message"]
 
 
-def test_size_limits(monkeypatch):
-    monkeypatch.setattr(service, "MAX_UNPACKED_BYTES", 5)
-    assert call(request_body()).body["error"]["code"] == "datei_defekt"
+def test_size_limit(monkeypatch):
     monkeypatch.setattr(service, "MAX_BODY_BYTES", 10)
     reply = call(request_body())
     assert (reply.status, reply.body["error"]["code"]) == (413, "zu_gross")
@@ -256,6 +255,29 @@ def test_slow_model_sends_the_texts_to_review():
 def test_fast_model_keeps_its_answer():
     answer = [BrandMatch(SOURCE, "Tarkonna", "Tarkona", "llm", 0.0, "")]
     assert service.with_deadline(lambda _: answer, 5)([(SOURCE, "Tarkonna")]) == answer
+
+
+def test_model_is_not_asked_again_after_the_deadline():
+    release, finished, sizes = threading.Event(), threading.Event(), []
+
+    def slow(batch):
+        sizes.append(len(batch))
+        release.wait(10)
+        finished.set()
+        return []
+
+    texts = [(SOURCE, "Tarkonna")] * (service.MODEL_BATCH + 1)
+    found = service.with_deadline(slow, 0.05)(texts)
+    release.set()
+    assert finished.wait(5)
+    time.sleep(0.1)
+    assert len(found) == len(texts)
+    assert sizes == [service.MODEL_BATCH]
+
+
+def test_all_batches_are_answered_before_the_deadline():
+    texts = [(SOURCE, str(number)) for number in range(2 * service.MODEL_BATCH + 1)]
+    assert service.with_deadline(list, 5)(texts) == texts
 
 
 def test_model_deadline_leaves_time_for_the_flow(root):

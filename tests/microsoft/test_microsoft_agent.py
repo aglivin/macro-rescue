@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 import struct
@@ -101,3 +102,19 @@ def test_zip_and_icons(tmp_path):
 def test_leftover_placeholder_is_an_error():
     with pytest.raises(ValueError, match=re.escape("plugin.json")):
         build_package.render(APP_ID, REPORTS, "https://example.org", "REPLACE_AUTH")
+
+
+@pytest.mark.parametrize("ending", ["", "/", "/api", "/api/"])
+def test_function_url_gets_the_api_path_once(ending):
+    url = build_package.function_url(f"https://example.org{ending}")
+    files = build_package.render(APP_ID, REPORTS, url, "registration")
+    spec = yaml.safe_load(files["openapi.yaml"])
+    assert spec["servers"] == [{"url": "https://example.org/api"}]
+
+
+@pytest.mark.parametrize(
+    "value", ["http://example.org", "https://example.org/api/health", "https://example.org?code=x"]
+)
+def test_other_function_urls_are_rejected(value):
+    with pytest.raises(argparse.ArgumentTypeError):
+        build_package.function_url(value)
