@@ -91,6 +91,10 @@ export function newFindings(result, baseline) {
   return result.filter((finding) => !known.has(findingId(finding)));
 }
 
+export function modelGap(live, stored) {
+  return live.length - stored.length;
+}
+
 export function callLevels(calls) {
   const targets = new Set(calls.map((call) => call.to));
   const roots = distinct(calls.map((call) => call.from)).filter((name) => !targets.has(name));

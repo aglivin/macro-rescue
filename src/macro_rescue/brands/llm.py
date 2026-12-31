@@ -6,6 +6,7 @@ from pydantic import BaseModel, create_model
 from ..contracts import BrandMatch, SourceRef
 from ..llm import LlmUnavailable
 from .matching import Resolver, similar_brands
+from .text import normalise
 from .vocabulary import vocabulary
 
 TASK = "brand_match"
@@ -38,6 +39,12 @@ def _prompt(texts: list[str]) -> str:
     return PROMPT.format(brands=brands, none=NO_BRAND, texts=numbered)
 
 
+def _names_a_product(text: str, brands: set[str]) -> bool:
+    words = normalise(text).split()
+    products = vocabulary().products
+    return any(word.endswith(tuple(products[brand])) for brand in brands for word in words)
+
+
 def _checked(source: SourceRef, text: str, items: list) -> BrandMatch:
     def review(reason: str) -> BrandMatch:
         return BrandMatch(source, text, None, "review", 0.0, reason)
@@ -49,7 +56,8 @@ def _checked(source: SourceRef, text: str, items: list) -> BrandMatch:
         return review("Zitat des Modells steht nicht im Text")
     brand = None if item.brand == NO_BRAND else item.brand
     shown = similar_brands(item.quote, text)
-    if not shown or (brand and brand not in shown):
+    named = brand is None and _names_a_product(text, shown)
+    if not shown or named or (brand and brand not in shown):
         return review(f"Zitat des Modells belegt die Antwort „{item.brand}“ nicht")
     return BrandMatch(source, text, brand, "llm", 0.0, item.reason, item.quote)
 

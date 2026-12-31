@@ -2,7 +2,7 @@ import { h, icon, redraw, segmented } from "./dom.js";
 import { mediaName, severity, sourceList } from "./findings.js";
 import { parseAmount } from "./format.js";
 import { loadManifest, runLive } from "./live-client.js";
-import { bySeverity, newFindings, sum } from "./model.js";
+import { bySeverity, modelGap, newFindings, sum } from "./model.js";
 
 const FLOW = [
   ["sharepoint", "folder"],
@@ -233,6 +233,11 @@ export function createLive(root) {
       cells: live ? f.whole(live.result.cells.length) : "",
       seconds: f.seconds(seconds),
     });
+    const unchanged = live?.baseline ?? findings;
+    const gap = live ? modelGap(unchanged, data.findings[state.period] ?? []) : 0;
+    const count = live?.baseline
+      ? t("c5_findings_changed", { n: findings.length, baseline: unchanged.length })
+      : t(findings.length === 1 ? "c5_findings_one" : "c5_findings", { n: findings.length });
     return h(
       "div",
       { class: "output" },
@@ -250,7 +255,8 @@ export function createLive(root) {
           ),
           live?.baseline &&
             h("p", { class: `verdict-line ${fresh.size ? "verdict-found" : ""}`, role: "status" }, t(fresh.size ? "c5_new_one" : "c5_new_none")),
-          h("p", { class: "output-total" }, h("strong", null, t(findings.length === 1 ? "c5_findings_one" : "c5_findings", { n: findings.length })), " ", h("span", null, total), " ", h("span", null, t(skipped === 1 ? "c5_skipped_one" : "c5_skipped", { n: f.whole(skipped) }))),
+          h("p", { class: "output-total" }, h("strong", null, count), " ", h("span", null, total), " ", h("span", null, t(skipped === 1 ? "c5_skipped_one" : "c5_skipped", { n: f.whole(skipped) }))),
+          gap > 0 && h("p", { class: "note" }, t("c5_model_gap", { stored: unchanged.length - gap })),
           h("ul", { class: "finding-list", "data-scroll": "findings", tabindex: "0", "data-arrows": true }, ordered.map((finding) => findingItem(finding, fresh.has(finding), ctx))),
           live && h("p", { class: "note" }, t("c5_no_llm")),
         ),

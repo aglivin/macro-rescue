@@ -28,3 +28,8 @@ test("both languages have the same keys and placeholders", () => {
 test("placeholders are filled", () => {
   assert.equal(translator("de")("c4_row", { row: 7 }), "Zeile 7");
 });
+
+test("the euro sign follows the number in German only", () => {
+  assert.equal(formatter("de").euro(6800), "6.800,00\u00a0€");
+  assert.equal(formatter("en").euro(6800), "€\u00a06,800.00");
+});
