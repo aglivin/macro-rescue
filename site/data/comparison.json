@@ -1671,7 +1671,7 @@
    "rule": "overlap",
    "kind": "shared",
    "requires": [],
-   "title_de": "Mehrere Änderungen im selben Feld",
+   "title_de": "Mehrere Änderungen in derselben Zelle",
    "title_en": "Several changes in one cell",
    "cells_changed": 12,
    "status_changed": 7,

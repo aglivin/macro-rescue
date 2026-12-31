@@ -11,7 +11,7 @@
 
 [![Von der alten Mappe zu den Auffälligkeiten](docs/diagrams/architecture.de.svg)](docs/diagrams/architecture.de.svg?raw=true)
 
-Zuerst auf das Bild klicken, dann auf ein Feld: So öffnet sich der Code.
+Bild anklicken, dann ein Kästchen: Der Code öffnet sich.
 
 Die Werbeausgaben der Eigenmarken wurden bei einem Händler mit einer Excel-Mappe samt Makro kontrolliert.
 Wer sie gebaut hat, ist nicht mehr da. Eine Beschreibung gibt es nicht.
@@ -21,7 +21,7 @@ Alle Daten sind erfunden, auch die Marken.
 
 ## Ausgangslage
 
-- Verglichen werden Mediaplan, Aufträge, Agenturreport und Werbetracking.
+- Verglichen werden Mediaplan, Aufträge, Agenturbericht und Werbetracking.
 - Das Ergebnis steckt nur in der Zellfarbe.
 - Die Regeln stehen im VBA-Code und in einem versteckten Blatt.
 - Niemand kann sagen, ob die Zahlen stimmen.
@@ -30,31 +30,32 @@ Alle Daten sind erfunden, auch die Marken.
 
 ## Was sich ändert
 
-**Das alte Makro setzt <!-- n:quality_macro -->109<!-- /n --> von <!-- n:quality_cells -->1.344<!-- /n --> Ampeln falsch. Der neue Ablauf <!-- n:quality_new -->8<!-- /n -->, und jede davon steht auf der Liste zur Durchsicht.**
+**Das alte Makro setzt <!-- n:quality_macro -->109<!-- /n --> von <!-- n:quality_cells -->1.344<!-- /n --> Ampeln falsch. Im neuen Ablauf sind es noch <!-- n:quality_new -->8<!-- /n -->. Die Texte dahinter stehen alle auf der Prüfliste.**
 Falsch heißt: Mit der richtigen Marke in jedem Text und ohne die vier Fehler käme eine andere Farbe heraus. Die richtige Marke ist bekannt, weil die Daten erfunden sind.
+Die Referenz nutzt dieselben Regeln und Toleranzen. Ob diese Regeln richtig sind, prüft sie nicht.
 
 Vier Fehler sind korrigiert und ein Verfahren ist verbessert.
 
-| Änderung | Was im Makro schiefgeht | Geänderte Felder im neuen Programm |
+| Änderung | Was im Makro schiefgeht | Geänderte Zellen im neuen Programm |
 |---|---|---|
 | Kalenderwoche | Spots vom Sonntag landen in der Folgewoche | <!-- n:fix_R01 -->51<!-- /n --> |
 | Sonderfall BRENNHOF | Der fremde Werbetreibende „Brennhofer“ zählt als Brenhof | <!-- n:fix_R03 -->16<!-- /n --> |
 | Storno | Aufträge mit Status „Storno“ zählen weiter mit | <!-- n:fix_R08 -->9<!-- /n --> |
-| Unlesbarer Betrag | Es wird still der Betrag der Zeile darüber übernommen | <!-- n:fix_R11 -->11<!-- /n --> |
+| Unlesbarer Betrag | Das Makro übernimmt stillschweigend den Betrag der Zeile darüber | <!-- n:fix_R11 -->11<!-- /n --> |
 | Neue Markenerkennung | Kein Fehler, sondern ein besseres Verfahren: Andere Schreibweisen findet das Makro nicht | <!-- n:fix_M01 -->35<!-- /n --> |
 
-Felder mit mehr als einem Grund: <!-- n:fix_overlap -->12<!-- /n -->.
-Insgesamt ändern sich <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> Feldern.
+Zellen mit mehr als einem Grund: <!-- n:fix_overlap -->12<!-- /n -->.
+Insgesamt ändern sich <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> Zellen.
 
 ## Der Nachweis
 
 Zuerst rechnet das neue Programm exakt wie das Makro, mit allen Fehlern.
 Erst danach wird korrigiert, jede Korrektur einzeln.
 
-- Q3 2026: <!-- n:golden_q3 -->672<!-- /n --> von <!-- n:golden_q3 -->672<!-- /n --> Feldern identisch.
-- Q4 2026: <!-- n:golden_q4 -->672<!-- /n --> von <!-- n:golden_q4 -->672<!-- /n --> Feldern identisch.
+- Q3 2026: <!-- n:golden_q3 -->672<!-- /n --> von <!-- n:golden_q3 -->672<!-- /n --> Zellen identisch.
+- Q4 2026: <!-- n:golden_q4 -->672<!-- /n --> von <!-- n:golden_q4 -->672<!-- /n --> Zellen identisch.
 - Ausgeführt wurde das Makro in **LibreOffice**, nicht in Microsoft Excel.
-- Bei jedem CI-Lauf entsteht zusätzlich ein Quartal aus einem neuen Zufallswert. Das echte Makro rechnet es, und jedes Feld wird verglichen: [Test](tests/legacy/test_random_quarter.py).
+- Ändern sich Makro, Daten, Markenerkennung oder Rechenkern, erzeugt die CI zusätzlich ein Quartal aus einem neuen Zufallswert. Das echte Makro rechnet es, und jede Zelle wird verglichen: [Test](tests/legacy/test_random_quarter.py).
 
 [![Nachweis](docs/diagrams/proof.de.svg)](docs/diagrams/proof.de.svg?raw=true)
 
@@ -62,12 +63,13 @@ Erst danach wird korrigiert, jede Korrektur einzeln.
 
 | Ergebnis | Wert | Nachrechnen mit |
 |---|---|---|
-| Identische Felder je Quartal | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
+| Identische Zellen je Quartal | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
 | Falsche Ampeln: Makro / neuer Ablauf | <!-- n:quality_macro -->109<!-- /n --> / <!-- n:quality_new -->8<!-- /n --> von <!-- n:quality_cells -->1.344<!-- /n --> | `uv run pytest -q tests/report/test_quality.py` |
-| Durch die vier Korrekturen und das neue Verfahren geänderte Felder | <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Durch die vier Korrekturen und das neue Verfahren geänderte Zellen | <!-- n:changed -->134<!-- /n --> von <!-- n:compared -->1.344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
 | Marken, altes Makro: Präzision / Trefferquote | <!-- n:macro_precision -->98,4<!-- /n --> % / <!-- n:macro_recall -->97,9<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
 | Marken, Wörterbuch und Ähnlichkeit | <!-- n:dictionary_precision -->100,0<!-- /n --> % / <!-- n:dictionary_recall -->99,5<!-- /n --> % | derselbe Befehl |
 | Marken, zusätzlich Sprachmodell | <!-- n:llm_precision -->100,0<!-- /n --> % / <!-- n:llm_recall -->99,6<!-- /n --> % | derselbe Befehl |
+| Regeln, vom Modell vorgeschlagen / richtig beurteilt | <!-- n:reader_proposed -->12<!-- /n --> / <!-- n:reader_found -->10<!-- /n --> von <!-- n:reader_rules_in_truth -->15<!-- /n -->, <!-- n:reader_false_alarms -->3<!-- /n --> Fehlalarme. Richtig beurteilt über <!-- n:reader_runs -->3<!-- /n --> Läufe: <!-- n:reader_found_min -->9<!-- /n --> bis <!-- n:reader_found_max -->12<!-- /n --> | gespeichert in `docs/reader-score.json` |
 | Auffälligkeiten in Q4 (davon hoch) | <!-- n:findings_q4 -->50<!-- /n --> (<!-- n:findings_q4_high -->10<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
 
 ## So läuft es künftig
@@ -80,7 +82,7 @@ Erst danach wird korrigiert, jede Korrektur einzeln.
 4. Jede Auffälligkeit nennt Datei und Zeile.
 5. Entschieden wird weiterhin von Menschen.
 
-Der Flow und der Copilot-Agent liegen als Pakete bereit. Sie wurden noch **in keiner Kundenumgebung importiert**.
+Der Flow und der Copilot-Agent liegen als Pakete bereit. Sie wurden noch **in keinen Microsoft-365-Tenant importiert**.
 
 ## Was das Sprachmodell darf
 
@@ -100,7 +102,7 @@ Beträge rechnet ausschließlich das Programm.
 - Das Makro lief in LibreOffice, nicht in Excel.
 - Die Daten sind erfunden. Echte Dateien bringen weitere Fälle.
 - Die Markenerkennung ist nicht fehlerfrei. Unklare Texte prüft ein Mensch.
-- Flow, Copilot-Agent und Azure-Funktion sind nicht in einer Kundenumgebung getestet.
+- Flow und Copilot-Agent wurden in keinen Microsoft-365-Tenant importiert. Die Azure-Funktion lief noch nicht in Azure.
 
 ## Selbst ausprobieren
 
@@ -109,10 +111,10 @@ Benötigt wird nur [uv](https://docs.astral.sh/uv/), kein Azure-Konto.
 ```shell
 git clone https://github.com/aglivin/macro-rescue && cd macro-rescue
 uv sync
-uv run macro-rescue run data/2026-Q4 --out outbox/bericht.xlsx
+uv run macro-rescue run data/2026-Q4
 ```
 
-Danach den Excel-Bericht im Ordner `outbox` öffnen.
+Danach den Excel-Bericht `outbox/Werbecontrolling_2026-Q4.xlsx` öffnen.
 
 [![Excel-Bericht mit den Auffälligkeiten eines Quartals](docs/assets/report.png)](docs/assets/report.png?raw=true)
 

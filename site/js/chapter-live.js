@@ -46,7 +46,7 @@ export function createLive(root) {
           h("span", { class: "flow-icon" }, icon(symbol)),
           h("h3", null, t(`flow_${name}`)),
           h("p", null, t(`flow_${name}_text`)),
-          here && h("small", null, t("flow_here")),
+          h("small", null, t(here ? "flow_here" : "flow_prepared")),
         );
       }),
     );
@@ -246,7 +246,7 @@ export function createLive(root) {
             "div",
             { class: "output-head" },
             h("h3", null, t(live ? "c5_live" : "c5_stored", { period: f.period(state.period) })),
-            live && h("a", { class: "download", href: live.url, download: `Werbekontrolle_${state.period}.xlsx` }, icon("sheet"), t("c5_download")),
+            live && h("a", { class: "download", href: live.url, download: `Werbecontrolling_${state.period}.xlsx` }, icon("sheet"), t("c5_download")),
           ),
           live?.baseline &&
             h("p", { class: `verdict-line ${fresh.size ? "verdict-found" : ""}`, role: "status" }, t(fresh.size ? "c5_new_one" : "c5_new_none")),

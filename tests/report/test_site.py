@@ -117,6 +117,12 @@ def test_rules_show_the_proposal_and_the_decision():
     assert rules["R10"]["note"]
 
 
+def test_the_note_of_the_person_exists_in_english():
+    rules = json.loads((ROOT / "site/data/rules.json").read_text("utf-8"))
+    assert [r["id"] for r in rules if bool(r["note"]) != bool(r["note_en"])] == []
+    assert sum(bool(r["note_en"]) for r in rules) == 14
+
+
 def test_rules_agree_with_the_reader_score():
     rules = json.loads((ROOT / "site/data/rules.json").read_text("utf-8"))
     score = json.loads((ROOT / "docs/reader-score.json").read_text("utf-8"))

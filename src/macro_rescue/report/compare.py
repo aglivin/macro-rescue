@@ -12,7 +12,7 @@ NAMES = {
     "M01": ("method", "Neue Markenerkennung", "New brand recognition"),
     "R08": ("mistake", "Alle Stornos erkannt", "All cancelled orders recognised"),
     "R11": ("mistake", "Unlesbarer Betrag wird nicht ersetzt", "Unreadable amount is not replaced"),
-    "overlap": ("shared", "Mehrere Änderungen im selben Feld", "Several changes in one cell"),
+    "overlap": ("shared", "Mehrere Änderungen in derselben Zelle", "Several changes in one cell"),
     "combined": ("shared", "Nur im Zusammenspiel", "Only in combination"),
 }
 

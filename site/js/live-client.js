@@ -1,3 +1,5 @@
+import { fetchRetry } from "./fetch.js";
+
 const BASE = new URL("../py/", import.meta.url).href;
 
 let worker = null;
@@ -5,8 +7,7 @@ let manifest = null;
 
 export async function loadManifest() {
   if (manifest) return manifest;
-  const response = await fetch(`${BASE}manifest.json`);
-  if (!response.ok) throw new Error(`manifest.json: ${response.status}`);
+  const response = await fetchRetry(`${BASE}manifest.json`);
   manifest = await response.json();
   return manifest;
 }
