@@ -15,9 +15,6 @@ from macro_rescue.report.watch import Watcher
 app = typer.Typer(no_args_is_help=True)
 
 
-FIX_NAMES = {"overlap": "mehrere Korrekturen", "combined": "nur im Zusammenspiel"}
-
-
 class Profile(StrEnum):
     corrected = "corrected"
     legacy = "legacy"
@@ -134,9 +131,10 @@ def compare(
             )
         for period in (name for name, proof in golden.items() if proof is None):
             typer.echo(f"{period}: kein gespeichertes Ergebnis des Makros vorhanden")
-        typer.echo("Änderung durch die Korrekturen:")
+        typer.echo("Änderungen:")
         for entry in summary["fixes"]:
-            name = FIX_NAMES.get(entry["rule"], entry["rule"])
+            shared = entry["kind"] == "shared"
+            name = entry["title_de"] if shared else f"{entry['rule']} {entry['title_de']}"
             typer.echo(
                 f"  {name}: {entry['cells_changed']} Felder, "
                 f"{entry['status_changed']} mit neuem Status"

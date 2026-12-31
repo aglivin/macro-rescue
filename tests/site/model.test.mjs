@@ -44,6 +44,17 @@ test("a cell with two causes counts once both fixes are on", () => {
   assert.equal(model.correctedCells(changed, new Set(["R01", "R11"])).size, 2);
 });
 
+test("a method brings its base along and falls with it", () => {
+  const fixes = [
+    { rule: "R03", requires: [] },
+    { rule: "M01", requires: ["R03"] },
+  ];
+  const on = model.switched(new Set(), "M01", true, fixes);
+  assert.deepEqual([...on].sort(), ["M01", "R03"]);
+  assert.deepEqual([...model.switched(on, "M01", false, fixes)], ["R03"]);
+  assert.equal(model.switched(on, "R03", false, fixes).size, 0);
+});
+
 test("call levels end for circular calls", () => {
   const calls = [{ from: "A", to: "B" }, { from: "B", to: "C" }, { from: "C", to: "B" }];
   assert.deepEqual([...model.callLevels(calls)], [["A", 0], ["B", 1], ["C", 2]]);

@@ -18,6 +18,7 @@ DECISION = {
     "kept": "bleibt",
     "fixed": "korrigiert",
     "open": "offen",
+    "replaced": "ersetzt",
     "removed": "entfernt",
 }
 GAPS = {

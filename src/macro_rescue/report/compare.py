@@ -71,6 +71,7 @@ def _entry(rule: str, hits: list) -> dict:
     entry = {
         "rule": rule,
         "kind": kind,
+        "requires": [base for base in (BASE.get(rule),) if base in FIXES],
         "title_de": title_de,
         "title_en": title_en,
         "cells_changed": len(hits),

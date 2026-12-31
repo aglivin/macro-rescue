@@ -9,7 +9,7 @@ from .locate import find_quote, nearest, normal
 from .workbook import Workbook
 
 KINDS = ("rule", "mistake", "question", "dead")
-DECISIONS = ("kept", "fixed", "open", "removed")
+DECISIONS = ("kept", "fixed", "replaced", "open", "removed")
 
 
 class ReviewError(ValueError):
@@ -22,6 +22,8 @@ class ReviewedRule(Contract):
     proposals: tuple[str, ...]
     model_kind: str | None
     note: str
+    model_title_de: str | None = None
+    model_title_en: str | None = None
 
 
 @dataclass(frozen=True)
@@ -80,6 +82,8 @@ def _reviewed(workbook: Workbook, entry: dict, known: dict[str, Proposal]) -> Re
         tuple(p.rule.id for p in taken),
         base.kind if taken else None,
         entry.get("note", ""),
+        base.title_de if taken else None,
+        base.title_en if taken else None,
     )
 
 

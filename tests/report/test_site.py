@@ -57,6 +57,10 @@ def test_export_writes_all_site_files(monkeypatch, tmp_path):
     assert set(load("cells.json")["2026-Q3"]) == {"legacy", "corrected"}
     assert load("findings.json")["2026-Q4"][0]["id"] == "F2"
     assert load("brands.json")["evaluation"][0]["method"] == "macro"
+    quality = load("quality.json")
+    assert quality["periods"]["2026-Q3"]["on_review_list"] == 1
+    assert (quality["cells"], quality["macro_wrong"], quality["corrected_wrong"]) == (8, 6, 4)
+    assert quality["on_review_list"] == 2
     run = load("run.json")
     assert run["model"] == "gpt-5.4-mini"
     assert (run["llm_calls"], run["tokens_in"], run["tokens_out"]) == (2, 20, 6)
@@ -105,10 +109,27 @@ def test_button_stands_where_the_file_has_it():
 
 def test_rules_show_the_proposal_and_the_decision():
     rules = {r["id"]: r for r in json.loads((ROOT / "site/data/rules.json").read_text("utf-8"))}
+    assert rules["R03"]["model_title_de"] == "Sonderfall Brennhof"
+    assert all(rule["title_de"] != rule["model_title_de"] for rule in rules.values())
     assert (rules["R03"]["model_kind"], rules["R03"]["kind"]) == ("rule", "mistake")
     assert rules["R10"]["proposals"] == []
     assert rules["R10"]["model_kind"] is None
     assert rules["R10"]["note"]
+
+
+def test_rules_agree_with_the_reader_score():
+    rules = json.loads((ROOT / "site/data/rules.json").read_text("utf-8"))
+    score = json.loads((ROOT / "docs/reader-score.json").read_text("utf-8"))
+    run = score["Werbecontrolling"]["last_run"]
+    proposed = {rule["id"] for rule in rules if rule["model_kind"]}
+    judged = {rule["id"] for rule in rules if rule["model_kind"] == rule["kind"]}
+    assert proposed == {*run["found"], *run["wrong_kind"]}
+    assert judged == set(run["found"])
+
+
+def test_every_wrong_light_of_the_new_process_is_on_the_review_list():
+    quality = json.loads((ROOT / "site/data/quality.json").read_text("utf-8"))
+    assert quality["on_review_list"] == quality["corrected_wrong"] < quality["macro_wrong"]
 
 
 def test_only_recordings_used_by_the_demo_are_counted():

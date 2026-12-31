@@ -1,10 +1,10 @@
 [
  {
   "id": "R01",
-  "title_de": "KW ohne ISO-Regel",
-  "title_en": "Week number without ISO rule",
-  "what_de": "Aus dem Datum in der Spalte Datum wird die Kalenderwoche ermittelt. Dieser Wert wird in die Spalte KW geschrieben und später für den Abgleich verwendet.",
-  "what_en": "The calendar week is taken from the date in the Date column. This value is written to the KW column and later used for matching.",
+  "title_de": "Sonntage landen in der falschen Woche",
+  "title_en": "Sundays land in the wrong week",
+  "what_de": "Das Makro beginnt die Woche am Sonntag. Ein Spot vom Sonntag zählt deshalb erst in der Folgewoche.",
+  "what_en": "The macro starts the week on Sunday. A spot aired on a Sunday therefore counts in the following week.",
   "kind": "mistake",
   "module": "Modul1",
   "line_from": 77,
@@ -16,32 +16,36 @@
    "K11"
   ],
   "model_kind": "mistake",
-  "note": "Die neue Fassung rechnet mit der ISO-Kalenderwoche."
+  "model_title_de": "KW ohne ISO-Regel",
+  "model_title_en": "Week number without ISO rule",
+  "note": "Die Woche beginnt jetzt am Montag, wie in der ISO-Kalenderwoche."
  },
  {
   "id": "R02",
-  "title_de": "Marke aus Liste erkennen",
-  "title_en": "Recognize brand from list",
-  "what_de": "Der Text wird mit den Marken aus der Tabelle \"tmp2\" verglichen. Enthält der Text einen Listeneintrag, wird genau dieser Markenname übernommen. Es werden nur die Zeilen 1 bis 8 geprüft.",
-  "what_en": "The text is compared with the brands in the \"tmp2\" table. If the text contains a list entry, that exact brand name is taken over. Only rows 1 to 8 are checked.",
+  "title_de": "Marke über eine feste Liste erkennen",
+  "title_en": "Recognise the brand from a fixed list",
+  "what_de": "Das Makro sucht die acht Markennamen aus dem versteckten Blatt tmp2 im Text. Der erste Treffer gilt, Tippfehler erkennt es nicht.",
+  "what_en": "The macro looks for the eight brand names of the hidden sheet tmp2 in the text. The first hit counts, typing errors are not recognised.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 4,
   "line_to": 9,
   "quote": "t = UCase(txt)\nFor i = 1 To 8\n    If InStr(t, UCase(Sheets(\"tmp2\").Cells(i, 1).Value)) > 0 Then\n        FindeMarke = Sheets(\"tmp2\").Cells(i, 1).Value\n        Exit For\n    End If",
-  "decision": "kept",
+  "decision": "replaced",
   "proposals": [
    "K16"
   ],
   "model_kind": "rule",
-  "note": "Die Liste steht im versteckten Blatt tmp2."
+  "model_title_de": "Marke aus Liste erkennen",
+  "model_title_en": "Recognize brand from list",
+  "note": "Ersetzt durch M01, die neue Markenerkennung."
  },
  {
   "id": "R03",
-  "title_de": "Zusätzliche Schreibweise für Brenhof",
-  "title_en": "Extra spelling for Brenhof",
-  "what_de": "Ohne Treffer in der Markenliste wird jeder Text mit \"BRENNHOF\" der Marke Brenhof zugeordnet. Das trifft auch den fremden Werbetreibenden Brennhofer.",
-  "what_en": "Without a hit in the brand list, every text with \"BRENNHOF\" is assigned to the brand Brenhof. This also catches the foreign advertiser Brennhofer.",
+  "title_de": "Brennhofer zählt als Brenhof",
+  "title_en": "Brennhofer counts as Brenhof",
+  "what_de": "Jeder Text mit „BRENNHOF“ zählt zur Marke Brenhof. So rechnet das Makro auch den fremden Werbetreibenden Brennhofer mit.",
+  "what_en": "Every text with “BRENNHOF” counts for the brand Brenhof. So the macro also includes the foreign advertiser Brennhofer.",
   "kind": "mistake",
   "module": "Modul2",
   "line_from": 12,
@@ -52,14 +56,16 @@
    "K17"
   ],
   "model_kind": "rule",
-  "note": "Das Modell sah hier eine Regel. Der Teiltreffer ordnet auch fremde Werbetreibende zu."
+  "model_title_de": "Sonderfall Brennhof",
+  "model_title_en": "Brennhof special case",
+  "note": "Das Modell hielt die Stelle für eine Regel. Die Person hat sie als Fehler eingestuft und entfernt."
  },
  {
   "id": "R04",
-  "title_de": "Abweichungsschwelle für Ampelfarbe",
-  "title_en": "Deviation threshold for signal color",
-  "what_de": "Die Stelle legt die zulässige Abweichung für den Vergleich fest. Für Mediengattungen außer TV und Hörfunk gilt 10 Prozent, für TV und Hörfunk 5 Prozent. Diese Schwelle entscheidet nur über die Ampelfarbe.",
-  "what_en": "This line sets the allowed deviation for the comparison. For media types other than TV and radio, 10 percent applies; for TV and radio, 5 percent applies. This threshold only decides the signal color.",
+  "title_de": "Toleranz 10 %, bei TV und Hörfunk 5 %",
+  "title_en": "Tolerance 10 %, for TV and radio 5 %",
+  "what_de": "Bis zu dieser Abweichung ist die Ampel grün. Darüber wird sie gelb.",
+  "what_en": "Up to this deviation the traffic light is green. Above it turns yellow.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 60,
@@ -72,12 +78,14 @@
    "K25"
   ],
   "model_kind": "rule",
+  "model_title_de": "Abweichungsschwelle für Ampelfarbe",
+  "model_title_en": "Deviation threshold for signal color",
   "note": "Die drei Vorschläge beschreiben dieselbe Toleranz und ihre Wirkung."
  },
  {
   "id": "R05",
-  "title_de": "Agenturnetto im Plan",
-  "title_en": "Agency net of the plan",
+  "title_de": "Agenturprovision von 15 %",
+  "title_en": "Agency commission of 15 %",
   "what_de": "Der Planbetrag ist Brutto nach Rabatt minus 15 % Agenturprovision. Die Spalte Netto im Blatt Plan wird nicht benutzt.",
   "what_en": "The plan amount is gross after discount minus 15 % agency commission. The column Netto on the sheet Plan is not used.",
   "kind": "rule",
@@ -90,14 +98,16 @@
    "K01"
   ],
   "model_kind": "question",
+  "model_title_de": "Abschlag ohne Erklärung",
+  "model_title_en": "Unexplained fixed deduction",
   "note": "Das Modell fragte nach dem Grund. Die 15 % sind die Agenturprovision."
  },
  {
   "id": "R06",
-  "title_de": "Online ohne Aufschlag",
-  "title_en": "Online without surcharge",
-  "what_de": "Für Mediengattung wird ein Aufschlag festgelegt. Bei \"Online\" bleibt er bei 1, sonst wird 1,05 verwendet. Danach werden die Werte für Plan und Auftrag mit diesem Aufschlag gerechnet; der Tracking-Wert wird bei Online direkt übernommen.",
-  "what_en": "A surcharge is set based on the media type. For \"Online\" it stays at 1, otherwise 1.05 is used. Plan and order values are then calculated with this surcharge; the tracking value is taken over directly for Online.",
+  "title_de": "Werbeabgabe von 5 %, Online ausgenommen",
+  "title_en": "Advertising levy of 5 %, Online exempt",
+  "what_de": "Auf Plan, Auftrag und Tracking kommen 5 % Werbeabgabe. Für Online fällt sie nicht an.",
+  "what_en": "Plan, order and tracking are increased by the 5 % advertising levy. Online is exempt.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 45,
@@ -109,14 +119,16 @@
    "K20"
   ],
   "model_kind": "rule",
+  "model_title_de": "Online ohne Aufschlag",
+  "model_title_en": "Online without surcharge",
   "note": "Der Zuschlag von 5 % ist die Werbeabgabe."
  },
  {
   "id": "R07",
-  "title_de": "Faktor 0,62 auf Tracking",
-  "title_en": "Factor 0.62 on tracking",
-  "what_de": "Der Bruttowerbewert wird außer bei Online mit 0,62 und der Werbeabgabe multipliziert und dann gerundet. Woher die 0,62 kommt, ist nicht dokumentiert.",
-  "what_en": "Except for Online, the gross advertising value is multiplied by 0.62 and the levy and then rounded. The origin of 0.62 is not documented.",
+  "title_de": "Faktor 0,62 ohne Begründung",
+  "title_en": "Factor 0.62 without a reason",
+  "what_de": "Der Bruttowerbewert wird mit 0,62 multipliziert, außer bei Online. Woher die Zahl kommt, ist nicht dokumentiert.",
+  "what_en": "The gross advertising value is multiplied by 0.62, except for Online. The origin of the number is not documented.",
   "kind": "question",
   "module": "Modul2",
   "line_from": 53,
@@ -125,14 +137,16 @@
   "decision": "open",
   "proposals": [],
   "model_kind": null,
+  "model_title_de": null,
+  "model_title_en": null,
   "note": "Das Modell nannte die Stelle, die Prüfung verwarf den Text. Die Herkunft der 0,62 ist unbekannt."
  },
  {
   "id": "R08",
-  "title_de": "Nur exakter Storno-Text",
-  "title_en": "Only exact canceled text",
-  "what_de": "In der Spalte „Status“ werden alle Zeilen geprüft, außer wenn genau „storniert“ eingetragen ist. Der Nettobetrag aus der Spalte „Netto“ wird dann auf den passenden Eintrag im Abgleich in die Spalte „Auftrag“ addiert.",
-  "what_en": "All rows in the “Status” column are checked except when the exact text “storniert” is entered. The net amount from the “Netto” column is then added to the matching entry in the reconciliation sheet in the “Auftrag” column.",
+  "title_de": "Stornierte Aufträge zählen mit",
+  "title_en": "Cancelled orders still count",
+  "what_de": "Das Makro erkennt nur das Wort „storniert“. Aufträge mit dem Status „Storno“ rechnet es weiter mit.",
+  "what_en": "The macro only knows the word “storniert”. Orders with the status “Storno” still count.",
   "kind": "mistake",
   "module": "Modul1",
   "line_from": 56,
@@ -144,14 +158,16 @@
    "K04"
   ],
   "model_kind": "mistake",
+  "model_title_de": "Nur exakter Storno-Text",
+  "model_title_en": "Only exact canceled text",
   "note": "Auch der Status Storno gilt jetzt als storniert."
  },
  {
   "id": "R09",
-  "title_de": "Mindestbetrag 50",
-  "title_en": "Minimum amount 50",
-  "what_de": "Aufträge und Tracking-Zeilen unter 50 zählen nicht. Plan und Agentur haben keine Grenze.",
-  "what_en": "Orders and tracking rows below 50 do not count. Plan and agency rows have no limit.",
+  "title_de": "Beträge unter 50 Euro zählen nicht",
+  "title_en": "Amounts below 50 euros do not count",
+  "what_de": "Aufträge und Tracking-Zeilen unter 50 Euro bleiben außen vor. Plan und Agenturbericht haben keine Grenze.",
+  "what_en": "Orders and tracking rows below 50 euros are left out. Plan and agency report have no limit.",
   "kind": "rule",
   "module": "Modul1",
   "line_from": 73,
@@ -163,14 +179,16 @@
    "K05"
   ],
   "model_kind": "rule",
+  "model_title_de": "Nur Werte ab Grenze",
+  "model_title_en": "Only values above threshold",
   "note": "Die Grenze gilt für Auftrag und Tracking."
  },
  {
   "id": "R10",
-  "title_de": "Die Farbe ist der Status",
-  "title_en": "The colour is the status",
-  "what_de": "Das Ergebnis steht nur als Zellfarbe im Blatt Abgleich: Grün ist in Ordnung, Gelb ist zu prüfen, Rot fehlt.",
-  "what_en": "The result exists only as a cell colour on the sheet Abgleich: green is ok, yellow needs a check, red is missing.",
+  "title_de": "Die Farbe ist das Ergebnis",
+  "title_en": "The colour is the result",
+  "what_de": "Grün heißt in Ordnung, Gelb prüfen, Rot fehlt. Das Ergebnis steht nur als Farbe im Blatt Abgleich.",
+  "what_en": "Green means fine, yellow means check, red means missing. The result exists only as a colour on the sheet Abgleich.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 80,
@@ -179,14 +197,16 @@
   "decision": "kept",
   "proposals": [],
   "model_kind": null,
+  "model_title_de": null,
+  "model_title_en": null,
   "note": "Vom Modell nicht vorgeschlagen, von Hand ergänzt."
  },
  {
   "id": "R11",
-  "title_de": "Wert bleibt aus Vorzeile",
-  "title_en": "Value stays from previous row",
-  "what_de": "In der Spalte mit dem Bruttowerbewert wird nur bei einer Zahl ein neuer Betrag übernommen. Steht dort kein Zahlwert, bleibt der alte Betrag aus der vorherigen Zeile erhalten und kann in der nächsten Prüfung weiterwirken.",
-  "what_en": "In the column with the gross value, a new amount is taken over only if the cell contains a number. If the cell does not contain a number, the previous amount from the earlier row remains and can be used in the next check.",
+  "title_de": "Unlesbarer Betrag übernimmt die Zeile darüber",
+  "title_en": "Unreadable amount copies the row above",
+  "what_de": "Steht im Tracking Text statt einer Zahl, rechnet das Makro mit dem Betrag der vorigen Zeile. Eine Meldung gibt es nicht.",
+  "what_en": "If tracking holds a text instead of a number, the macro uses the amount of the previous row. There is no message.",
   "kind": "mistake",
   "module": "Modul1",
   "line_from": 73,
@@ -197,14 +217,16 @@
    "K07"
   ],
   "model_kind": "mistake",
+  "model_title_de": "Wert bleibt aus Vorzeile",
+  "model_title_en": "Value stays from previous row",
   "note": "Ein unlesbarer Betrag wird jetzt gemeldet und nicht mehr ersetzt."
  },
  {
   "id": "R12",
-  "title_de": "Sonderfall ohne Erklärung",
-  "title_en": "Special case without explanation",
-  "what_de": "Bei der Marke „Kestrin“ und Kalenderwoche unter 36 werden die Werte in den Spalten Plan bis Tracking gelöscht. Danach wird diese Zeile bei der Ampelprüfung übersprungen.",
-  "what_en": "For the brand „Kestrin“ and calendar week below 36, the values in the columns Plan through Tracking are cleared. After that, this row is skipped in the traffic-light check.",
+  "title_de": "Ausnahme für Kestrin vor KW 36",
+  "title_en": "Exception for Kestrin before week 36",
+  "what_de": "Vor KW 36 löscht das Makro alle Beträge der Marke Kestrin und prüft sie nicht. Der Grund ist nicht dokumentiert.",
+  "what_en": "Before week 36 the macro deletes all amounts of the brand Kestrin and does not check them. The reason is not documented.",
   "kind": "question",
   "module": "Modul2",
   "line_from": 40,
@@ -215,14 +237,16 @@
    "K19"
   ],
   "model_kind": "question",
+  "model_title_de": "Sonderfall ohne Erklärung",
+  "model_title_en": "Special case without explanation",
   "note": "Die Fachabteilung muss den Grund nennen."
  },
  {
   "id": "R13",
-  "title_de": "Farben werden Statusen zugeordnet",
-  "title_en": "Colors are assigned statuses",
-  "what_de": "Grün in Spalte H steht für „erledigt“, Gelb für „prüfen“ und Rot für „fehlt“. Nur wenn eine dieser Farben vorliegt, bekommt die Zeile einen Status und wird in die Liste übernommen.",
-  "what_en": "Green in column H means \"erledigt\", yellow means \"prüfen\", and red means \"fehlt\". Only when one of these colors is present does the row receive a status and get included in the list.",
+  "title_de": "Aus der Farbe wird ein Status in der Liste",
+  "title_en": "The colour becomes a status in the list",
+  "what_de": "Grün wird zu „erledigt“, Gelb zu „prüfen“ und Rot zu „fehlt“. Zellen ohne Farbe kommen nicht in die Liste.",
+  "what_en": "Green becomes “erledigt”, yellow “prüfen” and red “fehlt”. Cells without a colour are not listed.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 92,
@@ -233,14 +257,16 @@
    "K26"
   ],
   "model_kind": "rule",
+  "model_title_de": "Farben werden Statusen zugeordnet",
+  "model_title_en": "Colors are assigned statuses",
   "note": ""
  },
  {
   "id": "R14",
-  "title_de": "Rundung wie in VBA",
-  "title_en": "VBA rounding",
-  "what_de": "Die Summen je Zeile werden vor dem Vergleich auf ganze Euro gerundet. Halbe Werte gehen zur geraden Zahl.",
-  "what_en": "The sums of a row are rounded to whole euros before the comparison. Halves go to the even number.",
+  "title_de": "Beträge werden auf ganze Euro gerundet",
+  "title_en": "Amounts are rounded to whole euros",
+  "what_de": "Gerundet wird vor dem Vergleich. Genau halbe Beträge gehen zur geraden Zahl: Aus 2,50 wird 2.",
+  "what_en": "Rounding happens before the comparison. Exact halves go to the even number: 2.50 becomes 2.",
   "kind": "rule",
   "module": "Modul2",
   "line_from": 46,
@@ -251,14 +277,16 @@
    "K22"
   ],
   "model_kind": "rule",
+  "model_title_de": "Rundung auf ganze Zahl",
+  "model_title_en": "Rounding to whole numbers",
   "note": "Gilt für alle Beträge, nicht nur für den Plan."
  },
  {
   "id": "R15",
-  "title_de": "Alte Fassung des Abgleichs",
-  "title_en": "Old version of the reconciliation",
-  "what_de": "Modul3 wird nie aufgerufen. Es enthält eine ältere Fassung mit 3 % Toleranz.",
-  "what_en": "Modul3 is never called. It holds an older version with a tolerance of 3 %.",
+  "title_de": "Alte Fassung, die niemand mehr startet",
+  "title_en": "Old version that nobody starts any more",
+  "what_de": "Modul3 enthält eine ältere Fassung des Abgleichs mit 3 % Toleranz. Kein Knopf und kein anderes Makro ruft sie auf.",
+  "what_en": "Modul3 holds an older version of the reconciliation with a tolerance of 3 %. No button and no other macro calls it.",
   "kind": "dead",
   "module": "Modul3",
   "line_from": 19,
@@ -267,6 +295,8 @@
   "decision": "removed",
   "proposals": [],
   "model_kind": null,
+  "model_title_de": null,
+  "model_title_en": null,
   "note": "Die Prüfung verwarf den Text des Modells, von Hand ergänzt."
  }
 ]

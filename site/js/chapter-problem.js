@@ -15,8 +15,10 @@ export function createProblem(root) {
     const lines = modules.reduce((total, module) => total + module.lines.length, 0);
     const mistakes = data.rules.filter((rule) => rule.kind === "mistake").length;
     const single = hidden === 1 && very === 1;
+    const { quality } = data;
+    const counts = { macro_wrong: f.whole(quality.macro_wrong), cells: f.whole(quality.cells) };
     const items = [
-      [t("c1_fact_color"), t("c1_fact_color_text")],
+      [t("c1_fact_wrong", counts), t("c1_fact_wrong_text"), t("quality_definition")],
       single
         ? [t("c1_fact_hidden_one"), t("c1_fact_hidden_one_text")]
         : [t("c1_fact_hidden", { hidden }), t(very ? "c1_fact_hidden_text" : "c1_fact_hidden_plain", { very })],
@@ -28,12 +30,13 @@ export function createProblem(root) {
     return h(
       "ul",
       { class: "facts" },
-      items.map(([title, text], index) =>
+      items.map(([title, text, definition], index) =>
         h(
           "li",
           null,
           h("h3", null, title),
           h("p", null, text),
+          definition && h("p", { class: "definition" }, definition),
           index === 1 &&
             h(
               "button",

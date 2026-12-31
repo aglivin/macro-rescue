@@ -7,7 +7,7 @@ import re
 import tempfile
 import zipfile
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from http import HTTPStatus
 from pathlib import Path
 from typing import Any
@@ -60,6 +60,14 @@ def reconcile(raw: bytes, load_tools: Callable[[], Tools]) -> Reply:
             "Bitte die verantwortliche Person informieren."
         )
         return _error(HTTPStatus.INTERNAL_SERVER_ERROR, "interner_fehler", message)
+
+
+def read_rules(path: Path, kind: type) -> list:
+    if not path.is_file():
+        return []
+    names = [field.name for field in fields(kind)]
+    items = json.loads(path.read_text(encoding="utf-8"))
+    return [kind(**{name: item[name] for name in names}) for item in items]
 
 
 def health(rules: list, engine_ready: bool, model_configured: bool) -> Reply:
@@ -163,6 +171,8 @@ def _check(period: str, profile: str, files: dict[str, bytes], tools: Tools) -> 
             "profile": profile,
             "finding_count": len(data["findings"]),
             "findings": data["findings"],
+            "skipped_count": len(data["skipped"]),
+            "skipped": data["skipped"],
             "rows_read": data["rows_read"],
             "model_used": tools.resolver is not None,
             "report_name": report.name,

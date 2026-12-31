@@ -9,11 +9,14 @@ import yaml
 from build_function_package import build
 from jsonschema import Draft4Validator
 
-from macro_rescue.contracts import CellKey, Finding, RunResult, SourceRef
+from macro_rescue.contracts import CellKey, Finding, Rule, RunResult, Skipped, SourceRef
 
 SOURCE = SourceRef("mediaplan.xlsx", "Mediaplan", 17, "Tarkona;TV")
 KEY = CellKey("2026-Q4", "Tarkona", "TV", 41)
 FINDING = Finding("F1", "abweichung", "hoch", KEY, 100.0, 90.0, -10.0, "de", "en", (SOURCE,))
+
+
+SKIPPED = Skipped(SOURCE, "KW 12 liegt nicht in 2026-Q4.")
 
 
 class EngineError(Exception):
@@ -47,7 +50,9 @@ def request_body(**changes) -> dict:
 def fake_run(folder, profile="corrected", fixes=None, resolver=None):
     names = sorted(path.name for path in folder.iterdir())
     assert names == sorted(service.EXPECTED_FILES)
-    return RunResult(folder.name, profile, (), (FINDING,), (), {"auftraege.csv": 1}, 0.1)
+    return RunResult(
+        folder.name, profile, (), (FINDING,), (), {"auftraege.csv": 1}, 0.1, (SKIPPED,)
+    )
 
 
 def fake_write(result, rules, path):
@@ -76,6 +81,9 @@ def test_reconcile_returns_findings_and_report(root):
     assert reply.status == 200
     assert reply.body["finding_count"] == 1
     assert reply.body["findings"][0]["sources"][0]["row"] == 17
+    assert reply.body["skipped_count"] == 1
+    assert reply.body["skipped"][0]["reason"] == "KW 12 liegt nicht in 2026-Q4."
+    assert reply.body["skipped"][0]["source"]["row"] == 17
     assert reply.body["report_name"] == "Pruefbericht_2026-Q4.xlsx"
     assert base64.b64decode(reply.body["report_base64"]) == b"report 2026-Q4 1"
     assert reply.body["model_used"] is False
@@ -199,6 +207,11 @@ def test_function_app_routes_and_responses(monkeypatch):
     assert isinstance(response, func.HttpResponse)
     assert response.status_code == 400
     assert json.loads(response.get_body())["error"]["message"] == "für"
+
+
+def test_function_reads_the_rules_of_the_site(root, tmp_path):
+    assert len(service.read_rules(root / "site" / "data" / "rules.json", Rule)) == 15
+    assert service.read_rules(tmp_path / "rules.json", Rule) == []
 
 
 def test_package_holds_engine_rules_and_function(root, tmp_path):

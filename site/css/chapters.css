@@ -45,7 +45,7 @@ thead .xl-head:first-child { left: 0; z-index: 3; }
 .code-tabs button[aria-pressed="true"] { background: var(--sheet); color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px var(--accent); }
 .code-tabs button:focus-visible { outline-offset: -3px; }
 .code-tabs small { margin-left: 8px; }
-.code { position: relative; overflow: auto; padding: 8px 0; font: 13px/1.62 var(--mono); }
+.code { position: relative; overflow: auto; padding: 6px 0; font: 13px/1.62 var(--mono); }
 .code:focus-visible { outline-offset: -3px; }
 .code li { display: flex; width: max-content; min-width: 100%; border-left: 5px solid transparent; }
 .code code { font: inherit; white-space: pre; padding-right: 20px; }
@@ -105,17 +105,18 @@ i.square-diff { background: var(--miss); opacity: 1; box-shadow: inset 0 0 0 2px
 .attribution-text { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 15px; }
 .attribution-text span { color: var(--ink-soft); }
 .fix-list { overflow: auto; border-top: 1px solid var(--line); }
-.fix { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 3px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fix-group h4 { font-size: 15px; font-weight: 600; padding-top: 10px; }
+.fix { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 1px 16px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .fix .switch { margin-top: 1px; }
 .fix-text label { font-weight: 600; font-size: 17px; cursor: pointer; }
-.fix-text p { font-size: 14px; color: var(--ink-soft); }
-.fix-count { display: grid; text-align: right; align-content: start; }
+.fix-what { grid-column: 2 / -1; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+.fix-count { display: flex; align-items: baseline; gap: 0 10px; text-align: right; }
 .fix-count strong { font-size: 17px; }
 .fix-count span { font-size: 13px; color: var(--ink-soft); }
 .fix-shared .fix-text { grid-column: 2; font-size: 14px; color: var(--ink-soft); }
-.example { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 22px; font-size: 14px; margin-top: 3px; }
+.example { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; font-size: 14px; }
 .example-place { color: var(--ink-soft); }
-.example dl { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.example dl { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .example dl div { display: flex; align-items: center; gap: 8px; }
 .example dt { color: var(--ink-soft); }
 .example dd { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
@@ -244,7 +245,7 @@ i.square-diff { background: var(--miss); opacity: 1; box-shadow: inset 0 0 0 2px
   .xl-grid td, .xl-grid th { padding: 0 2px; }
   .segmented button { padding: 6px 10px; }
   .fix { grid-template-columns: 44px minmax(0, 1fr); }
-  .fix-count { grid-column: 2; text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+  .fix-count { grid-column: 2; text-align: left; flex-wrap: wrap; }
   .flow { grid-template-columns: 1fr; gap: 18px; }
   .flow li { grid-template-columns: 44px 1fr; column-gap: 14px; padding: 0; }
   .flow-icon { grid-row: 1 / span 3; margin: 0; }
