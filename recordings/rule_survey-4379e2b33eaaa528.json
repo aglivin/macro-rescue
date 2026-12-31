@@ -1,0 +1,42 @@
+{
+  "key": "4379e2b33eaaa528e56803df5a80942297291a94d069f09cb2e419b730d17c09",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1532,
+  "tokens_out": 929,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Marke nur bei Treffer übernehmen",
+        "title_en": "Assign brand only on match",
+        "what_de": "Aus dem Anzeigentext wird eine Marke ermittelt. Nur wenn dabei etwas gefunden wird, werden die Zeilen weiterverarbeitet. Leere Treffer bleiben unberücksichtigt.",
+        "what_en": "A brand is derived from the ad text. Only if something is found are the rows processed further. Empty results are ignored.",
+        "group": "fachlich",
+        "line_from": 95,
+        "line_to": 96,
+        "quote": "        m = FindeMarke(ws.Cells(r, 4).Value)\n        If m <> \"\" Then"
+      },
+      {
+        "title_de": "Kalenderwoche aus Datum setzen",
+        "title_en": "Set calendar week from date",
+        "what_de": "Aus dem Datum wird die Kalenderwoche gebildet. Diese Woche wird in der Online-Tabelle in die Spalte KW geschrieben. Damit wird jeder Eintrag einer Woche zugeordnet.",
+        "what_en": "The calendar week is derived from the date. This week is written to the KW column in the Online sheet. This assigns each entry to a week.",
+        "group": "fachlich",
+        "line_from": 97,
+        "line_to": 99,
+        "quote": "            kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n            ws.Cells(r, 7).Value = kw\n            ws.Cells(r, 8).Value = m"
+      },
+      {
+        "title_de": "Online-Zeilen durchlaufen und zählen",
+        "title_en": "Loop through online rows and count",
+        "what_de": "Alle Zeilen ab der zweiten Zeile bis zur letzten belegten Zeile werden nacheinander bearbeitet. Für jede passende Zeile wird in Abgleich die gefundene Zeile gesucht. Wenn sie existiert, wird der Wert in der Spalte G um eins erhöht.",
+        "what_en": "All rows from the second row to the last used row are processed one by one. For each matching row, the found row is searched in Abgleich. If it exists, the value in column G is increased by one.",
+        "group": "technisch",
+        "line_from": 92,
+        "line_to": 105,
+        "quote": "    letzte = ws.Cells(65536, 1).End(xlUp).Row\n    For r = 2 To letzte\n        m = FindeMarke(ws.Cells(r, 4).Value)\n        If m <> \"\" Then\n            kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n            ws.Cells(r, 7).Value = kw\n            ws.Cells(r, 8).Value = m\n            z = Zeile(m, \"Online\", kw)\n            If z > 0 Then\n                ab.Cells(z, 7).Value = ab.Cells(z, 7).Value + 1\n            End If\n        End If\n    Next r"
+      }
+    ]
+  }
+}

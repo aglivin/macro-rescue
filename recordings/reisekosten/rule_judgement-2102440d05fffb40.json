@@ -1,0 +1,19 @@
+{
+  "key": "2102440d05fffb40f9481fb1b78c652bc6844153e99e7abbedf14dc752a84ef9",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1326,
+  "tokens_out": 434,
+  "answer": {
+    "title_de": "Vorlauf-Schwelle ungeklärt",
+    "title_en": "Advance threshold unclear",
+    "what_de": "Bei einem Vorlauf über 14 wird der bisherige Betrag um 7 % gekürzt. Die Kürzung wirkt auf alle so berechneten Kosten der Zeile.",
+    "what_en": "If the advance value is above 14, the amount already calculated is reduced by 7%. The reduction affects all costs calculated for that row.",
+    "reason_de": "Aus Spaltenüberschrift und Code ist nur erkennbar, dass ein Vorlaufwert eine Sonderbehandlung auslöst. Warum genau ab 14 und warum 7 % gilt, ist aus dem Material nicht begründet; ein sicher falsches Ergebnis bei einer üblichen Eingabe ist nicht erkennbar.",
+    "reason_en": "From the header and the code, it is only clear that the advance value triggers special treatment. Why the threshold is 14 and why the rate is 7% is not explained by the material; no reliably wrong result for a usual input can be shown.",
+    "example_de": "Vorlauf: 15. Dann wird der zuvor gebildete Betrag mit 0,93 multipliziert. Bei Vorlauf 14 passiert diese Kürzung nicht.",
+    "example_en": "Advance: 15. Then the previously calculated amount is multiplied by 0.93. With advance 14, this reduction does not happen.",
+    "verdict": "question"
+  }
+}

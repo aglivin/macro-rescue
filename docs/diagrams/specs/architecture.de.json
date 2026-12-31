@@ -1,0 +1,239 @@
+{
+ "name": "architecture.de",
+ "aria": "Von der alten Mappe zu den Auffälligkeiten",
+ "width": 1244,
+ "height": 566,
+ "lanes": [
+  {
+   "label": "Einmalig: die alte Mappe lesen",
+   "x": 10,
+   "y": 10,
+   "w": 1224,
+   "h": 130,
+   "color": "old"
+  },
+  {
+   "label": "Jedes Quartal: prüfen",
+   "x": 10,
+   "y": 152,
+   "w": 1224,
+   "h": 140,
+   "color": "teal"
+  },
+  {
+   "label": "Kolleginnen und Kollegen",
+   "x": 10,
+   "y": 304,
+   "w": 1224,
+   "h": 250,
+   "color": "ok"
+  }
+ ],
+ "labels": [],
+ "nodes": [
+  {
+   "id": "book",
+   "x": 22,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "Alte Mappe",
+   "subtitle": "VBA-Makro, .xlsm",
+   "color": "old",
+   "href": "blob/main/legacy/Werbecontrolling_v7_final_NEU.xlsm",
+   "tip": "Alte Mappe: legacy/Werbecontrolling_v7_final_NEU.xlsm"
+  },
+  {
+   "id": "reader",
+   "x": 198,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "Makro-Leser",
+   "subtitle": "Code, Blätter",
+   "color": "teal",
+   "href": "tree/main/src/macro_rescue/reader",
+   "tip": "Makro-Leser: src/macro_rescue/reader"
+  },
+  {
+   "id": "catalogue",
+   "x": 374,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "Regelkatalog",
+   "subtitle": "Zitat und Zeile",
+   "color": "teal",
+   "href": "blob/main/src/macro_rescue/reader/catalogue.py",
+   "tip": "Regelkatalog: src/macro_rescue/reader/catalogue.py"
+  },
+  {
+   "id": "person",
+   "x": 550,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "Mensch prüft",
+   "subtitle": "behalten, ändern",
+   "color": "human",
+   "href": "blob/main/docs/rules.md",
+   "tip": "Mensch prüft: docs/rules.md"
+  },
+  {
+   "id": "rules",
+   "x": 726,
+   "y": 48,
+   "w": 158,
+   "h": 64,
+   "title": "rules.yaml",
+   "subtitle": "Sätze, Toleranzen",
+   "color": "human",
+   "href": "blob/main/src/macro_rescue/engine/rules.yaml",
+   "tip": "rules.yaml: src/macro_rescue/engine/rules.yaml"
+  },
+  {
+   "id": "sources",
+   "x": 22,
+   "y": 196,
+   "w": 158,
+   "h": 64,
+   "title": "Fünf Dateien",
+   "subtitle": "data/2026-Q4",
+   "color": "plain",
+   "href": "tree/main/data",
+   "tip": "Fünf Dateien: data"
+  },
+  {
+   "id": "brands",
+   "x": 374,
+   "y": 196,
+   "w": 158,
+   "h": 64,
+   "title": "Markensuche",
+   "subtitle": "Regeln, Modell",
+   "color": "teal",
+   "href": "tree/main/src/macro_rescue/brands",
+   "tip": "Markensuche: src/macro_rescue/brands"
+  },
+  {
+   "id": "engine",
+   "x": 726,
+   "y": 196,
+   "w": 158,
+   "h": 64,
+   "title": "Rechenkern",
+   "subtitle": "ohne Modell",
+   "color": "teal",
+   "href": "tree/main/src/macro_rescue/engine",
+   "tip": "Rechenkern: src/macro_rescue/engine"
+  },
+  {
+   "id": "findings",
+   "x": 902,
+   "y": 196,
+   "w": 158,
+   "h": 64,
+   "title": "Auffälligkeiten",
+   "subtitle": "mit Quellzeile",
+   "color": "teal",
+   "href": "blob/main/src/macro_rescue/engine/findings.py",
+   "tip": "Auffälligkeiten: src/macro_rescue/engine/findings.py"
+  },
+  {
+   "id": "excel",
+   "x": 902,
+   "y": 348,
+   "w": 158,
+   "h": 64,
+   "title": "Excel-Bericht",
+   "subtitle": "fürs Team",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/report/excel.py",
+   "tip": "Excel-Bericht: src/macro_rescue/report/excel.py"
+  },
+  {
+   "id": "teams",
+   "x": 1078,
+   "y": 348,
+   "w": 158,
+   "h": 64,
+   "title": "Teams-Meldung",
+   "subtitle": "Zahl und Link",
+   "color": "ok",
+   "href": "blob/main/microsoft/power-automate/flow.json",
+   "tip": "Teams-Meldung: microsoft/power-automate/flow.json"
+  },
+  {
+   "id": "copilot",
+   "x": 1078,
+   "y": 458,
+   "w": 158,
+   "h": 64,
+   "title": "Copilot-Agent",
+   "subtitle": "rechnet nicht",
+   "color": "ok",
+   "href": "blob/main/microsoft/copilot-agent/declarativeAgent.json",
+   "tip": "Copilot-Agent: microsoft/copilot-agent/declarativeAgent.json"
+  }
+ ],
+ "edges": [
+  {
+   "from": "book",
+   "to": "reader",
+   "kind": "default"
+  },
+  {
+   "from": "reader",
+   "to": "catalogue",
+   "kind": "default"
+  },
+  {
+   "from": "catalogue",
+   "to": "person",
+   "kind": "default"
+  },
+  {
+   "from": "person",
+   "to": "rules",
+   "kind": "default"
+  },
+  {
+   "from": "rules",
+   "to": "engine",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "sources",
+   "to": "brands",
+   "kind": "default"
+  },
+  {
+   "from": "brands",
+   "to": "engine",
+   "kind": "default"
+  },
+  {
+   "from": "engine",
+   "to": "findings",
+   "kind": "default"
+  },
+  {
+   "from": "findings",
+   "to": "excel",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "excel",
+   "to": "teams",
+   "kind": "default"
+  },
+  {
+   "from": "excel",
+   "to": "copilot",
+   "kind": "default",
+   "sides": "bl"
+  }
+ ]
+}

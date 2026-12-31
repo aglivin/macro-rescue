@@ -1,0 +1,19 @@
+{
+  "key": "c7e0f94697bf5faaf90e2a5c752d76f86bf5872601388cef1a7291ad6eb4ff53",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 986,
+  "tokens_out": 903,
+  "answer": {
+    "title_de": "Rom-Zuschlag klar geregelt",
+    "title_en": "Rome surcharge is clear",
+    "what_de": "Hier wird der Betrag nach der Dauer der Fahrt festgelegt. Wenn der Zielort den Text „Rom“ enthält, kommt ein fester Zuschlag dazu.",
+    "what_en": "Here the amount is set according to the trip duration. If the destination contains the text \"Rom\", a fixed surcharge is added.",
+    "reason_de": "Die Sonderbehandlung ist aus Zielort und Betrag erkennbar. Ein realistischer Standardfall, bei dem der Code offensichtlich das falsche Ergebnis liefert, ist hier nicht klar belegbar; die feste Höhe ist zwar unbegründet, aber die Wirkung ist verständlich.",
+    "reason_en": "The special handling is understandable from destination and amount. A realistic standard case that clearly produces the wrong result is not demonstrable here; the fixed size is unexplained, but the effect is clear.",
+    "example_de": "Zielort: „Rom, Italien“. Der Betrag wird um 12 erhöht. Der Code behandelt damit einen Ort mit Rom-Bezug gesondert.",
+    "example_en": "Destination: \"Rom, Italy\". The amount is increased by 12. The code treats a place related to Rome separately.",
+    "verdict": "rule"
+  }
+}

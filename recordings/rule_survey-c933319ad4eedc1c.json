@@ -1,0 +1,32 @@
+{
+  "key": "c933319ad4eedc1c5d1e528728891569c3c8598988cc1332231236dadf733874",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1520,
+  "tokens_out": 548,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Zeilen in Agentur durchlaufen",
+        "title_en": "Loop through Agentur rows",
+        "what_de": "Die Zeilen im Blatt Agentur werden ab Zeile 2 bis zur letzten belegten Zeile bearbeitet. Nur vorhandene Datensätze gehen in die weitere Prüfung ein.",
+        "what_en": "Rows in the Agentur sheet are processed from row 2 to the last used row. Only existing records enter the next check.",
+        "group": "technisch",
+        "line_from": 111,
+        "line_to": 117,
+        "quote": "letzte = ws.Cells(65536, 1).End(xlUp).Row\nFor r = 2 To letzte\n    z = Zeile(ws.Cells(r, 1).Value, ws.Cells(r, 3).Value, ws.Cells(r, 2).Value)\n    If z > 0 Then\n        ab.Cells(z, 6).Value = ab.Cells(z, 6).Value + ws.Cells(r, 5).Value + ws.Cells(r, 7).Value\n    End If\nNext r"
+      },
+      {
+        "title_de": "Agenturwerte auf Abgleich addieren",
+        "title_en": "Add agency values to reconciliation",
+        "what_de": "Ein Treffer wird nur verwendet, wenn Marke, Mediengattung und KW zusammenpassen. Dann werden Netto, Provision und Werbeabgabe aus Agentur auf die Spalte F im Blatt Abgleich aufaddiert. Fehlende Treffer bleiben unverändert.",
+        "what_en": "A match is used only when brand, media type, and week match together. Then net, commission, and advertising tax from Agentur are added to column F in the Abgleich sheet. Missing matches remain unchanged.",
+        "group": "fachlich",
+        "line_from": 113,
+        "line_to": 115,
+        "quote": "z = Zeile(ws.Cells(r, 1).Value, ws.Cells(r, 3).Value, ws.Cells(r, 2).Value)\nIf z > 0 Then\n    ab.Cells(z, 6).Value = ab.Cells(z, 6).Value + ws.Cells(r, 5).Value + ws.Cells(r, 7).Value\nEnd If"
+      }
+    ]
+  }
+}

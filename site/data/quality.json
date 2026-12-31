@@ -1,0 +1,20 @@
+{
+ "cells": 1344,
+ "macro_wrong": 109,
+ "corrected_wrong": 8,
+ "on_review_list": 8,
+ "periods": {
+  "2026-Q3": {
+   "cells": 672,
+   "macro_wrong": 55,
+   "corrected_wrong": 4,
+   "on_review_list": 4
+  },
+  "2026-Q4": {
+   "cells": 672,
+   "macro_wrong": 54,
+   "corrected_wrong": 4,
+   "on_review_list": 4
+  }
+ }
+}

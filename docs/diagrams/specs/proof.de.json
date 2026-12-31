@@ -1,0 +1,242 @@
+{
+ "name": "proof.de",
+ "aria": "Wie das neue Programm nachgewiesen wird",
+ "width": 1000,
+ "height": 520,
+ "lanes": [
+  {
+   "label": "Was das alte Makro wirklich rechnet",
+   "x": 10,
+   "y": 10,
+   "w": 980,
+   "h": 128,
+   "color": "old"
+  },
+  {
+   "label": "Nachweis: gleiche Daten, jede Zelle verglichen",
+   "x": 10,
+   "y": 150,
+   "w": 980,
+   "h": 128,
+   "color": "teal"
+  },
+  {
+   "label": "Danach vier Korrekturen und ein besseres Verfahren, jede Änderung einzeln",
+   "x": 10,
+   "y": 290,
+   "w": 980,
+   "h": 220,
+   "color": "ok"
+  }
+ ],
+ "labels": [],
+ "nodes": [
+  {
+   "id": "vba",
+   "x": 22,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "VBA-Code",
+   "subtitle": "drei Module",
+   "color": "old",
+   "href": "tree/main/legacy/src",
+   "tip": "VBA-Code: legacy/src"
+  },
+  {
+   "id": "lo",
+   "x": 268,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "LibreOffice",
+   "subtitle": "führt das Makro aus",
+   "color": "old",
+   "href": "blob/main/legacy/build/libreoffice.py",
+   "tip": "LibreOffice: legacy/build/libreoffice.py"
+  },
+  {
+   "id": "golden",
+   "x": 514,
+   "y": 48,
+   "w": 214,
+   "h": 64,
+   "title": "Referenzergebnis",
+   "subtitle": "alle Zellen, 2 Quartale",
+   "color": "old",
+   "href": "tree/main/legacy/golden",
+   "tip": "Referenzergebnis: legacy/golden"
+  },
+  {
+   "id": "data",
+   "x": 22,
+   "y": 188,
+   "w": 214,
+   "h": 64,
+   "title": "Gleiche Dateien",
+   "subtitle": "zwei Quartale",
+   "color": "plain",
+   "href": "tree/main/data",
+   "tip": "Gleiche Dateien: data"
+  },
+  {
+   "id": "engine",
+   "x": 268,
+   "y": 188,
+   "w": 214,
+   "h": 64,
+   "title": "Neu, wie das Makro",
+   "subtitle": "keine Korrektur aktiv",
+   "color": "teal",
+   "href": "tree/main/src/macro_rescue/engine",
+   "tip": "Neu, wie das Makro: src/macro_rescue/engine"
+  },
+  {
+   "id": "compare",
+   "x": 514,
+   "y": 188,
+   "w": 214,
+   "h": 64,
+   "title": "Vergleich",
+   "subtitle": "Zelle für Zelle",
+   "color": "teal",
+   "href": "blob/main/tests/engine/test_golden.py",
+   "tip": "Vergleich: tests/engine/test_golden.py"
+  },
+  {
+   "id": "r01",
+   "x": 22,
+   "y": 330,
+   "w": 180,
+   "h": 64,
+   "title": "R01  Woche",
+   "subtitle": "Sonntag zählt richtig",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/engine/weeks.py",
+   "tip": "R01  Woche: src/macro_rescue/engine/weeks.py"
+  },
+  {
+   "id": "r03",
+   "x": 215,
+   "y": 330,
+   "w": 180,
+   "h": 64,
+   "title": "R03  Marke",
+   "subtitle": "fremde Marke entfällt",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/brands/matching.py",
+   "tip": "R03  Marke: src/macro_rescue/brands/matching.py"
+  },
+  {
+   "id": "r08",
+   "x": 408,
+   "y": 330,
+   "w": 180,
+   "h": 64,
+   "title": "R08  Storno",
+   "subtitle": "zählt nicht mehr mit",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/engine/collect.py",
+   "tip": "R08  Storno: src/macro_rescue/engine/collect.py"
+  },
+  {
+   "id": "r11",
+   "x": 601,
+   "y": 330,
+   "w": 180,
+   "h": 64,
+   "title": "R11  Unlesbar",
+   "subtitle": "wird gemeldet",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/engine/amounts.py",
+   "tip": "R11  Unlesbar: src/macro_rescue/engine/amounts.py"
+  },
+  {
+   "id": "m01",
+   "x": 794,
+   "y": 330,
+   "w": 180,
+   "h": 64,
+   "title": "M01  Markensuche",
+   "subtitle": "besseres Verfahren",
+   "color": "teal",
+   "href": "tree/main/src/macro_rescue/brands",
+   "tip": "M01  Markensuche: src/macro_rescue/brands"
+  },
+  {
+   "id": "diff",
+   "x": 22,
+   "y": 424,
+   "w": 952,
+   "h": 64,
+   "title": "Jede geänderte Zelle ist zugeordnet",
+   "subtitle": "alt gegen korrigiert, je Änderung",
+   "color": "ok",
+   "href": "blob/main/src/macro_rescue/report/compare.py",
+   "tip": "Jede geänderte Zelle ist zugeordnet: src/macro_rescue/report/compare.py"
+  }
+ ],
+ "edges": [
+  {
+   "from": "vba",
+   "to": "lo",
+   "kind": "default"
+  },
+  {
+   "from": "lo",
+   "to": "golden",
+   "kind": "default"
+  },
+  {
+   "from": "golden",
+   "to": "compare",
+   "kind": "default",
+   "sides": "bt"
+  },
+  {
+   "from": "data",
+   "to": "engine",
+   "kind": "default"
+  },
+  {
+   "from": "engine",
+   "to": "compare",
+   "kind": "default"
+  },
+  {
+   "from": "r01",
+   "to": "diff",
+   "kind": "default",
+   "drop": true,
+   "sides": "bt"
+  },
+  {
+   "from": "r03",
+   "to": "diff",
+   "kind": "default",
+   "drop": true,
+   "sides": "bt"
+  },
+  {
+   "from": "r08",
+   "to": "diff",
+   "kind": "default",
+   "drop": true,
+   "sides": "bt"
+  },
+  {
+   "from": "r11",
+   "to": "diff",
+   "kind": "default",
+   "drop": true,
+   "sides": "bt"
+  },
+  {
+   "from": "m01",
+   "to": "diff",
+   "kind": "default",
+   "drop": true,
+   "sides": "bt"
+  }
+ ]
+}

@@ -1,0 +1,437 @@
+{
+  "name": "macro-rescue-quartalspruefung",
+  "properties": {
+    "displayName": "Werbecontrolling: Quartal prüfen",
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "SharePointSite": {
+          "type": "String",
+          "defaultValue": "https://contoso.sharepoint.com/sites/REPLACE_SITE"
+        },
+        "LibraryId": {
+          "type": "String",
+          "defaultValue": "REPLACE_LIBRARY_ID"
+        },
+        "InboxFolder": {
+          "type": "String",
+          "defaultValue": "/Shared Documents/Werbecontrolling/Eingang"
+        },
+        "ReportFolder": {
+          "type": "String",
+          "defaultValue": "/Shared Documents/Werbecontrolling/Berichte"
+        },
+        "TeamsTeamId": {
+          "type": "String",
+          "defaultValue": "REPLACE_TEAM_ID"
+        },
+        "TeamsChannelId": {
+          "type": "String",
+          "defaultValue": "REPLACE_CHANNEL_ID"
+        },
+        "OwnerMail": {
+          "type": "String",
+          "defaultValue": "REPLACE_OWNER_MAIL"
+        },
+        "FunctionUrl": {
+          "type": "String",
+          "defaultValue": "https://REPLACE_FUNCTION.azurewebsites.net"
+        },
+        "FunctionKey": {
+          "type": "SecureString"
+        }
+      },
+      "triggers": {
+        "Datei_im_Eingang": {
+          "type": "OpenApiConnection",
+          "description": "Startet je neuer Datei im Eingang und seinen Unterordnern.",
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 5
+          },
+          "splitOn": "@triggerOutputs()?['body/value']",
+          "runtimeConfiguration": {
+            "concurrency": {
+              "runs": 1
+            }
+          },
+          "conditions": [
+            {
+              "expression": "@contains(createArray('mediaplan.xlsx', 'auftraege.csv', 'werbetracking.csv', 'agentur_report.xlsx', 'online_sujets.csv'), triggerOutputs()?['body/{FilenameWithExtension}'])"
+            }
+          ],
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetOnNewFileItems",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+            },
+            "parameters": {
+              "dataset": "@parameters('SharePointSite')",
+              "table": "@parameters('LibraryId')",
+              "folderPath": "@parameters('InboxFolder')"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Dateien_vorbereiten": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Dateien",
+                "type": "Array",
+                "value": []
+              }
+            ]
+          }
+        },
+        "Pruefung": {
+          "runAfter": {
+            "Dateien_vorbereiten": [
+              "Succeeded"
+            ]
+          },
+          "type": "Scope",
+          "description": "Alle Arbeitsschritte. Ein Fehler hier startet Fehler_melden.",
+          "actions": {
+            "Kurz_warten": {
+              "runAfter": {},
+              "type": "Wait",
+              "description": "Lässt gleichzeitige Uploads fertig werden.",
+              "inputs": {
+                "interval": {
+                  "count": 1,
+                  "unit": "Minute"
+                }
+              }
+            },
+            "Quartal": {
+              "runAfter": {
+                "Kurz_warten": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "description": "Name des Quartalsordners, zum Beispiel 2026-Q4.",
+              "inputs": "@last(split(substring(triggerOutputs()?['body/{Path}'], 0, sub(length(triggerOutputs()?['body/{Path}']), 1)), '/'))"
+            },
+            "Dateien_im_Ordner": {
+              "runAfter": {
+                "Quartal": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetFileItems",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                },
+                "parameters": {
+                  "dataset": "@parameters('SharePointSite')",
+                  "table": "@parameters('LibraryId')",
+                  "folderPath": "/@{substring(triggerOutputs()?['body/{Path}'], 0, sub(length(triggerOutputs()?['body/{Path}']), 1))}",
+                  "viewScopeOption": "Default"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Nur_Eingabedateien": {
+              "runAfter": {
+                "Dateien_im_Ordner": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Dateien_im_Ordner')?['body/value']",
+                "where": "@contains(createArray('mediaplan.xlsx', 'auftraege.csv', 'werbetracking.csv', 'agentur_report.xlsx', 'online_sujets.csv'), item()?['{FilenameWithExtension}'])"
+              }
+            },
+            "Nummern": {
+              "runAfter": {
+                "Nur_Eingabedateien": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Nur_Eingabedateien')",
+                "select": "@int(item()?['ID'])"
+              }
+            },
+            "Quartal_vollstaendig": {
+              "runAfter": {
+                "Nummern": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If",
+              "description": "Weiter nur, wenn alle fünf Dateien da sind und dieser Lauf zur letzten Datei gehört.",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@length(body('Nur_Eingabedateien'))",
+                      5
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@if(empty(body('Nummern')), 0, max(body('Nummern')))",
+                      "@int(triggerOutputs()?['body/ID'])"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Bericht_anfordern": {
+                  "runAfter": {
+                    "Dateien_lesen": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Http",
+                  "description": "Ruft die Prüfung auf. Nur diese Aktion rechnet.",
+                  "inputs": {
+                    "method": "POST",
+                    "uri": "@{parameters('FunctionUrl')}/api/reconcile",
+                    "headers": {
+                      "Content-Type": "application/json",
+                      "x-functions-key": "@parameters('FunctionKey')"
+                    },
+                    "body": {
+                      "period": "@outputs('Quartal')",
+                      "profile": "corrected",
+                      "files": "@variables('Dateien')"
+                    },
+                    "retryPolicy": {
+                      "type": "none"
+                    }
+                  },
+                  "limit": {
+                    "timeout": "PT2M"
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs"
+                      ]
+                    }
+                  }
+                },
+                "Dateien_lesen": {
+                  "runAfter": {},
+                  "type": "Foreach",
+                  "description": "Liest die fünf Dateien nacheinander.",
+                  "foreach": "@body('Nur_Eingabedateien')",
+                  "runtimeConfiguration": {
+                    "concurrency": {
+                      "repetitions": 1
+                    }
+                  },
+                  "actions": {
+                    "Dateiinhalt": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "GetFileContent",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                        },
+                        "parameters": {
+                          "dataset": "@parameters('SharePointSite')",
+                          "id": "@items('Dateien_lesen')?['{Identifier}']",
+                          "inferContentType": false
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Datei_anhaengen": {
+                      "runAfter": {
+                        "Dateiinhalt": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "AppendToArrayVariable",
+                      "inputs": {
+                        "name": "Dateien",
+                        "value": {
+                          "name": "@items('Dateien_lesen')?['{FilenameWithExtension}']",
+                          "content_base64": "@body('Dateiinhalt')?['$content']"
+                        }
+                      }
+                    }
+                  }
+                },
+                "Bericht_speichern": {
+                  "runAfter": {
+                    "Bericht_anfordern": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "description": "Legt den Excel-Bericht im Ausgang ab.",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "CreateFile",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('SharePointSite')",
+                      "folderPath": "@parameters('ReportFolder')",
+                      "name": "@{replace(body('Bericht_anfordern')?['report_name'], '.xlsx', '')}_@{formatDateTime(utcNow(), 'yyyyMMdd-HHmmss')}.xlsx",
+                      "body": "@base64ToBinary(body('Bericht_anfordern')?['report_base64'])"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Bericht_Link": {
+                  "runAfter": {
+                    "Bericht_speichern": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "GetFileItem",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+                    },
+                    "parameters": {
+                      "dataset": "@parameters('SharePointSite')",
+                      "table": "@parameters('LibraryId')",
+                      "id": "@outputs('Bericht_speichern')?['body/ItemId']"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Team_informieren": {
+                  "runAfter": {
+                    "Bericht_Link": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "description": "Meldet Anzahl und Link im Kanal.",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_teams",
+                      "operationId": "PostMessageToConversation",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                    },
+                    "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Channel",
+                      "body/recipient/groupId": "@parameters('TeamsTeamId')",
+                      "body/recipient/channelId": "@parameters('TeamsChannelId')",
+                      "body/messageBody": "<p>Werbecontrolling @{outputs('Quartal')}: @{body('Bericht_anfordern')?['finding_count']} Auffälligkeiten, @{body('Bericht_anfordern')?['skipped_count']} Zeilen nicht zugeordnet.</p><p><a href=\"@{outputs('Bericht_Link')?['body/{Link}']}\">Bericht öffnen</a></p>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          }
+        },
+        "Fehler_melden": {
+          "runAfter": {
+            "Pruefung": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Scope",
+          "description": "Informiert die verantwortliche Person.",
+          "actions": {
+            "Grund": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": "@coalesce(body('Bericht_anfordern')?['error']?['message'], 'Ein Schritt im Flow ist fehlgeschlagen. Details stehen im Ausführungsverlauf.')"
+            },
+            "Verantwortliche_informieren": {
+              "runAfter": {
+                "Grund": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage/To": "@parameters('OwnerMail')",
+                  "emailMessage/Subject": "Werbecontrolling: Prüfung nicht abgeschlossen",
+                  "emailMessage/Body": "<p>Datei: @{triggerOutputs()?['body/{Path}']}@{triggerOutputs()?['body/{FilenameWithExtension}']}</p><p>Grund: @{outputs('Grund')}</p><p>Es wurde kein vollständiger Bericht gemeldet.</p>",
+                  "emailMessage/Importance": "High"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Lauf_als_Fehler_beenden": {
+              "runAfter": {
+                "Verantwortliche_informieren": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut"
+                ]
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "PruefungFehlgeschlagen",
+                  "message": "@{outputs('Grund')}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "connectionName": "REPLACE_CONNECTION_SHAREPOINT",
+        "source": "Invoker",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "tier": "NotSpecified"
+      },
+      "shared_teams": {
+        "connectionName": "REPLACE_CONNECTION_TEAMS",
+        "source": "Invoker",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_teams",
+        "tier": "NotSpecified"
+      },
+      "shared_office365": {
+        "connectionName": "REPLACE_CONNECTION_OUTLOOK",
+        "source": "Invoker",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+        "tier": "NotSpecified"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "key": "5817e0cbc989f23ebc4544aa688e2f0481c633a7d7ff1a690e427045c5a37c20",
+  "task": "rule_dead",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 518,
+  "tokens_out": 204,
+  "answer": {
+    "title_de": "Abrechnung ohne Tagegeld",
+    "title_en": "Expense claim without per diem",
+    "what_de": "Die Prozedur würde in der Tabelle „Abrechnung“ die Spalte „Betrag“ für die Zeilen 2 bis 200 füllen. Dafür nimmt sie den Wert aus „Fahrten“ in der Spalte „Kilometer“ derselben Zeile und multipliziert ihn mit dem festen Faktor 0,38. Andere Spalten werden nicht verändert.",
+    "what_en": "The procedure would fill the “Betrag” column in the “Abrechnung” sheet for rows 2 to 200. It takes the value from the “Kilometer” column in “Fahrten” in the same row and multiplies it by the fixed factor 0.38. No other columns are changed."
+  }
+}

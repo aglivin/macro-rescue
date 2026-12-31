@@ -1,0 +1,19 @@
+{
+  "key": "a21701ed89867c7873ac378d9a702bc20be64f80c8fc99b60d462a0e8244c05f",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1640,
+  "tokens_out": 699,
+  "answer": {
+    "title_de": "Abschlag ohne Erklärung",
+    "title_en": "Unexplained fixed deduction",
+    "what_de": "Aus Brutto und Rabatt wird ein Netto ermittelt. Danach wird der Wert mit 0,85 weiter gekürzt und nur dann in den Abgleich übernommen.",
+    "what_en": "Net amount is derived from gross and discount. The result is then reduced by 0.85 and only then added to the reconciliation sheet.",
+    "reason_de": "Aus den Spaltenüberschriften und dem Code ist nicht erkennbar, wofür die feste Kürzung steht. Ohne fachliche Erklärung bleibt offen, ob hier ein eigener Regelwert, eine Gebühr oder etwas anderes gemeint ist.",
+    "reason_en": "From the column headings and the code, it is not clear what the fixed reduction stands for. Without business explanation, it remains open whether this is a separate rule value, a fee, or something else.",
+    "example_de": "Beispiel: Brutto 100 und Rabatt 0. Der Code schreibt 85 in den Abgleich. Warum genau 85 % gelten sollen, ist aus der Stelle nicht ersichtlich.",
+    "example_en": "Example: gross 100 and discount 0. The code writes 85 to the reconciliation sheet. Why exactly 85% should apply is not visible from this location.",
+    "verdict": "question"
+  }
+}

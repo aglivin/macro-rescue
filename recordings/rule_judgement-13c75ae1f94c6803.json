@@ -1,0 +1,19 @@
+{
+  "key": "13c75ae1f94c6803e06cfd48affd691ea3e087358204f1d1809daeb34f346a1e",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1419,
+  "tokens_out": 322,
+  "answer": {
+    "title_de": "Startzeile für Ausgabe",
+    "title_en": "Starting row for output",
+    "what_de": "Hier beginnt die Befüllung des Blatts Abgleich in Zeile 5. Die vorherigen Zeilen bleiben frei, weil der Bereich ab Zeile 5 gelöscht und danach neu beschrieben wird.",
+    "what_en": "This starts filling the Abgleich sheet in row 5. The rows above stay empty because the range from row 5 onward is cleared first and then written again.",
+    "reason_de": "Die feste Zahl passt zur zuvor geleerten Ausgabefläche. Aus dem Code ist klar, dass hier nur die Startposition für die Ausgabe festgelegt wird, nicht ein fachlicher Wert.",
+    "reason_en": "The fixed number matches the output area that was cleared beforehand. The code clearly shows that this only sets the starting position for the output, not a business value.",
+    "example_de": "Eingabe: beliebige Werte in Start sowie in tmp2. Der Code schreibt die erste erzeugte Zeile in Abgleich in Zeile 5 und zählt danach weiter hoch.",
+    "example_en": "Input: any values in Start and in tmp2. The code writes the first generated row in Abgleich to row 5 and then continues counting upward.",
+    "verdict": "technical"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "key": "deb92f109b67c38faf175d9aaaa80ec62e335314e5ec62e3d3a8d63a4091e10b",
+  "task": "rule_check",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 2304,
+  "tokens_out": 907,
+  "answer": {
+    "texts": [
+      {
+        "number": 1,
+        "wrong": [
+          {
+            "field": "example",
+            "claim": "Der Code übernimmt 48 als Kosten für diese Fahrt.",
+            "evidence": "Im Code wird der Ticketpreis nur als ein Teil der Kosten übernommen. Danach kommen noch die Pauschale aus Stunden und Zielort, bei Vorlauf über 14 die Kürzung und am Ende der Kurs dazu."
+          }
+        ],
+        "corrected": {
+          "title_de": "Bahn-Text genau prüfen",
+          "title_en": "Check rail text exactly",
+          "what_de": "Bei diesem Verkehrsmittel wird der Ticketpreis aus der Fahrten-Tabelle übernommen. Nur bei genau dem Eintrag „Bahn“ gilt diese Sonderbehandlung; alles andere wird nicht dafür verwendet.",
+          "what_en": "For this mode of transport, the ticket price is taken from the travel sheet. Only the exact entry \"Bahn\" gets this special handling; anything else is not treated that way.",
+          "reason_de": "Aus Spalte und Code ist klar: Es geht um das Verkehrsmittel und um die Behandlung für Bahnfahrten. Der feste Text legt nur fest, für welchen Eintrag dieser Zweig gilt; dafür ist keine weitere Fachklärung nötig.",
+          "reason_en": "From the column and the code, it is clear that this is about the means of transport and the handling for rail trips. The fixed text only defines which entry uses this branch; no further business clarification is needed for that.",
+          "example_de": "Verkehrsmittel = „Bahn“, Ticketpreis = 48. Der Code übernimmt 48 als Ticketpreis für diese Fahrt; weitere Kosten können noch dazukommen.",
+          "example_en": "Means of transport = \"Bahn\", ticket price = 48. The code takes 48 as the ticket price for this trip; further costs may still be added."
+        }
+      },
+      {
+        "number": 2,
+        "wrong": [],
+        "corrected": null
+      },
+      {
+        "number": 3,
+        "wrong": [],
+        "corrected": null
+      }
+    ]
+  }
+}

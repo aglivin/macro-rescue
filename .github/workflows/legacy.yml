@@ -1,0 +1,35 @@
+name: legacy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "legacy/**"
+      - "data/**"
+      - "tools/make_data.py"
+      - "src/macro_rescue/brands/**"
+      - "src/macro_rescue/engine/**"
+      - "tests/legacy/**"
+  pull_request:
+    paths:
+      - "legacy/**"
+      - "data/**"
+      - "tools/make_data.py"
+      - "src/macro_rescue/brands/**"
+      - "src/macro_rescue/engine/**"
+      - "tests/legacy/**"
+
+permissions:
+  contents: read
+
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends libreoffice-calc
+      - run: soffice --version
+      - run: uv sync --locked --all-extras
+      - run: uv run pytest -q -m soffice tests/legacy

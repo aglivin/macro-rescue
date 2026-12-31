@@ -1,0 +1,19 @@
+{
+  "key": "118e2aa3c9d8ac90035b0f00e05b5189bae58f590692c6313b7e6379aa0cba1e",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 945,
+  "tokens_out": 485,
+  "answer": {
+    "title_de": "Stundenabhängiger Satz",
+    "title_en": "Hourly rate applies",
+    "what_de": "Bei einer Reisedauer über 3 Stunden und bis 11 Stunden wird der Betrag aus den Stunden mit 2,2 multipliziert. Bei mehr als 11 Stunden gilt ein fester Betrag; für Rom kommt zusätzlich ein Zuschlag dazu.",
+    "what_en": "For a trip duration over 3 hours and up to 11 hours, the amount is calculated by multiplying the hours by 2.2. For more than 11 hours, a fixed amount applies; for Rome, an extra surcharge is added.",
+    "reason_de": "Aus der Stelle ist klar erkennbar, dass hier ein stundenabhängiger Betrag berechnet wird. Die Zahl 2,2 ist nur die Höhe dieses Satzes; ein falsches Ergebnis für eine übliche Eingabe ist aus dem Code allein nicht ableitbar.",
+    "reason_en": "This line clearly calculates an amount based on hours. The value 2.2 is only the level of that rate; the code alone does not show that it produces a wrong result for a usual input.",
+    "example_de": "Eingabe: Stunden = 5, Ort ohne „Rom“. Ergebnis: Betrag = 5 × 2,2 = 11,0; bei Ort mit „Rom“ kommt danach noch 12 dazu.",
+    "example_en": "Input: Hours = 5, location without \"Rome\". Result: amount = 5 × 2.2 = 11.0; if the location contains \"Rome\", 12 is added afterward.",
+    "verdict": "rule"
+  }
+}

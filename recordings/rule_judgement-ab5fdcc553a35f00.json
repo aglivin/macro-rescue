@@ -1,0 +1,19 @@
+{
+  "key": "ab5fdcc553a35f008c54250107edbaf24dff734f66f2742fc74c9d7b83294ead",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1467,
+  "tokens_out": 392,
+  "answer": {
+    "title_de": "Startzeile für Ausgabe",
+    "title_en": "Starting row for output",
+    "what_de": "Die Ausgabe beginnt in Zeile 4 des Blatts „Status“. Nur Zeilen mit passender Ampelfarbe werden dort untereinander eingetragen.",
+    "what_en": "The output starts in row 4 on the “Status” sheet. Only rows with a matching traffic-light color are written there one below another.",
+    "reason_de": "Die feste Zahl legt hier nur die erste Schreibposition fest. Aus dem Code ist klar, dass davor keine Daten ausgegeben werden sollen; ein falsches Ergebnis bei üblicher Eingabe zeigt sich daraus nicht.",
+    "reason_en": "The fixed number only sets the first write position here. The code clearly shows that nothing should be output before that row; this does not reveal a wrong result for a typical input.",
+    "example_de": "Wenn im Blatt „Abgleich“ in den Zeilen 5 bis 7 drei passende Einträge stehen, schreibt der Code die erste passende Zeile in „Status“ ab Zeile 4, die nächste in Zeile 5, dann Zeile 6.",
+    "example_en": "If the “Abgleich” sheet has three matching entries in rows 5 to 7, the code writes the first matching row to “Status” starting in row 4, the next in row 5, then row 6.",
+    "verdict": "technical"
+  }
+}

@@ -1,0 +1,129 @@
+{
+ "evaluation": [
+  {
+   "method": "macro",
+   "precision": 0.9840933191940615,
+   "recall": 0.9789029535864979,
+   "false_hits": 15,
+   "missed": 16,
+   "to_review": 0
+  },
+  {
+   "method": "dictionary_fuzzy",
+   "precision": 1.0,
+   "recall": 0.9947257383966245,
+   "false_hits": 0,
+   "missed": 5,
+   "to_review": 5
+  },
+  {
+   "method": "with_llm",
+   "precision": 1.0,
+   "recall": 0.9957805907172996,
+   "false_hits": 0,
+   "missed": 4,
+   "to_review": 4
+  }
+ ],
+ "examples": [
+  {
+   "text": "Der neue Genuss: Kestrinn Spülmittel",
+   "source": {
+    "file": "werbetracking.csv",
+    "sheet": null,
+    "row": 139
+   },
+   "truth": "Kestrin",
+   "macro": "Kestrin",
+   "dictionary_fuzzy": "Kestrin",
+   "with_llm": "Kestrin",
+   "method": "fuzzy",
+   "reason": "Ähnliche Schreibweise von Kestrin"
+  },
+  {
+   "text": "Aktion! Feld Ora Gemüse zum Dauertiefpreis",
+   "source": {
+    "file": "werbetracking.csv",
+    "sheet": null,
+    "row": 152
+   },
+   "truth": "Feldora",
+   "macro": null,
+   "dictionary_fuzzy": "Feldora",
+   "with_llm": "Feldora",
+   "method": "dictionary",
+   "reason": "Schreibweise steht im Wörterbuch"
+  },
+  {
+   "text": "Aktion! Fedlora Karotten zum Dauertiefpreis",
+   "source": {
+    "file": "werbetracking.csv",
+    "sheet": null,
+    "row": 174
+   },
+   "truth": "Feldora",
+   "macro": null,
+   "dictionary_fuzzy": "Feldora",
+   "with_llm": "Feldora",
+   "method": "fuzzy",
+   "reason": "Ähnliche Schreibweise von Feldora"
+  },
+  {
+   "text": "Brennhof Bergkäse -25 %",
+   "source": {
+    "file": "werbetracking.csv",
+    "sheet": null,
+    "row": 347
+   },
+   "truth": "Brenhof",
+   "macro": "Brenhof",
+   "dictionary_fuzzy": null,
+   "with_llm": "Brenhof",
+   "method": "llm",
+   "reason": "Enthält das typische Produktwort \"Bergkäse\" für Milchprodukte."
+  },
+  {
+   "text": "Feldora Karotten in Brenhof Butter",
+   "source": {
+    "file": "werbetracking.csv",
+    "sheet": null,
+    "row": 111
+   },
+   "truth": "Feldora",
+   "macro": "Brenhof",
+   "dictionary_fuzzy": null,
+   "with_llm": null,
+   "method": "review",
+   "reason": "Mehrere Marken im Text: Feldora, Brenhof"
+  },
+  {
+   "text": "Almhütte zu vermieten, freie Termine",
+   "source": {
+    "file": "werbetracking.csv",
+    "sheet": null,
+    "row": 40
+   },
+   "truth": null,
+   "macro": null,
+   "dictionary_fuzzy": null,
+   "with_llm": null,
+   "method": "none",
+   "reason": "Keine eigene Marke erkannt"
+  },
+  {
+   "text": "Brennhofer Landmilch, frisch vom Hof",
+   "source": {
+    "file": "werbetracking.csv",
+    "sheet": null,
+    "row": 34
+   },
+   "truth": null,
+   "macro": "Brenhof",
+   "dictionary_fuzzy": null,
+   "with_llm": null,
+   "method": "none",
+   "reason": "Keine eigene Marke erkannt"
+  }
+ ],
+ "period": "2026-Q4"
+}

@@ -1,0 +1,52 @@
+{
+  "key": "f2dded8e5d0927ef0234b32cd02234b5ce631c33e8d3534be342b678ff449117",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1633,
+  "tokens_out": 842,
+  "answer": {
+    "items": [
+      {
+        "title_de": "Nur Werte ab Grenze",
+        "title_en": "Only values above threshold",
+        "what_de": "Nur Datensätze mit einem Bruttowerbewert von 50 oder mehr werden weiterverarbeitet. Kleinere Werte bleiben ohne Auswirkung auf die Folgeblätter.",
+        "what_en": "Only records with a gross advertising value of 50 or more are processed further. Smaller values have no effect on the following sheets.",
+        "group": "fachlich",
+        "line_from": 73,
+        "line_to": 75,
+        "quote": "        If IsNumeric(ws.Cells(r, 6).Value) Then betrag = ws.Cells(r, 6).Value\n        If betrag >= 50 Then\n            m = FindeMarke(ws.Cells(r, 5).Value)\n            If m <> \"\" Then\n                kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n                ws.Cells(r, 8).Value = kw"
+      },
+      {
+        "title_de": "Marke aus Sujettext ableiten",
+        "title_en": "Derive brand from subject text",
+        "what_de": "Die Marke wird aus dem Sujettext geprüft. Nur wenn eine Marke gefunden wird, laufen die weiteren fachlichen Schritte. Ohne gefundene Marke gibt es keinen Eintrag in den Zielspalten.",
+        "what_en": "The brand is checked from the subject text. Only when a brand is found do the further business steps continue. Without a found brand, there is no entry in the target columns.",
+        "group": "fachlich",
+        "line_from": 75,
+        "line_to": 79,
+        "quote": "            m = FindeMarke(ws.Cells(r, 5).Value)\n            If m <> \"\" Then\n                kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n                ws.Cells(r, 8).Value = kw\n                ws.Cells(r, 9).Value = m\n                z = Zeile(m, ws.Cells(r, 3).Value, kw)"
+      },
+      {
+        "title_de": "Kalenderwoche aus Datum",
+        "title_en": "Calendar week from date",
+        "what_de": "Aus dem Datum wird die Kalenderwoche ermittelt. Diese Woche wird in Tracking in die Spalte KW geschrieben und zusätzlich für die Zuordnung verwendet.",
+        "what_en": "The calendar week is derived from the date. This week is written to the KW column in Tracking and is also used for the assignment.",
+        "group": "fachlich",
+        "line_from": 77,
+        "line_to": 80,
+        "quote": "                kw = DatePart(\"ww\", ws.Cells(r, 2).Value)\n                ws.Cells(r, 8).Value = kw\n                ws.Cells(r, 9).Value = m\n                z = Zeile(m, ws.Cells(r, 3).Value, kw)\n                If z > 0 Then"
+      },
+      {
+        "title_de": "Betrag auf Abgleich addieren",
+        "title_en": "Add amount to reconciliation",
+        "what_de": "Wenn Marke, Mediengattung und Kalenderwoche eine Zielzeile finden, wird der Betrag in Abgleich in der Spalte für Tracking auf diese Zeile aufaddiert. Es gibt keine Änderung, wenn keine passende Zeile gefunden wird.",
+        "what_en": "If brand, media type and calendar week find a target row, the amount is added to the Tracking column in Abgleich for that row. There is no change if no matching row is found.",
+        "group": "fachlich",
+        "line_from": 80,
+        "line_to": 82,
+        "quote": "                z = Zeile(m, ws.Cells(r, 3).Value, kw)\n                If z > 0 Then\n                    ab.Cells(z, 7).Value = ab.Cells(z, 7).Value + betrag\n                End If\n            End If"
+      }
+    ]
+  }
+}

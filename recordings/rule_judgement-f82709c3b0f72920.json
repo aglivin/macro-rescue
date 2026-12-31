@@ -1,0 +1,19 @@
+{
+  "key": "f82709c3b0f729200c8de91aa34e0055f810385faa6bb4cdf9625f6020dbf000",
+  "task": "rule_judgement",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1891,
+  "tokens_out": 455,
+  "answer": {
+    "title_de": "Wert bleibt aus Vorzeile",
+    "title_en": "Value stays from previous row",
+    "what_de": "In der Spalte mit dem Bruttowerbewert wird nur bei einer Zahl ein neuer Betrag übernommen. Steht dort kein Zahlwert, bleibt der alte Betrag aus der vorherigen Zeile erhalten und kann in der nächsten Prüfung weiterwirken.",
+    "what_en": "In the column with the gross value, a new amount is taken over only if the cell contains a number. If the cell does not contain a number, the previous amount from the earlier row remains and can be used in the next check.",
+    "reason_de": "Das führt bei einer üblichen Eingabe zu einem falschen Ergebnis: Eine Zeile mit leerem Feld oder Text in der Wertspalte kann wegen des alten Betrags trotzdem als groß genug behandelt werden. Die Sonderbehandlung ist daher nicht nur unklar, sondern kann falsche Daten übernehmen.",
+    "reason_en": "This causes a wrong result with a common input: a row with an empty cell or text in the value column can still be treated as large enough because the old amount is reused. So this is not just unclear special handling; it can carry over a wrong value.",
+    "example_de": "Steht in einer Zeile in der Spalte Bruttowerbewert kein Zahlwert, zum Beispiel leer oder ein Strich, und hatte die Zeile davor 80, dann bleibt 80 erhalten. Die folgende Prüfung auf mindestens 50 fällt dann trotz fehlendem neuen Betrag positiv aus.",
+    "example_en": "If one row has no numeric entry in the gross-value column, for example empty or a dash, and the previous row had 80, then 80 remains. The next check for at least 50 then succeeds even though there is no new amount in that row.",
+    "verdict": "mistake"
+  }
+}

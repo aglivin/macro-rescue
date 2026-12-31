@@ -1,0 +1,42 @@
+{
+  "key": "8be0d89030fae913dd5d786cfbfde274dc9025eca2b24cc4c5eeec457d2a82ba",
+  "task": "rule_survey",
+  "model": "gpt-5.4-mini",
+  "recorded_on": "2026-12-31",
+  "tokens_in": 1484,
+  "tokens_out": 718,
+  "answer": {
+    "items": [
+      {
+        "title_de": "KW muss im Bereich liegen",
+        "title_en": "KW must be in range",
+        "what_de": "Nur Kalenderwochen zwischen den Werten in Start!C5 und Start!C6 werden verarbeitet. Liegt die Kalenderwoche darunter oder darüber, endet die Funktion ohne Ergebnis.",
+        "what_en": "Only calendar weeks between the values in Start!C5 and Start!C6 are processed. If the calendar week is below or above that range, the function ends without a result.",
+        "group": "fachlich",
+        "line_from": 17,
+        "line_to": 19,
+        "quote": "von = Sheets(\"Start\").Range(\"C5\").Value\nbis = Sheets(\"Start\").Range(\"C6\").Value\nIf kw < von Or kw > bis Then Exit Function"
+      },
+      {
+        "title_de": "Marke und Medium zuordnen",
+        "title_en": "Assign brand and medium",
+        "what_de": "Die Marke wird in den ersten 8 Zeilen von tmp2 über Spalte A gesucht. Die Mediengattung wird in den ersten 6 Zeilen von tmp2 über Spalte D gesucht. Wenn einer der beiden Werte nicht gefunden wird, endet die Funktion ohne Ergebnis.",
+        "what_en": "The brand is searched in the first 8 rows of tmp2 via column A. The media type is searched in the first 6 rows of tmp2 via column D. If either value is not found, the function ends without a result.",
+        "group": "technisch",
+        "line_from": 20,
+        "line_to": 28,
+        "quote": "a = 0\nb = 0\nFor i = 1 To 8\n    If Sheets(\"tmp2\").Cells(i, 1).Value = m Then a = i\nNext i\nFor i = 1 To 6\n    If Sheets(\"tmp2\").Cells(i, 4).Value = g Then b = i\nNext i\nIf a = 0 Or b = 0 Then Exit Function"
+      },
+      {
+        "title_de": "Zielzeile aus Schlüsseln berechnen",
+        "title_en": "Compute target row from keys",
+        "what_de": "Die Ausgabezeile beginnt bei 5. Sie wird aus Marke, Mediengattung und Kalenderwoche zusammengesetzt. Die Kalenderwochen werden dabei nur als Abstand zum unteren Grenzwert verwendet.",
+        "what_en": "The output row starts at 5. It is composed from brand, media type, and calendar week. The calendar weeks are used only as an offset from the lower boundary.",
+        "group": "technisch",
+        "line_from": 29,
+        "line_to": 30,
+        "quote": "n = bis - von + 1\nZeile = 5 + (a - 1) * 6 * n + (b - 1) * n + kw - von\nEnd Function"
+      }
+    ]
+  }
+}
