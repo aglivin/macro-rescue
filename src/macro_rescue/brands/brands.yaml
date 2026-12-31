@@ -1,0 +1,32 @@
+thresholds:
+  accept: 0.82
+  reject: 0.65
+  context: 0.08
+brands:
+  Tarkona:
+    products: [kaffee, kaffeebohnen, espresso, crema, bohnen]
+    variants: [tarkonna, tarcona]
+  Sorvelin:
+    products: [pflege, shampoo, creme, lotion, duschgel, seife]
+    variants: [sorvellin]
+  Quellmar:
+    products: [mineralwasser, wasser, sprudel, still, prickelnd]
+    variants: [quelmar, quellmaar]
+  Brenhof:
+    products: [milch, butter, kaese, käse, joghurt, molkerei, rahm]
+    variants: [brenhoff]
+  Feldora:
+    products: [gemüse, gemuese, salat, erbsen, karotten, kraut]
+    variants: [felldora]
+  Almedo:
+    products: [snacks, chips, nüsse, nuesse, cracker]
+    variants: [almeddo]
+  Kestrin:
+    products: [reinigung, reiniger, putzmittel, spülmittel, allzweckreiniger, waschmittel]
+    variants: [cestrin, kestrien]
+  Brauwin:
+    products: [bier, pils, märzen, helles, bockbier, radler]
+    variants: [brauvin]
+false_friends: [quelle, brennholz, brauwirt, feldherr, almhütte, brennhofer]
+unsure:
+  brennhof: Brenhof
