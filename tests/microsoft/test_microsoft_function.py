@@ -1,19 +1,24 @@
 import base64
 import io
 import json
+import threading
 import zipfile
+from dataclasses import replace
 
 import pytest
 import service
 import yaml
-from build_function_package import build, contract_rules
+from build_function_package import build
 from jsonschema import Draft4Validator
 
-from macro_rescue.contracts import CellKey, Finding, Rule, RunResult, SourceRef
+from macro_rescue.contracts import BrandMatch, CellKey, Finding, Rule, RunResult, Skipped, SourceRef
 
 SOURCE = SourceRef("mediaplan.xlsx", "Mediaplan", 17, "Tarkona;TV")
 KEY = CellKey("2026-Q4", "Tarkona", "TV", 41)
 FINDING = Finding("F1", "abweichung", "hoch", KEY, 100.0, 90.0, -10.0, "de", "en", (SOURCE,))
+
+
+SKIPPED = Skipped(SOURCE, "KW 12 liegt nicht in 2026-Q4.")
 
 
 class EngineError(Exception):
@@ -47,7 +52,9 @@ def request_body(**changes) -> dict:
 def fake_run(folder, profile="corrected", fixes=None, resolver=None):
     names = sorted(path.name for path in folder.iterdir())
     assert names == sorted(service.EXPECTED_FILES)
-    return RunResult(folder.name, profile, (), (FINDING,), (), {"auftraege.csv": 1}, 0.1)
+    return RunResult(
+        folder.name, profile, (), (FINDING,), (), {"auftraege.csv": 1}, 0.1, (SKIPPED,)
+    )
 
 
 def fake_write(result, rules, path):
@@ -76,6 +83,9 @@ def test_reconcile_returns_findings_and_report(root):
     assert reply.status == 200
     assert reply.body["finding_count"] == 1
     assert reply.body["findings"][0]["sources"][0]["row"] == 17
+    assert reply.body["skipped_count"] == 1
+    assert reply.body["skipped"][0]["reason"] == "KW 12 liegt nicht in 2026-Q4."
+    assert reply.body["skipped"][0]["source"]["row"] == 17
     assert reply.body["report_name"] == "Pruefbericht_2026-Q4.xlsx"
     assert base64.b64decode(reply.body["report_base64"]) == b"report 2026-Q4 1"
     assert reply.body["model_used"] is False
@@ -201,6 +211,11 @@ def test_function_app_routes_and_responses(monkeypatch):
     assert json.loads(response.get_body())["error"]["message"] == "für"
 
 
+def test_function_reads_the_rules_of_the_site(root, tmp_path):
+    assert len(service.read_rules(root / "site" / "data" / "rules.json", Rule)) == 15
+    assert service.read_rules(tmp_path / "rules.json", Rule) == []
+
+
 def test_package_holds_engine_rules_and_function(root, tmp_path):
     for folder in ("microsoft/function", "src/macro_rescue/engine/__pycache__", "site/data"):
         (tmp_path / folder).mkdir(parents=True)
@@ -225,7 +240,34 @@ def test_package_holds_engine_rules_and_function(root, tmp_path):
     }
 
 
-def test_packaged_rules_fit_the_contract(root):
-    text = (root / "site/data/rules.json").read_text("utf-8")
-    rules = [Rule(**item) for item in json.loads(contract_rules(text))]
-    assert [rule.id for rule in rules] == [item["id"] for item in json.loads(text)]
+def test_slow_model_sends_the_texts_to_review():
+    release = threading.Event()
+    texts = [(SOURCE, "Tarkonna"), (SOURCE, "Brenhoff")]
+    try:
+        found = service.with_deadline(lambda _: release.wait(10), 0.05)(texts)
+    finally:
+        release.set()
+    assert [(match.text, match.brand, match.method) for match in found] == [
+        ("Tarkonna", None, "review"),
+        ("Brenhoff", None, "review"),
+    ]
+
+
+def test_fast_model_keeps_its_answer():
+    answer = [BrandMatch(SOURCE, "Tarkonna", "Tarkona", "llm", 0.0, "")]
+    assert service.with_deadline(lambda _: answer, 5)([(SOURCE, "Tarkonna")]) == answer
+
+
+def test_model_deadline_leaves_time_for_the_flow(root):
+    flow = json.loads((root / "microsoft/power-automate/flow.json").read_text("utf-8"))
+    assert '"timeout": "PT2M"' in json.dumps(flow)
+    assert service.MODEL_SECONDS <= 60
+
+
+@pytest.mark.parametrize(("method", "used"), [("llm", True), ("review", False)])
+def test_model_used_means_that_the_model_answered(method, used):
+    def run(folder, **options):
+        match = BrandMatch(SOURCE, "Tarkonna", None, method, 0.0, "")
+        return replace(fake_run(folder, **options), matches=(match,))
+
+    assert call(request_body(), run=run).body["model_used"] is used

@@ -9,9 +9,13 @@
     Kino: Cinema
     Online: Online
 - rule: R03
-  title: Markenerkennung
+  title: Sonderfall BRENNHOF
   macro_spelling: BRENNHOF
   macro_brand: Brenhof
+- rule: M01
+  title: Markenerkennung
+  replaces: R02
+  includes: [R03]
 - rule: R04
   title: Toleranz je Mediengattung
   default: 0.1

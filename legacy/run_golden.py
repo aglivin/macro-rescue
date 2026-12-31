@@ -8,7 +8,7 @@ from pathlib import Path
 import openpyxl
 
 from legacy.build.libreoffice import run_macro
-from legacy.build.workbook import LABELS, ROOT, WEEKS, build
+from legacy.build.workbook import DATA, LABELS, ROOT, WEEKS, build
 
 BOOK = ROOT / "legacy" / "Werbecontrolling_v7_final_NEU.xlsm"
 GOLDEN = ROOT / "legacy" / "golden"
@@ -44,10 +44,12 @@ def execute(book: Path) -> list[dict[str, str]]:
         return read_result(target)
 
 
-def execute_period(period: str, sources: dict[str, str] | None = None) -> list[dict[str, str]]:
+def execute_period(
+    period: str, sources: dict[str, str] | None = None, data: Path = DATA
+) -> list[dict[str, str]]:
     with tempfile.TemporaryDirectory() as folder:
         book = Path(folder) / "book.xlsm"
-        build(book, period, sources)
+        build(book, period, sources, data=data)
         return execute(book)
 
 
@@ -56,8 +58,8 @@ def read_golden(period: str) -> list[dict[str, str]]:
         return list(csv.DictReader(handle, delimiter=";"))
 
 
-def write_golden(period: str, rows: list[dict[str, str]]) -> None:
-    with (GOLDEN / f"{period}.csv").open("w", encoding="utf-8", newline="") as handle:
+def write_golden(target: Path, rows: list[dict[str, str]]) -> None:
+    with target.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, COLUMNS, delimiter=";", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
@@ -68,7 +70,7 @@ def main() -> None:
     parser.add_argument("periods", nargs="*", default=list(WEEKS))
     for period in parser.parse_args().periods:
         rows = execute_period(period)
-        write_golden(period, rows)
+        write_golden(GOLDEN / f"{period}.csv", rows)
         if period == BOOK_PERIOD:
             build(BOOK, period, result=rows)
         print(period, len(rows), "cells")

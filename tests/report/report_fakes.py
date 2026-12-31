@@ -21,7 +21,7 @@ FILES = (
     "agentur_report.xlsx",
     "online_sujets.csv",
 )
-FIXES = frozenset({"R01", "R03", "R08", "R11"})
+FIXES = frozenset({"R01", "R03", "M01", "R08", "R11"})
 
 SOURCE = SourceRef("auftraege.csv", None, 7, "A7;Tarkona;TV")
 SHEET_SOURCE = SourceRef("agentur_report.xlsx", "Report", 12, "Tarkona 41 TV")
@@ -112,6 +112,13 @@ def evaluate(folder, resolver=None):
     return {"evaluation": [row], "examples": [{"text": "Tarkona", "source": "x"}]}
 
 
+def status_quality(folder, resolver=None):
+    example = {"corrected": "pruefen", "texts": [{"method": "review"}]}
+    silent = {"corrected": "ok", "texts": [{"method": "fuzzy"}]}
+    return {"cells": 4, "macro_wrong": 3, "corrected_wrong": 2,
+            "corrected_wrong_examples": [example, silent]}  # fmt: skip
+
+
 def install(monkeypatch, with_llm=True):
     engine = Engine()
 
@@ -135,6 +142,7 @@ def install(monkeypatch, with_llm=True):
            catalogue=lambda workbook, client: rules())  # fmt: skip
     module("macro_rescue.llm", RecordedClient=Recorded, AzureClient=object,
            RecordingClient=lambda client, folder: Recorded(folder))  # fmt: skip
+    module("macro_rescue.report.quality", status_quality=status_quality)
     monkeypatch.setattr("macro_rescue.report.pipeline.reviewed", reviewed)
     monkeypatch.setattr("macro_rescue.report.site.workbook_view", lambda xlsm: {"tmp2": {}})
     monkeypatch.setattr("macro_rescue.report.site.button_cells", lambda xlsm: {})

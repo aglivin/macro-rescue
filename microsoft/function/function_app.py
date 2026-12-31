@@ -59,13 +59,11 @@ def make_resolver():
     from macro_rescue.brands import llm as brands_llm
     from macro_rescue.llm import AzureClient
 
-    return brands_llm.make_resolver(AzureClient())
+    return service.with_deadline(brands_llm.make_resolver(AzureClient()))
 
 
 @cache
 def load_rules() -> list:
     from macro_rescue.contracts import Rule
 
-    if not RULES_FILE.is_file():
-        return []
-    return [Rule(**item) for item in json.loads(RULES_FILE.read_text(encoding="utf-8"))]
+    return service.read_rules(RULES_FILE, Rule)

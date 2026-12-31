@@ -2,6 +2,7 @@ from collections import Counter
 from collections.abc import Callable
 from contextlib import suppress
 from dataclasses import dataclass, field
+from functools import partial
 
 from ..brands import match
 from ..brands.vocabulary import fold
@@ -13,6 +14,10 @@ from .weeks import Quarter, iso_week, macro_week
 
 ONLINE = "Online"
 TRACKED = "Bruttowerbewert"
+EUROS_ONLINE = (
+    "Online wird nach Sujets gezählt, nicht nach Euro. "
+    "Der Betrag im Werbetracking ist nicht mitgezählt."
+)
 Place = tuple[str, str, int]
 
 
@@ -132,12 +137,13 @@ class Collector:
 
     def _plan(self) -> None:
         keep = round(1 - rulebook()["R05"]["commission"], 10)
+        share = partial(parse_share, limited=self.strict)
         for row in self._used(self.inputs.plan):
             slot = self._slot(row)
             if slot is None:
                 continue
             gross = self._amount(slot, "plan", row, "Brutto")
-            discount = self._amount(slot, "plan", row, "Rabatt", parse_share)
+            discount = self._amount(slot, "plan", row, "Rabatt", share)
             if gross is not None and discount is not None:
                 slot.add("plan", row, gross * (1 - discount) * keep)
 
@@ -188,8 +194,9 @@ class Collector:
                 slot.add("tracking", row, 1)
 
     def _matched(self, spots: list[tuple[Row, str]], resolver: Callable | None) -> list[str]:
-        if "R03" not in self.fixes:
-            return [macro_brand(text)[0] for _, text in spots]
+        if "M01" not in self.fixes:
+            found = [macro_brand(text) for _, text in spots]
+            return ["" if extra and "R03" in self.fixes else brand for brand, extra in found]
         self.matches = match([(row.source, text) for row, text in spots], resolver)
         for (row, _), result in zip(spots, self.matches, strict=True):
             if result.method == "review":
@@ -207,6 +214,8 @@ class Collector:
         fixed_week = "R01" in self.fixes
         try:
             day, medium = row.day(), self._medium(row)
+            if self.strict and medium == ONLINE and TRACKED in row.values:
+                raise row.problem(EUROS_ONLINE)
             inside = self.quarter.contains(day)
             if self.strict and not inside:
                 raise row.problem(f"{day:%d.%m.%Y} liegt nicht in {self.quarter.period}.")
@@ -215,8 +224,11 @@ class Collector:
                 self._skip(problem)
             return None
         week = iso_week(day) if fixed_week else macro_week(day)
-        if extra or brand != old_brand:
-            self._touch("R03", (brand, medium, week), (old_brand, medium, week))
+        if extra:
+            self._touch("R03", (old_brand, medium, week))
+        listed = "" if extra else old_brand
+        if "M01" in self.fixes and brand != listed:
+            self._touch("M01", (brand, medium, week), (listed, medium, week))
         if iso_week(day) != macro_week(day):
             self._touch("R01", (brand, medium, iso_week(day)), (brand, medium, macro_week(day)))
         return (brand, medium, week) if brand and (inside or not fixed_week) else None

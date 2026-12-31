@@ -1,8 +1,10 @@
 import { h, redraw, statusMark } from "./dom.js";
 import { measured, mediaName } from "./findings.js";
-import { attribution, changedMeasures, correctedCells, differences, isShared, keyId } from "./model.js";
+import { attribution, changedMeasures, correctedCells, differences, isShared, keyId, switched } from "./model.js";
 
 const squareSize = (count) => `${Math.max(8, Math.min(20, Math.sqrt(85000 / count) - 2)).toFixed(1)}px`;
+
+const firstSentence = (text) => text.split(/(?<=\.)\s/)[0];
 
 export function createProof(root) {
   const state = { on: new Set() };
@@ -58,9 +60,9 @@ export function createProof(root) {
   }
 
   function example(fix, on, ctx) {
-    const { t, f } = ctx;
+    const { t } = ctx;
     const { key, before, after } = fix.example;
-    const place = [key.brand, mediaName(key.media, t), `${t("c4_kw")} ${key.kw}`, f.period(key.period)].join(", ");
+    const place = [key.brand, mediaName(key.media, t), `${t("c4_kw")} ${key.kw}`].join(", ");
     return h(
       "div",
       { class: "example" },
@@ -101,16 +103,14 @@ export function createProof(root) {
         "data-focus": id,
         checked: on,
         onchange: (event) => {
-          if (event.currentTarget.checked) state.on.add(fix.rule);
-          else state.on.delete(fix.rule);
+          state.on = switched(state.on, fix.rule, event.currentTarget.checked, data.comparison.fixes);
           state.render();
         },
       }),
       h(
         "div",
         { class: "fix-text" },
-        h("label", { for: id }, rule?.[`title_${language}`] ?? fix[`title_${language}`] ?? fix.rule),
-        h("p", null, rule?.[`what_${language}`] ?? fix[`what_${language}`], language === "de" && rule?.note && ` ${rule.note}`),
+        h("label", { for: id }, fix[`title_${language}`]),
       ),
       h(
         "p",
@@ -118,16 +118,30 @@ export function createProof(root) {
         h("strong", null, t("c3_cells", { n: f.whole(fix.cells_changed) })),
         h("span", null, t("c3_status_changed", { n: f.whole(fix.status_changed) })),
       ),
+      h("p", { class: "fix-what" }, fix.kind === "method" ? t("c3_method_text") : firstSentence(rule[`what_${language}`])),
       example(fix, on, ctx),
     );
   }
 
-  function sharedRow(fix, { t, f }) {
+  function sharedRow(fix, { t, f, language }) {
     return h(
       "li",
       { class: "fix fix-shared" },
-      h("p", { class: "fix-text" }, t(`fix_${fix.rule}`)),
+      h("p", { class: "fix-text" }, fix[`title_${language}`]),
       h("p", { class: "fix-count" }, h("strong", null, t("c3_cells", { n: f.whole(fix.cells_changed) }))),
+    );
+  }
+
+  function group(kind, members, ctx) {
+    const count = members.length;
+    if (count === 0) return null;
+    const { t } = ctx;
+    const title = kind !== "shared" && t(`c3_group_${kind}${count === 1 ? "_one" : ""}`, { n: t(`number_${count}`) });
+    return h(
+      "section",
+      { class: "fix-group" },
+      title && h("h4", null, title),
+      h("ul", null, members.map((fix) => (kind === "shared" ? sharedRow(fix, ctx) : fixRow(fix, ctx)))),
     );
   }
 
@@ -143,7 +157,7 @@ export function createProof(root) {
       h(
         "div",
         { class: "fixes-head" },
-        h("h3", null, t("c3_fixes")),
+        h("h3", null, t("c3_changes")),
         h(
           "button",
           {
@@ -169,7 +183,11 @@ export function createProof(root) {
         h("strong", null, t("c3_progress", { n: f.whole(corrected.size), total: f.whole(total) })),
         changed.size === total && h("span", null, t("c3_sum_ok")),
       ),
-      h("ul", { class: "fix-list", "data-scroll": "fixes" }, list.map((fix) => (single.includes(fix) ? fixRow(fix, ctx) : sharedRow(fix, ctx)))),
+      h(
+        "div",
+        { class: "fix-list", "data-scroll": "fixes" },
+        ["mistake", "method", "shared"].map((kind) => group(kind, list.filter((fix) => fix.kind === kind), ctx)),
+      ),
     );
   }
 

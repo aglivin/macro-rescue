@@ -4,6 +4,7 @@ from pathlib import Path
 from macro_rescue.report import compare, pipeline
 from macro_rescue.report.sheets import button_cells, workbook_view
 
+COUNTS = ("cells", "macro_wrong", "corrected_wrong")
 COMPACT = ("cells.json", "legacy.json")
 
 
@@ -28,7 +29,25 @@ def _legacy(workbook: dict, xlsm: Path) -> dict:
 
 def _rule(entry) -> dict:
     review = {"proposals": list(entry.proposals), "model_kind": entry.model_kind}
-    return entry.rule.to_dict() | review | {"note": entry.note}
+    titles = {"model_title_de": entry.model_title_de, "model_title_en": entry.model_title_en}
+    return entry.rule.to_dict() | review | titles | {"note": entry.note}
+
+
+def _listed(example: dict) -> bool:
+    texts = example["texts"]
+    in_review = bool(texts) and all(text["method"] == "review" for text in texts)
+    return in_review and example["corrected"] == "pruefen"
+
+
+def _quality(found: dict[str, dict]) -> dict:
+    periods = {
+        period: {name: quality[name] for name in COUNTS}
+        | {"on_review_list": sum(map(_listed, quality["corrected_wrong_examples"]))}
+        for period, quality in found.items()
+    }
+    names = (*COUNTS, "on_review_list")
+    totals = {name: sum(row[name] for row in periods.values()) for name in names}
+    return totals | {"periods": periods}
 
 
 def _run(corrected: dict, records: list[dict]) -> dict:
@@ -61,6 +80,8 @@ def export(target: Path, root: Path = Path(), llm: str = "recorded") -> None:
     xlsm = root / pipeline.WORKBOOK
     rules = pipeline.reviewed(root, llm_client)
     brands = pipeline.part("brands.evaluate").evaluate(folders[-1], resolver=resolver)
+    measure = pipeline.part("report.quality").status_quality
+    quality = {folder.name: measure(folder, resolver) for folder in folders}
     corrected = {period: found["corrected"] for period, found in runs.items()}
     files = {
         "legacy.json": _legacy(pipeline.part("reader").extract(xlsm).to_dict(), xlsm),
@@ -75,6 +96,7 @@ def export(target: Path, root: Path = Path(), llm: str = "recorded") -> None:
         },
         "findings.json": {p: [f.to_dict() for f in r.findings] for p, r in corrected.items()},
         "brands.json": brands | {"period": folders[-1].name},
+        "quality.json": _quality(quality),
         "run.json": _run(corrected, list(getattr(llm_client, "used", {}).values())),
     }
     target.mkdir(parents=True, exist_ok=True)

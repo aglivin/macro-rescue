@@ -29,7 +29,9 @@ def test_the_review_turns_the_proposals_into_the_final_rules():
     truths = load_truth(case.truth)
     assert [(rule.id, rule.kind) for rule in rules] == [(t.id, t.kind) for t in truths]
     decisions = {"mistake": "fixed", "question": "open", "dead": "removed", "rule": "kept"}
-    assert all(rule.decision == decisions[rule.kind] for rule in rules)
+    decided = {rule.id: rule.decision for rule in rules}
+    assert decided.pop("R02") == "replaced"
+    assert decided == {t.id: decisions[t.kind] for t in truths if t.id != "R02"}
 
 
 def test_a_resumed_run_counts_the_replayed_answers():

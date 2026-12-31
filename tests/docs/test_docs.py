@@ -98,6 +98,15 @@ def test_numbers_are_generated(document):
     assert fill_numbers.fill(text, fill_numbers.numbers(ROOT), german) == text
 
 
+def test_no_number_is_missing():
+    values = fill_numbers.numbers(ROOT)
+    for document in DOCUMENTS:
+        text = document.read_text(encoding="utf-8")
+        assert ">tbd<" not in text, document.name
+        used = {match[2] for match in fill_numbers.MARKER.finditer(text)}
+        assert [name for name in used if values[name] is None] == [], document.name
+
+
 def test_every_readme_has_markers():
     for name in ("README.md", "README.de.md"):
         assert "<!-- n:golden_q3 -->" in (ROOT / name).read_text(encoding="utf-8")

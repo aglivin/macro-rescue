@@ -8,7 +8,7 @@ import { createProblem } from "./chapter-problem.js";
 import { createProof } from "./chapter-proof.js";
 import { createResult } from "./chapter-result.js";
 
-const FILES = ["legacy", "rules", "comparison", "cells", "findings", "brands", "run"];
+const FILES = ["legacy", "rules", "comparison", "cells", "findings", "brands", "quality", "run"];
 const byId = (id) => document.getElementById(id);
 
 let language = pickLanguage(location.search);
@@ -36,7 +36,9 @@ function render() {
   const f = formatter(language);
   document.documentElement.lang = language;
   document.title = `macro-rescue: ${t("c1_title")}`;
+  const counts = data ? Object.fromEntries(Object.entries(data.quality).filter(([, value]) => Number.isFinite(value)).map(([name, value]) => [name, f.whole(value)])) : null;
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = t(node.dataset.t);
+  for (const node of document.querySelectorAll("[data-quality]")) node.textContent = counts ? t(node.dataset.quality, counts) : "";
   for (const node of document.querySelectorAll("[data-t-label]")) {
     node.setAttribute("aria-label", t(node.dataset.tLabel));
   }

@@ -36,10 +36,12 @@ def parse_amount(value: object) -> float | None:
     return -number if found["trailing"] or found["sign"] in ("-", "\u2212") else number
 
 
-def parse_share(value: object) -> float | None:
+def parse_share(value: object, limited: bool = True) -> float | None:
     text = clean(value)
     percent = text.endswith("%")
     number = parse_amount(text.removesuffix("%") if percent else value)
     if number is not None and percent:
         number /= 100
-    return number if number is not None and 0 <= number <= 1 else None
+    if limited and number is not None and not 0 <= number <= 1:
+        return None
+    return number

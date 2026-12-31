@@ -40,13 +40,16 @@ def score(matches: list[BrandMatch], truth: list[str]) -> dict[str, float | int]
     }
 
 
-def _labelled(folder: Path) -> tuple[list[Text], list[dict[str, str]]]:
+def labelled(folder: Path) -> tuple[list[Text], list[dict[str, str]]]:
     inputs = load(folder)
     columns = (
         (inputs.tracking, "TrackingID", "Sujettext"),
         (inputs.creatives, "SujetID", "Anzeigentext"),
     )
-    with (Path(folder) / "truth.csv").open(encoding="utf-8-sig", newline="") as handle:
+    path = Path(folder) / "truth.csv"
+    if not path.is_file():
+        raise InputError("Es fehlen Dateien: truth.csv.")
+    with path.open(encoding="utf-8-sig", newline="") as handle:
         known = {(row["Quelle"], row["ID"]): row for row in csv.DictReader(handle, delimiter=";")}
     texts, truth = [], []
     for rows, identifier, column in columns:
@@ -86,7 +89,7 @@ def _examples(found: dict[str, list[BrandMatch]], truth: list[dict[str, str]]) -
 
 def evaluate(folder: Path, resolver: Resolver | None = None) -> dict:
     """Compare three methods on every text of a quarter with the generator truth."""
-    texts, truth = _labelled(folder)
+    texts, truth = labelled(folder)
     found = {
         "macro": macro_baseline(texts),
         "dictionary_fuzzy": match(texts),
