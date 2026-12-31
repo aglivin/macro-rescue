@@ -1,0 +1,57 @@
+- rule: R02
+  title: Marken und Mediengattungen in der Reihenfolge der alten Liste
+  brands: [Tarkona, Sorvelin, Quellmar, Brenhof, Feldora, Almedo, Kestrin, Brauwin]
+  media:
+    TV: TV
+    Hörfunk: Radio
+    Print: Print
+    Außenwerbung: Outdoor
+    Kino: Cinema
+    Online: Online
+- rule: R03
+  title: Markenerkennung
+  macro_spelling: BRENNHOF
+  macro_brand: Brenhof
+- rule: R04
+  title: Toleranz je Mediengattung
+  default: 0.1
+  by_media:
+    TV: 0.05
+    Hörfunk: 0.05
+- rule: R05
+  title: Agenturprovision
+  commission: 0.15
+- rule: R06
+  title: Werbeabgabe
+  levy: 0.05
+  exempt: [Online]
+- rule: R07
+  title: Faktor auf den Bruttowerbewert
+  factor: 0.62
+- rule: R08
+  title: Stornierte Aufträge
+  macro_word: storniert
+  cancel_words: [storn, annull, cancel, widerrufen]
+- rule: R09
+  title: Mindestbetrag
+  minimum: 50
+- rule: R10
+  title: Farbe ist der Status
+  colours:
+    4: {name: gruen, status: ok}
+    6: {name: gelb, status: pruefen}
+    3: {name: rot, status: fehlt}
+  empty_status: leer
+- rule: R12
+  title: Kestrin vor KW 36
+  brand: Kestrin
+  before_week: 36
+- rule: E01
+  title: Schwere einer Auffälligkeit ab Betrag in Euro
+  severity:
+    fehlt_im_report: {hoch: 5000, mittel: 0}
+    getrackt_nicht_gemeldet: {hoch: 5000, mittel: 0}
+    nicht_beauftragt: {hoch: 5000, mittel: 0}
+    nicht_geplant: {hoch: 10000, mittel: 1000}
+    abweichung: {hoch: 2000, mittel: 300}
+    betrag_unlesbar: {mittel: 0}
