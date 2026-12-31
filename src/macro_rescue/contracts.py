@@ -81,6 +81,7 @@ class BrandMatch(Contract):
     method: str
     score: float
     reason: str
+    quote: str = ""
 
 
 @dataclass(frozen=True)

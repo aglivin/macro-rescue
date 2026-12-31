@@ -5,10 +5,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from zipfile import BadZipFile
 
 import openpyxl
-from openpyxl.utils.exceptions import InvalidFileException
 
 from ..contracts import SourceRef
 from ..errors import InputError
@@ -144,7 +142,7 @@ def _csv_lines(layout: Layout, content: bytes) -> Lines:
 def _sheet_lines(layout: Layout, content: bytes) -> Lines:
     try:
         book = openpyxl.load_workbook(io.BytesIO(content), data_only=True)
-    except (BadZipFile, InvalidFileException, KeyError, ValueError, OSError):
+    except Exception:
         raise InputError(f"{layout.file}: Die Datei ist keine lesbare Excel-Datei.") from None
     if layout.sheet not in book.sheetnames:
         raise InputError(f"{layout.file}: Das Blatt „{layout.sheet}“ fehlt.")

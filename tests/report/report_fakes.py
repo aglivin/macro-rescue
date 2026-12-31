@@ -56,6 +56,8 @@ def result(period="2026-Q4", profile="corrected"):
     matches = (
         BrandMatch(SOURCE, "Tarkonna\x07 Gold", "Tarkona", "review", 0.71, "unsicher"),
         BrandMatch(SOURCE, "Sorvelin", "Sorvelin", "dictionary", 1.0, "exact"),
+        BrandMatch(SOURCE, "Brennhof Käse", "Brenhof", "llm", 0.7, "Produktwort", "Brennhof"),
+        BrandMatch(SHEET_SOURCE, "Brennhof Tor", None, "llm", 0.7, "Fremd", "Brennhof Tor"),
     )
     skipped = (Skipped(SOURCE, f"KW 12 liegt nicht in {period}."),)
     rows = {"auftraege.csv": 12}
