@@ -1,8 +1,15 @@
 import json
+from pathlib import Path
 
+import pytest
 from report_fakes import install, project
 
+from macro_rescue.reader import extract
 from macro_rescue.report import compare, site
+from macro_rescue.report.sheets import button_cells, workbook_view
+from macro_rescue.report.temporary_rules import temporary_rules_from_truth
+
+ROOT = Path(__file__).parents[2]
 
 
 def test_attribution_reconciles_with_overlap_and_combination(monkeypatch, tmp_path):
@@ -48,3 +55,51 @@ def test_export_writes_all_site_files(monkeypatch, tmp_path):
     assert run["model"] == "gpt-5.4-mini"
     assert (run["llm_calls"], run["tokens_in"], run["tokens_out"]) == (2, 20, 6)
     assert run["rows_read"] == {"2026-Q3": {"auftraege.csv": 12}, "2026-Q4": {"auftraege.csv": 12}}
+
+
+def test_committed_site_data_is_what_export_site_writes(tmp_path):
+    site.export(tmp_path, root=ROOT)
+    committed = ROOT / "site" / "data"
+    names = sorted(path.name for path in tmp_path.iterdir())
+    assert names == sorted(path.name for path in committed.glob("*.json"))
+    for name in names:
+        fresh, stored = (
+            json.loads((folder / name).read_text(encoding="utf-8"))
+            for folder in (tmp_path, committed)
+        )
+        if name == "run.json":
+            assert fresh.pop("seconds").keys() == stored.pop("seconds").keys()
+        assert fresh == stored, f"{name}: run `uv run macro-rescue export-site` and commit"
+
+
+def test_export_needs_the_macro_result(monkeypatch, tmp_path):
+    install(monkeypatch)
+    project(tmp_path)
+    (tmp_path / "legacy" / "golden" / "2026-Q3.csv").unlink()
+    with pytest.raises(FileNotFoundError, match="2026-Q3"):
+        site.export(tmp_path / "out", root=tmp_path)
+    assert not (tmp_path / "out").exists()
+
+
+def test_workbook_view_shows_the_real_cells():
+    view = workbook_view(ROOT / "legacy" / "Werbecontrolling_v7_final_NEU.xlsm")
+    sheet = view["Abgleich"]
+    assert [cell["text"] for cell in sheet["rows"][3]][:3] == ["Marke", "Medium", "KW"]
+    assert sheet["rows"][4][3] == {"text": "18171", "number": True}
+    assert sheet["row_count"] == 676
+    fills = {row[7].get("fill") for row in sheet["rows"] if len(row) > 7}
+    assert {"#00FF00", "#FFFF00", "#FF0000"} <= fills
+    assert view["Tracking"]["rows"][1][1]["text"] == "01.07.2026"
+
+
+def test_button_stands_where_the_file_has_it():
+    places = button_cells(ROOT / "legacy" / "Werbecontrolling_v7_final_NEU.xlsm")
+    assert places == {"AbgleichStarten": {"row": 4, "column": 5}}
+
+
+def test_temporary_rules_fit_the_macro():
+    workbook = extract(ROOT / "legacy" / "Werbecontrolling_v7_final_NEU.xlsm")
+    rules = temporary_rules_from_truth(ROOT / "legacy" / "TRUTH.yaml")
+    assert [rule.id for rule in rules] == [f"R{number:02}" for number in range(1, 16)]
+    for rule in rules:
+        assert rule.quote.splitlines()[0] in workbook.module(rule.module).lines[rule.line_from - 1]

@@ -11,6 +11,12 @@ export function sortMedia(names) {
   return [...names].sort((a, b) => place(a) - place(b));
 }
 
+export function measured(measure, value, media, { t, f }) {
+  if (value === null || value === undefined) return t("no_value");
+  if (measure === "tracking" && media === "Online") return t(value === 1 ? "creative" : "creatives", { n: f.whole(value) });
+  return f.euro(value);
+}
+
 export function severity(finding, t) {
   return h("span", { class: `severity severity-${finding.severity}` }, t(`severity_${finding.severity}`));
 }

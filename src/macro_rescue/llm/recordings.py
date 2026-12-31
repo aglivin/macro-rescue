@@ -26,6 +26,7 @@ class RecordedClient:
     def __init__(self, folder: Path = Path("recordings"), model: str = DEFAULT_MODEL):
         self.folder = folder
         self.model = model
+        self.used: dict[str, dict] = {}
 
     def ask[T: BaseModel](self, task: str, prompt: str, schema: type[T]) -> T:
         path = _path(self.folder, task, recording_key(task, self.model, prompt, schema))
@@ -35,9 +36,12 @@ class RecordedClient:
                 "the prompt or the schema changed. Record it again with the live model."
             )
         try:
-            return schema.model_validate(json.loads(path.read_text("utf-8"))["answer"])
+            recording = json.loads(path.read_text("utf-8"))
+            answer = schema.model_validate(recording["answer"])
         except (ValidationError, ValueError, KeyError) as error:
             raise LlmUnavailable(f"Recording {path.name} is damaged") from error
+        self.used[path.name] = recording
+        return answer
 
 
 class RecordingClient:

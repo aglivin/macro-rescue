@@ -189,7 +189,7 @@ def watch(
 @app.command("export-site")
 def export_site(
     target: Annotated[Path, typer.Argument(help="Target folder.")] = Path("site/data"),
-    llm: LlmOption = Llm.auto,
+    llm: LlmOption = Llm.recorded,
 ) -> None:
     """Write the JSON files of the demo site."""
     with german_errors():

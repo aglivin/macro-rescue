@@ -1,1 +1,1807 @@
-{"periods":[{"period":"2026-Q3","cells":145,"equal":145,"different":0},{"period":"2026-Q4","cells":190,"equal":190,"different":0}],"fixes":[{"rule":"R01","cells_changed":6,"status_changed":6,"example":{"key":{"period":"2026-Q3","brand":"Tarkona","media":"Hörfunk","kw":29},"before":{"plan":3885.79,"order":3341.78,"agency":3869.49,"tracking":3829.58,"status":"pruefen"},"after":{"plan":3885.79,"order":3885.79,"agency":3869.49,"tracking":3829.58,"status":"ok"}}},{"rule":"R03","cells_changed":6,"status_changed":0,"example":{"key":{"period":"2026-Q3","brand":"Brenhof","media":"Print","kw":32},"before":{"plan":2816.09,"order":2816.09,"agency":2801.5,"tracking":5620.22,"status":"ok"},"after":{"plan":2816.09,"order":2816.09,"agency":2801.5,"tracking":2958.01,"status":"ok"}}},{"rule":"R08","cells_changed":8,"status_changed":8,"example":{"key":{"period":"2026-Q3","brand":"Sorvelin","media":"Print","kw":33},"before":{"plan":3428.19,"order":3428.19,"agency":3464.17,"tracking":3566.48,"status":"ok"},"after":{"plan":3428.19,"order":null,"agency":3464.17,"tracking":3566.48,"status":"pruefen"}}},{"rule":"R11","cells_changed":5,"status_changed":5,"example":{"key":{"period":"2026-Q3","brand":"Sorvelin","media":"Hörfunk","kw":31},"before":{"plan":5294.76,"order":5294.76,"agency":5305.54,"tracking":5452.23,"status":"ok"},"after":{"plan":5294.76,"order":5294.76,"agency":null,"tracking":5452.23,"status":"fehlt"}}}],"total_changed":25}
+{
+ "periods": [
+  {
+   "period": "2026-Q3",
+   "cells": 672,
+   "equal": 672,
+   "different": 0
+  },
+  {
+   "period": "2026-Q4",
+   "cells": 672,
+   "equal": 672,
+   "different": 0
+  }
+ ],
+ "fixes": [
+  {
+   "rule": "R01",
+   "cells_changed": 51,
+   "status_changed": 41,
+   "example": {
+    "key": {
+     "period": "2026-Q4",
+     "brand": "Brenhof",
+     "media": "Außenwerbung",
+     "kw": 45
+    },
+    "before": {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 45
+     },
+     "plan": 8011.0,
+     "order": 8011.0,
+     "agency": 8011.0,
+     "tracking": 15960.0,
+     "status": "pruefen",
+     "rules": [
+      "R01",
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R10",
+      "R14"
+     ]
+    },
+    "after": {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 45
+     },
+     "plan": 8011.0,
+     "order": 8011.0,
+     "agency": 8011.0,
+     "tracking": 8076.0,
+     "status": "ok",
+     "rules": [
+      "R01",
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R10",
+      "R13",
+      "R14"
+     ]
+    }
+   },
+   "cells": [
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "Hörfunk",
+      "kw": 37
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "Hörfunk",
+      "kw": 38
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "TV",
+      "kw": 32
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brauwin",
+      "media": "Außenwerbung",
+      "kw": 33
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brauwin",
+      "media": "Außenwerbung",
+      "kw": 34
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Online",
+      "kw": 35
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Online",
+      "kw": 36
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 34
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 39
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 40
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Kestrin",
+      "media": "Hörfunk",
+      "kw": 37
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Kestrin",
+      "media": "Hörfunk",
+      "kw": 38
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "TV",
+      "kw": 34
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "TV",
+      "kw": 35
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "TV",
+      "kw": 38
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "TV",
+      "kw": 39
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Sorvelin",
+      "media": "Hörfunk",
+      "kw": 27
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Sorvelin",
+      "media": "Hörfunk",
+      "kw": 28
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Sorvelin",
+      "media": "TV",
+      "kw": 36
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Sorvelin",
+      "media": "TV",
+      "kw": 37
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 33
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 34
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 42
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 43
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 44
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 45
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "Hörfunk",
+      "kw": 48
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "Hörfunk",
+      "kw": 49
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 42
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 43
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 48
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 49
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Kestrin",
+      "media": "Hörfunk",
+      "kw": 40
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Kestrin",
+      "media": "Hörfunk",
+      "kw": 41
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Kestrin",
+      "media": "Hörfunk",
+      "kw": 52
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Kestrin",
+      "media": "Hörfunk",
+      "kw": 53
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Kestrin",
+      "media": "Online",
+      "kw": 43
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Kestrin",
+      "media": "Online",
+      "kw": 44
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Quellmar",
+      "media": "Hörfunk",
+      "kw": 43
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Quellmar",
+      "media": "Hörfunk",
+      "kw": 44
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Sorvelin",
+      "media": "Kino",
+      "kw": 44
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Sorvelin",
+      "media": "Kino",
+      "kw": 45
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Sorvelin",
+      "media": "Online",
+      "kw": 50
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Sorvelin",
+      "media": "Online",
+      "kw": 51
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Sorvelin",
+      "media": "Online",
+      "kw": 52
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Sorvelin",
+      "media": "Online",
+      "kw": 53
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "Hörfunk",
+      "kw": 47
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "Hörfunk",
+      "kw": 48
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 44
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 45
+     },
+     "rules": [
+      "R01"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 46
+     },
+     "rules": [
+      "R01"
+     ]
+    }
+   ]
+  },
+  {
+   "rule": "R03",
+   "cells_changed": 54,
+   "status_changed": 42,
+   "example": {
+    "key": {
+     "period": "2026-Q3",
+     "brand": "Almedo",
+     "media": "TV",
+     "kw": 38
+    },
+    "before": {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "TV",
+      "kw": 38
+     },
+     "plan": 25276.0,
+     "order": 25276.0,
+     "agency": 25276.0,
+     "tracking": 19381.0,
+     "status": "pruefen",
+     "rules": [
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R10",
+      "R14"
+     ]
+    },
+    "after": {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "TV",
+      "kw": 38
+     },
+     "plan": 25276.0,
+     "order": 25276.0,
+     "agency": 25276.0,
+     "tracking": 25561.0,
+     "status": "ok",
+     "rules": [
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R10",
+      "R13",
+      "R14"
+     ]
+    }
+   },
+   "cells": [
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "TV",
+      "kw": 35
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "TV",
+      "kw": 38
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brauwin",
+      "media": "Hörfunk",
+      "kw": 37
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brauwin",
+      "media": "Online",
+      "kw": 34
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brauwin",
+      "media": "Online",
+      "kw": 36
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 29
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 33
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 36
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Hörfunk",
+      "kw": 30
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Hörfunk",
+      "kw": 33
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Kino",
+      "kw": 27
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Online",
+      "kw": 29
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Online",
+      "kw": 37
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Print",
+      "kw": 38
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Print",
+      "kw": 39
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "TV",
+      "kw": 36
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "TV",
+      "kw": 37
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Feldora",
+      "media": "Online",
+      "kw": 39
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 31
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Kestrin",
+      "media": "Print",
+      "kw": 37
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "Hörfunk",
+      "kw": 35
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "Hörfunk",
+      "kw": 36
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "Hörfunk",
+      "kw": 37
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "Hörfunk",
+      "kw": 38
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "Hörfunk",
+      "kw": 40
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Sorvelin",
+      "media": "Außenwerbung",
+      "kw": 39
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Tarkona",
+      "media": "Print",
+      "kw": 31
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 35
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Almedo",
+      "media": "Außenwerbung",
+      "kw": 43
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Almedo",
+      "media": "Außenwerbung",
+      "kw": 44
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brauwin",
+      "media": "Online",
+      "kw": 45
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brauwin",
+      "media": "Online",
+      "kw": 52
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brauwin",
+      "media": "TV",
+      "kw": 47
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brauwin",
+      "media": "TV",
+      "kw": 48
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 49
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Hörfunk",
+      "kw": 40
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Hörfunk",
+      "kw": 43
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Hörfunk",
+      "kw": 45
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Kino",
+      "kw": 48
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Online",
+      "kw": 40
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Online",
+      "kw": 50
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Online",
+      "kw": 53
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Print",
+      "kw": 50
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Print",
+      "kw": 53
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "TV",
+      "kw": 42
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "TV",
+      "kw": 43
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "TV",
+      "kw": 47
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "TV",
+      "kw": 48
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "TV",
+      "kw": 50
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "Hörfunk",
+      "kw": 43
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "Hörfunk",
+      "kw": 47
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "Online",
+      "kw": 46
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Quellmar",
+      "media": "Außenwerbung",
+      "kw": 46
+     },
+     "rules": [
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "Kino",
+      "kw": 45
+     },
+     "rules": [
+      "R03"
+     ]
+    }
+   ]
+  },
+  {
+   "rule": "R08",
+   "cells_changed": 9,
+   "status_changed": 9,
+   "example": {
+    "key": {
+     "period": "2026-Q4",
+     "brand": "Tarkona",
+     "media": "TV",
+     "kw": 42
+    },
+    "before": {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 42
+     },
+     "plan": 23800.0,
+     "order": 23800.0,
+     "agency": null,
+     "tracking": null,
+     "status": "fehlt",
+     "rules": [
+      "R05",
+      "R06",
+      "R08",
+      "R10",
+      "R14"
+     ]
+    },
+    "after": {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 42
+     },
+     "plan": 23800.0,
+     "order": null,
+     "agency": null,
+     "tracking": null,
+     "status": "pruefen",
+     "rules": [
+      "R05",
+      "R06",
+      "R08",
+      "R10",
+      "R14"
+     ]
+    }
+   },
+   "cells": [
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "Hörfunk",
+      "kw": 36
+     },
+     "rules": [
+      "R08"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Kestrin",
+      "media": "Außenwerbung",
+      "kw": 36
+     },
+     "rules": [
+      "R08"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Kestrin",
+      "media": "Print",
+      "kw": 40
+     },
+     "rules": [
+      "R08"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Sorvelin",
+      "media": "Außenwerbung",
+      "kw": 32
+     },
+     "rules": [
+      "R08"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Außenwerbung",
+      "kw": 46
+     },
+     "rules": [
+      "R08"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "Online",
+      "kw": 49
+     },
+     "rules": [
+      "R08"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "Kino",
+      "kw": 49
+     },
+     "rules": [
+      "R08"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "Print",
+      "kw": 48
+     },
+     "rules": [
+      "R08"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 42
+     },
+     "rules": [
+      "R08"
+     ]
+    }
+   ]
+  },
+  {
+   "rule": "R11",
+   "cells_changed": 11,
+   "status_changed": 3,
+   "example": {
+    "key": {
+     "period": "2026-Q3",
+     "brand": "Quellmar",
+     "media": "TV",
+     "kw": 36
+    },
+    "before": {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "TV",
+      "kw": 36
+     },
+     "plan": 22941.0,
+     "order": 22941.0,
+     "agency": 22941.0,
+     "tracking": 23856.0,
+     "status": "ok",
+     "rules": [
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R10",
+      "R11",
+      "R13",
+      "R14"
+     ]
+    },
+    "after": {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "TV",
+      "kw": 36
+     },
+     "plan": 22941.0,
+     "order": 22941.0,
+     "agency": 22941.0,
+     "tracking": 20023.0,
+     "status": "pruefen",
+     "rules": [
+      "R02",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R10",
+      "R11",
+      "R14"
+     ]
+    }
+   },
+   "cells": [
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "Hörfunk",
+      "kw": 32
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Print",
+      "kw": 34
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Kestrin",
+      "media": "Kino",
+      "kw": 38
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Kestrin",
+      "media": "Kino",
+      "kw": 39
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Quellmar",
+      "media": "TV",
+      "kw": 36
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Almedo",
+      "media": "Print",
+      "kw": 50
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brauwin",
+      "media": "TV",
+      "kw": 41
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Feldora",
+      "media": "Hörfunk",
+      "kw": 41
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Kestrin",
+      "media": "Hörfunk",
+      "kw": 44
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Kestrin",
+      "media": "Hörfunk",
+      "kw": 51
+     },
+     "rules": [
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "Hörfunk",
+      "kw": 43
+     },
+     "rules": [
+      "R11"
+     ]
+    }
+   ]
+  },
+  {
+   "rule": "overlap",
+   "cells_changed": 9,
+   "status_changed": 6,
+   "example": {
+    "key": {
+     "period": "2026-Q3",
+     "brand": "Feldora",
+     "media": "TV",
+     "kw": 35
+    },
+    "before": {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 35
+     },
+     "plan": 11645.0,
+     "order": 11645.0,
+     "agency": null,
+     "tracking": 5409.0,
+     "status": "fehlt",
+     "rules": [
+      "R01",
+      "R02",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R10",
+      "R14"
+     ]
+    },
+    "after": {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 35
+     },
+     "plan": 11645.0,
+     "order": null,
+     "agency": null,
+     "tracking": null,
+     "status": "pruefen",
+     "rules": [
+      "R01",
+      "R05",
+      "R06",
+      "R08",
+      "R10",
+      "R14"
+     ]
+    }
+   },
+   "cells": [
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "Hörfunk",
+      "kw": 39
+     },
+     "rules": [
+      "R01",
+      "R11"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "Hörfunk",
+      "kw": 40
+     },
+     "rules": [
+      "R01",
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Almedo",
+      "media": "TV",
+      "kw": 31
+     },
+     "rules": [
+      "R01",
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Online",
+      "kw": 34
+     },
+     "rules": [
+      "R01",
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Brenhof",
+      "media": "Online",
+      "kw": 38
+     },
+     "rules": [
+      "R01",
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q3",
+      "brand": "Feldora",
+      "media": "TV",
+      "kw": 35
+     },
+     "rules": [
+      "R01",
+      "R08"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Hörfunk",
+      "kw": 46
+     },
+     "rules": [
+      "R01",
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Brenhof",
+      "media": "Hörfunk",
+      "kw": 47
+     },
+     "rules": [
+      "R01",
+      "R03"
+     ]
+    },
+    {
+     "key": {
+      "period": "2026-Q4",
+      "brand": "Tarkona",
+      "media": "TV",
+      "kw": 43
+     },
+     "rules": [
+      "R01",
+      "R03"
+     ]
+    }
+   ],
+   "rules": [
+    "R01",
+    "R03",
+    "R08",
+    "R11"
+   ]
+  }
+ ],
+ "total_changed": 134
+}

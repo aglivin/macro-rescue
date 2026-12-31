@@ -1,4 +1,3 @@
-import json
 import sys
 import types
 from pathlib import Path
@@ -94,6 +93,7 @@ class Workbook:
             "modules": [{"name": "Modul1", "lines": ["Sub A()"], "dead": False}],
             "sheets": [{"name": "tmp2", "visibility": "veryHidden"}],
             "calls": [{"from": "A", "to": "B", "line": 1}],
+            "buttons": [{"sheet": "tmp2", "caption": "Start", "macro": "A"}],
         }
 
 
@@ -114,6 +114,11 @@ def install(monkeypatch, with_llm=True):
     class Recorded:
         def __init__(self, folder):
             self.folder = folder
+            self.used = {
+                name: {"model": "gpt-5.4-mini", "recorded_on": "2026-12-31",
+                       "tokens_in": 10, "tokens_out": 3}
+                for name in ("a", "b")
+            }  # fmt: skip
 
     module("macro_rescue.engine", run=engine.run, compare_with_golden=lambda result, path: {
         "cells": 4, "equal": 4, "different": 0, "examples": []})  # fmt: skip
@@ -121,6 +126,9 @@ def install(monkeypatch, with_llm=True):
            catalogue=lambda workbook, client: rules())  # fmt: skip
     module("macro_rescue.llm", RecordedClient=Recorded, AzureClient=object,
            RecordingClient=lambda client, folder: Recorded(folder))  # fmt: skip
+    monkeypatch.setattr("macro_rescue.report.pipeline.RULES", lambda root, client: rules())
+    monkeypatch.setattr("macro_rescue.report.site.workbook_view", lambda xlsm: {"tmp2": {}})
+    monkeypatch.setattr("macro_rescue.report.site.button_cells", lambda xlsm: {})
     module("macro_rescue.brands.llm", make_resolver=lambda client: ("resolver", client))
     module("macro_rescue.brands.evaluate", evaluate=evaluate)
     return engine
@@ -143,8 +151,4 @@ def project(root):
     for period in ("2026-Q3", "2026-Q4"):
         (root / "legacy" / "golden" / f"{period}.csv").write_text("x")
     (root / "recordings").mkdir()
-    recording = {"model": "gpt-5.4-mini", "date": "2026-12-31",
-                 "tokens": {"input": 10, "output": 3}, "answer": {}}  # fmt: skip
-    for name in ("a", "b"):
-        (root / "recordings" / f"{name}.json").write_text(json.dumps(recording))
     return root
