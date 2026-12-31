@@ -3,7 +3,7 @@ from dataclasses import replace
 from itertools import pairwise
 
 from ..contracts import BrandMatch, SourceRef
-from .distance import similarity
+from .distance import highest_similarity, similarity
 from .text import normalise
 from .vocabulary import Vocabulary, fold, vocabulary
 
@@ -45,9 +45,12 @@ def _fuzzy(words: list[str], context: list[str], known: Vocabulary) -> dict[str,
     scores: dict[str, float] = {}
     for window, size in _windows(words, known):
         for name, brand in known.names.items():
+            enough = known.accept if size > 1 else known.reject
+            highest = round(highest_similarity(window, name) + known.context, 4)
+            if highest < enough and window not in known.unsure:
+                continue
             score = similarity(window, name) + _context(brand, context, known)
             score = round(min(score, 0.99), 4)
-            enough = known.accept if size > 1 else known.reject
             if window in known.unsure:
                 if known.unsure[window] != brand:
                     continue

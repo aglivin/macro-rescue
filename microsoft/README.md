@@ -107,7 +107,7 @@ What the template sets:
 What the function does:
 
 - It accepts exactly five file names, 20 MB per call, and checks that each file is readable.
-- It refuses tables that need too much memory before it reads them: more than 20 MB unpacked in total, 20,000 rows, 100 columns or about 70,000 filled cells per workbook. One formatted empty cell in the last Excel row is enough. The message names the file. The demo quarter has about 0.3 MB and about 1,000 rows in the largest file.
+- It refuses tables that need too much memory before it reads them: more than 20 MB unpacked in total, 20,000 rows, 100 columns or about 70,000 filled cells per workbook. A cell may have 32,767 characters as in Excel, a spot or ad text 500. One formatted empty cell in the last Excel row is enough. The message names the file. The demo quarter has about 0.3 MB and about 1,000 rows in the largest file.
 - An error is a short German message with a code. It contains no path and no traceback. There is no half result.
 - The model has 60 seconds in total. After that the unclear brand texts go to the review list, no further batch is sent to the model, and the report is still written. This keeps the call below the 2 minutes of the flow.
 - Files live in a temporary folder during the call and are deleted after it.
@@ -124,7 +124,7 @@ Without calls the function costs nothing: no instance runs. What stays:
 
 Source: [Azure retail prices API](https://prices.azure.com/api/retail/prices). Taxes are not included.
 
-**Worst case.** The model deployment has a limit but no budget. The default limit of 50,000 tokens per minute allows about 72 million tokens per day. That is about USD 59 per day at the input price, and more for output tokens. Normal use is far below this. It can happen when the function key leaks or a caller runs in a loop. To limit it:
+**Worst case.** The model deployment has a limit but no budget. The default limit of 50,000 tokens per minute allows about 72 million tokens per day. At the input price of USD 0.825 per million tokens (data zone, [retail prices API](https://prices.azure.com/api/retail/prices), 31 December 2026) that is about USD 59 per day. Output tokens cost USD 4.95 per million. Normal use is far below this. It can happen when the function key leaks or a caller runs in a loop. To limit it:
 
 - Lower the limit: deploy `infra/openai.bicep` with `capacity=10`. This allows a fifth of the tokens and costs. The value was not tested with the demo, so send one quarter after the change. If the limit is reached, the unclear brand texts go to the review list.
 - Create a [budget alert](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) for the resource group. An alert sends a mail, it does not stop the calls.
@@ -175,7 +175,7 @@ Tested in Azure on 31 December 2026, region Sweden Central, with `data/2026-Q4`:
 | Request of 21 MB | 413 |
 | Model access | managed identity only, account keys are disabled |
 
-**The model is not fully stable.** One text (`Brennhof Bergkäse -25 %`) is sometimes not assigned to Brenhof. The model then decides `keine`, and the same quarter shows 51 findings instead of 50. So also check the sheet `Vom Modell entschieden`, not only the number of findings. This happened in 17 of 48 calls to the function and in 16 of 48 local runs with the same model, so it does not come from the function. The recorded run has 50.
+**The model is not fully stable.** One text (`Brennhof Bergkäse -25 %`) is sometimes not assigned to Brenhof. The model then answers `keine`. The program rejects this answer, because the text also names a Brenhof product, and lists the text in the sheet `Marken prüfen`. The same quarter then shows 51 findings instead of 50. So also decide the texts in `Marken prüfen`, do not only compare the number of findings. This happened in 17 of 48 calls to the function and in 16 of 48 local runs with the same model, so it does not come from the function. The recorded run has 50.
 
 | Part | Tested | Not tested |
 |---|---|---|

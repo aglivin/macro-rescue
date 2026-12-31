@@ -113,7 +113,17 @@ def test_function_url_gets_the_api_path_once(ending):
 
 
 @pytest.mark.parametrize(
-    "value", ["http://example.org", "https://example.org/api/health", "https://example.org?code=x"]
+    "value",
+    [
+        "http://example.org",
+        "https://example.org/api/health",
+        "https://example.org?code=x",
+        "https://a.org?",
+        "https://a.org#",
+        "https://user:pw@a.org",
+        "https://a.org:x",
+        "https://a b.org",
+    ],
 )
 def test_other_function_urls_are_rejected(value):
     with pytest.raises(argparse.ArgumentTypeError):

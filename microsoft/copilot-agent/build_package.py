@@ -1,11 +1,13 @@
 import argparse
 import json
+import re
 import uuid
 import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
+FUNCTION_URL = re.compile(r"(https://[A-Za-z0-9.-]+(?::\d{1,5})?)(?:/api)?/?")
 ICONS = ("color.png", "outline.png")
 
 
@@ -17,11 +19,10 @@ def https_url(value: str) -> str:
 
 
 def function_url(value: str) -> str:
-    url = https_url(value).removesuffix("/api")
-    parts = urlsplit(url)
-    if parts.path or parts.query or parts.fragment:
-        raise argparse.ArgumentTypeError("must be the address of the function app without a path")
-    return url
+    found = FUNCTION_URL.fullmatch(value)
+    if not found:
+        raise argparse.ArgumentTypeError("must be https://<host> of the function app, nothing else")
+    return found[1]
 
 
 def render(app_id: str, reports_url: str, function_url: str, auth_id: str) -> dict[str, str]:

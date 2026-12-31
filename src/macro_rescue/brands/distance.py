@@ -12,6 +12,13 @@ def levenshtein(first: str, second: str) -> int:
     return previous[-1]
 
 
+def highest_similarity(first: str, second: str) -> float:
+    """Upper bound of `similarity`, from the letters both words share."""
+    longest = max(len(first), len(second))
+    shared = sum(min(first.count(letter), second.count(letter)) for letter in set(second))
+    return 1 - (longest - shared) / longest if longest else 0.0
+
+
 def similarity(first: str, second: str) -> float:
     longest = max(len(first), len(second))
     return 1 - levenshtein(first, second) / longest if longest else 0.0

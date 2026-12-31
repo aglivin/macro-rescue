@@ -1,4 +1,6 @@
+import html
 import io
+import re
 import zipfile
 
 from ..errors import InputError
@@ -9,6 +11,13 @@ MAX_PARTS = 1000
 CHUNK = 64 * 1024
 MAX_ROWS = 20_000
 MAX_COLUMNS = 100
+MAX_SHEETS = 200
+MAX_FORMAT = 255
+MAX_TEXT = 32_767
+WIDE = (b"\xff\xfe", b"\xfe\xff", b"<\0", b"\0<")
+ENCODING = re.compile(rb"""^<\?xml[^>]*?encoding\s*=\s*["']([^"']*)""")
+ENCODINGS = {b"utf-8", b"us-ascii", b"iso-8859-1", b"windows-1252"}
+FORMAT = re.compile(rb"""formatCode\s*=\s*("[^"]*"|'[^']*')""")
 METHODS = (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
 TOO_BIG = "Der Inhalt der Dateien ist zu groß. Erlaubt sind entpackt zusammen 20 MB."
 
@@ -41,10 +50,35 @@ def plain_workbook(name: str, content: bytes) -> io.BytesIO:
             marks += data.count(b"<") + data.count(b"=")
             if marks > MAX_MARKS:
                 raise InputError(f"{name}: Die Datei enthält zu viele Zellen oder Formate.")
-            if b"<!DOCTYPE" in data.replace(b"\0", b""):
+            if _is_odd(data):
                 raise _unreadable(name)
-            plain.writestr(part.filename, data)
+            _check_formats(name, data)
+            plain.writestr(part.filename, _without_names(data))
     return target
+
+
+def _is_odd(data: bytes) -> bool:
+    declared = ENCODING.match(data[:1000].removeprefix(b"\xef\xbb\xbf"))
+    return (
+        data.startswith(WIDE)
+        or b"<!DOCTYPE" in data
+        or (declared is not None and declared[1].lower() not in ENCODINGS)
+        or data.count(b"sheetId") > MAX_SHEETS
+    )
+
+
+def _check_formats(name: str, data: bytes) -> None:
+    for found in FORMAT.finditer(data):
+        if len(html.unescape(found[1][1:-1].decode("utf-8", "replace"))) > MAX_FORMAT:
+            raise InputError(f"{name}: Ein Zahlenformat hat mehr als {MAX_FORMAT} Zeichen.")
+
+
+def _without_names(data: bytes) -> bytes:
+    if b"sheetId" not in data or b"definedNames" not in data:
+        return data
+    start = data.rfind(b"<", 0, data.index(b"definedNames"))
+    end = data.find(b">", data.rindex(b"definedNames")) + 1
+    return data[:start] + data[end:]
 
 
 def _size(name: str, content: bytes) -> int:

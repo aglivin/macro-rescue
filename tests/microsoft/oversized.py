@@ -108,7 +108,90 @@ def full_csv() -> bytes:
     return lines[0] + b"".join(lines[1:] * 20)[: 19_000 * 80]
 
 
+def styles(formats: bytes, cells: int = 1) -> bytes:
+    start = b'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    used = b'<cellXfs><xf numFmtId="170"/>' + b'<xf numFmtId="170"/>' * cells + b"</cellXfs>"
+    xml = start + b"<numFmts>" + formats + b"</numFmts>" + used + b"</styleSheet>"
+    return changed("mediaplan.xlsx", "xl/styles.xml", lambda _: xml)
+
+
+def number_format(length: int, cells: int = 1) -> bytes:
+    return styles(b'<numFmt numFmtId="170" formatCode="' + b"[" * length + b'"/>', cells)
+
+
+def print_area(name: bytes, megabytes: float) -> bytes:
+    start = b'<definedNames><definedName name="_xlnm.' + name + b'" localSheetId="0">'
+    names = start + filled(b"$A$1:", megabytes) + b"</definedName></definedNames>"
+    return changed(
+        "mediaplan.xlsx",
+        "xl/workbook.xml",
+        lambda xml: xml.replace(b"</sheets>", b"</sheets>" + names),
+    )
+
+
+def long_range(before: bytes, after: bytes) -> bytes:
+    end = END_OF_ROWS + before + filled(b"A1 ", 10) + after
+    return changed("mediaplan.xlsx", SHEET, lambda xml: xml.replace(END_OF_ROWS, end))
+
+
+def many_sheets(count: int) -> bytes:
+    def change(xml: bytes) -> bytes:
+        sheet = re.search(rb"<sheet [^>]*/>", xml)[0]
+        return xml.replace(sheet, sheet * count)
+
+    return changed("mediaplan.xlsx", "xl/workbook.xml", change)
+
+
+def long_cell(megabytes: float) -> bytes:
+    text = b'<row><c t="inlineStr"><is><t>' + filled(b"a b ", megabytes) + b"</t></is></c></row>"
+    return with_rows("agentur_report.xlsx", text)
+
+
+def shared_text(length: int, uses: int) -> bytes:
+    rows = b"".join(b"<row>" + b'<c t="s"><v>0</v></c>' * 9 + b"</row>" for _ in range(uses // 9))
+    book = io.BytesIO(with_rows("agentur_report.xlsx", rows))
+    long = b"<si><t>" + b"a " * (length // 2) + b"</t></si>"
+    buffer = io.BytesIO()
+    with (
+        zipfile.ZipFile(book) as source,
+        zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as target,
+    ):
+        for entry in source.namelist():
+            content = source.read(entry)
+            if entry == "xl/sharedStrings.xml":
+                content = re.sub(rb"<si>.*?</si>", long, content, count=1)
+            target.writestr(entry, content)
+    return buffer.getvalue()
+
+
+def spots(length: int) -> bytes:
+    head = (QUARTER / "werbetracking.csv").read_bytes().splitlines(keepends=True)[0]
+    words = [f"{number * 7919 % 9999991:x}wort" for number in range(18_000 * 8)]
+    lines = []
+    for number in range(18_000):
+        text = " ".join(words[number * 8 : number * 8 + 8] * 12)[:length]
+        lines.append(f"T{number};05.10.2026;TV;Ost;{text};900,00\r\n".encode())
+    return head + b"".join(lines)
+
+
+UNUSED = {
+    "print area": lambda: {"mediaplan.xlsx": print_area(b"Print_Area", 15)},
+    "print titles": lambda: {"mediaplan.xlsx": print_area(b"Print_Titles", 15)},
+    "formatting range": lambda: {
+        "mediaplan.xlsx": long_range(
+            b'<conditionalFormatting sqref="',
+            b'"><cfRule type="expression" priority="1"/></conditionalFormatting>',
+        )
+    },
+    "validation range": lambda: {
+        "mediaplan.xlsx": long_range(
+            b'<dataValidations><dataValidation sqref="', b'"/></dataValidations>'
+        )
+    },
+}
 AT_THE_LIMIT = {
+    "number formats": lambda: {"mediaplan.xlsx": number_format(255, 50_000)},
+    "spots": lambda: {"werbetracking.csv": spots(60)},
     "cells": lambda: {name: with_rows(name, dense_rows()) for name in WORKBOOKS},
     "strings": lambda: {"agentur_report.xlsx": shared_strings(2.3)},
     "attributes": lambda: {"agentur_report.xlsx": attributes(4.9)},
@@ -117,6 +200,13 @@ AT_THE_LIMIT = {
     "csv fields": lambda: {"auftraege.csv": wide_csv()},
 }
 CASES = {
+    "number format": lambda: {"mediaplan.xlsx": number_format(300_000)},
+    "long number format": lambda: {"mediaplan.xlsx": number_format(19 * MEGABYTE)},
+    "many sheets": lambda: {"mediaplan.xlsx": many_sheets(50_000)},
+    "long cell": lambda: {"agentur_report.xlsx": long_cell(18)},
+    "shared long text": lambda: {"agentur_report.xlsx": shared_text(40_000, 9)},
+    "shared text in many cells": lambda: {"agentur_report.xlsx": shared_text(32_000, 60_000)},
+    "long spots": lambda: {"werbetracking.csv": spots(700)},
     "last row": lambda: {"mediaplan.xlsx": last_row("A")},
     "last cell": lambda: {"mediaplan.xlsx": last_row("XFD")},
     "60 MB of cells": lambda: {"agentur_report.xlsx": cells(60)},
