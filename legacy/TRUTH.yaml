@@ -1,0 +1,180 @@
+rules:
+- id: R01
+  title: Calendar week with the VBA default start of week
+  kind: mistake
+  module: Modul1
+  line_from: 77
+  line_to: 77
+  quote: kw = DatePart("ww", ws.Cells(r, 2).Value)
+  also_lines: []
+  effect: 'The week starts on Sunday: a Sunday spot is counted one week too late. The same call is used
+    for online creatives.'
+- id: R02
+  title: Brand comes from a hidden list
+  kind: rule
+  module: Modul2
+  line_from: 5
+  line_to: 8
+  quote: |-
+    For i = 1 To 8
+    If InStr(t, UCase(Sheets("tmp2").Cells(i, 1).Value)) > 0 Then
+    FindeMarke = Sheets("tmp2").Cells(i, 1).Value
+    Exit For
+  also_lines: []
+  effect: Case-insensitive substring search in the very hidden sheet tmp2; the first brand in list order
+    wins when a text names two brands.
+- id: R03
+  title: Extra spelling for Brenhof
+  kind: mistake
+  module: Modul2
+  line_from: 12
+  line_to: 12
+  quote: If FindeMarke = "" And InStr(t, "BRENNHOF") > 0 Then FindeMarke = "Brenhof"
+  also_lines: []
+  effect: 'Only when the list has no hit: the foreign advertiser Brennhofer is counted as Brenhof.'
+- id: R04
+  title: Tolerance by medium
+  kind: rule
+  module: Modul2
+  line_from: 60
+  line_to: 61
+  quote: |-
+    tol = 0.1
+    If g = "TV" Or g = "Hörfunk" Then tol = 0.05
+  also_lines: []
+  effect: A deviation is accepted up to and including 5 % for TV and Hörfunk and 10 % for all other media.
+- id: R05
+  title: Agency net of the plan
+  kind: rule
+  module: Modul1
+  line_from: 43
+  line_to: 43
+  quote: netto = brutto * (1 - rabatt) * 0.85
+  also_lines: []
+  effect: The plan amount is gross after discount minus 15 % agency commission; the column Netto of the
+    media plan is not used.
+- id: R06
+  title: Werbeabgabe
+  kind: rule
+  module: Modul2
+  line_from: 44
+  line_to: 45
+  quote: |-
+    abgabe = 1.05
+    If g = "Online" Then abgabe = 1
+  also_lines: []
+  effect: Plan, order and tracking get 5 % Werbeabgabe, Online does not; the agency amount uses the levy
+    as reported.
+- id: R07
+  title: Factor 0.62 on tracked gross
+  kind: question
+  module: Modul2
+  line_from: 53
+  line_to: 53
+  quote: tr = Round(ab.Cells(r, 7).Value * 0.62 * abgabe, 0)
+  also_lines: []
+  effect: The tracked gross value is multiplied by 0.62 before it is compared with the agency amount.
+    Nobody knows the origin.
+- id: R08
+  title: Cancelled orders
+  kind: mistake
+  module: Modul1
+  line_from: 56
+  line_to: 56
+  quote: If ws.Cells(r, 7).Value <> "storniert" Then
+  also_lines: []
+  effect: Only the exact text storniert is ignored; orders with status Storno still count.
+- id: R09
+  title: Minimum amount
+  kind: rule
+  module: Modul1
+  line_from: 74
+  line_to: 74
+  quote: If betrag >= 50 Then
+  also_lines: []
+  effect: Orders and tracking rows below 50 are ignored; agency and plan rows are not filtered.
+- id: R10
+  title: Colour is the status
+  kind: rule
+  module: Modul2
+  line_from: 80
+  line_to: 80
+  quote: ab.Cells(r, 8).Interior.ColorIndex = farbe
+  also_lines: []
+  effect: 'The result exists only as a cell colour: 4 green ok, 6 yellow check, 3 red missing.'
+- id: R11
+  title: Amount is never reset
+  kind: mistake
+  module: Modul1
+  line_from: 73
+  line_to: 73
+  quote: If IsNumeric(ws.Cells(r, 6).Value) Then betrag = ws.Cells(r, 6).Value
+  also_lines: []
+  effect: An unreadable tracking amount keeps the last numeric amount of the rows above, whichever brand
+    it belongs to.
+- id: R12
+  title: Kestrin before week 36
+  kind: question
+  module: Modul2
+  line_from: 40
+  line_to: 42
+  quote: |-
+    If m = "Kestrin" And kw < 36 Then
+    ab.Range("D" & r & ":G" & r).ClearContents
+    GoTo weiter
+  also_lines: []
+  effect: All amounts of Kestrin before week 36 are deleted and the cell has no status.
+- id: R13
+  title: List of finished cells
+  kind: rule
+  module: Modul2
+  line_from: 92
+  line_to: 94
+  quote: |-
+    farbe = ab.Cells(r, 8).Interior.ColorIndex
+    s = ""
+    If farbe = 4 Then s = "erledigt"
+  also_lines: []
+  effect: 'The list on the sheet Status reads the cell colour back: green becomes erledigt.'
+- id: R14
+  title: VBA rounding
+  kind: rule
+  module: Modul2
+  line_from: 46
+  line_to: 48
+  quote: |-
+    pl = Round(ab.Cells(r, 4).Value * abgabe, 0)
+    au = Round(ab.Cells(r, 5).Value * abgabe, 0)
+    ag = Round(ab.Cells(r, 6).Value, 0)
+  also_lines: []
+  effect: The sum of a cell is rounded to whole euros, half to even, before the comparison.
+- id: R15
+  title: Old version
+  kind: dead
+  module: Modul3
+  line_from: 19
+  line_to: 19
+  quote: tol = 0.03
+  also_lines: []
+  effect: Modul3 is never called; it holds an older version with a tolerance of 3 %. No effect.
+semantics:
+  entry: Modul1.AbgleichStarten
+  lines: 1-based line in legacy/src/<module>.bas, which equals the olevba text; line 1 is the Attribute
+    line. Quotes are stripped of leading blanks.
+  order: Rows are read in file order; sums are added row by row, then multiplied, then rounded.
+  plan: Sum of Brutto * (1 - Rabatt) * 0.85, then * levy factor, then Round.
+  auftrag: Sum of Netto without storniert and without amounts below 50, then * levy factor, then Round.
+  agentur: Sum of Netto + Werbeabgabe as reported, then Round. Provision is not used.
+  tracking: Sum of Bruttowerbewert * 0.62 * levy factor, then Round.
+  tracking_online: 'Online creatives count as tracking: the value is the number of creatives per cell,
+    not euros. No factor, no levy, no minimum. Only its existence is compared with the agency report.'
+  status:
+  - 'all four amounts empty: leer'
+  - 'agency empty and order or tracking present: fehlt'
+  - 'agency empty and only plan present: pruefen'
+  - 'agency present and plan or order empty: pruefen'
+  - 'agency and order present and abs(agency - order) / order above tolerance: pruefen'
+  - 'agency and tracking present, not Online, and abs(tracking - agency) / agency above tolerance: pruefen'
+  - 'otherwise: ok'
+  weeks: Only weeks from Start!C5 to Start!C6 are kept; Q3 is 27 to 40, Q4 is 40 to 53.
+  golden: An amount is empty when the macro leaves no value above zero; Farbe is gruen, gelb, rot or empty.

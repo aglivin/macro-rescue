@@ -1,0 +1,915 @@
+TrackingID;Datum;Mediengattung;Werbeträger;Sujettext;Bruttowerbewert
+T26Q3-00001;01.07.2026;TV;Kanal Talwelle;TARKONA Espresso, nur diese Woche;5604,06
+T26Q3-00002;01.07.2026;Hörfunk;Radio Seeblick;Der neue Genuss: Sorvelin Handcreme;1587,76
+T26Q3-00003;01.07.2026;Kino;Kinocenter Ost;Brennhofer Landmilch 1 l;720,18
+T26Q3-00004;01.07.2026;Kino;Lichtspiel am Park;Reisebüro Fernweh, Städtereisen;600,90
+T26Q3-00005;01.07.2026;Kino;Lichtspiel am Park;Autohaus Seeblick, Probefahrt am Samstag;300,46
+T26Q3-00006;01.07.2026;Print;Das Hausmagazin;Sporthaus Gipfelruf, alles für den Winter;1738,10
+T26Q3-00007;01.07.2026;Hörfunk;Radio Seeblick;Eigenmarke KESTRIN Allzweckreiniger, Qualität aus der Region;1672,34
+T26Q3-00008;01.07.2026;Außenwerbung;Citylight Zentrum;Sporthaus Gipfelruf, alles für den Winter;1414,62
+T26Q3-00009;02.07.2026;Hörfunk;Radio Seeblick;Der neue Genuss: Sorvelin Handcreme;2020,76
+T26Q3-00010;02.07.2026;Hörfunk;Radio Seeblick;Der neue Genuss: Sorvelin Handcreme;1507,62
+T26Q3-00011;02.07.2026;TV;Regional Eins TV;Optik Klarblick, zweite Brille gratis;7774,45
+T26Q3-00012;02.07.2026;TV;Kanal Talwelle;TARKONA Espresso, nur diese Woche;4788,24
+T26Q3-00013;03.07.2026;TV;Kanal Talwelle;TARKONA Espresso, nur diese Woche;5413,95
+T26Q3-00014;03.07.2026;TV;Kanal Talwelle;TARKONA Espresso, nur diese Woche;5439,21
+T26Q3-00015;03.07.2026;Außenwerbung;Citylight Zentrum;Reisebüro Fernweh, Städtereisen;1753,55
+T26Q3-00016;03.07.2026;Hörfunk;Radio Seeblick;Eigenmarke KESTRIN Allzweckreiniger, Qualität aus der Region;1584,77
+T26Q3-00017;03.07.2026;Hörfunk;Radio Seeblick;Eigenmarke KESTRIN Allzweckreiniger, Qualität aus der Region;1982,00
+T26Q3-00018;03.07.2026;Kino;Kinocenter Ost;Baumarkt Hammerfest, Gartentage;383,26
+T26Q3-00019;03.07.2026;Hörfunk;Radio Seeblick;Eigenmarke KESTRIN Allzweckreiniger, Qualität aus der Region;1411,76
+T26Q3-00020;04.07.2026;Außenwerbung;Großfläche Ring;Autohaus Seeblick, Probefahrt am Samstag;3020,74
+T26Q3-00021;04.07.2026;TV;Kanal Talwelle;TARKONA Espresso, nur diese Woche;6862,18
+T26Q3-00022;04.07.2026;Hörfunk;Radio Seeblick;Der neue Genuss: Sorvelin Handcreme;1805,46
+T26Q3-00023;04.07.2026;Kino;Lichtspiel am Park;Autohaus Seeblick, Probefahrt am Samstag;554,92
+T26Q3-00024;04.07.2026;Außenwerbung;Großfläche Ring;Sporthaus Gipfelruf, alles für den Winter;2276,51
+T26Q3-00025;05.07.2026;Hörfunk;Radio Seeblick;Der neue Genuss: Sorvelin Handcreme;1846,26
+T26Q3-00026;05.07.2026;Hörfunk;Radio Seeblick;Der neue Genuss: Sorvelin Handcreme;1953,30
+T26Q3-00027;06.07.2026;Hörfunk;Radio Seeblick;Aktion! Sorvelin Duschgel zum Dauertiefpreis;2609,09
+T26Q3-00028;06.07.2026;TV;Bergblick TV;Tarkona Kaffeebohnen jetzt im Angebot;4306,83
+T26Q3-00029;06.07.2026;TV;Kanal Talwelle;Baumarkt Hammerfest, Gartentage;8504,60
+T26Q3-00030;06.07.2026;Hörfunk;Radio Seeblick;Aktion! Sorvelin Duschgel zum Dauertiefpreis;1908,40
+T26Q3-00031;06.07.2026;Hörfunk;Welle Mitte;Kestrin Spülmittel, 2 + 1 gratis;1092,44
+T26Q3-00032;07.07.2026;Hörfunk;Welle Mitte;Kestrin Spülmittel, 2 + 1 gratis;1098,06
+T26Q3-00033;07.07.2026;TV;Bergblick TV;Tarkona Kaffeebohnen jetzt im Angebot;6096,33
+T26Q3-00034;07.07.2026;Print;Das Hausmagazin;Baumarkt Hammerfest, Gartentage;2490,08
+T26Q3-00035;07.07.2026;Hörfunk;Radio Seeblick;Aktion! Sorvelin Duschgel zum Dauertiefpreis;2480,04
+T26Q3-00036;07.07.2026;Außenwerbung;Großfläche Ring;Feldora Karotten jetzt im Angebot;3927,43
+T26Q3-00037;07.07.2026;Hörfunk;Radio Seeblick;Autohaus Seeblick, Probefahrt am Samstag;2587,52
+T26Q3-00038;07.07.2026;Hörfunk;Welle Mitte;Kestrin Spülmittel, 2 + 1 gratis;1567,62
+T26Q3-00039;07.07.2026;Kino;Kinocenter Ost;Reisebüro Fernweh, Städtereisen;833,10
+T26Q3-00040;08.07.2026;Hörfunk;Welle Mitte;Buchhandlung Leselampe, Neuerscheinungen;1515,86
+T26Q3-00041;08.07.2026;Kino;Kinocenter Ost;Autohaus Seeblick, Probefahrt am Samstag;593,13
+T26Q3-00042;08.07.2026;Hörfunk;Radio Seeblick;Reisebüro Fernweh, Städtereisen;1133,71
+T26Q3-00043;08.07.2026;Hörfunk;Radio Seeblick;Aktion! Sorvelin Duschgel zum Dauertiefpreis;2598,30
+T26Q3-00044;08.07.2026;TV;Bergblick TV;Tarkona Kaffeebohnen jetzt im Angebot;3784,43
+T26Q3-00045;08.07.2026;Print;Abendblatt Mitte;Sporthaus Gipfelruf, alles für den Winter;1199,30
+T26Q3-00046;09.07.2026;Print;Wochenkurier;Sorvelin Duschgel, nur diese Woche;4429,87
+T26Q3-00047;09.07.2026;Hörfunk;Radio Seeblick;Aktion! Sorvelin Duschgel zum Dauertiefpreis;2229,95
+T26Q3-00048;09.07.2026;TV;Bergblick TV;Tarkona Kaffeebohnen jetzt im Angebot;4813,50
+T26Q3-00049;09.07.2026;Print;Wochenkurier;Tarkona Espresso, nur diese Woche;40,96
+T26Q3-00050;09.07.2026;TV;Bergblick TV;Tarkona Kaffeebohnen jetzt im Angebot;5305,06
+T26Q3-00051;09.07.2026;Außenwerbung;Großfläche Ring;Feldora Karotten jetzt im Angebot;6651,19
+T26Q3-00052;09.07.2026;Print;Wochenkurier;Tarkona Espresso, nur diese Woche;4970,74
+T26Q3-00053;09.07.2026;TV;Bergblick TV;Quelle der Erholung: Thermenwochenende;9254,29
+T26Q3-00054;09.07.2026;Hörfunk;Welle Mitte;Kestrin Spülmittel, 2 + 1 gratis;1126,19
+T26Q3-00055;09.07.2026;TV;Bergblick TV;Tarkona Kaffeebohnen jetzt im Angebot;4024,73
+T26Q3-00056;10.07.2026;Außenwerbung;Großfläche Ring;Möbelhaus Lindtal, Küchenwochen;1542,30
+T26Q3-00057;10.07.2026;Kino;Kinocenter Ost;Optik Klarblick, zweite Brille gratis;572,86
+T26Q3-00058;10.07.2026;Print;Das Hausmagazin;Reisebüro Fernweh, Städtereisen;2052,08
+T26Q3-00059;11.07.2026;TV;Bergblick TV;Tarkona Kaffeebohnen jetzt im Angebot;5657,88
+T26Q3-00060;11.07.2026;Hörfunk;Welle Mitte;Kestrin Spülmittel, 2 + 1 gratis;1517,58
+T26Q3-00061;11.07.2026;Print;Abendblatt Mitte;Optik Klarblick, zweite Brille gratis;2084,93
+T26Q3-00062;11.07.2026;Außenwerbung;Großfläche Ring;Baumarkt Hammerfest, Gartentage;2788,46
+T26Q3-00063;11.07.2026;Außenwerbung;Großfläche Ring;Feldora Karotten jetzt im Angebot;4280,20
+T26Q3-00064;13.07.2026;TV;Regional Eins TV;Eigenmarke Almedo Nüsse, Qualität aus der Region;5202,13
+T26Q3-00065;13.07.2026;Print;Wochenkurier;Autohaus Seeblick, Probefahrt am Samstag;1646,71
+T26Q3-00066;13.07.2026;Hörfunk;Welle Mitte;Der neue Genuss: Sorvelin Duschgel;2393,67
+T26Q3-00067;13.07.2026;Hörfunk;Welle Mitte;Der neue Genuss: Sorvelin Duschgel;2918,09
+T26Q3-00068;13.07.2026;TV;Regional Eins TV;Eigenmarke Almedo Nüsse, Qualität aus der Region;5061,59
+T26Q3-00069;14.07.2026;TV;Regional Eins TV;Eigenmarke Almedo Nüsse, Qualität aus der Region;3956,88
+T26Q3-00070;14.07.2026;TV;Bergblick TV;Eigenmarke Tarkona Crema, Qualität aus der Region;5388,24
+T26Q3-00071;14.07.2026;Hörfunk;Radio Talwelle;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;1361,27
+T26Q3-00072;14.07.2026;Kino;Lichtspiel am Park;Kestrin Reinigung jetzt im Angebot;484,46
+T26Q3-00073;14.07.2026;TV;Bergblick TV;Eigenmarke Tarkona Crema, Qualität aus der Region;5670,78
+T26Q3-00074;14.07.2026;Außenwerbung;Großfläche Ring;Aktion! Almedo Cracker zum Dauertiefpreis;3270,91
+T26Q3-00075;14.07.2026;TV;Bergblick TV;Eigenmarke Tarkona Crema, Qualität aus der Region;6007,92
+T26Q3-00076;14.07.2026;Hörfunk;Radio Talwelle;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;953,14
+T26Q3-00077;14.07.2026;Kino;Lichtspiel am Park;Reisebüro Fernweh, Städtereisen;921,16
+T26Q3-00078;14.07.2026;Print;Das Hausmagazin;Reisebüro Fernweh, Städtereisen;2465,38
+T26Q3-00079;14.07.2026;Hörfunk;Welle Mitte;Möbelhaus Lindtal, Küchenwochen;2328,63
+T26Q3-00080;14.07.2026;Hörfunk;Radio Talwelle;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;1309,93
+T26Q3-00081;15.07.2026;Hörfunk;Welle Mitte;Der neue Genuss: Sorvelin Duschgel;2832,35
+T26Q3-00082;15.07.2026;TV;Regional Eins TV;Eigenmarke Almedo Nüsse, Qualität aus der Region;3999,70
+T26Q3-00083;15.07.2026;Print;Das Hausmagazin;Optik Klarblick, zweite Brille gratis;2433,01
+T26Q3-00084;15.07.2026;Hörfunk;Welle Mitte;Sporthaus Gipfelruf, alles für den Winter;1316,05
+T26Q3-00085;15.07.2026;Hörfunk;Welle Mitte;Der neue Genuss: Sorvelin Duschgel;2194,42
+T26Q3-00086;15.07.2026;Print;Wochenkurier;SORVELIN Duschgel, 2 + 1 gratis;1950,43
+T26Q3-00087;15.07.2026;TV;Regional Eins TV;Optik Klarblick, zweite Brille gratis;3335,81
+T26Q3-00088;15.07.2026;Print;Abendblatt Mitte;Tarkona Espresso jetzt im Angebot;5088,73
+T26Q3-00089;16.07.2026;Außenwerbung;Rolling Board Nord;Sporthaus Gipfelruf, alles für den Winter;1750,61
+T26Q3-00090;16.07.2026;Außenwerbung;Rolling Board Nord;Optik Klarblick, zweite Brille gratis;1656,95
+T26Q3-00091;16.07.2026;Außenwerbung;Großfläche Ring;Brauwin Bier, nur diese Woche;9451,18
+T26Q3-00092;16.07.2026;TV;Regional Eins TV;Eigenmarke Almedo Nüsse, Qualität aus der Region;5831,43
+T26Q3-00093;16.07.2026;Außenwerbung;Citylight Zentrum;BRENNHOFER LANDMILCH Aktion;2845,71
+T26Q3-00094;16.07.2026;Kino;Lichtspiel am Park;Kestrin Reinigung jetzt im Angebot;675,68
+T26Q3-00095;16.07.2026;Kino;Lichtspiel am Park;Kestrin Reinigung jetzt im Angebot;583,89
+T26Q3-00096;16.07.2026;Print;Wochenkurier;Sporthaus Gipfelruf, alles für den Winter;2537,26
+T26Q3-00097;16.07.2026;TV;Bergblick TV;Eigenmarke Tarkona Crema, Qualität aus der Region;3472,39
+T26Q3-00098;17.07.2026;TV;Bergblick TV;Eigenmarke Tarkona Crema, Qualität aus der Region;3670,42
+T26Q3-00099;17.07.2026;Kino;Lichtspiel am Park;Kestrin Reinigung jetzt im Angebot;482,20
+T26Q3-00100;17.07.2026;TV;Regional Eins TV;Eigenmarke Almedo Nüsse, Qualität aus der Region;5194,19
+T26Q3-00101;17.07.2026;Hörfunk;Radio Talwelle;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;898,42
+T26Q3-00102;17.07.2026;Außenwerbung;Großfläche Ring;Autohaus Seeblick, Probefahrt am Samstag;3144,01
+T26Q3-00103;17.07.2026;Hörfunk;Radio Talwelle;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;1309,74
+T26Q3-00104;17.07.2026;Print;Wochenkurier;SORVELIN Duschgel, 2 + 1 gratis;1851,87
+T26Q3-00105;17.07.2026;TV;Bergblick TV;Eigenmarke Tarkona Crema, Qualität aus der Region;5696,92
+T26Q3-00106;18.07.2026;Hörfunk;Radio Talwelle;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;936,74
+T26Q3-00107;18.07.2026;TV;Regional Eins TV;Eigenmarke Almedo Nüsse, Qualität aus der Region;3855,97
+T26Q3-00108;18.07.2026;Außenwerbung;Großfläche Ring;Aktion! Almedo Cracker zum Dauertiefpreis;5754,38
+T26Q3-00109;18.07.2026;Außenwerbung;Großfläche Ring;Aktion! Almedo Cracker zum Dauertiefpreis;4387,75
+T26Q3-00110;18.07.2026;TV;Regional Eins TV;Eigenmarke Almedo Nüsse, Qualität aus der Region;3177,42
+T26Q3-00111;20.07.2026;TV;Regional Eins TV;Almedo Nüsse, 2 + 1 gratis;5055,74
+T26Q3-00112;20.07.2026;TV;Regional Eins TV;Baumarkt Hammerfest, Gartentage;7401,94
+T26Q3-00113;20.07.2026;TV;Regional Eins TV;Almedo Nüsse, 2 + 1 gratis;7069,44
+T26Q3-00114;20.07.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: Feldora Karotten;6977,04
+T26Q3-00115;20.07.2026;Kino;Kinocenter Ost;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;622,52
+T26Q3-00116;20.07.2026;Kino;Kinocenter Ost;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;687,97
+T26Q3-00117;20.07.2026;TV;Bergblick TV;Der neue Genuss: Tarkona Kaffee;4968,44
+T26Q3-00118;21.07.2026;TV;Regional Eins TV;Feldora Erbsen, 2 + 1 gratis;4814,04
+T26Q3-00119;21.07.2026;TV;Regional Eins TV;Almedo Nüsse, 2 + 1 gratis;7538,22
+T26Q3-00120;21.07.2026;Außenwerbung;Rolling Board Nord;Der neue Genuss: Brauwin Radler;3468,05
+T26Q3-00121;21.07.2026;TV;Regional Eins TV;Almedo Nüsse, 2 + 1 gratis;6975,45
+T26Q3-00122;21.07.2026;TV;Regional Eins TV;Feldora Erbsen, 2 + 1 gratis;4414,45
+T26Q3-00123;21.07.2026;TV;Bergblick TV;Der neue Genuss: Tarkona Kaffee;8549,18
+T26Q3-00124;21.07.2026;Außenwerbung;Großfläche Ring;Autohaus Seeblick, Probefahrt am Samstag;1584,65
+T26Q3-00125;21.07.2026;Hörfunk;Radio Talwelle;Brennhofer Landmilch, frisch vom Hof;2669,86
+T26Q3-00126;21.07.2026;TV;Regional Eins TV;Feldora Erbsen, 2 + 1 gratis;5358,93
+T26Q3-00127;21.07.2026;Hörfunk;Radio Talwelle;Aktion! KESTRIN Spülmittel zum Dauertiefpreis;922,84
+T26Q3-00128;21.07.2026;Print;Das Hausmagazin;Optik Klarblick, zweite Brille gratis;2496,50
+T26Q3-00129;22.07.2026;TV;Regional Eins TV;Feldora Erbsen, 2 + 1 gratis;3753,35
+T26Q3-00130;22.07.2026;Print;Abendblatt Mitte;Reisebüro Fernweh, Städtereisen;799,77
+T26Q3-00131;22.07.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: Feldora Karotten;6357,49
+T26Q3-00132;22.07.2026;Hörfunk;Radio Talwelle;Aktion! KESTRIN Spülmittel zum Dauertiefpreis;939,17
+T26Q3-00133;22.07.2026;Kino;Kinocenter Ost;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;644,53
+T26Q3-00134;22.07.2026;Hörfunk;Radio Talwelle;Aktion! KESTRIN Spülmittel zum Dauertiefpreis;975,54
+T26Q3-00135;23.07.2026;TV;Regional Eins TV;Feldora Erbsen, 2 + 1 gratis;3458,49
+T26Q3-00136;23.07.2026;Außenwerbung;Citylight Zentrum;Optik Klarblick, zweite Brille gratis;1475,05
+T26Q3-00137;23.07.2026;Hörfunk;Radio Seeblick;Sporthaus Gipfelruf, alles für den Winter;1544,85
+T26Q3-00138;23.07.2026;Außenwerbung;Rolling Board Nord;Der neue Genuss: Brauwin Radler;2456,03
+T26Q3-00139;23.07.2026;Hörfunk;Radio Talwelle;Aktion! KESTRIN Spülmittel zum Dauertiefpreis;859,81
+T26Q3-00140;23.07.2026;TV;Kanal Talwelle;Baumarkt Hammerfest, Gartentage;6649,74
+T26Q3-00141;23.07.2026;Hörfunk;Radio Talwelle;Sorvelin Handcreme, nur diese Woche;1348,86
+T26Q3-00142;23.07.2026;TV;Kanal Talwelle;Autohaus Seeblick, Probefahrt am Samstag;3276,34
+T26Q3-00143;24.07.2026;TV;Regional Eins TV;Almedo Nüsse, 2 + 1 gratis;5524,08
+T26Q3-00144;24.07.2026;Hörfunk;Radio Talwelle;Aktion! KESTRIN Spülmittel zum Dauertiefpreis;1005,20
+T26Q3-00145;24.07.2026;TV;Regional Eins TV;Almedo Nüsse, 2 + 1 gratis;7417,43
+T26Q3-00146;24.07.2026;Print;Wochenkurier;Der neue Genuss: Tarkona Espresso;5162,74
+T26Q3-00147;24.07.2026;TV;Regional Eins TV;Feldora Erbsen, 2 + 1 gratis;4834,85
+T26Q3-00148;24.07.2026;Außenwerbung;Rolling Board Nord;Der neue Genuss: Brauwin Radler;3222,28
+T26Q3-00149;24.07.2026;Hörfunk;Radio Talwelle;Sorvelin Handcreme, nur diese Woche;1303,13
+T26Q3-00150;24.07.2026;TV;Bergblick TV;Der neue Genuss: Tarkona Kaffee;5293,66
+T26Q3-00151;24.07.2026;Hörfunk;Radio Talwelle;Sorvelin Handcreme, nur diese Woche;1469,26
+T26Q3-00152;24.07.2026;Hörfunk;Radio Talwelle;Sorvelin Handcreme, nur diese Woche;1285,50
+T26Q3-00153;24.07.2026;Hörfunk;Radio Talwelle;Aktion! KESTRIN Spülmittel zum Dauertiefpreis;653,18
+T26Q3-00154;24.07.2026;TV;Bergblick TV;Der neue Genuss: Tarkona Kaffee;8491,55
+T26Q3-00155;24.07.2026;Hörfunk;Radio Talwelle;Aktion! KESTRIN Spülmittel zum Dauertiefpreis;655,35
+T26Q3-00156;25.07.2026;TV;Regional Eins TV;Feldora Erbsen, 2 + 1 gratis;4798,63
+T26Q3-00157;25.07.2026;Print;Wochenkurier;KESTRIN Spülmittel, nur diese Woche;5710,87
+T26Q3-00158;25.07.2026;Außenwerbung;Großfläche Ring;Almedo Snacks, 2 + 1 gratis;14365,84
+T26Q3-00159;25.07.2026;Hörfunk;Radio Talwelle;Sorvelin Handcreme, nur diese Woche;1700,45
+T26Q3-00160;25.07.2026;Hörfunk;Radio Talwelle;Sorvelin Handcreme, nur diese Woche;1520,79
+T26Q3-00161;25.07.2026;Hörfunk;Radio Talwelle;Sorvelin Handcreme, nur diese Woche;1787,91
+T26Q3-00162;25.07.2026;Hörfunk;Radio Talwelle;Sorvelin Handcreme, nur diese Woche;1336,09
+T26Q3-00163;25.07.2026;Kino;Kinocenter Ost;Eigenmarke Kestrin Spülmittel, Qualität aus der Region;660,79
+T26Q3-00164;25.07.2026;Hörfunk;Radio Talwelle;Aktion! KESTRIN Spülmittel zum Dauertiefpreis;1013,80
+T26Q3-00165;27.07.2026;Kino;Kinocenter Ost;Reisebüro Fernweh, Städtereisen;744,34
+T26Q3-00166;27.07.2026;Print;Abendblatt Mitte;Autohaus Seeblick, Probefahrt am Samstag;1833,34
+T26Q3-00167;27.07.2026;TV;Regional Eins TV;Möbelhaus Lindtal, Küchenwochen;3194,04
+T26Q3-00168;27.07.2026;Print;Das Hausmagazin;Tarcona Crema, 2 + 1 gratis;6038,91
+T26Q3-00169;27.07.2026;Hörfunk;Radio Seeblick;Reisebüro Fernweh, Städtereisen;2490,95
+T26Q3-00170;27.07.2026;TV;Bergblick TV;Quellmar Mineralwasser still, nur diese Woche;8159,19
+T26Q3-00171;27.07.2026;TV;Bergblick TV;Tarkona Crema -25 %;5046,94
+T26Q3-00172;27.07.2026;TV;Bergblick TV;Tarkona Crema -25 %;4285,02
+T26Q3-00173;27.07.2026;Hörfunk;Radio Talwelle;Aktion! Sorvelin Duschgel zum Dauertiefpreis;1308,04
+T26Q3-00174;27.07.2026;Print;Wochenkurier;Sporthaus Gipfelruf, alles für den Winter;2034,71
+T26Q3-00175;27.07.2026;TV;Bergblick TV;Quellmar Mineralwasser still, nur diese Woche;8563,66
+T26Q3-00176;27.07.2026;TV;Bergblick TV;Quellmar Mineralwasser still, nur diese Woche;6538,16
+T26Q3-00177;27.07.2026;TV;Kanal Talwelle;Feldora Blattsalat, nur diese Woche;5828,20
+T26Q3-00178;27.07.2026;TV;Kanal Talwelle;Feldora Blattsalat, nur diese Woche;3474,31
+T26Q3-00179;28.07.2026;Hörfunk;Radio Talwelle;Aktion! Sorvelin Duschgel zum Dauertiefpreis;1449,92
+T26Q3-00180;28.07.2026;TV;Bergblick TV;Tarkona Crema -25 %;3978,65
+T26Q3-00181;28.07.2026;TV;Kanal Talwelle;Almedo Snacks -25 %;5716,80
+T26Q3-00182;28.07.2026;Außenwerbung;Citylight Zentrum;KESTRIN Allzweckreiniger -25 %;2983,63
+T26Q3-00183;29.07.2026;TV;Bergblick TV;Buchhandlung Leselampe, Neuerscheinungen;4102,56
+T26Q3-00184;29.07.2026;TV;Bergblick TV;Tarkona Crema -25 %;4382,82
+T26Q3-00185;29.07.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung jetzt im Angebot;1192,94
+T26Q3-00186;29.07.2026;Hörfunk;Radio Talwelle;Aktion! Sorvelin Duschgel zum Dauertiefpreis;1410,64
+T26Q3-00187;29.07.2026;TV;Kanal Talwelle;Feldora Blattsalat, nur diese Woche;4627,89
+T26Q3-00188;29.07.2026;TV;Kanal Talwelle;Almedo Snacks -25 %;4362,27
+T26Q3-00189;29.07.2026;Print;Das Hausmagazin;Eigenmarke Quellmar Mineralwasser still, Qualität aus der Region;8550,61
+T26Q3-00190;29.07.2026;TV;Kanal Talwelle;Feldora Blattsalat, nur diese Woche;5864,54
+T26Q3-00191;29.07.2026;TV;Bergblick TV;Sporthaus Gipfelruf, alles für den Winter;4420,43
+T26Q3-00192;29.07.2026;TV;Bergblick TV;Tarkona Crema -25 %;4059,87
+T26Q3-00193;29.07.2026;Außenwerbung;Citylight Zentrum;Feldora Blattsalat, 2 + 1 gratis;6693,09
+T26Q3-00194;30.07.2026;TV;Bergblick TV;Tarkona Crema -25 %;5379,62
+T26Q3-00195;30.07.2026;Kino;Lichtspiel am Park;Optik Klarblick, zweite Brille gratis;1024,01
+T26Q3-00196;30.07.2026;Außenwerbung;Citylight Zentrum;KESTRIN Allzweckreiniger -25 %;2886,81
+T26Q3-00197;30.07.2026;Außenwerbung;Großfläche Ring;Eigenmarke Almedo Snacks, Qualität aus der Region;7121,75
+T26Q3-00198;30.07.2026;Außenwerbung;Großfläche Ring;Buchhandlung Leselampe, Neuerscheinungen;3832,46
+T26Q3-00199;30.07.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung jetzt im Angebot;1088,80
+T26Q3-00200;30.07.2026;Hörfunk;Radio Talwelle;Aktion! Sorvelin Duschgel zum Dauertiefpreis;1507,22
+T26Q3-00201;30.07.2026;TV;Bergblick TV;Quellmar Mineralwasser still, nur diese Woche;7184,71
+T26Q3-00202;30.07.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung jetzt im Angebot;1488,94
+T26Q3-00203;30.07.2026;TV;Kanal Talwelle;Feldora Blattsalat, nur diese Woche;3464,21
+T26Q3-00204;30.07.2026;Hörfunk;Radio Talwelle;Baumarkt Hammerfest, Gartentage;1892,77
+T26Q3-00205;31.07.2026;TV;Bergblick TV;Möbelhaus Lindtal, Küchenwochen;8657,16
+T26Q3-00206;31.07.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung jetzt im Angebot;1257,76
+T26Q3-00207;31.07.2026;TV;Kanal Talwelle;Almedo Snacks -25 %;5022,31
+T26Q3-00208;31.07.2026;Kino;Lichtspiel am Park;Autohaus Seeblick, Probefahrt am Samstag;897,04
+T26Q3-00209;31.07.2026;Kino;Lichtspiel am Park;Kestrin Spülmittel, nur diese Woche;1002,35
+T26Q3-00210;31.07.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung jetzt im Angebot;924,54
+T26Q3-00211;31.07.2026;Print;Abendblatt Mitte;Optik Klarblick, zweite Brille gratis;2147,90
+T26Q3-00212;31.07.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung jetzt im Angebot;1445,91
+T26Q3-00213;31.07.2026;Außenwerbung;Citylight Zentrum;KESTRIN Allzweckreiniger -25 %;2730,79
+T26Q3-00214;31.07.2026;Außenwerbung;Großfläche Ring;Eigenmarke Almedo Snacks, Qualität aus der Region;6654,86
+T26Q3-00215;31.07.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung jetzt im Angebot;1157,88
+T26Q3-00216;31.07.2026;TV;Kanal Talwelle;Feld-Ora Karotten jetzt im Angebot;4312,85
+T26Q3-00217;31.07.2026;TV;Kanal Talwelle;Almedo Snacks -25 %;3583,27
+T26Q3-00218;31.07.2026;Kino;Kinocenter Ost;Möbelhaus Lindtal, Küchenwochen;400,80
+T26Q3-00219;01.08.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung jetzt im Angebot;1189,38
+T26Q3-00220;01.08.2026;Kino;Lichtspiel am Park;Kestrin Spülmittel, nur diese Woche;804,74
+T26Q3-00221;01.08.2026;Hörfunk;Radio Talwelle;Aktion! Sorvelin Duschgel zum Dauertiefpreis;1649,85
+T26Q3-00222;01.08.2026;TV;Bergblick TV;Quellmar Mineralwasser still, nur diese Woche;6592,86
+T26Q3-00223;01.08.2026;TV;Kanal Talwelle;Felldora Gemüse jetzt im Angebot;3449,72
+T26Q3-00224;01.08.2026;Außenwerbung;Citylight Zentrum;Feldora Blattsalat, 2 + 1 gratis;7019,28
+T26Q3-00225;01.08.2026;TV;Bergblick TV;Quellmar Mineralwasser still, nur diese Woche;8420,46
+T26Q3-00226;01.08.2026;Hörfunk;Radio Talwelle;Aktion! Sorvelin Duschgel zum Dauertiefpreis;1678,99
+T26Q3-00227;01.08.2026;Hörfunk;Welle Mitte;Sporthaus Gipfelruf, alles für den Winter;1101,35
+T26Q3-00228;01.08.2026;TV;Kanal Talwelle;Almedo Snacks -25 %;3818,68
+T26Q3-00229;01.08.2026;Kino;Lichtspiel am Park;Kestrin Spülmittel, nur diese Woche;746,68
+T26Q3-00230;01.08.2026;Kino;Kinocenter Ost;Feldherr, das Brettspiel des Jahres;957,22
+T26Q3-00231;01.08.2026;TV;Kanal Talwelle;Almeddo Chips Paprika, nur diese Woche;3407,39
+T26Q3-00232;02.08.2026;TV;Kanal Talwelle;Almedo Snacks -25 %;5682,95
+T26Q3-00233;03.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1419,42
+T26Q3-00234;03.08.2026;Print;Das Hausmagazin;Quellmar Mineralwasser still -25 %;3519,86
+T26Q3-00235;03.08.2026;Print;Wochenkurier;Sorvelin Pflege jetzt im Angebot;4179,51
+T26Q3-00236;03.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1624,04
+T26Q3-00237;03.08.2026;TV;Bergblick TV;Tarkona Kaffee, 2 + 1 gratis;6080,44
+T26Q3-00238;03.08.2026;TV;Bergblick TV;Aktion! Quellmar Mineralwasser zum Dauertiefpreis;9357,88
+T26Q3-00239;03.08.2026;Print;Abendblatt Mitte;Der neue Genuss: Kestrin Allzweckreiniger;5697,01
+T26Q3-00240;03.08.2026;Außenwerbung;Großfläche Ring;ALMEDO Nüsse jetzt im Angebot;6955,63
+T26Q3-00241;03.08.2026;Außenwerbung;Citylight Zentrum;Baumarkt Hammerfest, Gartentage;2540,65
+T26Q3-00242;03.08.2026;TV;Bergblick TV;Autohaus Seeblick, Probefahrt am Samstag;6251,62
+T26Q3-00243;03.08.2026;Außenwerbung;Rolling Board Nord;Feldora Gemüse -25 %;13064,84
+T26Q3-00244;03.08.2026;Hörfunk;Radio Talwelle;Reisebüro Fernweh, Städtereisen;828,21
+T26Q3-00245;04.08.2026;Kino;Lichtspiel am Park;Feldherr, das Brettspiel des Jahres;629,12
+T26Q3-00246;04.08.2026;Hörfunk;Welle Mitte;Kestrin Allzweckreiniger, nur diese Woche;1695,56
+T26Q3-00247;04.08.2026;Print;Abendblatt Mitte;TARKONA Kaffeebohnen, nur diese Woche;3331,36
+T26Q3-00248;04.08.2026;TV;Bergblick TV;Aktion! Quellmar Mineralwasser zum Dauertiefpreis;10794,01
+T26Q3-00249;04.08.2026;Print;Abendblatt Mitte;Brenhof Joghurt, nur diese Woche;2798,45
+T26Q3-00250;05.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1174,51
+T26Q3-00251;05.08.2026;TV;Bergblick TV;Aktion! Quellmar Mineralwasser zum Dauertiefpreis;12021,80
+T26Q3-00252;05.08.2026;Print;Abendblatt Mitte;Brennholz Aktion, Buche und Fichte;1633,02
+T26Q3-00253;05.08.2026;TV;Bergblick TV;Aktion! Quellmar Mineralwasser zum Dauertiefpreis;23,76
+T26Q3-00254;05.08.2026;Hörfunk;Welle Mitte;Kestrin Allzweckreiniger, nur diese Woche;1135,86
+T26Q3-00255;05.08.2026;TV;Bergblick TV;Aktion! Quellmar Mineralwasser zum Dauertiefpreis;11953,07
+T26Q3-00256;05.08.2026;Print;Abendblatt Mitte;Sporthaus Gipfelruf, alles für den Winter;1801,44
+T26Q3-00257;05.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;k.A.
+T26Q3-00258;06.08.2026;Außenwerbung;Citylight Zentrum;Baumarkt Hammerfest, Gartentage;2028,81
+T26Q3-00259;06.08.2026;TV;Bergblick TV;Aktion! Quellmar Mineralwasser zum Dauertiefpreis;9005,27
+T26Q3-00260;06.08.2026;TV;Bergblick TV;Tarkona Kaffee, 2 + 1 gratis;7116,57
+T26Q3-00261;06.08.2026;TV;Bergblick TV;Tarkona Kaffee, 2 + 1 gratis;7966,33
+T26Q3-00262;06.08.2026;Hörfunk;Welle Mitte;Kestrin Allzweckreiniger, nur diese Woche;1618,27
+T26Q3-00263;06.08.2026;Kino;Lichtspiel am Park;Baumarkt Hammerfest, Gartentage;535,29
+T26Q3-00264;06.08.2026;TV;Kanal Talwelle;Feldora Karotten, 2 + 1 gratis;7674,38
+T26Q3-00265;06.08.2026;Kino;Lichtspiel am Park;KESTRIN Spülmittel, nur diese Woche;812,34
+T26Q3-00266;06.08.2026;TV;Kanal Talwelle;Feldora Karotten, 2 + 1 gratis;7188,05
+T26Q3-00267;06.08.2026;Print;Das Hausmagazin;Quellmar Mineralwasser still -25 %;3742,89
+T26Q3-00268;06.08.2026;TV;Bergblick TV;Baumarkt Hammerfest, Gartentage;8443,13
+T26Q3-00269;06.08.2026;Kino;Lichtspiel am Park;KESTRIN Spülmittel, nur diese Woche;995,83
+T26Q3-00270;06.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1376,83
+T26Q3-00271;06.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1559,18
+T26Q3-00272;06.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1450,66
+T26Q3-00273;07.08.2026;Außenwerbung;Rolling Board Nord;Baumarkt Hammerfest, Gartentage;2815,48
+T26Q3-00274;07.08.2026;Hörfunk;Welle Mitte;Kestrin Allzweckreiniger, nur diese Woche;1440,78
+T26Q3-00275;07.08.2026;Außenwerbung;Rolling Board Nord;Kestrin Spülmittel -25 %;6038,15
+T26Q3-00276;07.08.2026;Außenwerbung;Citylight Zentrum;Almhütte mit Panoramablick;2933,31
+T26Q3-00277;07.08.2026;Außenwerbung;Großfläche Ring;Möbelhaus Lindtal, Küchenwochen;2192,72
+T26Q3-00278;07.08.2026;Außenwerbung;Citylight Zentrum;Optik Klarblick, zweite Brille gratis;3206,60
+T26Q3-00279;08.08.2026;Hörfunk;Welle Mitte;Kestrin Allzweckreiniger, nur diese Woche;1717,66
+T26Q3-00280;08.08.2026;Print;Wochenkurier;Autohaus Seeblick, Probefahrt am Samstag;1946,49
+T26Q3-00281;08.08.2026;TV;Kanal Talwelle;Feldora Karotten, 2 + 1 gratis;7267,19
+T26Q3-00282;08.08.2026;Außenwerbung;Großfläche Ring;ALMEDO Nüsse jetzt im Angebot;7861,58
+T26Q3-00283;08.08.2026;TV;Kanal Talwelle;Quelle Naturbad, Saisonkarte;8982,37
+T26Q3-00284;08.08.2026;Außenwerbung;Citylight Zentrum;Möbelhaus Lindtal, Küchenwochen;2062,05
+T26Q3-00285;08.08.2026;TV;Bergblick TV;Tarkona Kaffee, 2 + 1 gratis;6388,21
+T26Q3-00286;08.08.2026;Print;Abendblatt Mitte;Brenhof Joghurt, nur diese Woche;3094,73
+T26Q3-00287;08.08.2026;Print;Wochenkurier;Sporthaus Gipfelruf, alles für den Winter;2265,28
+T26Q3-00288;08.08.2026;Kino;Lichtspiel am Park;KESTRIN Spülmittel, nur diese Woche;570,21
+T26Q3-00289;08.08.2026;Hörfunk;Radio Seeblick;Sporthaus Gipfelruf, alles für den Winter;2040,59
+T26Q3-00290;08.08.2026;Print;Abendblatt Mitte;TARKONA Kaffeebohnen, nur diese Woche;2573,65
+T26Q3-00291;08.08.2026;Hörfunk;Welle Mitte;Kestrin Allzweckreiniger, nur diese Woche;1850,44
+T26Q3-00292;08.08.2026;TV;Kanal Talwelle;Feldora Karotten, 2 + 1 gratis;6836,96
+T26Q3-00293;08.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1545,50
+T26Q3-00294;08.08.2026;Außenwerbung;Rolling Board Nord;Kestrin Spülmittel -25 %;3750,56
+T26Q3-00295;08.08.2026;Print;Abendblatt Mitte;Brenhof Joghurt, nur diese Woche;2725,57
+T26Q3-00296;10.08.2026;TV;Kanal Talwelle;Eigenmarke Almedo Cracker, Qualität aus der Region;14,68
+T26Q3-00297;10.08.2026;TV;Kanal Talwelle;Eigenmarke Almedo Cracker, Qualität aus der Region;5394,93
+T26Q3-00298;10.08.2026;Hörfunk;Radio Seeblick;Quellmar Mineralwasser, nur diese Woche;2807,07
+T26Q3-00299;10.08.2026;TV;Bergblick TV;Autohaus Seeblick, Probefahrt am Samstag;7540,14
+T26Q3-00300;10.08.2026;TV;Kanal Talwelle;Aktion! Feldora Gemüse zum Dauertiefpreis;5365,67
+T26Q3-00301;10.08.2026;TV;Regional Eins TV;Sorvelin Duschgel jetzt im Angebot;4935,91
+T26Q3-00302;10.08.2026;Außenwerbung;Großfläche Ring;Sporthaus Gipfelruf, alles für den Winter;2660,67
+T26Q3-00303;10.08.2026;Hörfunk;Radio Seeblick;Kestrin Allzweckreiniger jetzt im Angebot;1236,09
+T26Q3-00304;10.08.2026;Hörfunk;Radio Seeblick;Quellmar Mineralwasser, nur diese Woche;2415,35
+T26Q3-00305;10.08.2026;TV;Kanal Talwelle;Eigenmarke Almedo Cracker, Qualität aus der Region;6368,85
+T26Q3-00306;10.08.2026;Print;Abendblatt Mitte;Quelle Naturbad, Saisonkarte;2048,05
+T26Q3-00307;10.08.2026;TV;Regional Eins TV;Sorvelin Duschgel jetzt im Angebot;3996,47
+T26Q3-00308;10.08.2026;TV;Regional Eins TV;Eigenmarke Quellmar Sprudel, Qualität aus der Region;7386,00
+T26Q3-00309;10.08.2026;TV;Regional Eins TV;Eigenmarke Quellmar Sprudel, Qualität aus der Region;8887,40
+T26Q3-00310;10.08.2026;Print;Abendblatt Mitte;Brenhof Vollmilch, 2 + 1 gratis;8549,14
+T26Q3-00311;11.08.2026;Hörfunk;Radio Seeblick;Almedo Snacks, 2 + 1 gratis;1411,09
+T26Q3-00312;11.08.2026;Außenwerbung;Citylight Zentrum;Almedo Chips Paprika, 2 + 1 gratis;9325,21
+T26Q3-00313;11.08.2026;Kino;Kinocenter Ost;Baumarkt Hammerfest, Gartentage;842,91
+T26Q3-00314;11.08.2026;TV;Regional Eins TV;Optik Klarblick, zweite Brille gratis;10148,68
+T26Q3-00315;11.08.2026;TV;Regional Eins TV;Sorvelin Duschgel jetzt im Angebot;3891,21
+T26Q3-00316;11.08.2026;TV;Kanal Talwelle;Eigenmarke Almedo Cracker, Qualität aus der Region;5381,23
+T26Q3-00317;11.08.2026;Hörfunk;Radio Seeblick;Kestrin Allzweckreiniger jetzt im Angebot;1388,25
+T26Q3-00318;11.08.2026;Hörfunk;Radio Seeblick;Quellmar Mineralwasser, nur diese Woche;1958,58
+T26Q3-00319;11.08.2026;TV;Regional Eins TV;Sporthaus Gipfelruf, alles für den Winter;8141,67
+T26Q3-00320;11.08.2026;Außenwerbung;Großfläche Ring;BRAUWIN Radler, nur diese Woche;3023,16
+T26Q3-00321;11.08.2026;Außenwerbung;Rolling Board Nord;Möbelhaus Lindtal, Küchenwochen;2012,42
+T26Q3-00322;11.08.2026;TV;Regional Eins TV;Sorvelin Duschgel jetzt im Angebot;4711,09
+T26Q3-00323;11.08.2026;Außenwerbung;Großfläche Ring;Brenhof Vollmilch -25 %;12716,02
+T26Q3-00324;12.08.2026;Hörfunk;Radio Seeblick;SORVELIN Pflege jetzt im Angebot;1855,71
+T26Q3-00325;12.08.2026;Print;Wochenkurier;Almhütte zu vermieten, freie Termine;1232,62
+T26Q3-00326;12.08.2026;Print;Wochenkurier;Brauwin Bier, nur diese Woche;11054,27
+T26Q3-00327;12.08.2026;TV;Regional Eins TV;Sorvelin Duschgel jetzt im Angebot;5032,27
+T26Q3-00328;12.08.2026;TV;Kanal Talwelle;Eigenmarke Almedo Cracker, Qualität aus der Region;5756,40
+T26Q3-00329;12.08.2026;Kino;Lichtspiel am Park;Buchhandlung Leselampe, Neuerscheinungen;870,02
+T26Q3-00330;12.08.2026;Print;Abendblatt Mitte;Optik Klarblick, zweite Brille gratis;2305,01
+T26Q3-00331;12.08.2026;Außenwerbung;Citylight Zentrum;Sporthaus Gipfelruf, alles für den Winter;3084,82
+T26Q3-00332;12.08.2026;Außenwerbung;Großfläche Ring;Kestrin Spülmittel jetzt im Angebot;8291,66
+T26Q3-00333;12.08.2026;TV;Bergblick TV;Tarkona Espresso -25 %;5399,09
+T26Q3-00334;12.08.2026;Außenwerbung;Citylight Zentrum;Feldora Karotten, nur diese Woche;4235,50
+T26Q3-00335;12.08.2026;Hörfunk;Radio Seeblick;Almedo Snacks, 2 + 1 gratis;1214,66
+T26Q3-00336;13.08.2026;Print;Wochenkurier;Kestrin Reinigung, nur diese Woche;3310,17
+T26Q3-00337;13.08.2026;Kino;Kinocenter Ost;Eigenmarke Kestrin Allzweckreiniger, Qualität aus der Region;743,59
+T26Q3-00338;13.08.2026;Hörfunk;Radio Seeblick;Almedo Snacks, 2 + 1 gratis;1107,51
+T26Q3-00339;13.08.2026;TV;Bergblick TV;Tarkona Espresso -25 %;4105,02
+T26Q3-00340;13.08.2026;Hörfunk;Radio Seeblick;Kestrin Allzweckreiniger jetzt im Angebot;1813,23
+T26Q3-00341;13.08.2026;Print;Abendblatt Mitte;Sorvelin Pflege, nur diese Woche;2035,16
+T26Q3-00342;13.08.2026;TV;Kanal Talwelle;Aktion! Feldora Gemüse zum Dauertiefpreis;5011,25
+T26Q3-00343;13.08.2026;Print;Wochenkurier;Baumarkt Hammerfest, Gartentage;2025,03
+T26Q3-00344;13.08.2026;TV;Regional Eins TV;Eigenmarke Quellmar Sprudel, Qualität aus der Region;7168,79
+T26Q3-00345;13.08.2026;Außenwerbung;Großfläche Ring;Brennhofer Landmilch, frisch vom Hof;2356,62
+T26Q3-00346;13.08.2026;TV;Regional Eins TV;Sorvelin Duschgel jetzt im Angebot;4396,51
+T26Q3-00347;13.08.2026;Hörfunk;Radio Seeblick;Almedo Snacks, 2 + 1 gratis;1311,53
+T26Q3-00348;13.08.2026;TV;Bergblick TV;Tarkona Espresso -25 %;4532,47
+T26Q3-00349;13.08.2026;Außenwerbung;Citylight Zentrum;Feldora Karotten, nur diese Woche;4510,15
+T26Q3-00350;13.08.2026;Hörfunk;Radio Seeblick;SORVELIN Pflege jetzt im Angebot;2111,71
+T26Q3-00351;13.08.2026;TV;Kanal Talwelle;Aktion! Feldora Gemüse zum Dauertiefpreis;3433,82
+T26Q3-00352;13.08.2026;Außenwerbung;Citylight Zentrum;Almedo Chips Paprika, 2 + 1 gratis;6095,73
+T26Q3-00353;13.08.2026;Hörfunk;Radio Seeblick;SORVELIN Pflege jetzt im Angebot;1884,94
+T26Q3-00354;13.08.2026;Print;Abendblatt Mitte;Sorvelin Pflege, nur diese Woche;2795,19
+T26Q3-00355;13.08.2026;Hörfunk;Radio Seeblick;Kestrin Allzweckreiniger jetzt im Angebot;1432,57
+T26Q3-00356;14.08.2026;Print;Wochenkurier;Kestrin Reinigung, nur diese Woche;3528,10
+T26Q3-00357;14.08.2026;TV;Bergblick TV;Sporthaus Gipfelruf, alles für den Winter;5456,08
+T26Q3-00358;14.08.2026;TV;Bergblick TV;Tarkona Espresso -25 %;5802,07
+T26Q3-00359;14.08.2026;TV;Kanal Talwelle;Eigenmarke Almedo Cracker, Qualität aus der Region;4423,13
+T26Q3-00360;14.08.2026;TV;Regional Eins TV;Eigenmarke Quellmar Sprudel, Qualität aus der Region;11222,11
+T26Q3-00361;14.08.2026;Hörfunk;Radio Seeblick;SORVELIN Pflege jetzt im Angebot;1814,00
+T26Q3-00362;14.08.2026;TV;Kanal Talwelle;Aktion! Feldora Gemüse zum Dauertiefpreis;3696,20
+T26Q3-00363;14.08.2026;Hörfunk;Radio Seeblick;BRENNHOFER LANDMILCH Aktion;2904,13
+T26Q3-00364;14.08.2026;TV;Bergblick TV;Tarkona Espresso -25 %;4846,51
+T26Q3-00365;14.08.2026;TV;Regional Eins TV;Reisebüro Fernweh, Städtereisen;6629,77
+T26Q3-00366;14.08.2026;Hörfunk;Welle Mitte;Beim Brauwirt spielt die Musik;1635,37
+T26Q3-00367;14.08.2026;Kino;Lichtspiel am Park;Sporthaus Gipfelruf, alles für den Winter;576,56
+T26Q3-00368;14.08.2026;Hörfunk;Radio Seeblick;Quellmar Mineralwasser, nur diese Woche;2442,70
+T26Q3-00369;14.08.2026;Hörfunk;Radio Seeblick;SORVELIN Pflege jetzt im Angebot;1627,92
+T26Q3-00370;14.08.2026;Print;Abendblatt Mitte;Aktion! Tarkona Kaffeebohnen zum Dauertiefpreis;6395,47
+T26Q3-00371;14.08.2026;TV;Kanal Talwelle;Eigenmarke Almedo Cracker, Qualität aus der Region;3668,53
+T26Q3-00372;14.08.2026;TV;Regional Eins TV;Eigenmarke Quellmar Sprudel, Qualität aus der Region;11967,08
+T26Q3-00373;14.08.2026;Hörfunk;Radio Seeblick;Almedo Snacks, 2 + 1 gratis;1547,38
+T26Q3-00374;15.08.2026;Hörfunk;Radio Seeblick;Brennhofer Landmilch 1 l;2292,66
+T26Q3-00375;15.08.2026;Außenwerbung;Citylight Zentrum;Feldora Karotten, nur diese Woche;4222,13
+T26Q3-00376;15.08.2026;Hörfunk;Radio Talwelle;Optik Klarblick, zweite Brille gratis;2337,99
+T26Q3-00377;15.08.2026;Kino;Kinocenter Ost;Eigenmarke Kestrin Allzweckreiniger, Qualität aus der Region;664,22
+T26Q3-00378;15.08.2026;Hörfunk;Radio Seeblick;SORVELIN Pflege jetzt im Angebot;1750,00
+T26Q3-00379;15.08.2026;Hörfunk;Radio Seeblick;Almedo Snacks, 2 + 1 gratis;1385,16
+T26Q3-00380;15.08.2026;Print;Abendblatt Mitte;Optik Klarblick, zweite Brille gratis;1914,17
+T26Q3-00381;15.08.2026;Außenwerbung;Rolling Board Nord;Möbelhaus Lindtal, Küchenwochen;2119,63
+T26Q3-00382;15.08.2026;Hörfunk;Radio Seeblick;Kestrin Allzweckreiniger jetzt im Angebot;1797,37
+T26Q3-00383;15.08.2026;TV;Kanal Talwelle;Aktion! Feldora Gemüse zum Dauertiefpreis;4230,05
+T26Q3-00384;15.08.2026;Kino;Kinocenter Ost;Eigenmarke Kestrin Allzweckreiniger, Qualität aus der Region;875,21
+T26Q3-00385;15.08.2026;TV;Regional Eins TV;Sorvelin Duschgel jetzt im Angebot;4600,32
+T26Q3-00386;15.08.2026;Hörfunk;Radio Seeblick;Kestrin Allzweckreiniger jetzt im Angebot;1420,58
+T26Q3-00387;15.08.2026;Hörfunk;Radio Seeblick;Almedo Snacks, 2 + 1 gratis;1202,09
+T26Q3-00388;15.08.2026;TV;Regional Eins TV;Sorvelin Duschgel jetzt im Angebot;4200,43
+T26Q3-00389;15.08.2026;TV;Kanal Talwelle;Aktion! Feldora Gemüse zum Dauertiefpreis;5285,26
+T26Q3-00390;16.08.2026;TV;Bergblick TV;Tarkona Espresso -25 %;5823,64
+T26Q3-00391;16.08.2026;Außenwerbung;Großfläche Ring;BRAUWIN Radler, nur diese Woche;2722,00
+T26Q3-00392;16.08.2026;Außenwerbung;Großfläche Ring;BRAUWIN Radler, nur diese Woche;3636,72
+T26Q3-00393;16.08.2026;TV;Bergblick TV;Tarkona Espresso -25 %;4305,44
+T26Q3-00394;17.08.2026;TV;Bergblick TV;ALMEDO Chips Paprika, nur diese Woche;9423,76
+T26Q3-00395;17.08.2026;TV;Kanal Talwelle;Eigenmarke Sorvelin Shampoo, Qualität aus der Region;5856,13
+T26Q3-00396;17.08.2026;TV;Kanal Talwelle;Eigenmarke Feldora Blattsalat, Qualität aus der Region;8301,73
+T26Q3-00397;17.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Kestrin Spülmittel;1634,96
+T26Q3-00398;17.08.2026;Print;Das Hausmagazin;Sporthaus Gipfelruf, alles für den Winter;812,18
+T26Q3-00399;17.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Kestrin Spülmittel;1684,83
+T26Q3-00400;17.08.2026;TV;Bergblick TV;Brennholz Aktion, Buche und Fichte;8460,75
+T26Q3-00401;17.08.2026;Außenwerbung;Citylight Zentrum;KESTRIN Spülmittel, 2 + 1 gratis;2648,97
+T26Q3-00402;17.08.2026;Print;Abendblatt Mitte;Kestrin Allzweckreiniger, nur diese Woche;2223,00
+T26Q3-00403;17.08.2026;TV;Kanal Talwelle;Eigenmarke Sorvelin Shampoo, Qualität aus der Region;4753,40
+T26Q3-00404;17.08.2026;Print;Abendblatt Mitte;Kestrin Allzweckreiniger, nur diese Woche;1646,91
+T26Q3-00405;17.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Cracker;1510,84
+T26Q3-00406;17.08.2026;Print;Wochenkurier;Baumarkt Hammerfest, Gartentage;1477,49
+T26Q3-00407;17.08.2026;TV;Kanal Talwelle;Tarkona Kaffee, nur diese Woche;9503,37
+T26Q3-00408;18.08.2026;Print;Wochenkurier;Brenhof Bergkäse jetzt im Angebot;k.A.
+T26Q3-00409;18.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Cracker;1431,27
+T26Q3-00410;18.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Cracker;1756,86
+T26Q3-00411;18.08.2026;TV;Bergblick TV;Quellmar Sprudel -25 %;4135,78
+T26Q3-00412;18.08.2026;TV;Kanal Talwelle;Eigenmarke Feldora Blattsalat, Qualität aus der Region;8983,34
+T26Q3-00413;18.08.2026;TV;Bergblick TV;Quellmar Sprudel -25 %;6025,66
+T26Q3-00414;18.08.2026;TV;Bergblick TV;Quellmar Sprudel -25 %;5457,35
+T26Q3-00415;18.08.2026;Hörfunk;Welle Mitte;SORVELIN Handcreme, 2 + 1 gratis;1395,06
+T26Q3-00416;18.08.2026;Print;Wochenkurier;Brenhof Bergkäse jetzt im Angebot;2540,12
+T26Q3-00417;18.08.2026;TV;Bergblick TV;ALMEDO Chips Paprika, nur diese Woche;6633,48
+T26Q3-00418;18.08.2026;Außenwerbung;Rolling Board Nord;FELDORA Gemüse, nur diese Woche;7875,77
+T26Q3-00419;18.08.2026;Außenwerbung;Großfläche Ring;Eigenmarke Brenhof Bergkäse, Qualität aus der Region;5341,46
+T26Q3-00420;18.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Kestrin Spülmittel;1561,16
+T26Q3-00421;18.08.2026;TV;Bergblick TV;Quellmar Sprudel -25 %;5601,38
+T26Q3-00422;19.08.2026;TV;Bergblick TV;ALMEDO Chips Paprika, nur diese Woche;5525,93
+T26Q3-00423;19.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Cracker;1317,83
+T26Q3-00424;19.08.2026;Hörfunk;Radio Seeblick;QUELLMAR Mineralwasser still -25 %;2856,08
+T26Q3-00425;19.08.2026;Außenwerbung;Citylight Zentrum;BRAUWIN Pils -25 %;5474,19
+T26Q3-00426;19.08.2026;Hörfunk;Radio Seeblick;QUELLMAR Mineralwasser still -25 %;1999,94
+T26Q3-00427;19.08.2026;Außenwerbung;Citylight Zentrum;KESTRIN Spülmittel, 2 + 1 gratis;2966,32
+T26Q3-00428;19.08.2026;Außenwerbung;Citylight Zentrum;BRAUWIN Pils -25 %;4378,02
+T26Q3-00429;19.08.2026;TV;Regional Eins TV;Reisebüro Fernweh, Städtereisen;4784,28
+T26Q3-00430;19.08.2026;TV;Kanal Talwelle;Eigenmarke Feldora Blattsalat, Qualität aus der Region;8795,15
+T26Q3-00431;19.08.2026;TV;Kanal Talwelle;Eigenmarke Sorvelin Shampoo, Qualität aus der Region;7176,08
+T26Q3-00432;20.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Kestrin Spülmittel;1166,74
+T26Q3-00433;20.08.2026;Print;Abendblatt Mitte;Kestrin Allzweckreiniger, nur diese Woche;2008,60
+T26Q3-00434;20.08.2026;Hörfunk;Welle Mitte;SORVELIN Handcreme, 2 + 1 gratis;1892,26
+T26Q3-00435;20.08.2026;Print;Wochenkurier;Eigenmarke Sorvelin Handcreme, Qualität aus der Region;4120,36
+T26Q3-00436;20.08.2026;TV;Bergblick TV;Sporthaus Gipfelruf, alles für den Winter;7268,28
+T26Q3-00437;20.08.2026;Hörfunk;Welle Mitte;Sporthaus Gipfelruf, alles für den Winter;2535,50
+T26Q3-00438;20.08.2026;TV;Kanal Talwelle;Eigenmarke Sorvelin Shampoo, Qualität aus der Region;4530,01
+T26Q3-00439;20.08.2026;TV;Bergblick TV;Quellmar Sprudel -25 %;5078,97
+T26Q3-00440;20.08.2026;Außenwerbung;Rolling Board Nord;FELDORA Gemüse, nur diese Woche;6575,86
+T26Q3-00441;20.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Cracker;1550,89
+T26Q3-00442;20.08.2026;Außenwerbung;Großfläche Ring;Eigenmarke Brenhof Bergkäse, Qualität aus der Region;4218,58
+T26Q3-00443;20.08.2026;TV;Bergblick TV;ALMEDO Chips Paprika, nur diese Woche;6691,06
+T26Q3-00444;20.08.2026;TV;Bergblick TV;Baumarkt Hammerfest, Gartentage;5779,38
+T26Q3-00445;21.08.2026;Hörfunk;Welle Mitte;SORVELIN Handcreme, 2 + 1 gratis;1952,59
+T26Q3-00446;21.08.2026;Hörfunk;Welle Mitte;SORVELIN Handcreme, 2 + 1 gratis;1377,90
+T26Q3-00447;21.08.2026;TV;Kanal Talwelle;Tarkona Kaffee, nur diese Woche;6357,90
+T26Q3-00448;21.08.2026;TV;Kanal Talwelle;Tarkona Kaffee, nur diese Woche;8765,93
+T26Q3-00449;21.08.2026;TV;Kanal Talwelle;Eigenmarke Sorvelin Shampoo, Qualität aus der Region;7610,22
+T26Q3-00450;21.08.2026;Hörfunk;Welle Mitte;SORVELIN Handcreme, 2 + 1 gratis;1817,29
+T26Q3-00451;21.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Cracker;1480,35
+T26Q3-00452;21.08.2026;TV;Kanal Talwelle;Tarkona Kaffee, nur diese Woche;8026,86
+T26Q3-00453;21.08.2026;Außenwerbung;Großfläche Ring;Eigenmarke Brenhof Bergkäse, Qualität aus der Region;5266,84
+T26Q3-00454;21.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Kestrin Spülmittel;1886,18
+T26Q3-00455;21.08.2026;TV;Kanal Talwelle;Eigenmarke Sorvelin Shampoo, Qualität aus der Region;35,86
+T26Q3-00456;21.08.2026;Print;Wochenkurier;Brauwin Radler -25 %;9273,84
+T26Q3-00457;21.08.2026;Außenwerbung;Rolling Board Nord;Sorvelin Duschgel -25 %;11808,35
+T26Q3-00458;21.08.2026;TV;Kanal Talwelle;Eigenmarke Sorvelin Shampoo, Qualität aus der Region;5742,66
+T26Q3-00459;21.08.2026;TV;Bergblick TV;Quellmar Sprudel -25 %;3940,02
+T26Q3-00460;21.08.2026;Print;Wochenkurier;Brenhof Bergkäse jetzt im Angebot;2340,86
+T26Q3-00461;21.08.2026;TV;Kanal Talwelle;Eigenmarke Sorvelin Shampoo, Qualität aus der Region;7481,98
+T26Q3-00462;22.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Cracker;1203,52
+T26Q3-00463;22.08.2026;TV;Regional Eins TV;Buchhandlung Leselampe, Neuerscheinungen;5240,67
+T26Q3-00464;22.08.2026;TV;Bergblick TV;Quelle der Erholung: Thermenwochenende;5771,28
+T26Q3-00465;22.08.2026;Außenwerbung;Rolling Board Nord;Almedo Snacks -25 %;7257,93
+T26Q3-00466;22.08.2026;Außenwerbung;Rolling Board Nord;Almedo Snacks -25 %;8526,35
+T26Q3-00467;22.08.2026;TV;Bergblick TV;ALMEDO Chips Paprika, nur diese Woche;6149,84
+T26Q3-00468;22.08.2026;TV;Bergblick TV;Quellmar Sprudel -25 %;6937,44
+T26Q3-00469;22.08.2026;Hörfunk;Welle Mitte;SORVELIN Handcreme, 2 + 1 gratis;1997,21
+T26Q3-00470;22.08.2026;Außenwerbung;Citylight Zentrum;KESTRIN Spülmittel, 2 + 1 gratis;2695,65
+T26Q3-00471;22.08.2026;Hörfunk;Radio Seeblick;QUELLMAR Mineralwasser still -25 %;1965,47
+T26Q3-00472;22.08.2026;Hörfunk;Radio Seeblick;QUELLMAR Mineralwasser still -25 %;2195,45
+T26Q3-00473;22.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Kestrin Spülmittel;1543,70
+T26Q3-00474;22.08.2026;Hörfunk;Radio Seeblick;Brennholz trocken, Lieferung frei Haus;2691,14
+T26Q3-00475;22.08.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Kestrin Spülmittel;1203,03
+T26Q3-00476;23.08.2026;TV;Kanal Talwelle;Eigenmarke Feldora Blattsalat, Qualität aus der Region;8309,29
+T26Q3-00477;23.08.2026;TV;Bergblick TV;Quellmar Sprudel -25 %;7088,10
+T26Q3-00478;24.08.2026;Hörfunk;Welle Mitte;Quellmar Sprudel, 2 + 1 gratis;1103,34
+T26Q3-00479;24.08.2026;Print;Wochenkurier;Kestrin Allzweckreiniger jetzt im Angebot;3266,42
+T26Q3-00480;24.08.2026;Kino;Lichtspiel am Park;Aktion! Kestrin Spülmittel zum Dauertiefpreis;704,50
+T26Q3-00481;24.08.2026;TV;Bergblick TV;Almedo Nüsse, 2 + 1 gratis;3817,86
+T26Q3-00482;24.08.2026;Hörfunk;Welle Mitte;Quellmar Sprudel, 2 + 1 gratis;686,84
+T26Q3-00483;24.08.2026;Print;Das Hausmagazin;QUELLMAR Mineralwasser, nur diese Woche;1095,87
+T26Q3-00484;24.08.2026;Hörfunk;Welle Mitte;Quellmar Sprudel, 2 + 1 gratis;746,18
+T26Q3-00485;24.08.2026;TV;Kanal Talwelle;Tar kona Kaffee jetzt im Angebot;3205,01
+T26Q3-00486;24.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker, nur diese Woche;2088,78
+T26Q3-00487;24.08.2026;Hörfunk;Radio Talwelle;Aktion! Kestrin Reinigung zum Dauertiefpreis;962,84
+T26Q3-00488;24.08.2026;Hörfunk;Welle Mitte;Möbelhaus Lindtal, Küchenwochen;2231,12
+T26Q3-00489;24.08.2026;TV;Bergblick TV;Aktion! Sorvelin Shampoo zum Dauertiefpreis;4353,07
+T26Q3-00490;24.08.2026;Hörfunk;Radio Talwelle;Aktion! Kestrin Reinigung zum Dauertiefpreis;1305,41
+T26Q3-00491;24.08.2026;TV;Bergblick TV;Almedo Nüsse, 2 + 1 gratis;5582,19
+T26Q3-00492;24.08.2026;TV;Kanal Talwelle;Der neue Genuss: Tarkona Crema;3222,49
+T26Q3-00493;24.08.2026;TV;Bergblick TV;Aktion! Sorvelin Shampoo zum Dauertiefpreis;4641,00
+T26Q3-00494;24.08.2026;TV;Kanal Talwelle;Der neue Genuss: Tarkona Crema;3094,62
+T26Q3-00495;25.08.2026;TV;Bergblick TV;Aktion! Sorvelin Shampoo zum Dauertiefpreis;7280,32
+T26Q3-00496;25.08.2026;Print;Das Hausmagazin;Brenhof Bergkäse -25 %;6720,93
+T26Q3-00497;25.08.2026;TV;Kanal Talwelle;Der neue Genuss: Quellmar Mineralwasser still;8366,93
+T26Q3-00498;25.08.2026;TV;Kanal Talwelle;Der neue Genuss: Tarkona Crema;3814,14
+T26Q3-00499;25.08.2026;Hörfunk;Radio Seeblick;Sporthaus Gipfelruf, alles für den Winter;3098,38
+T26Q3-00500;25.08.2026;TV;Kanal Talwelle;Der neue Genuss: Quellmar Mineralwasser still;8692,44
+T26Q3-00501;25.08.2026;Hörfunk;Welle Mitte;Quellmar Sprudel, 2 + 1 gratis;947,04
+T26Q3-00502;25.08.2026;Hörfunk;Radio Seeblick;Eigenmarke Brauwin Märzen, Qualität aus der Region;1280,34
+T26Q3-00503;25.08.2026;TV;Regional Eins TV;Brennholz trocken, Lieferung frei Haus;10446,62
+T26Q3-00504;25.08.2026;Hörfunk;Welle Mitte;Quellmar Sprudel, 2 + 1 gratis;717,65
+T26Q3-00505;25.08.2026;Print;Das Hausmagazin;QUELLMAR Mineralwasser, nur diese Woche;1756,52
+T26Q3-00506;25.08.2026;Außenwerbung;Großfläche Ring;Aktion! Sorvelin Shampoo zum Dauertiefpreis;10154,22
+T26Q3-00507;25.08.2026;Print;Das Hausmagazin;QUELLMAR Mineralwasser, nur diese Woche;1685,31
+T26Q3-00508;25.08.2026;Print;Abendblatt Mitte;Eigenmarke Sorvelin Pflege, Qualität aus der Region;1848,61
+T26Q3-00509;26.08.2026;Hörfunk;Welle Mitte;Quellmar Sprudel, 2 + 1 gratis;768,80
+T26Q3-00510;26.08.2026;TV;Kanal Talwelle;Der neue Genuss: Tarkona Crema;2308,15
+T26Q3-00511;26.08.2026;Hörfunk;Radio Seeblick;Eigenmarke Brauwin Märzen, Qualität aus der Region;1246,37
+T26Q3-00512;26.08.2026;TV;Bergblick TV;Almedo Nüsse, 2 + 1 gratis;4868,65
+T26Q3-00513;26.08.2026;TV;Bergblick TV;Aktion! Sorvelin Shampoo zum Dauertiefpreis;5522,97
+T26Q3-00514;26.08.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: KESTRIN Allzweckreiniger;3146,62
+T26Q3-00515;26.08.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: KESTRIN Allzweckreiniger;3231,88
+T26Q3-00516;26.08.2026;TV;Bergblick TV;Almedo Nüsse, 2 + 1 gratis;5383,38
+T26Q3-00517;26.08.2026;Kino;Lichtspiel am Park;Aktion! Kestrin Spülmittel zum Dauertiefpreis;793,34
+T26Q3-00518;27.08.2026;TV;Bergblick TV;Almedo Nüsse, 2 + 1 gratis;3663,49
+T26Q3-00519;27.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker, nur diese Woche;1830,14
+T26Q3-00520;27.08.2026;Print;Abendblatt Mitte;Aktion! Brauwin Märzen zum Dauertiefpreis;7153,19
+T26Q3-00521;27.08.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: KESTRIN Allzweckreiniger;2745,83
+T26Q3-00522;27.08.2026;TV;Kanal Talwelle;Der neue Genuss: Quellmar Mineralwasser still;6344,14
+T26Q3-00523;27.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker, nur diese Woche;2361,46
+T26Q3-00524;27.08.2026;Außenwerbung;Rolling Board Nord;Buchhandlung Leselampe, Neuerscheinungen;3211,78
+T26Q3-00525;27.08.2026;Hörfunk;Radio Talwelle;Aktion! Kestrin Reinigung zum Dauertiefpreis;13,43
+T26Q3-00526;27.08.2026;Kino;Lichtspiel am Park;Aktion! Kestrin Spülmittel zum Dauertiefpreis;1033,48
+T26Q3-00527;27.08.2026;Kino;Kinocenter Ost;Baumarkt Hammerfest, Gartentage;719,02
+T26Q3-00528;27.08.2026;Kino;Kinocenter Ost;Reisebüro Fernweh, Städtereisen;560,08
+T26Q3-00529;27.08.2026;Hörfunk;Welle Mitte;Quell mar Mineralwasser still jetzt im Angebot;883,27
+T26Q3-00530;27.08.2026;Print;Wochenkurier;Autohaus Seeblick, Probefahrt am Samstag;2307,85
+T26Q3-00531;27.08.2026;Außenwerbung;Großfläche Ring;Der neue Genuss: Feldora Karotten;4178,77
+T26Q3-00532;27.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker, nur diese Woche;1851,95
+T26Q3-00533;27.08.2026;Hörfunk;Radio Talwelle;Möbelhaus Lindtal, Küchenwochen;2076,78
+T26Q3-00534;27.08.2026;Außenwerbung;Großfläche Ring;Der neue Genuss: Feldora Karotten;2679,58
+T26Q3-00535;27.08.2026;Außenwerbung;Großfläche Ring;BRENHOF Joghurt -25 %;7722,37
+T26Q3-00536;27.08.2026;Hörfunk;Radio Talwelle;Aktion! Kestrin Reinigung zum Dauertiefpreis;958,33
+T26Q3-00537;27.08.2026;Außenwerbung;Großfläche Ring;Der neue Genuss: Feldora Karotten;3365,94
+T26Q3-00538;27.08.2026;TV;Bergblick TV;Almedo Nüsse, 2 + 1 gratis;3580,61
+T26Q3-00539;28.08.2026;Hörfunk;Welle Mitte;Quellmar Sprudel, 2 + 1 gratis;990,36
+T26Q3-00540;28.08.2026;TV;Bergblick TV;Almedo Nüsse, 2 + 1 gratis;4334,19
+T26Q3-00541;28.08.2026;Kino;Kinocenter Ost;Buchhandlung Leselampe, Neuerscheinungen;934,29
+T26Q3-00542;28.08.2026;TV;Kanal Talwelle;Der neue Genuss: Tarkona Crema;3944,60
+T26Q3-00543;28.08.2026;Hörfunk;Radio Talwelle;Aktion! Kestrin Reinigung zum Dauertiefpreis;1235,70
+T26Q3-00544;28.08.2026;Print;Abendblatt Mitte;Eigenmarke Sorvelin Pflege, Qualität aus der Region;2463,30
+T26Q3-00545;28.08.2026;TV;Kanal Talwelle;Der neue Genuss: Tarkona Crema;3820,73
+T26Q3-00546;28.08.2026;Hörfunk;Radio Seeblick;Eigenmarke Brauwin Märzen, Qualität aus der Region;1579,78
+T26Q3-00547;28.08.2026;Hörfunk;Radio Seeblick;Eigenmarke Brauwin Märzen, Qualität aus der Region;1521,49
+T26Q3-00548;28.08.2026;TV;Bergblick TV;Aktion! Sorvelin Shampoo zum Dauertiefpreis;6067,98
+T26Q3-00549;29.08.2026;Hörfunk;Radio Talwelle;Reisebüro Fernweh, Städtereisen;1711,81
+T26Q3-00550;29.08.2026;Außenwerbung;Großfläche Ring;BRENHOF Joghurt -25 %;6536,66
+T26Q3-00551;29.08.2026;Print;Wochenkurier;Kestrin Allzweckreiniger jetzt im Angebot;3937,53
+T26Q3-00552;29.08.2026;Hörfunk;Radio Talwelle;Aktion! Kestrin Reinigung zum Dauertiefpreis;1196,48
+T26Q3-00553;29.08.2026;TV;Bergblick TV;Aktion! Sorvelin Shampoo zum Dauertiefpreis;5826,02
+T26Q3-00554;29.08.2026;Hörfunk;Radio Talwelle;Aktion! Kestrin Reinigung zum Dauertiefpreis;1164,57
+T26Q3-00555;29.08.2026;Hörfunk;Radio Talwelle;Almedo Cracker, nur diese Woche;1736,75
+T26Q3-00556;29.08.2026;Hörfunk;Radio Seeblick;Eigenmarke Brauwin Märzen, Qualität aus der Region;1447,96
+T26Q3-00557;29.08.2026;TV;Kanal Talwelle;Der neue Genuss: Tarkona Crema;3535,67
+T26Q3-00558;29.08.2026;Hörfunk;Radio Seeblick;Eigenmarke Brauwin Märzen, Qualität aus der Region;1141,97
+T26Q3-00559;29.08.2026;Print;Das Hausmagazin;Buchhandlung Leselampe, Neuerscheinungen;1417,39
+T26Q3-00560;29.08.2026;TV;Bergblick TV;Aktion! Sorvelin Shampoo zum Dauertiefpreis;5357,78
+T26Q3-00561;29.08.2026;Kino;Lichtspiel am Park;Autohaus Seeblick, Probefahrt am Samstag;308,46
+T26Q3-00562;29.08.2026;TV;Bergblick TV;Alm Edo Chips Paprika jetzt im Angebot;6077,97
+T26Q3-00563;29.08.2026;TV;Kanal Talwelle;Der neue Genuss: Quellmar Mineralwasser still;5618,44
+T26Q3-00564;31.08.2026;Außenwerbung;Rolling Board Nord;Der neue Genuss: Kestrin Spülmittel;2390,60
+T26Q3-00565;31.08.2026;Kino;Lichtspiel am Park;Buchhandlung Leselampe, Neuerscheinungen;1017,29
+T26Q3-00566;31.08.2026;TV;Kanal Talwelle;Buchhandlung Leselampe, Neuerscheinungen;6082,86
+T26Q3-00567;31.08.2026;TV;Bergblick TV;Quellmar Sprudel, 2 + 1 gratis;4911,91
+T26Q3-00568;31.08.2026;Außenwerbung;Rolling Board Nord;Brenhof Bergkäse -25 %;4503,90
+T26Q3-00569;31.08.2026;TV;Bergblick TV;Sorvelin Duschgel -25 %;5152,93
+T26Q3-00570;31.08.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung, nur diese Woche;1035,72
+T26Q3-00571;31.08.2026;Kino;Lichtspiel am Park;Der neue Genuss: Kestrin Reinigung;602,11
+T26Q3-00572;31.08.2026;Print;Abendblatt Mitte;BRENHOF Joghurt, 2 + 1 gratis;7042,41
+T26Q3-00573;31.08.2026;Hörfunk;Radio Talwelle;Brauwin Bier jetzt im Angebot;1432,04
+T26Q3-00574;31.08.2026;Hörfunk;Radio Talwelle;Sporthaus Gipfelruf, alles für den Winter;1652,92
+T26Q3-00575;31.08.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung, nur diese Woche;746,73
+T26Q3-00576;31.08.2026;Hörfunk;Radio Talwelle;Brauwin Bier jetzt im Angebot;959,35
+T26Q3-00577;31.08.2026;TV;Regional Eins TV;Feldora Gemüse -25 %;2795,85
+T26Q3-00578;31.08.2026;TV;Bergblick TV;Quellmar Sprudel, 2 + 1 gratis;4786,36
+T26Q3-00579;01.09.2026;TV;Regional Eins TV;Feldora Gemüse -25 %;2249,37
+T26Q3-00580;01.09.2026;Hörfunk;Radio Seeblick;Aktion! QUELLMAR Mineralwasser zum Dauertiefpreis;821,30
+T26Q3-00581;01.09.2026;Hörfunk;Radio Talwelle;Eigenmarke Almedo Chips Paprika, Qualität aus der Region;1905,30
+T26Q3-00582;01.09.2026;Hörfunk;Radio Seeblick;Aktion! QUELLMAR Mineralwasser zum Dauertiefpreis;615,53
+T26Q3-00583;01.09.2026;TV;Bergblick TV;Sorvelin Duschgel -25 %;4385,07
+T26Q3-00584;01.09.2026;Hörfunk;Radio Talwelle;Eigenmarke Almedo Chips Paprika, Qualität aus der Region;1246,02
+T26Q3-00585;01.09.2026;Print;Abendblatt Mitte;Reisebüro Fernweh, Städtereisen;1594,47
+T26Q3-00586;01.09.2026;Hörfunk;Radio Talwelle;Brauwin Bier jetzt im Angebot;1491,80
+T26Q3-00587;01.09.2026;TV;Regional Eins TV;Sporthaus Gipfelruf, alles für den Winter;6933,08
+T26Q3-00588;01.09.2026;TV;Regional Eins TV;Feldora Gemüse -25 %;3192,00
+T26Q3-00589;01.09.2026;Hörfunk;Radio Seeblick;Quell mar Mineralwasser jetzt im Angebot;853,36
+T26Q3-00590;01.09.2026;Hörfunk;Radio Seeblick;Aktion! QUELLMAR Mineralwasser zum Dauertiefpreis;884,91
+T26Q3-00591;02.09.2026;TV;Bergblick TV;Reisebüro Fernweh, Städtereisen;3035,28
+T26Q3-00592;02.09.2026;Hörfunk;Radio Talwelle;Brauwin Bier jetzt im Angebot;1074,79
+T26Q3-00593;02.09.2026;Hörfunk;Radio Talwelle;Eigenmarke Almedo Chips Paprika, Qualität aus der Region;1325,41
+T26Q3-00594;02.09.2026;Hörfunk;Radio Talwelle;Brauwin Bier jetzt im Angebot;1521,94
+T26Q3-00595;02.09.2026;Außenwerbung;Rolling Board Nord;Der neue Genuss: Kestrin Spülmittel;2423,71
+T26Q3-00596;02.09.2026;Außenwerbung;Rolling Board Nord;Brennhofer Landmilch 1 l;2620,13
+T26Q3-00597;02.09.2026;TV;Regional Eins TV;Feldora Gemüse -25 %;2350,21
+T26Q3-00598;02.09.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung, nur diese Woche;700,82
+T26Q3-00599;02.09.2026;TV;Bergblick TV;Sorvelin Duschgel -25 %;5878,98
+T26Q3-00600;02.09.2026;Hörfunk;Radio Talwelle;Eigenmarke Almedo Chips Paprika, Qualität aus der Region;34,81
+T26Q3-00601;02.09.2026;TV;Bergblick TV;Quellmar Sprudel, 2 + 1 gratis;5445,31
+T26Q3-00602;02.09.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung, nur diese Woche;1072,18
+T26Q3-00603;02.09.2026;Hörfunk;Radio Talwelle;Eigenmarke Almedo Chips Paprika, Qualität aus der Region;1214,16
+T26Q3-00604;02.09.2026;Kino;Lichtspiel am Park;Der neue Genuss: Kestrin Reinigung;535,52
+T26Q3-00605;02.09.2026;Hörfunk;Radio Seeblick;Aktion! QUELLMAR Mineralwasser zum Dauertiefpreis;1030,91
+T26Q3-00606;03.09.2026;TV;Regional Eins TV;Feldora Gemüse -25 %;3439,08
+T26Q3-00607;03.09.2026;Hörfunk;Radio Seeblick;Aktion! QUELLMAR Mineralwasser zum Dauertiefpreis;757,85
+T26Q3-00608;03.09.2026;TV;Bergblick TV;Autohaus Seeblick, Probefahrt am Samstag;8825,27
+T26Q3-00609;03.09.2026;Kino;Kinocenter Ost;Reisebüro Fernweh, Städtereisen;672,27
+T26Q3-00610;03.09.2026;TV;Regional Eins TV;Reisebüro Fernweh, Städtereisen;3099,11
+T26Q3-00611;03.09.2026;Außenwerbung;Rolling Board Nord;Brenhof Bergkäse -25 %;4722,46
+T26Q3-00612;03.09.2026;Kino;Lichtspiel am Park;Der neue Genuss: Kestrin Reinigung;715,38
+T26Q3-00613;03.09.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung, nur diese Woche;715,10
+T26Q3-00614;03.09.2026;Außenwerbung;Rolling Board Nord;Brenhof Bergkäse -25 %;3715,68
+T26Q3-00615;03.09.2026;Print;Abendblatt Mitte;Baumarkt Hammerfest, Gartentage;1356,93
+T26Q3-00616;03.09.2026;TV;Bergblick TV;Sorvelin Duschgel -25 %;5887,78
+T26Q3-00617;03.09.2026;TV;Bergblick TV;Quellmar Sprudel, 2 + 1 gratis;k.A.
+T26Q3-00618;03.09.2026;Hörfunk;Radio Talwelle;Brauwin Bier jetzt im Angebot;1193,35
+T26Q3-00619;03.09.2026;Hörfunk;Radio Talwelle;Brauwin Bier jetzt im Angebot;964,29
+T26Q3-00620;03.09.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung, nur diese Woche;1155,85
+T26Q3-00621;03.09.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung, nur diese Woche;937,00
+T26Q3-00622;03.09.2026;Außenwerbung;Rolling Board Nord;Aktion! Sorvelin Pflege zum Dauertiefpreis;12107,75
+T26Q3-00623;03.09.2026;TV;Regional Eins TV;Feldora Gemüse -25 %;2512,75
+T26Q3-00624;03.09.2026;Print;Wochenkurier;Kestrin Allzweckreiniger, nur diese Woche;6391,73
+T26Q3-00625;03.09.2026;Print;Abendblatt Mitte;Eigenmarke Quellmar Mineralwasser, Qualität aus der Region;5002,82
+T26Q3-00626;03.09.2026;Kino;Lichtspiel am Park;Der neue Genuss: Kestrin Reinigung;595,82
+T26Q3-00627;03.09.2026;TV;Bergblick TV;Quellmar Sprudel, 2 + 1 gratis;5115,11
+T26Q3-00628;03.09.2026;Hörfunk;Radio Seeblick;Aktion! QUELLMAR Mineralwasser zum Dauertiefpreis;934,72
+T26Q3-00629;03.09.2026;Print;Abendblatt Mitte;Aktion! Brauwin Pils zum Dauertiefpreis;6445,09
+T26Q3-00630;03.09.2026;TV;Bergblick TV;Sorvelin Duschgel -25 %;6277,20
+T26Q3-00631;04.09.2026;TV;Bergblick TV;Quellmar Sprudel, 2 + 1 gratis;5120,24
+T26Q3-00632;04.09.2026;Hörfunk;Radio Talwelle;Eigenmarke Almedo Chips Paprika, Qualität aus der Region;1092,74
+T26Q3-00633;04.09.2026;TV;Bergblick TV;Eigenmarke Tarkona Kaffeebohnen, Qualität aus der Region;5630,07
+T26Q3-00634;04.09.2026;Hörfunk;Radio Seeblick;KESTRIN Reinigung, nur diese Woche;905,32
+T26Q3-00635;04.09.2026;TV;Bergblick TV;Eigenmarke Tarkona Kaffeebohnen, Qualität aus der Region;4583,46
+T26Q3-00636;04.09.2026;Kino;Kinocenter Ost;Buchhandlung Leselampe, Neuerscheinungen;409,38
+T26Q3-00637;04.09.2026;TV;Bergblick TV;Eigenmarke Tarkona Kaffeebohnen, Qualität aus der Region;4317,77
+T26Q3-00638;04.09.2026;Print;Wochenkurier;Optik Klarblick, zweite Brille gratis;662,00
+T26Q3-00639;04.09.2026;TV;Bergblick TV;Quellmar Sprudel, 2 + 1 gratis;5378,17
+T26Q3-00640;04.09.2026;Hörfunk;Radio Seeblick;Baumarkt Hammerfest, Gartentage;1780,43
+T26Q3-00641;04.09.2026;Print;Abendblatt Mitte;Baumarkt Hammerfest, Gartentage;2262,06
+T26Q3-00642;04.09.2026;TV;Bergblick TV;Sorvelin Duschgel -25 %;4839,47
+T26Q3-00643;04.09.2026;TV;Regional Eins TV;Feldora Gemüse -25 %;3247,48
+T26Q3-00644;05.09.2026;TV;Bergblick TV;Eigenmarke Tarkona Kaffeebohnen, Qualität aus der Region;6158,73
+T26Q3-00645;05.09.2026;Print;Das Hausmagazin;Baumarkt Hammerfest, Gartentage;1211,43
+T26Q3-00646;05.09.2026;Hörfunk;Radio Talwelle;Eigenmarke Almedo Chips Paprika, Qualität aus der Region;1043,31
+T26Q3-00647;05.09.2026;Print;Wochenkurier;Buchhandlung Leselampe, Neuerscheinungen;2215,71
+T26Q3-00648;05.09.2026;Außenwerbung;Großfläche Ring;Eigenmarke Feldora Gemüse, Qualität aus der Region;9129,89
+T26Q3-00649;05.09.2026;TV;Bergblick TV;Sorvelin Duschgel -25 %;3812,18
+T26Q3-00650;05.09.2026;TV;Bergblick TV;Eigenmarke Tarkona Kaffeebohnen, Qualität aus der Region;5462,91
+T26Q3-00651;05.09.2026;TV;Bergblick TV;Eigenmarke Tarkona Kaffeebohnen, Qualität aus der Region;4838,80
+T26Q3-00652;05.09.2026;TV;Regional Eins TV;Feldora Karotten in Brenhof Butter;3111,20
+T26Q3-00653;05.09.2026;Hörfunk;Radio Talwelle;Eigenmarke Almedo Chips Paprika, Qualität aus der Region;1456,32
+T26Q3-00654;05.09.2026;TV;Regional Eins TV;Reisebüro Fernweh, Städtereisen;2915,62
+T26Q3-00655;05.09.2026;Hörfunk;Radio Talwelle;Eigenmarke Almedo Chips Paprika, Qualität aus der Region;1126,07
+T26Q3-00656;05.09.2026;Außenwerbung;Rolling Board Nord;Der neue Genuss: Kestrin Spülmittel;3105,26
+T26Q3-00657;06.09.2026;TV;Bergblick TV;Sorvelin Duschgel -25 %;5715,96
+T26Q3-00658;07.09.2026;Hörfunk;Welle Mitte;Quellmar Sprudel jetzt im Angebot;1005,96
+T26Q3-00659;07.09.2026;Hörfunk;Radio Seeblick;Reisebüro Fernweh, Städtereisen;1018,41
+T26Q3-00660;07.09.2026;Hörfunk;Welle Mitte;Quellmar Sprudel jetzt im Angebot;621,54
+T26Q3-00661;07.09.2026;TV;Bergblick TV;Sorvelin Pflege, 2 + 1 gratis;6580,33
+T26Q3-00662;07.09.2026;TV;Regional Eins TV;Quellmar Mineralwasser, nur diese Woche;3483,60
+T26Q3-00663;07.09.2026;Print;Wochenkurier;Almhütte zu vermieten, freie Termine;962,04
+T26Q3-00664;07.09.2026;TV;Regional Eins TV;Aktion! ALMEDO Nüsse zum Dauertiefpreis;7212,65
+T26Q3-00665;07.09.2026;TV;Regional Eins TV;Aktion! ALMEDO Nüsse zum Dauertiefpreis;7826,96
+T26Q3-00666;07.09.2026;TV;Regional Eins TV;Quellmar Mineralwasser, nur diese Woche;4418,32
+T26Q3-00667;07.09.2026;TV;Bergblick TV;Der neue Genuss: Tarkona Kaffeebohnen;8476,13
+T26Q3-00668;07.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Nüsse;1800,36
+T26Q3-00669;07.09.2026;TV;Bergblick TV;Der neue Genuss: Tarkona Kaffeebohnen;9638,91
+T26Q3-00670;08.09.2026;Hörfunk;Welle Mitte;Brauwin Märzen -25 %;1650,59
+T26Q3-00671;08.09.2026;Kino;Kinocenter Ost;KESTRIN Spülmittel, 2 + 1 gratis;656,63
+T26Q3-00672;08.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Nüsse;1823,39
+T26Q3-00673;08.09.2026;TV;Regional Eins TV;Aktion! ALMEDO Nüsse zum Dauertiefpreis;6171,88
+T26Q3-00674;08.09.2026;Print;Das Hausmagazin;Optik Klarblick, zweite Brille gratis;1270,66
+T26Q3-00675;08.09.2026;Hörfunk;Welle Mitte;Brauwin Märzen -25 %;1620,77
+T26Q3-00676;08.09.2026;Hörfunk;Welle Mitte;Quellmar Sprudel jetzt im Angebot;1116,02
+T26Q3-00677;08.09.2026;Print;Abendblatt Mitte;Reisebüro Fernweh, Städtereisen;1733,23
+T26Q3-00678;08.09.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: Kestrin Spülmittel;4036,61
+T26Q3-00679;08.09.2026;TV;Bergblick TV;Sorvelin Pflege, 2 + 1 gratis;10847,02
+T26Q3-00680;08.09.2026;Kino;Kinocenter Ost;KESTRIN Spülmittel, 2 + 1 gratis;621,18
+T26Q3-00681;08.09.2026;Hörfunk;Welle Mitte;Quellmar Sprudel jetzt im Angebot;1030,79
+T26Q3-00682;08.09.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: Kestrin Spülmittel;5023,71
+T26Q3-00683;08.09.2026;Hörfunk;Radio Talwelle;Kestrin Spülmittel, nur diese Woche;1510,25
+T26Q3-00684;08.09.2026;Hörfunk;Welle Mitte;Brauwin Märzen -25 %;1933,93
+T26Q3-00685;08.09.2026;Hörfunk;Welle Mitte;Der neue Genuss: Brau Win Bier;1586,97
+T26Q3-00686;08.09.2026;Hörfunk;Radio Talwelle;Kestrin Spülmittel, nur diese Woche;1308,61
+T26Q3-00687;08.09.2026;TV;Regional Eins TV;Aktion! ALMEDO Nüsse zum Dauertiefpreis;7718,39
+T26Q3-00688;08.09.2026;Kino;Kinocenter Ost;Buchhandlung Leselampe, Neuerscheinungen;858,15
+T26Q3-00689;09.09.2026;Print;Das Hausmagazin;Kestrin Spülmittel, nur diese Woche;2749,87
+T26Q3-00690;09.09.2026;TV;Kanal Talwelle;FELDORA Erbsen, nur diese Woche;3464,30
+T26Q3-00691;09.09.2026;Hörfunk;Welle Mitte;Brauwin Märzen -25 %;1775,61
+T26Q3-00692;09.09.2026;TV;Kanal Talwelle;FELDORA Erbsen, nur diese Woche;4089,00
+T26Q3-00693;09.09.2026;TV;Bergblick TV;Der neue Genuss: Tarkona Kaffeebohnen;7102,18
+T26Q3-00694;09.09.2026;TV;Regional Eins TV;Quellmar Mineralwasser, nur diese Woche;3227,14
+T26Q3-00695;09.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Nüsse;1357,37
+T26Q3-00696;09.09.2026;Außenwerbung;Großfläche Ring;Feldora Blattsalat -25 %;5230,30
+T26Q3-00697;09.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Nüsse;2153,03
+T26Q3-00698;10.09.2026;Außenwerbung;Rolling Board Nord;Brenhof Bergkäse, 2 + 1 gratis;6294,50
+T26Q3-00699;10.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Nüsse;1416,47
+T26Q3-00700;10.09.2026;Kino;Kinocenter Ost;Optik Klarblick, zweite Brille gratis;495,36
+T26Q3-00701;10.09.2026;TV;Bergblick TV;Der neue Genuss: Tarkona Kaffeebohnen;9665,49
+T26Q3-00702;10.09.2026;TV;Kanal Talwelle;FELDORA Erbsen, nur diese Woche;3922,54
+T26Q3-00703;10.09.2026;Außenwerbung;Großfläche Ring;Feldora Blattsalat -25 %;4390,38
+T26Q3-00704;10.09.2026;Kino;Kinocenter Ost;KESTRIN Spülmittel, 2 + 1 gratis;581,03
+T26Q3-00705;10.09.2026;TV;Kanal Talwelle;Feldora Karotten in Brenhof Butter;3783,09
+T26Q3-00706;10.09.2026;Außenwerbung;Rolling Board Nord;Brenhof Bergkäse, 2 + 1 gratis;8763,04
+T26Q3-00707;10.09.2026;Hörfunk;Welle Mitte;Quellmar Sprudel jetzt im Angebot;848,74
+T26Q3-00708;10.09.2026;Hörfunk;Radio Talwelle;Kestrin Spülmittel, nur diese Woche;927,90
+T26Q3-00709;10.09.2026;Print;Wochenkurier;Reisebüro Fernweh, Städtereisen;2260,20
+T26Q3-00710;10.09.2026;Hörfunk;Radio Talwelle;Kestrin Spülmittel, nur diese Woche;1141,76
+T26Q3-00711;10.09.2026;Hörfunk;Radio Talwelle;Sporthaus Gipfelruf, alles für den Winter;1594,91
+T26Q3-00712;10.09.2026;TV;Regional Eins TV;Quellmar Mineralwasser, nur diese Woche;3721,68
+T26Q3-00713;11.09.2026;TV;Regional Eins TV;Aktion! ALMEDO Nüsse zum Dauertiefpreis;4492,85
+T26Q3-00714;11.09.2026;Hörfunk;Radio Talwelle;Kestrin Spülmittel, nur diese Woche;862,00
+T26Q3-00715;11.09.2026;Print;Abendblatt Mitte;Aktion! Brenhof Vollmilch zum Dauertiefpreis;3316,16
+T26Q3-00716;11.09.2026;Print;Abendblatt Mitte;Aktion! Brenhof Vollmilch zum Dauertiefpreis;3715,98
+T26Q3-00717;11.09.2026;TV;Bergblick TV;Sorvelin Pflege, 2 + 1 gratis;6686,72
+T26Q3-00718;11.09.2026;TV;Regional Eins TV;Quellmar Mineralwasser, nur diese Woche;3435,64
+T26Q3-00719;11.09.2026;Hörfunk;Welle Mitte;Brauwin Märzen -25 %;1871,73
+T26Q3-00720;11.09.2026;Print;Das Hausmagazin;KESTRÍN Allzweckreiniger, nur diese Woche;3327,78
+T26Q3-00721;11.09.2026;TV;Regional Eins TV;Quellmar Mineralwasser, nur diese Woche;3552,35
+T26Q3-00722;11.09.2026;Kino;Lichtspiel am Park;Optik Klarblick, zweite Brille gratis;621,23
+T26Q3-00723;11.09.2026;TV;Bergblick TV;Sorvelin Pflege, 2 + 1 gratis;9829,99
+T26Q3-00724;11.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Nüsse;1367,91
+T26Q3-00725;11.09.2026;Hörfunk;Welle Mitte;Baumarkt Hammerfest, Gartentage;2788,01
+T26Q3-00726;11.09.2026;Kino;Kinocenter Ost;KESTRIN Spülmittel, 2 + 1 gratis;686,66
+T26Q3-00727;12.09.2026;Hörfunk;Welle Mitte;Quellmar Sprudel jetzt im Angebot;1011,75
+T26Q3-00728;12.09.2026;TV;Bergblick TV;Sorvelin Pflege, 2 + 1 gratis;10414,43
+T26Q3-00729;12.09.2026;TV;Kanal Talwelle;Baumarkt Hammerfest, Gartentage;9014,01
+T26Q3-00730;12.09.2026;TV;Regional Eins TV;Quellmar Mineralwasser, nur diese Woche;4108,73
+T26Q3-00731;12.09.2026;TV;Regional Eins TV;Aktion! ALMEDO Nüsse zum Dauertiefpreis;7137,61
+T26Q3-00732;12.09.2026;Hörfunk;Welle Mitte;Quelmar Mineralwasser -25 %;1060,63
+T26Q3-00733;12.09.2026;TV;Kanal Talwelle;FELDORA Erbsen, nur diese Woche;3659,49
+T26Q3-00734;12.09.2026;Print;Abendblatt Mitte;Brauwin Pils -25 %;7182,28
+T26Q3-00735;12.09.2026;Außenwerbung;Rolling Board Nord;Sorvelin Handcreme -25 %;9810,25
+T26Q3-00736;12.09.2026;TV;Regional Eins TV;Quellmar Mineralwasser, nur diese Woche;4594,43
+T26Q3-00737;13.09.2026;Hörfunk;Radio Talwelle;Kestrin Spülmittel, nur diese Woche;1247,35
+T26Q3-00738;13.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Almedo Nüsse;1390,02
+T26Q3-00739;14.09.2026;TV;Regional Eins TV;Eigenmarke Feldora Erbsen, Qualität aus der Region;3142,56
+T26Q3-00740;14.09.2026;TV;Regional Eins TV;Eigenmarke Feldora Erbsen, Qualität aus der Region;2144,17
+T26Q3-00741;14.09.2026;Hörfunk;Welle Mitte;Quelmar Mineralwasser still, nur diese Woche;999,24
+T26Q3-00742;14.09.2026;Hörfunk;Radio Talwelle;Autohaus Seeblick, Probefahrt am Samstag;879,50
+T26Q3-00743;14.09.2026;Außenwerbung;Großfläche Ring;Baumarkt Hammerfest, Gartentage;2955,38
+T26Q3-00744;14.09.2026;TV;Bergblick TV;Quellmar Mineralwasser, nur diese Woche;6847,04
+T26Q3-00745;15.09.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1552,56
+T26Q3-00746;15.09.2026;TV;Regional Eins TV;Eigenmarke Feldora Erbsen, Qualität aus der Region;3403,67
+T26Q3-00747;15.09.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1288,04
+T26Q3-00748;15.09.2026;Hörfunk;Radio Talwelle;Brauwin Bier, nur diese Woche;2413,54
+T26Q3-00749;15.09.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1020,78
+T26Q3-00750;15.09.2026;TV;Bergblick TV;Quellmar Mineralwasser, nur diese Woche;5824,47
+T26Q3-00751;15.09.2026;TV;Bergblick TV;Quellmar Mineralwasser, nur diese Woche;6361,97
+T26Q3-00752;15.09.2026;Außenwerbung;Großfläche Ring;Eigenmarke SORVELIN Pflege, Qualität aus der Region;5074,42
+T26Q3-00753;15.09.2026;Hörfunk;Radio Talwelle;Brauwin Bier, nur diese Woche;2739,73
+T26Q3-00754;15.09.2026;TV;Regional Eins TV;Eigenmarke Feldora Erbsen, Qualität aus der Region;3477,53
+T26Q3-00755;15.09.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: Kestrin Spülmittel;4941,72
+T26Q3-00756;15.09.2026;Print;Wochenkurier;KESTRIN Allzweckreiniger -25 %;3133,84
+T26Q3-00757;15.09.2026;Außenwerbung;Großfläche Ring;Eigenmarke SORVELIN Pflege, Qualität aus der Region;3882,85
+T26Q3-00758;15.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser -25 %;1033,62
+T26Q3-00759;15.09.2026;Print;Abendblatt Mitte;Optik Klarblick, zweite Brille gratis;1331,54
+T26Q3-00760;15.09.2026;Kino;Lichtspiel am Park;Baumarkt Hammerfest, Gartentage;313,68
+T26Q3-00761;16.09.2026;TV;Bergblick TV;Almedo Snacks jetzt im Angebot;10062,20
+T26Q3-00762;16.09.2026;TV;Bergblick TV;Brauwirt Stammtisch jeden Freitag;8659,09
+T26Q3-00763;16.09.2026;TV;Regional Eins TV;Eigenmarke Feldora Erbsen, Qualität aus der Region;3245,08
+T26Q3-00764;16.09.2026;Außenwerbung;Großfläche Ring;Buchhandlung Leselampe, Neuerscheinungen;3420,95
+T26Q3-00765;16.09.2026;TV;Bergblick TV;Quellmar Mineralwasser, nur diese Woche;5562,98
+T26Q3-00766;16.09.2026;Hörfunk;Radio Talwelle;Kestrin Allzweckreiniger jetzt im Angebot;1860,26
+T26Q3-00767;16.09.2026;Außenwerbung;Großfläche Ring;Brenhof Joghurt, 2 + 1 gratis;13239,42
+T26Q3-00768;16.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser -25 %;1099,46
+T26Q3-00769;16.09.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1630,99
+T26Q3-00770;16.09.2026;Print;Wochenkurier;KESTRIN Allzweckreiniger -25 %;3915,15
+T26Q3-00771;16.09.2026;Print;Abendblatt Mitte;Sporthaus Gipfelruf, alles für den Winter;1549,68
+T26Q3-00772;17.09.2026;Hörfunk;Welle Mitte;Quell mar Mineralwasser, 2 + 1 gratis;1220,67
+T26Q3-00773;17.09.2026;Hörfunk;Radio Talwelle;Brauwin Bier, nur diese Woche;2668,02
+T26Q3-00774;17.09.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1168,54
+T26Q3-00775;17.09.2026;Hörfunk;Radio Talwelle;Kestrin Allzweckreiniger jetzt im Angebot;1226,51
+T26Q3-00776;17.09.2026;TV;Bergblick TV;Quellmar Mineralwasser, nur diese Woche;4468,75
+T26Q3-00777;17.09.2026;Kino;Kinocenter Ost;Kestrin Spülmittel -25 %;747,38
+T26Q3-00778;17.09.2026;Kino;Kinocenter Ost;Kestrin Spülmittel -25 %;860,01
+T26Q3-00779;17.09.2026;TV;Regional Eins TV;Brauwirt Stammtisch jeden Freitag;8225,67
+T26Q3-00780;17.09.2026;TV;Regional Eins TV;Eigenmarke Feldora Erbsen, Qualität aus der Region;2305,37
+T26Q3-00781;18.09.2026;TV;Bergblick TV;Baumarkt Hammerfest, Gartentage;10749,31
+T26Q3-00782;18.09.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: Kestrin Spülmittel;4554,79
+T26Q3-00783;18.09.2026;Hörfunk;Radio Talwelle;Brauwin Bier, nur diese Woche;2309,45
+T26Q3-00784;18.09.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1256,57
+T26Q3-00785;18.09.2026;Kino;Kinocenter Ost;Kestrin Spülmittel -25 %;k.A.
+T26Q3-00786;18.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser -25 %;926,56
+T26Q3-00787;18.09.2026;TV;Bergblick TV;Autohaus Seeblick, Probefahrt am Samstag;5466,15
+T26Q3-00788;18.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser -25 %;934,17
+T26Q3-00789;18.09.2026;Print;Das Hausmagazin;Brennhofer Landmilch, frisch vom Hof;2439,20
+T26Q3-00790;18.09.2026;Kino;Kinocenter Ost;Buchhandlung Leselampe, Neuerscheinungen;977,26
+T26Q3-00791;19.09.2026;Print;Abendblatt Mitte;Autohaus Seeblick, Probefahrt am Samstag;1153,30
+T26Q3-00792;19.09.2026;Print;Abendblatt Mitte;Bren hof Vollmilch jetzt im Angebot;7699,98
+T26Q3-00793;19.09.2026;Kino;Lichtspiel am Park;Sporthaus Gipfelruf, alles für den Winter;896,97
+T26Q3-00794;19.09.2026;TV;Kanal Talwelle;Baumarkt Hammerfest, Gartentage;9523,29
+T26Q3-00795;19.09.2026;TV;Bergblick TV;Almedo Snacks jetzt im Angebot;11415,62
+T26Q3-00796;19.09.2026;Hörfunk;Radio Seeblick;Optik Klarblick, zweite Brille gratis;2924,31
+T26Q3-00797;19.09.2026;TV;Bergblick TV;Optik Klarblick, zweite Brille gratis;7868,48
+T26Q3-00798;19.09.2026;TV;Bergblick TV;Eigenmarke Alm Edo Snacks, Qualität aus der Region;9492,95
+T26Q3-00799;19.09.2026;Hörfunk;Radio Talwelle;Almedo Cracker -25 %;1291,88
+T26Q3-00800;19.09.2026;Hörfunk;Radio Talwelle;Kestrin Allzweckreiniger jetzt im Angebot;1494,51
+T26Q3-00801;19.09.2026;Print;Abendblatt Mitte;Beim Brauwirt spielt die Musik;2106,68
+T26Q3-00802;19.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser -25 %;914,86
+T26Q3-00803;19.09.2026;Kino;Kinocenter Ost;Möbelhaus Lindtal, Küchenwochen;851,71
+T26Q3-00804;19.09.2026;TV;Bergblick TV;Sporthaus Gipfelruf, alles für den Winter;4378,39
+T26Q3-00805;19.09.2026;Hörfunk;Radio Talwelle;Kestrin Allzweckreiniger jetzt im Angebot;1717,04
+T26Q3-00806;19.09.2026;TV;Bergblick TV;Almedo Snacks jetzt im Angebot;8293,20
+T26Q3-00807;20.09.2026;TV;Bergblick TV;Quellmar Mineralwasser, nur diese Woche;4866,64
+T26Q3-00808;21.09.2026;Außenwerbung;Rolling Board Nord;Optik Klarblick, zweite Brille gratis;3871,99
+T26Q3-00809;21.09.2026;Hörfunk;Radio Talwelle;Almedo Snacks -25 %;1539,02
+T26Q3-00810;21.09.2026;Hörfunk;Radio Talwelle;BRAUWIN Pils jetzt im Angebot;1620,93
+T26Q3-00811;21.09.2026;Außenwerbung;Citylight Zentrum;Sorvelin Pflege -25 %;2936,75
+T26Q3-00812;21.09.2026;TV;Kanal Talwelle;FELDORA Blattsalat, nur diese Woche;5557,94
+T26Q3-00813;21.09.2026;Außenwerbung;Großfläche Ring;Optik Klarblick, zweite Brille gratis;3019,43
+T26Q3-00814;21.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser still -25 %;1742,27
+T26Q3-00815;21.09.2026;Hörfunk;Radio Talwelle;Almedo Snacks -25 %;1645,22
+T26Q3-00816;21.09.2026;Hörfunk;Radio Talwelle;BRAUWIN Pils jetzt im Angebot;1836,84
+T26Q3-00817;21.09.2026;Kino;Kinocenter Ost;Optik Klarblick, zweite Brille gratis;839,44
+T26Q3-00818;21.09.2026;TV;Kanal Talwelle;QUELLMAR Sprudel jetzt im Angebot;3993,29
+T26Q3-00819;21.09.2026;Außenwerbung;Citylight Zentrum;Brenhof Vollmilch -25 %;3596,60
+T26Q3-00820;22.09.2026;Außenwerbung;Rolling Board Nord;Möbelhaus Lindtal, Küchenwochen;2332,11
+T26Q3-00821;22.09.2026;Hörfunk;Welle Mitte;Aktion! Kestrin Spülmittel zum Dauertiefpreis;1253,10
+T26Q3-00822;22.09.2026;Außenwerbung;Großfläche Ring;Eigenmarke Kestrin Allzweckreiniger, Qualität aus der Region;8774,55
+T26Q3-00823;22.09.2026;Hörfunk;Welle Mitte;Aktion! Kestrin Spülmittel zum Dauertiefpreis;1532,40
+T26Q3-00824;22.09.2026;Außenwerbung;Citylight Zentrum;Sorvelin Pflege -25 %;2587,22
+T26Q3-00825;22.09.2026;Außenwerbung;Citylight Zentrum;Brenhof Vollmilch -25 %;5484,25
+T26Q3-00826;23.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser still -25 %;1081,45
+T26Q3-00827;23.09.2026;TV;Kanal Talwelle;QUELLMAR Sprudel jetzt im Angebot;3713,53
+T26Q3-00828;23.09.2026;Außenwerbung;Rolling Board Nord;Optik Klarblick, zweite Brille gratis;1775,16
+T26Q3-00829;23.09.2026;TV;Kanal Talwelle;QUELLMAR Sprudel jetzt im Angebot;3431,81
+T26Q3-00830;23.09.2026;Kino;Kinocenter Ost;Kestrin Reinigung -25 %;k.A.
+T26Q3-00831;23.09.2026;Hörfunk;Radio Talwelle;BRAUWIN Pils jetzt im Angebot;1175,54
+T26Q3-00832;23.09.2026;TV;Kanal Talwelle;QUELLMAR Sprudel jetzt im Angebot;4070,24
+T26Q3-00833;23.09.2026;Hörfunk;Radio Talwelle;Almedo Snacks -25 %;2020,69
+T26Q3-00834;23.09.2026;Außenwerbung;Großfläche Ring;Buchhandlung Leselampe, Neuerscheinungen;2227,88
+T26Q3-00835;24.09.2026;Print;Wochenkurier;Aktion! Kestrin Allzweckreiniger zum Dauertiefpreis;3023,30
+T26Q3-00836;24.09.2026;Hörfunk;Welle Mitte;Aktion! Kestrin Spülmittel zum Dauertiefpreis;1109,60
+T26Q3-00837;24.09.2026;TV;Kanal Talwelle;QUELLMAR Sprudel jetzt im Angebot;2871,29
+T26Q3-00838;24.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser still -25 %;1531,49
+T26Q3-00839;24.09.2026;Hörfunk;Radio Talwelle;BRAUWIN Pils jetzt im Angebot;1010,37
+T26Q3-00840;24.09.2026;TV;Kanal Talwelle;FELDORA Blattsalat, nur diese Woche;4592,16
+T26Q3-00841;24.09.2026;Außenwerbung;Citylight Zentrum;Brenhof Vollmilch -25 %;4848,57
+T26Q3-00842;24.09.2026;Hörfunk;Radio Talwelle;BRAUWIN Pils jetzt im Angebot;1519,51
+T26Q3-00843;24.09.2026;TV;Kanal Talwelle;QUELLMAR Sprudel jetzt im Angebot;3701,72
+T26Q3-00844;24.09.2026;Kino;Kinocenter Ost;Kestrin Reinigung -25 %;553,54
+T26Q3-00845;24.09.2026;Print;Das Hausmagazin;BRENNHOFER LANDMILCH Aktion;1410,99
+T26Q3-00846;24.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser still -25 %;959,40
+T26Q3-00847;24.09.2026;Print;Abendblatt Mitte;Eigenmarke Brenhof Butter, Qualität aus der Region;3067,57
+T26Q3-00848;24.09.2026;Print;Abendblatt Mitte;Buchhandlung Leselampe, Neuerscheinungen;985,07
+T26Q3-00849;24.09.2026;Hörfunk;Welle Mitte;Buchhandlung Leselampe, Neuerscheinungen;1713,62
+T26Q3-00850;25.09.2026;Außenwerbung;Citylight Zentrum;Sorvellin Handcreme -25 %;3442,94
+T26Q3-00851;25.09.2026;Hörfunk;Welle Mitte;Aktion! Kestrin Spülmittel zum Dauertiefpreis;1085,58
+T26Q3-00852;25.09.2026;Print;Abendblatt Mitte;Eigenmarke Brenhof Butter, Qualität aus der Region;2824,54
+T26Q3-00853;25.09.2026;Hörfunk;Welle Mitte;Quellmar Mineralwasser still -25 %;1609,14
+T26Q3-00854;25.09.2026;Hörfunk;Radio Talwelle;BRAUWIN Pils jetzt im Angebot;1448,11
+T26Q3-00855;25.09.2026;Hörfunk;Radio Talwelle;BRAUWIN Pils jetzt im Angebot;1512,81
+T26Q3-00856;25.09.2026;TV;Kanal Talwelle;QUELLMAR Sprudel jetzt im Angebot;3152,41
+T26Q3-00857;25.09.2026;TV;Kanal Talwelle;QUELLMAR Sprudel jetzt im Angebot;4611,58
+T26Q3-00858;25.09.2026;Hörfunk;Radio Talwelle;Almedo Snacks -25 %;1400,40
+T26Q3-00859;26.09.2026;Hörfunk;Welle Mitte;Aktion! Kestrin Spülmittel zum Dauertiefpreis;1558,26
+T26Q3-00860;26.09.2026;Print;Wochenkurier;Aktion! Kestrin Allzweckreiniger zum Dauertiefpreis;2671,43
+T26Q3-00861;26.09.2026;Hörfunk;Radio Talwelle;Almedo Snacks -25 %;k.A.
+T26Q3-00862;26.09.2026;Kino;Kinocenter Ost;Kestrin Reinigung -25 %;631,72
+T26Q3-00863;26.09.2026;TV;Kanal Talwelle;FELDORA Blattsalat, nur diese Woche;4444,65
+T26Q3-00864;26.09.2026;Kino;Kinocenter Ost;Kestrin Reinigung -25 %;719,82
+T26Q3-00865;26.09.2026;Print;Abendblatt Mitte;Eigenmarke Brenhof Butter, Qualität aus der Region;2522,96
+T26Q3-00866;26.09.2026;Außenwerbung;Citylight Zentrum;Möbelhaus Lindtal, Küchenwochen;1114,80
+T26Q3-00867;26.09.2026;Hörfunk;Welle Mitte;Reisebüro Fernweh, Städtereisen;2788,74
+T26Q3-00868;27.09.2026;TV;Kanal Talwelle;FELDORA Blattsalat, nur diese Woche;3788,40
+T26Q3-00869;27.09.2026;TV;Kanal Talwelle;FELDORA Blattsalat, nur diese Woche;3791,73
+T26Q3-00870;27.09.2026;Hörfunk;Radio Talwelle;Almedo Snacks -25 %;2193,00
+T26Q3-00871;28.09.2026;Außenwerbung;Citylight Zentrum;Sporthaus Gipfelruf, alles für den Winter;2219,00
+T26Q3-00872;28.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: BRAUWIN Bier;1471,92
+T26Q3-00873;28.09.2026;Hörfunk;Radio Seeblick;KESTRIN Allzweckreiniger, 2 + 1 gratis;1095,50
+T26Q3-00874;28.09.2026;Hörfunk;Radio Seeblick;KESTRIN Allzweckreiniger, 2 + 1 gratis;1144,73
+T26Q3-00875;28.09.2026;Außenwerbung;Citylight Zentrum;Möbelhaus Lindtal, Küchenwochen;2159,84
+T26Q3-00876;28.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: BRAUWIN Bier;1172,95
+T26Q3-00877;28.09.2026;TV;Regional Eins TV;Sporthaus Gipfelruf, alles für den Winter;9792,24
+T26Q3-00878;28.09.2026;Hörfunk;Radio Seeblick;Almedo Snacks, nur diese Woche;1576,05
+T26Q3-00879;29.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Quellmar Mineralwasser still;1479,77
+T26Q3-00880;29.09.2026;Außenwerbung;Großfläche Ring;Aktion! Brenhof Vollmilch zum Dauertiefpreis;3441,34
+T26Q3-00881;29.09.2026;TV;Regional Eins TV;Baumarkt Hammerfest, Gartentage;5496,25
+T26Q3-00882;29.09.2026;Hörfunk;Radio Talwelle;Brauwin Pils mit Almedo Nüssen;1075,65
+T26Q3-00883;29.09.2026;Print;Wochenkurier;Brenhof Butter, 2 + 1 gratis;3025,06
+T26Q3-00884;29.09.2026;Hörfunk;Radio Seeblick;Almedo Snacks, nur diese Woche;1749,29
+T26Q3-00885;29.09.2026;Print;Wochenkurier;Brenhof Butter, 2 + 1 gratis;2414,37
+T26Q3-00886;29.09.2026;Hörfunk;Radio Seeblick;KESTRIN Allzweckreiniger, 2 + 1 gratis;918,74
+T26Q3-00887;29.09.2026;Außenwerbung;Großfläche Ring;Buchhandlung Leselampe, Neuerscheinungen;1478,58
+T26Q3-00888;29.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Quellmar Mineralwasser still;1491,77
+T26Q3-00889;29.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: BRAUWIN Bier;1256,02
+T26Q3-00890;29.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: BRAUWIN Bier;1280,07
+T26Q3-00891;29.09.2026;Hörfunk;Radio Seeblick;Almedo Snacks, nur diese Woche;1078,41
+T26Q3-00892;29.09.2026;TV;Regional Eins TV;Möbelhaus Lindtal, Küchenwochen;4524,80
+T26Q3-00893;29.09.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: Kestrin Spülmittel;4940,36
+T26Q3-00894;29.09.2026;TV;Regional Eins TV;Reisebüro Fernweh, Städtereisen;6076,94
+T26Q3-00895;29.09.2026;Hörfunk;Radio Seeblick;Almedo Cracker und dazu Quellmar Sprudel;1519,21
+T26Q3-00896;29.09.2026;Hörfunk;Radio Seeblick;Buchhandlung Leselampe, Neuerscheinungen;955,21
+T26Q3-00897;29.09.2026;Hörfunk;Radio Seeblick;KESTRIN Allzweckreiniger, 2 + 1 gratis;914,84
+T26Q3-00898;29.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Quellmar Mineralwasser still;1750,68
+T26Q3-00899;29.09.2026;Außenwerbung;Citylight Zentrum;Sorvelin Pflege -25 %;10488,39
+T26Q3-00900;30.09.2026;Print;Wochenkurier;Brenhof Butter, 2 + 1 gratis;2257,65
+T26Q3-00901;30.09.2026;Print;Wochenkurier;Almhütte mit Panoramablick;942,27
+T26Q3-00902;30.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: BRAUWIN Bier;1493,28
+T26Q3-00903;30.09.2026;Außenwerbung;Rolling Board Nord;Baumarkt Hammerfest, Gartentage;2665,57
+T26Q3-00904;30.09.2026;Hörfunk;Radio Talwelle;Der neue Genuss: Quellmar Mineralwasser still;1523,82
+T26Q3-00905;30.09.2026;Hörfunk;Radio Seeblick;KESTRIN Allzweckreiniger, 2 + 1 gratis;1222,89
+T26Q3-00906;30.09.2026;Außenwerbung;Großfläche Ring;Aktion! Brenhof Vollmilch zum Dauertiefpreis;4503,50
+T26Q3-00907;30.09.2026;Außenwerbung;Citylight Zentrum;Der neue Genuss: Kestrin Spülmittel;4719,16
+T26Q3-00908;30.09.2026;Hörfunk;Welle Mitte;Sporthaus Gipfelruf, alles für den Winter;2628,80
+T26Q3-00909;30.09.2026;Hörfunk;Radio Seeblick;Almedo Snacks, nur diese Woche;1717,33
+T26Q3-00910;30.09.2026;Kino;Lichtspiel am Park;Autohaus Seeblick, Probefahrt am Samstag;408,20
+T26Q3-00911;30.09.2026;Hörfunk;Radio Seeblick;KESTRIN Allzweckreiniger, 2 + 1 gratis;1114,22
+T26Q3-00912;30.09.2026;Außenwerbung;Rolling Board Nord;Autohaus Seeblick, Probefahrt am Samstag;3852,73
+T26Q3-00913;30.09.2026;Hörfunk;Radio Seeblick;Almedo Snacks, nur diese Woche;1360,34
+T26Q3-00914;30.09.2026;Außenwerbung;Großfläche Ring;Aktion! Brenhof Vollmilch zum Dauertiefpreis;5213,18
