@@ -158,17 +158,17 @@ Tested in Azure on 31 December 2026, region Sweden Central, with `data/2026-Q4`:
 | Check | Result |
 |---|---|
 | `GET /api/health` | 200, 15 rules, model configured |
-| `POST /api/reconcile` | 200, 50 findings, the workbook opens |
-| Time, warm | about 1.5 seconds, model included |
+| `POST /api/reconcile` | 200, 50 or 51 findings (see below), the workbook opens |
+| Time, warm | 1.4 to 1.7 seconds in most calls, sometimes 3.5 seconds, model included |
 | Time, first call after a deployment | 3.5 seconds |
-| Time, first call after a pause | COLD_RESULT |
-| 4 calls at the same time | all 200, 1.5 to 2.5 seconds |
+| Time, first call after 15 minutes without calls | 6.6 seconds (measured once) |
+| 4 calls at the same time | all 200, up to 3.1 seconds |
 | No key or wrong key | 401 |
 | Broken workbook, wrong columns | 422, German message with the file name, no path, no traceback |
 | Request of 21 MB | 413 |
 | Model access | managed identity only, account keys are disabled |
 
-**The model is not fully stable.** One text (`Brennhof Bergkäse -25 %`) is sometimes not assigned to Brenhof. The run then shows 51 findings instead of 50. This happened in 7 of 24 calls to the function and in 6 of 24 local runs with the same model, so it does not come from Azure. The recorded run has 50.
+**The model is not fully stable.** One text (`Brennhof Bergkäse -25 %`) is sometimes not assigned to Brenhof. The run then shows 51 findings instead of 50. This happened in 17 of 48 calls to the function and in 16 of 48 local runs with the same model, so it does not come from the function. The recorded run has 50.
 
 | Part | Tested | Not tested |
 |---|---|---|
