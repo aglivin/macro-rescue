@@ -14,8 +14,8 @@ KNOWN = {
 }
 DEVIATION = {
     "de": {
-        "agency": "Der Agenturreport liegt {change} {side} dem Auftrag",
-        "tracking": "Das Werbetracking liegt {change} {side} dem Agenturreport",
+        "agency": "Der Agenturbericht liegt {change} {side} dem Auftrag",
+        "tracking": "Das Werbetracking liegt {change} {side} dem Agenturbericht",
     },
     "en": {
         "agency": "The agency report is {change} {side} the order",

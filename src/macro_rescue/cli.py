@@ -8,6 +8,7 @@ from typing import Annotated
 
 import typer
 
+from macro_rescue.llm import LlmUnavailable, RecordingFailed
 from macro_rescue.report import compare as fixes
 from macro_rescue.report import excel, pipeline, site
 from macro_rescue.report.watch import Watcher
@@ -42,6 +43,9 @@ LlmOption = Annotated[Llm, typer.Option("--llm", help="auto uses recordings if t
 def german_errors():
     try:
         yield
+    except (LlmUnavailable, RecordingFailed) as error:
+        typer.echo(f"Fehler: Das Modell hat keine brauchbare Antwort gegeben ({error}).")
+        raise typer.Exit(1) from None
     except Exception as error:
         typer.echo(f"Fehler: {error}")
         raise typer.Exit(1) from None
@@ -126,7 +130,7 @@ def compare(
         summary = fixes.comparison(runs, golden)
         for row in summary["periods"]:
             typer.echo(
-                f"{row['period']}: {row['equal']} von {row['cells']} Feldern gleich mit dem Makro, "
+                f"{row['period']}: {row['equal']} von {row['cells']} Zellen gleich mit dem Makro, "
                 f"{row['different']} anders"
             )
         for period in (name for name, proof in golden.items() if proof is None):
@@ -136,10 +140,10 @@ def compare(
             shared = entry["kind"] == "shared"
             name = entry["title_de"] if shared else f"{entry['rule']} {entry['title_de']}"
             typer.echo(
-                f"  {name}: {entry['cells_changed']} Felder, "
+                f"  {name}: {entry['cells_changed']} Zellen, "
                 f"{entry['status_changed']} mit neuem Status"
             )
-        typer.echo(f"Summe: {summary['total_changed']} Felder")
+        typer.echo(f"Summe: {summary['total_changed']} Zellen")
 
 
 @app.command()
@@ -181,9 +185,9 @@ def watch(
     try:
         while True:
             with german_errors():
-                watcher.poll(settle)
+                succeeded = watcher.poll(settle)
             if once:
-                return
+                raise typer.Exit(0 if succeeded else 1)
             time.sleep(interval)
     except KeyboardInterrupt:
         typer.echo("Beendet.")

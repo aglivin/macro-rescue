@@ -5,12 +5,12 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.pagebreak import Break
 
-from macro_rescue.contracts import Finding, Rule, RunResult
+from macro_rescue.contracts import CellKey, Finding, Rule, RunResult
 from macro_rescue.report import style as s
 
 MEDIA = ("TV", "Hörfunk", "Print", "Außenwerbung", "Kino", "Online")
 TYPES = {
-    "fehlt_im_report": "Fehlt im Agenturreport",
+    "fehlt_im_report": "Fehlt im Agenturbericht",
     "nicht_beauftragt": "Nicht beauftragt",
     "nicht_geplant": "Nicht geplant",
     "getrackt_nicht_gemeldet": "Getrackt, nicht gemeldet",
@@ -32,6 +32,10 @@ PROFILES = {
 }
 COMMENTS = ("Geklärt", "Rückfrage Agentur", "Korrektur angefordert", "Kein Fehler", "Offen")
 ROWS_PER_PAGE = 36
+VOLUME_NOTE = (
+    "Differenzvolumen: je Zelle die größte Differenz zwischen Erwartet und Ist, "
+    "jede Zelle zählt einmal."
+)
 
 
 def write(result: RunResult, rules: list[Rule], path: Path) -> None:
@@ -39,6 +43,7 @@ def write(result: RunResult, rules: list[Rule], path: Path) -> None:
     _overview(book.active, result)
     _findings(book.create_sheet("Auffälligkeiten"), result)
     _brands(book.create_sheet("Marken prüfen"), result)
+    _decided(book.create_sheet("Vom Modell entschieden"), result)
     _skipped(book.create_sheet("Nicht zugeordnet"), result)
     _rules(book.create_sheet("Regeln"), rules)
     _questions(book.create_sheet("Offene Fragen"), rules)
@@ -71,18 +76,21 @@ def _overview(sheet, result: RunResult) -> None:
     s.landscape(sheet)
 
 
+def _volume(findings: tuple[Finding, ...]) -> float:
+    largest: dict[CellKey, float] = {}
+    for finding in findings:
+        difference = abs((finding.expected or 0) - (finding.actual or 0))
+        largest[finding.key] = max(difference, largest.get(finding.key, 0))
+    return sum(largest.values())
+
+
 def _tiles(sheet, result: RunResult) -> None:
-    volume = sum(
-        abs((f.expected or 0) - (f.actual or 0))
-        for f in result.findings
-        if f.expected is not None or f.actual is not None
-    )
     tiles = (
         ("Auffälligkeiten", len(result.findings), "0"),
         ("davon Schwere hoch", sum(f.severity == "hoch" for f in result.findings), "0"),
-        ("Felder FEHLT", sum(c.status == "fehlt" for c in result.cells), "0"),
-        ("Felder PRÜFEN", sum(c.status == "pruefen" for c in result.cells), "0"),
-        ("Differenzvolumen", volume, s.EURO_ROUND),
+        ("Zellen FEHLT", sum(c.status == "fehlt" for c in result.cells), "0"),
+        ("Zellen PRÜFEN", sum(c.status == "pruefen" for c in result.cells), "0"),
+        ("Differenzvolumen", _volume(result.findings), s.EURO_ROUND),
         ("Markentexte zu prüfen", sum(m.method == "review" for m in result.matches), "0"),
         ("Nicht zugeordnet", len(result.skipped), "0"),
     )
@@ -108,6 +116,7 @@ def _tiles(sheet, result: RunResult) -> None:
             sheet.cell(4, column).border = s.TILE_TOP
     sheet.row_dimensions[4].height = 34
     sheet.row_dimensions[5].height = 18
+    s.put(sheet, 6, 1, VOLUME_NOTE, s.SUBTITLE)
 
 
 def _matrix(sheet, result: RunResult, weeks: list[int]) -> None:
@@ -280,6 +289,43 @@ def _brands(sheet, result: RunResult) -> None:
     brands = sorted({c.key.brand for c in result.cells})
     if brands:
         _dropdown(sheet, 8, last, (*brands, "keine Eigenmarke"))
+
+
+def _decided(sheet, result: RunResult) -> None:
+    columns = [
+        ("Text", 55, None),
+        ("Marke", 14, None),
+        ("Zitat", 40, None),
+        ("Begründung", 44, None),
+        ("Quelldatei", 21, None),
+        ("Blatt", 11, None),
+        ("Zeile", 6, "0"),
+        ("Bearbeitet von", 15, "input"),
+        ("Kommentar", 24, "input"),
+    ]
+    rows = [
+        [
+            m.text,
+            m.brand or "keine",
+            m.quote,
+            m.reason,
+            m.source.file,
+            m.source.sheet,
+            m.source.row,
+            None,
+            None,
+        ]
+        for m in result.matches
+        if m.method == "llm"
+    ]
+    subtitle = "Diese unklaren Texte hat das Modell entschieden. Bitte stichprobenartig prüfen."
+    _table(
+        sheet,
+        "Vom Modell entschieden",
+        subtitle if rows else "Das Modell hat keinen Text entschieden.",
+        columns,
+        rows,
+    )
 
 
 def _skipped(sheet, result: RunResult) -> None:
