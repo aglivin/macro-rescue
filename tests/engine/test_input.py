@@ -276,3 +276,67 @@ def test_a_year_of_data_stays_below_the_limits(q4):
         lines = q4.csv_lines(name)
         q4.write_csv(name, lines + lines[1:] * 7)
     assert run(q4.folder).rows_read["werbetracking.csv"] > 8000
+
+
+@pytest.mark.parametrize(
+    ("name", "column", "label"),
+    [("werbetracking.csv", 4, "Sujettext"), ("online_sujets.csv", 3, "Anzeigentext")],
+)
+def test_long_spot_text_is_named(q4, name, column, label):
+    q4.change_field(name, 3, column, "x" * 500)
+    run(q4.folder)
+    q4.change_field(name, 3, column, "x" * 501)
+    assert message(q4.folder) == f"{name}, Zeile 3: „{label}“ hat mehr als 500 Zeichen."
+
+
+def test_long_cell_is_named(q4):
+    q4.set_cell("mediaplan.xlsx", "A5", "x" * 32_767)
+    run(q4.folder)
+    change_sheet(
+        q4.folder / "mediaplan.xlsx",
+        lambda xml: re.sub(
+            rb'<c r="A6".*?</c>',
+            b'<c r="A6" t="str"><v>' + b"x" * 32_768 + b"</v></c>",
+            xml,
+        ),
+    )
+    text = message(q4.folder)
+    assert text.startswith("mediaplan.xlsx, Blatt „Mediaplan“, Zeile 6: ")
+    assert "32767 Zeichen" in text
+
+
+def test_cells_under_a_merged_range_do_not_count(q4):
+    expected = run(q4.folder)
+    ranges = b"".join(b'<mergeCell ref="A%d:I%d"/>' % (n, n) for n in (300, 301))
+    rows = b"".join(
+        b'<row r="%d"><c r="A%d"/><c r="B%d" t="str"><v>Tarkona</v></c></row>' % (n, n, n)
+        for n in (300, 301)
+    )
+
+    def change(xml: bytes) -> bytes:
+        end = b"</sheetData>"
+        return xml.replace(end, rows + end + b"<mergeCells>" + ranges + b"</mergeCells>")
+
+    change_sheet(q4.folder / "mediaplan.xlsx", change)
+    result = run(q4.folder)
+    assert (result.cells, result.findings) == (expected.cells, expected.findings)
+    assert result.rows_read == expected.rows_read
+
+
+def test_too_many_merged_cells_are_rejected(q4):
+    ranges = b"<mergeCells>" + b'<mergeCell ref="A1:XFD1048576"/>' * 100_000 + b"</mergeCells>"
+    change_sheet(
+        q4.folder / "mediaplan.xlsx",
+        lambda xml: xml.replace(b"</sheetData>", b"</sheetData>" + ranges),
+    )
+    assert message(q4.folder) == "mediaplan.xlsx: Die Datei ist keine lesbare Excel-Datei."
+
+
+@pytest.mark.parametrize("encoding", ["utf-16", "cp037"])
+def test_unusual_encoding_is_rejected(q4, encoding):
+    head = b'<?xml version="1.0" encoding="cp037"?>' if encoding == "cp037" else b""
+    change_sheet(
+        q4.folder / "mediaplan.xlsx",
+        lambda xml: head + xml.partition(b"?>")[2].decode().encode(encoding),
+    )
+    assert message(q4.folder) == "mediaplan.xlsx: Die Datei ist keine lesbare Excel-Datei."

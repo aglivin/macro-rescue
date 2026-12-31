@@ -7,7 +7,10 @@ from pathlib import Path
 from typing import Any
 
 import openpyxl
-from openpyxl.worksheet._reader import WorkSheetParser
+from openpyxl.utils import range_boundaries
+from openpyxl.worksheet._reader import ROW_TAG, WorkSheetParser
+from openpyxl.xml.constants import SHEET_MAIN_NS
+from openpyxl.xml.functions import iterparse
 
 from ..contracts import SourceRef
 from ..errors import InputError
@@ -16,6 +19,7 @@ from .unpack import (
     MAX_BYTES,
     MAX_COLUMNS,
     MAX_ROWS,
+    MAX_TEXT,
     TOO_BIG,
     check_place,
     check_size,
@@ -24,6 +28,9 @@ from .unpack import (
 from .weeks import PERIOD
 
 EXCERPT = 160
+MERGED_TAG = f"{{{SHEET_MAIN_NS}}}mergeCell"
+SPOT_TEXTS = ("Sujettext", "Anzeigentext")
+MAX_SPOT_TEXT = 500
 
 
 @dataclass(frozen=True)
@@ -173,6 +180,7 @@ def _sheet_lines(layout: Layout, content: bytes) -> Lines:
 
 def _cells(book: openpyxl.Workbook, layout: Layout) -> dict[int, dict[int, Any]]:
     sheet = book[layout.sheet]
+    place = f"{layout.file}, Blatt „{layout.sheet}“"
     with sheet._get_source() as source:
         parser = WorkSheetParser(
             source,
@@ -183,12 +191,43 @@ def _cells(book: openpyxl.Workbook, layout: Layout) -> dict[int, dict[int, Any]]
             timedelta_formats=book._timedelta_formats,
         )
         found: dict[int, dict[int, Any]] = {}
-        for _, row in parser.parse():
-            for cell in row:
-                number, column = cell["row"], cell["column"]
-                check_place(f"{layout.file}, Blatt „{layout.sheet}“", number, column)
-                found.setdefault(number, {})[column] = cell["value"]
+        merged: list[str] = []
+        letters = 0
+        for _, element in iterparse(source):
+            if element.tag == MERGED_TAG:
+                merged.append(element.get("ref"))
+            if element.tag != ROW_TAG:
+                continue
+            for cell in parser.parse_row(element)[1]:
+                number, column, value = cell["row"], cell["column"], cell["value"]
+                check_place(place, number, column)
+                length = len(value) if isinstance(value, str) else 0
+                if length > MAX_TEXT:
+                    raise InputError(
+                        f"{place}, Zeile {number}: Eine Zelle hat mehr als {MAX_TEXT} Zeichen."
+                    )
+                letters += length
+                if letters > MAX_BYTES:
+                    raise InputError(TOO_BIG)
+                found.setdefault(number, {})[column] = value
+            element.clear()
+    _clear_merged(found, merged)
     return found
+
+
+def _clear_merged(cells: dict[int, dict[int, Any]], merged: list[str]) -> None:
+    area = 0
+    for part in merged:
+        left, top, right, bottom = range_boundaries(part)
+        rows = range(top, min(bottom, MAX_ROWS) + 1)
+        columns = range(left, min(right, MAX_COLUMNS) + 1)
+        area += len(rows) * len(columns)
+        if area > MAX_ROWS * MAX_COLUMNS:
+            raise ValueError("merged ranges overlap")
+        for number in rows:
+            for column in columns:
+                if (number, column) != (top, left) and column in cells.get(number, ()):
+                    cells[number][column] = None
 
 
 def _positions(layout: Layout, header: list) -> dict[str, int]:
@@ -221,6 +260,11 @@ def _rows(layout: Layout, lines: Lines) -> list[Row]:
         padded = values + [None] * (len(header) - len(values))
         source = SourceRef(layout.file, layout.sheet, number, _excerpt(values))
         named = {name: padded[position] for name, position in positions.items()}
+        long = [name for name in SPOT_TEXTS if len(str(named.get(name) or "")) > MAX_SPOT_TEXT]
+        if long:
+            raise InputError(
+                f"{layout.file}, Zeile {number}: „{long[0]}“ hat mehr als {MAX_SPOT_TEXT} Zeichen."
+            )
         rows.append(Row(source, named, bool(clean(padded[0]))))
     if not rows and not layout.may_be_empty:
         raise InputError(f"{layout.file}: Die Datei enthält keine Datenzeilen.")

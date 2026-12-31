@@ -25,6 +25,14 @@ def test_oversized_file_is_rejected_early(case, tmp_path):
     assert answer["seconds"] < 2
 
 
+@pytest.mark.parametrize("case", oversized.UNUSED)
+def test_long_parts_that_nobody_reads_cost_no_time(case, tmp_path):
+    answer = measure(tmp_path, oversized.UNUSED[case]())
+    assert answer["status"] == 200
+    assert answer["megabytes"] < 300
+    assert answer["seconds"] < 2
+
+
 @pytest.mark.parametrize("case", oversized.AT_THE_LIMIT)
 def test_file_just_below_the_limits_fits_into_memory(case, tmp_path):
     answer = measure(tmp_path, oversized.AT_THE_LIMIT[case]())
