@@ -18,7 +18,8 @@
   "model_kind": "mistake",
   "model_title_de": "KW ohne ISO-Regel",
   "model_title_en": "Week number without ISO rule",
-  "note": "Die Woche beginnt jetzt am Montag, wie in der ISO-Kalenderwoche."
+  "note": "Die Woche beginnt jetzt am Montag, wie in der ISO-Kalenderwoche.",
+  "note_en": "The week now starts on Monday, as in the ISO calendar week."
  },
  {
   "id": "R02",
@@ -38,7 +39,8 @@
   "model_kind": "rule",
   "model_title_de": "Marke aus Liste erkennen",
   "model_title_en": "Recognize brand from list",
-  "note": "Ersetzt durch M01, die neue Markenerkennung."
+  "note": "Ersetzt durch M01, die neue Markenerkennung.",
+  "note_en": "Replaced by M01, the new brand recognition."
  },
  {
   "id": "R03",
@@ -58,7 +60,8 @@
   "model_kind": "rule",
   "model_title_de": "Sonderfall Brennhof",
   "model_title_en": "Brennhof special case",
-  "note": "Das Modell hielt die Stelle für eine Regel. Die Person hat sie als Fehler eingestuft und entfernt."
+  "note": "Das Modell hielt die Stelle für eine Regel. Die Person hat sie als Fehler eingestuft und entfernt.",
+  "note_en": "The model took this place for a rule. The person classified it as a mistake and removed it."
  },
  {
   "id": "R04",
@@ -80,7 +83,8 @@
   "model_kind": "rule",
   "model_title_de": "Abweichungsschwelle für Ampelfarbe",
   "model_title_en": "Deviation threshold for signal color",
-  "note": "Die drei Vorschläge beschreiben dieselbe Toleranz und ihre Wirkung."
+  "note": "Die drei Vorschläge beschreiben dieselbe Toleranz und ihre Wirkung.",
+  "note_en": "The three proposals describe the same tolerance and its effect."
  },
  {
   "id": "R05",
@@ -100,7 +104,8 @@
   "model_kind": "question",
   "model_title_de": "Abschlag ohne Erklärung",
   "model_title_en": "Unexplained fixed deduction",
-  "note": "Das Modell fragte nach dem Grund. Die 15 % sind die Agenturprovision."
+  "note": "Das Modell fragte nach dem Grund. Die 15 % sind die Agenturprovision.",
+  "note_en": "The model asked for the reason. The 15 % are the agency commission."
  },
  {
   "id": "R06",
@@ -121,7 +126,8 @@
   "model_kind": "rule",
   "model_title_de": "Online ohne Aufschlag",
   "model_title_en": "Online without surcharge",
-  "note": "Der Zuschlag von 5 % ist die Werbeabgabe."
+  "note": "Der Zuschlag von 5 % ist die Werbeabgabe.",
+  "note_en": "The surcharge of 5 % is the advertising levy."
  },
  {
   "id": "R07",
@@ -139,7 +145,8 @@
   "model_kind": null,
   "model_title_de": null,
   "model_title_en": null,
-  "note": "Das Modell nannte die Stelle, die Prüfung verwarf den Text. Die Herkunft der 0,62 ist unbekannt."
+  "note": "Das Modell nannte die Stelle, die Prüfung verwarf den Text. Die Herkunft der 0,62 ist unbekannt.",
+  "note_en": "The model named the place, the check rejected the text. The origin of the 0.62 is unknown."
  },
  {
   "id": "R08",
@@ -160,7 +167,8 @@
   "model_kind": "mistake",
   "model_title_de": "Nur exakter Storno-Text",
   "model_title_en": "Only exact canceled text",
-  "note": "Auch der Status Storno gilt jetzt als storniert."
+  "note": "Auch der Status Storno gilt jetzt als storniert.",
+  "note_en": "The status Storno now also counts as cancelled."
  },
  {
   "id": "R09",
@@ -181,7 +189,8 @@
   "model_kind": "rule",
   "model_title_de": "Nur Werte ab Grenze",
   "model_title_en": "Only values above threshold",
-  "note": "Die Grenze gilt für Auftrag und Tracking."
+  "note": "Die Grenze gilt für Auftrag und Tracking.",
+  "note_en": "The limit applies to order and tracking."
  },
  {
   "id": "R10",
@@ -199,7 +208,8 @@
   "model_kind": null,
   "model_title_de": null,
   "model_title_en": null,
-  "note": "Vom Modell nicht vorgeschlagen, von Hand ergänzt."
+  "note": "Vom Modell nicht vorgeschlagen, von Hand ergänzt.",
+  "note_en": "Not proposed by the model, added by hand."
  },
  {
   "id": "R11",
@@ -219,7 +229,8 @@
   "model_kind": "mistake",
   "model_title_de": "Wert bleibt aus Vorzeile",
   "model_title_en": "Value stays from previous row",
-  "note": "Ein unlesbarer Betrag wird jetzt gemeldet und nicht mehr ersetzt."
+  "note": "Ein unlesbarer Betrag wird jetzt gemeldet und nicht mehr ersetzt.",
+  "note_en": "An unreadable amount is now reported and no longer replaced."
  },
  {
   "id": "R12",
@@ -239,7 +250,8 @@
   "model_kind": "question",
   "model_title_de": "Sonderfall ohne Erklärung",
   "model_title_en": "Special case without explanation",
-  "note": "Die Fachabteilung muss den Grund nennen."
+  "note": "Die Fachabteilung muss den Grund nennen.",
+  "note_en": "The business department must name the reason."
  },
  {
   "id": "R13",
@@ -259,7 +271,8 @@
   "model_kind": "rule",
   "model_title_de": "Farben werden Statusen zugeordnet",
   "model_title_en": "Colors are assigned statuses",
-  "note": ""
+  "note": "",
+  "note_en": ""
  },
  {
   "id": "R14",
@@ -279,7 +292,8 @@
   "model_kind": "rule",
   "model_title_de": "Rundung auf ganze Zahl",
   "model_title_en": "Rounding to whole numbers",
-  "note": "Gilt für alle Beträge, nicht nur für den Plan."
+  "note": "Gilt für alle Beträge, nicht nur für den Plan.",
+  "note_en": "Applies to all amounts, not only to the plan."
  },
  {
   "id": "R15",
@@ -297,6 +311,7 @@
   "model_kind": null,
   "model_title_de": null,
   "model_title_en": null,
-  "note": "Die Prüfung verwarf den Text des Modells, von Hand ergänzt."
+  "note": "Die Prüfung verwarf den Text des Modells, von Hand ergänzt.",
+  "note_en": "The check rejected the text of the model, added by hand."
  }
 ]

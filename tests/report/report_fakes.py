@@ -141,7 +141,8 @@ def install(monkeypatch, with_llm=True):
     module("macro_rescue.engine", run=engine.run, compare_with_golden=lambda result, path: {
         "cells": 4, "equal": 4, "different": 0, "examples": []})  # fmt: skip
     module("macro_rescue.reader", extract=lambda xlsm: Workbook(),
-           catalogue=lambda workbook, client: rules())  # fmt: skip
+           catalogue=lambda workbook, client: rules(),
+           load_review=lambda path: types.SimpleNamespace(rules=()))  # fmt: skip
     module("macro_rescue.llm", RecordedClient=Recorded, AzureClient=object,
            RecordingClient=lambda client, folder: Recorded(folder))  # fmt: skip
     module("macro_rescue.report.quality", status_quality=status_quality)

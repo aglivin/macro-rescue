@@ -1,4 +1,5 @@
 import { h } from "./dom.js";
+import { fetchRetry } from "./fetch.js";
 import { formatter } from "./format.js";
 import { pickLanguage, translator } from "./i18n.js";
 import { createNavigation } from "./navigation.js";
@@ -17,18 +18,14 @@ let chapters = [];
 const navigation = createNavigation(byId("steps"));
 
 async function load(name) {
-  const response = await fetch(`data/${name}.json`);
-  if (!response.ok) throw new Error(`${name}.json: ${response.status}`);
+  const response = await fetchRetry(`data/${name}.json`);
   return [name, await response.json()];
 }
 
 function renderFooter(t, f) {
   const { run } = data;
-  const text =
-    run.model === "fixture"
-      ? t("footer_fixture")
-      : t("footer_run", { model: run.model, date: f.date(run.recorded_on), calls: f.whole(run.llm_calls) });
-  byId("footer-run").replaceChildren(text);
+  const values = { model: run.model, date: f.date(run.recorded_on), calls: f.whole(run.llm_calls) };
+  byId("footer-run").replaceChildren(t("footer_run", values));
 }
 
 function render() {

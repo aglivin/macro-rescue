@@ -7,6 +7,7 @@ from macro_rescue import InputError
 from macro_rescue.brands.llm import make_resolver
 from macro_rescue.engine import run
 from macro_rescue.llm import RecordedClient
+from macro_rescue.report import compare
 from macro_rescue.report.quality import status_quality
 
 ROOT = Path(__file__).parents[2]
@@ -85,3 +86,13 @@ def test_folder_without_truth_is_named(tmp_path):
     (folder / "truth.csv").unlink()
     with pytest.raises(InputError, match=r"truth\.csv"):
         status_quality(folder)
+
+
+@pytest.mark.parametrize("resolver", [None, recorded()], ids=["without_model", "with_model"])
+def test_every_changed_cell_of_the_delivered_quarters_has_a_named_cause(resolver):
+    runs = {p: compare.fix_runs(run, ROOT / "data" / p, resolver) for p in PERIODS}
+    summary = compare.comparison(runs)
+    assert [share["combined"] for share in summary["attribution"]] == [0, 0]
+    assert "combined" not in {entry["rule"] for entry in summary["fixes"]}
+    assert sum(entry["cells_changed"] for entry in summary["fixes"]) == summary["total_changed"]
+    assert summary["total_changed"] > 0

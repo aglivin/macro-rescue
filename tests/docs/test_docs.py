@@ -102,7 +102,6 @@ def test_no_number_is_missing():
     values = fill_numbers.numbers(ROOT)
     for document in DOCUMENTS:
         text = document.read_text(encoding="utf-8")
-        assert ">tbd<" not in text, document.name
         used = {match[2] for match in fill_numbers.MARKER.finditer(text)}
         assert [name for name in used if values[name] is None] == [], document.name
 
@@ -112,7 +111,7 @@ def test_every_readme_has_markers():
         assert "<!-- n:golden_q3 -->" in (ROOT / name).read_text(encoding="utf-8")
 
 
-def site_data(root: Path, model: str) -> None:
+def comparison_file(root: Path) -> None:
     data = root / "site" / "data"
     data.mkdir(parents=True)
     comparison = {
@@ -121,23 +120,34 @@ def site_data(root: Path, model: str) -> None:
         "total_changed": 64,
     }
     (data / "comparison.json").write_text(json.dumps(comparison), encoding="utf-8")
-    (data / "run.json").write_text(json.dumps({"model": model}), encoding="utf-8")
 
 
-def test_missing_and_placeholder_sources_give_tbd(tmp_path):
-    site_data(tmp_path, "fixture")
+def test_a_number_without_a_source_is_an_error(tmp_path):
     values = fill_numbers.numbers(tmp_path)
-    text = "a <!-- n:fix_R01 -->7<!-- /n --> b <!-- n:reader_found -->7<!-- /n -->"
-    filled = fill_numbers.fill(text, values, german=False)
-    assert filled == "a <!-- n:fix_R01 -->tbd<!-- /n --> b <!-- n:reader_found -->tbd<!-- /n -->"
+    with pytest.raises(ValueError, match="fix_R01"):
+        fill_numbers.fill("a <!-- n:fix_R01 -->7<!-- /n -->", values, german=False)
 
 
 def test_numbers_follow_the_language(tmp_path):
-    site_data(tmp_path, "gpt-5.4-mini")
+    comparison_file(tmp_path)
     values = fill_numbers.numbers(tmp_path)
-    text = "<!-- n:compared -->tbd<!-- /n -->"
+    text = "<!-- n:compared -->0<!-- /n -->"
     assert "1,344" in fill_numbers.fill(text, values, german=False)
     assert "1.344" in fill_numbers.fill(text, values, german=True)
+
+
+@pytest.mark.parametrize("name", ["README.md", "README.de.md"])
+def test_reader_result_shows_its_false_alarms_and_its_spread(name):
+    text = (ROOT / name).read_text(encoding="utf-8")
+    for number in ("false_alarms", "runs", "found_min", "found_max"):
+        assert f"<!-- n:reader_{number} -->" in text
+
+
+@pytest.mark.parametrize("name", ["proof", "proof.de"])
+def test_proof_diagram_shows_every_change_and_marks_the_method(name):
+    spec = json.loads((ROOT / "docs/diagrams/specs" / f"{name}.json").read_text("utf-8"))
+    colors = {node["id"]: node["color"] for node in spec["nodes"]}
+    assert colors["m01"] != colors["r01"] == colors["r03"] == colors["r08"] == colors["r11"]
 
 
 def test_unknown_key_is_an_error():

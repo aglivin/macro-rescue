@@ -15,7 +15,7 @@ serve_site() {
   local port url
   port="$(free_port)"
   url="http://127.0.0.1:${port}/"
-  uv run python -m http.server "$port" --bind 127.0.0.1 --directory site >/dev/null 2>&1 &
+  uv run python tools/serve_site.py site "$port" >/dev/null 2>&1 &
   server=$!
   trap 'kill "$server" 2>/dev/null || true' EXIT
   trap 'exit 0' INT TERM

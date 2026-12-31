@@ -1,3 +1,5 @@
+import { fetchRetry } from "./fetch.js";
+
 const VERSION = "314.0.8";
 const CDN = `https://cdn.jsdelivr.net/pyodide/v${VERSION}/full/`;
 const INTEGRITY = {
@@ -26,14 +28,8 @@ async function step(id, work) {
   return value;
 }
 
-async function get(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url}: ${response.status}`);
-  return response;
-}
-
 async function verifiedModule(name) {
-  const source = await (await get(CDN + name)).blob();
+  const source = await (await fetchRetry(CDN + name)).blob();
   const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
   try {
     return await import(url);
@@ -46,7 +42,7 @@ async function startPython() {
   const [loader, core, lock] = await Promise.all([
     verifiedModule("pyodide.mjs"),
     verifiedModule("pyodide.asm.mjs"),
-    get(`${CDN}pyodide-lock.json`).then((response) => response.text()),
+    fetchRetry(`${CDN}pyodide-lock.json`).then((response) => response.text()),
   ]);
   return loader.loadPyodide({
     indexURL: CDN,
@@ -57,7 +53,7 @@ async function startPython() {
 }
 
 async function save(python, url, path) {
-  const bytes = new Uint8Array(await (await get(url)).arrayBuffer());
+  const bytes = new Uint8Array(await (await fetchRetry(url)).arrayBuffer());
   python.FS.mkdirTree(path.slice(0, path.lastIndexOf("/")));
   python.FS.writeFile(path, bytes);
 }
@@ -66,7 +62,7 @@ async function installProgram(python, base, manifest) {
   await python.loadPackage("pyyaml", { messageCallback: () => {} });
   await Promise.all(
     manifest.vendor.map(async (path) =>
-      python.unpackArchive(await (await get(base + path)).arrayBuffer(), "zip", { extractDir: `${HOME}/lib` }),
+      python.unpackArchive(await (await fetchRetry(base + path)).arrayBuffer(), "zip", { extractDir: `${HOME}/lib` }),
     ),
   );
   await Promise.all(manifest.package.map((path) => save(python, `${base}package/${path}`, `${HOME}/lib/${path}`)));

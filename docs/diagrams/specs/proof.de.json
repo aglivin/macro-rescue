@@ -13,7 +13,7 @@
    "color": "old"
   },
   {
-   "label": "Nachweis: gleiche Daten, jedes Feld verglichen",
+   "label": "Nachweis: gleiche Daten, jede Zelle verglichen",
    "x": 10,
    "y": 150,
    "w": 980,
@@ -21,7 +21,7 @@
    "color": "teal"
   },
   {
-   "label": "Danach Fehler korrigieren, jeder einzeln",
+   "label": "Danach vier Korrekturen und ein besseres Verfahren, jede Änderung einzeln",
    "x": 10,
    "y": 290,
    "w": 980,
@@ -62,7 +62,7 @@
    "w": 214,
    "h": 64,
    "title": "Referenzergebnis",
-   "subtitle": "alle Felder, 2 Quartale",
+   "subtitle": "alle Zellen, 2 Quartale",
    "color": "old",
    "href": "tree/main/legacy/golden",
    "tip": "Referenzergebnis: legacy/golden"
@@ -98,7 +98,7 @@
    "w": 214,
    "h": 64,
    "title": "Vergleich",
-   "subtitle": "Feld für Feld",
+   "subtitle": "Zelle für Zelle",
    "color": "teal",
    "href": "blob/main/tests/engine/test_golden.py",
    "tip": "Vergleich: tests/engine/test_golden.py"
@@ -107,7 +107,7 @@
    "id": "r01",
    "x": 22,
    "y": 330,
-   "w": 214,
+   "w": 180,
    "h": 64,
    "title": "R01  Woche",
    "subtitle": "Sonntag zählt richtig",
@@ -117,21 +117,21 @@
   },
   {
    "id": "r03",
-   "x": 268,
+   "x": 215,
    "y": 330,
-   "w": 214,
+   "w": 180,
    "h": 64,
    "title": "R03  Marke",
-   "subtitle": "fremde Marke zählt nicht",
+   "subtitle": "fremde Marke entfällt",
    "color": "ok",
    "href": "blob/main/src/macro_rescue/brands/matching.py",
    "tip": "R03  Marke: src/macro_rescue/brands/matching.py"
   },
   {
    "id": "r08",
-   "x": 514,
+   "x": 408,
    "y": 330,
-   "w": 214,
+   "w": 180,
    "h": 64,
    "title": "R08  Storno",
    "subtitle": "zählt nicht mehr mit",
@@ -141,9 +141,9 @@
   },
   {
    "id": "r11",
-   "x": 760,
+   "x": 601,
    "y": 330,
-   "w": 214,
+   "w": 180,
    "h": 64,
    "title": "R11  Unlesbar",
    "subtitle": "wird gemeldet",
@@ -152,16 +152,28 @@
    "tip": "R11  Unlesbar: src/macro_rescue/engine/amounts.py"
   },
   {
+   "id": "m01",
+   "x": 794,
+   "y": 330,
+   "w": 180,
+   "h": 64,
+   "title": "M01  Markensuche",
+   "subtitle": "besseres Verfahren",
+   "color": "teal",
+   "href": "tree/main/src/macro_rescue/brands",
+   "tip": "M01  Markensuche: src/macro_rescue/brands"
+  },
+  {
    "id": "diff",
    "x": 22,
    "y": 424,
    "w": 952,
    "h": 64,
-   "title": "Jedes geänderte Feld ist zugeordnet",
-   "subtitle": "alt gegen korrigiert, je Regel",
+   "title": "Jede geänderte Zelle ist zugeordnet",
+   "subtitle": "alt gegen korrigiert, je Änderung",
    "color": "ok",
    "href": "blob/main/src/macro_rescue/report/compare.py",
-   "tip": "Jedes geänderte Feld ist zugeordnet: src/macro_rescue/report/compare.py"
+   "tip": "Jede geänderte Zelle ist zugeordnet: src/macro_rescue/report/compare.py"
   }
  ],
  "edges": [
@@ -214,6 +226,13 @@
   },
   {
    "from": "r11",
+   "to": "diff",
+   "kind": "default",
+   "drop": true,
+   "sides": "bt"
+  },
+  {
+   "from": "m01",
    "to": "diff",
    "kind": "default",
    "drop": true,

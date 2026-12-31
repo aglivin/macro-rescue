@@ -16,7 +16,7 @@
 ## Two profiles
 
 - `legacy` repeats the macro, mistakes included.
-- `corrected` switches on the fixes R01, R03, R08 and R11.
+- `corrected` switches on the fixes R01, R03, R08 and R11 and the new brand recognition M01.
 
 [![Proof](diagrams/proof.svg)](diagrams/proof.svg?raw=true)
 

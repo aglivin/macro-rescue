@@ -12,7 +12,6 @@ FIXES = ("R01", "R03", "M01", "R08", "R11")
 QUARTERS = {"q3": "2026-Q3", "q4": "2026-Q4"}
 METHODS = {"macro": "macro", "dictionary_fuzzy": "dictionary", "with_llm": "llm"}
 READER = ("rules_in_truth", "found", "wrong_kind", "missed", "rejected", "false_alarms")
-TBD = "tbd"
 
 
 def read_json(path: Path):
@@ -73,8 +72,13 @@ def brand_numbers(data) -> dict:
 
 
 def reader_numbers(data) -> dict:
-    run = data["Werbecontrolling"]["last_run"] if data else {}
-    values = {}
+    score = data["Werbecontrolling"] if data else {}
+    run, spread = score.get("last_run", {}), score.get("spread", {}).get("found", {})
+    values = {
+        "reader_runs": score.get("runs"),
+        "reader_found_min": spread.get("min"),
+        "reader_found_max": spread.get("max"),
+    }
     for name in READER:
         value = run.get(name)
         values[f"reader_{name}"] = len(value) if isinstance(value, list) else value
@@ -101,11 +105,9 @@ def run_numbers(findings, run) -> dict:
 
 def numbers(root: Path) -> dict:
     data = root / "site" / "data"
-    run = read_json(data / "run.json")
-    real = bool(run) and run.get("model") != "fixture"
 
     def site(name: str):
-        return read_json(data / name) if real else None
+        return read_json(data / name)
 
     return {
         **golden_numbers(root),
@@ -114,13 +116,11 @@ def numbers(root: Path) -> dict:
         **brand_numbers(site("brands.json")),
         **quality_numbers(site("quality.json")),
         **reader_numbers(read_json(root / "docs" / "reader-score.json")),
-        **run_numbers(site("findings.json"), run if real else None),
+        **run_numbers(site("findings.json"), site("run.json")),
     }
 
 
 def show(value, german: bool) -> str:
-    if value is None:
-        return TBD
     if isinstance(value, int):
         return f"{value:,}".replace(",", "." if german else ",")
     if isinstance(value, float):
@@ -129,7 +129,12 @@ def show(value, german: bool) -> str:
 
 
 def fill(text: str, values: dict, german: bool) -> str:
-    return MARKER.sub(lambda m: m[1] + show(values[m[2]], german) + m[4], text)
+    def number(match: re.Match) -> str:
+        if values[match[2]] is None:
+            raise ValueError(f"{match[2]}: the source file is missing")
+        return match[1] + show(values[match[2]], german) + match[4]
+
+    return MARKER.sub(number, text)
 
 
 def main() -> None:

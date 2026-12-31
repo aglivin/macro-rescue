@@ -59,7 +59,11 @@ def _misread(truth: TrueBrands, corrected: RunResult) -> dict[CellKey, list[dict
 
 
 def status_quality(folder: Path, resolver: Resolver | None = None) -> dict:
-    """Count the cells whose status differs from the status with the true brand of every text."""
+    """Count the cells whose status differs from the status with the true brand of every text.
+
+    The reference uses the same rules and tolerances as the new engine.
+    It does not test whether those rules are right.
+    """
     truth = TrueBrands(folder).run(None)
     expected = _true_status(truth)
     macro = {cell.key: cell.status for cell in run(folder, profile="legacy").cells}

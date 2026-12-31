@@ -34,8 +34,9 @@ Click the diagram, then click a box to open the code.
 
 Four corrected mistakes and one improved method. Each one has a switch, so you see its effect alone.
 
-**The old macro sets <!-- n:quality_macro -->109<!-- /n --> of <!-- n:quality_cells -->1,344<!-- /n --> traffic lights wrong. The new process <!-- n:quality_new -->8<!-- /n -->, and each of them is on the review list.**
+**The old macro sets <!-- n:quality_macro -->109<!-- /n --> of <!-- n:quality_cells -->1,344<!-- /n --> traffic lights wrong. In the new process <!-- n:quality_new -->8<!-- /n --> are left. The texts behind them are all on the review list.**
 Wrong means: with the right brand in every text and without the four mistakes, the colour would be different. The right brand is known because the data is synthetic.
+The reference uses the same rules and tolerances. It does not test whether those rules are right.
 
 | Change | What goes wrong in the macro | Cells that change in the macro itself | Cells that change in the new engine |
 |---|---|---|---|
@@ -47,7 +48,7 @@ Wrong means: with the right brand in every text and without the four mistakes, t
 
 - "In the macro itself": the line is changed in the VBA and the macro runs again. Both quarters.
 - "In the new engine": cells that change for this one reason only. M01 is the new brand recognition and replaces the fixed list of the macro.
-- Cells with more than one reason: <!-- n:fix_overlap -->12<!-- /n -->.
+- Cells with more than one reason: <!-- n:fix_overlap -->11<!-- /n -->.
 
 ## Proof
 
@@ -56,7 +57,7 @@ The new engine first repeats the macro exactly, mistakes included.
 - 2026-Q3: <!-- n:golden_q3 -->672<!-- /n --> of <!-- n:golden_q3 -->672<!-- /n --> cells are identical.
 - 2026-Q4: <!-- n:golden_q4 -->672<!-- /n --> of <!-- n:golden_q4 -->672<!-- /n --> cells are identical.
 - The expected result comes from the macro itself. It was executed in **LibreOffice** (26.8 on macOS, 26.2 on Ubuntu in CI), **not in Microsoft Excel**.
-- CI also creates a quarter from a new random seed at every run, executes the real macro and compares every cell: [test](tests/legacy/test_random_quarter.py).
+- When the macro, the data, the brand recognition or the engine change, CI also creates a quarter from a new random seed, executes the real macro and compares every cell: [test](tests/legacy/test_random_quarter.py).
 
 ## Results
 
@@ -64,11 +65,11 @@ The new engine first repeats the macro exactly, mistakes included.
 |---|---|---|
 | Cells identical to the macro, per quarter | <!-- n:golden_q4 -->672<!-- /n --> | `uv run pytest -q tests/engine/test_golden.py` |
 | Wrong traffic lights: macro / new process | <!-- n:quality_macro -->109<!-- /n --> / <!-- n:quality_new -->8<!-- /n --> of <!-- n:quality_cells -->1,344<!-- /n --> | `uv run pytest -q tests/report/test_quality.py` |
-| Cells changed by the four corrections and the new method | <!-- n:changed -->134<!-- /n --> of <!-- n:compared -->1,344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
+| Cells changed by the four corrections and the new method | <!-- n:changed -->133<!-- /n --> of <!-- n:compared -->1,344<!-- /n --> | `uv run macro-rescue compare data/2026-Q3 data/2026-Q4` |
 | Brand texts, macro: precision / recall | <!-- n:macro_precision -->98.4<!-- /n --> % / <!-- n:macro_recall -->97.9<!-- /n --> % | `uv run macro-rescue evaluate data/2026-Q4` |
 | Brand texts, dictionary and fuzzy | <!-- n:dictionary_precision -->100.0<!-- /n --> % / <!-- n:dictionary_recall -->99.5<!-- /n --> % | same command |
 | Brand texts, plus language model | <!-- n:llm_precision -->100.0<!-- /n --> % / <!-- n:llm_recall -->99.6<!-- /n --> % | same command |
-| Rules proposed by the model / judged correctly | <!-- n:reader_proposed -->12<!-- /n --> / <!-- n:reader_found -->10<!-- /n --> of <!-- n:reader_rules_in_truth -->15<!-- /n --> | stored in `docs/reader-score.json` |
+| Rules proposed by the model / judged correctly | <!-- n:reader_proposed -->12<!-- /n --> / <!-- n:reader_found -->10<!-- /n --> of <!-- n:reader_rules_in_truth -->15<!-- /n -->, <!-- n:reader_false_alarms -->3<!-- /n --> false alarms. Judged correctly over <!-- n:reader_runs -->3<!-- /n --> runs: <!-- n:reader_found_min -->9<!-- /n --> to <!-- n:reader_found_max -->12<!-- /n --> | stored in `docs/reader-score.json` |
 | Findings in 2026-Q4 (high severity) | <!-- n:findings_q4 -->50<!-- /n --> (<!-- n:findings_q4_high -->10<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
 
 Model: <!-- n:model -->gpt-5.4-mini<!-- /n -->, Azure OpenAI in the EU data zone, answers recorded on <!-- n:recorded_on -->2026-12-31<!-- /n -->. CI replays them offline.
@@ -88,7 +89,7 @@ You need [uv](https://docs.astral.sh/uv/). No Azure account is needed.
 ```shell
 git clone https://github.com/aglivin/macro-rescue && cd macro-rescue
 uv sync
-uv run macro-rescue run data/2026-Q4 --out outbox/report.xlsx
+uv run macro-rescue run data/2026-Q4
 mkdir -p inbox && cp -r data/2026-Q4 inbox/
 uv run macro-rescue watch inbox --out outbox --once
 ```
@@ -126,6 +127,9 @@ Licences and limits: [microsoft/README.md](microsoft/README.md).
 | Name and explain a rule it can quote | Calculate or decide an amount |
 | Decide an unclear brand spelling and quote it | Add a rule without a matching code line |
 | | Close a finding or an open question |
+
+A quote that does not show the brand is rejected and the text goes to a person.
+The report lists every text the model decided in the sheet `Vom Modell entschieden`.
 
 Details: [docs/rules.md](docs/rules.md).
 

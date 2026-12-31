@@ -17,6 +17,7 @@ rules:
   what_en: The macro starts the week on Sunday. A spot aired on a Sunday therefore counts in the following
     week.
   note: Die Woche beginnt jetzt am Montag, wie in der ISO-Kalenderwoche.
+  note_en: The week now starts on Monday, as in the ISO calendar week.
 - id: R02
   kind: rule
   decision: replaced
@@ -31,6 +32,7 @@ rules:
   what_en: The macro looks for the eight brand names of the hidden sheet tmp2 in the text. The first hit
     counts, typing errors are not recognised.
   note: Ersetzt durch M01, die neue Markenerkennung.
+  note_en: Replaced by M01, the new brand recognition.
 - id: R03
   kind: mistake
   decision: fixed
@@ -44,6 +46,7 @@ rules:
   what_en: Every text with “BRENNHOF” counts for the brand Brenhof. So the macro also includes the foreign
     advertiser Brennhofer.
   note: Das Modell hielt die Stelle für eine Regel. Die Person hat sie als Fehler eingestuft und entfernt.
+  note_en: The model took this place for a rule. The person classified it as a mistake and removed it.
 - id: R04
   kind: rule
   decision: kept
@@ -60,6 +63,7 @@ rules:
   what_de: Bis zu dieser Abweichung ist die Ampel grün. Darüber wird sie gelb.
   what_en: Up to this deviation the traffic light is green. Above it turns yellow.
   note: Die drei Vorschläge beschreiben dieselbe Toleranz und ihre Wirkung.
+  note_en: The three proposals describe the same tolerance and its effect.
 - id: R05
   kind: rule
   decision: kept
@@ -73,6 +77,7 @@ rules:
   what_en: The plan amount is gross after discount minus 15 % agency commission. The column Netto on the
     sheet Plan is not used.
   note: Das Modell fragte nach dem Grund. Die 15 % sind die Agenturprovision.
+  note_en: The model asked for the reason. The 15 % are the agency commission.
 - id: R06
   kind: rule
   decision: kept
@@ -86,6 +91,7 @@ rules:
   what_de: Auf Plan, Auftrag und Tracking kommen 5 % Werbeabgabe. Für Online fällt sie nicht an.
   what_en: Plan, order and tracking are increased by the 5 % advertising levy. Online is exempt.
   note: Der Zuschlag von 5 % ist die Werbeabgabe.
+  note_en: The surcharge of 5 % is the advertising levy.
 - id: R07
   kind: question
   decision: open
@@ -99,6 +105,7 @@ rules:
   line_from: 53
   quote: tr = Round(ab.Cells(r, 7).Value * 0.62 * abgabe, 0)
   note: Das Modell nannte die Stelle, die Prüfung verwarf den Text. Die Herkunft der 0,62 ist unbekannt.
+  note_en: The model named the place, the check rejected the text. The origin of the 0.62 is unknown.
 - id: R08
   kind: mistake
   decision: fixed
@@ -116,6 +123,7 @@ rules:
     mit.
   what_en: The macro only knows the word “storniert”. Orders with the status “Storno” still count.
   note: Auch der Status Storno gilt jetzt als storniert.
+  note_en: The status Storno now also counts as cancelled.
 - id: R09
   kind: rule
   decision: kept
@@ -133,6 +141,7 @@ rules:
     keine Grenze.
   what_en: Orders and tracking rows below 50 euros are left out. Plan and agency report have no limit.
   note: Die Grenze gilt für Auftrag und Tracking.
+  note_en: The limit applies to order and tracking.
 - id: R10
   kind: rule
   decision: kept
@@ -145,6 +154,7 @@ rules:
   line_from: 80
   quote: ab.Cells(r, 8).Interior.ColorIndex = farbe
   note: Vom Modell nicht vorgeschlagen, von Hand ergänzt.
+  note_en: Not proposed by the model, added by hand.
 - id: R11
   kind: mistake
   decision: fixed
@@ -158,6 +168,7 @@ rules:
   what_en: If tracking holds a text instead of a number, the macro uses the amount of the previous row.
     There is no message.
   note: Ein unlesbarer Betrag wird jetzt gemeldet und nicht mehr ersetzt.
+  note_en: An unreadable amount is now reported and no longer replaced.
 - id: R12
   kind: question
   decision: open
@@ -171,6 +182,7 @@ rules:
   what_en: Before week 36 the macro deletes all amounts of the brand Kestrin and does not check them.
     The reason is not documented.
   note: Die Fachabteilung muss den Grund nennen.
+  note_en: The business department must name the reason.
 - id: R13
   kind: rule
   decision: kept
@@ -198,6 +210,7 @@ rules:
     2.'
   what_en: 'Rounding happens before the comparison. Exact halves go to the even number: 2.50 becomes 2.'
   note: Gilt für alle Beträge, nicht nur für den Plan.
+  note_en: Applies to all amounts, not only to the plan.
 - id: R15
   kind: dead
   decision: removed
@@ -211,6 +224,7 @@ rules:
   line_from: 19
   quote: tol = 0.03
   note: Die Prüfung verwarf den Text des Modells, von Hand ergänzt.
+  note_en: The check rejected the text of the model, added by hand.
 dismissed:
 - id: K02
   quote: "z = Zeile(ws.Cells(r, 2).Value, ws.Cells(r, 3).Value, ws.Cells(r, 5).Value)\n        If z >\

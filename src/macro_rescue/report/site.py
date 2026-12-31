@@ -27,10 +27,15 @@ def _legacy(workbook: dict, xlsm: Path) -> dict:
     return kept | {"sheets": sheets, "buttons": buttons}
 
 
-def _rule(entry) -> dict:
+def _english_notes(root: Path) -> dict[str, str]:
+    review = pipeline.part("reader").load_review(root / pipeline.REVIEW)
+    return {entry["id"]: entry.get("note_en", "") for entry in review.rules}
+
+
+def _rule(entry, note_en: str) -> dict:
     review = {"proposals": list(entry.proposals), "model_kind": entry.model_kind}
     titles = {"model_title_de": entry.model_title_de, "model_title_en": entry.model_title_en}
-    return entry.rule.to_dict() | review | titles | {"note": entry.note}
+    return entry.rule.to_dict() | review | titles | {"note": entry.note, "note_en": note_en}
 
 
 def _listed(example: dict) -> bool:
@@ -79,13 +84,14 @@ def export(target: Path, root: Path = Path(), llm: str = "recorded") -> None:
         raise FileNotFoundError(f"Ergebnis des Makros fehlt: {', '.join(unproven)}")
     xlsm = root / pipeline.WORKBOOK
     rules = pipeline.reviewed(root, llm_client)
+    notes = _english_notes(root)
     brands = pipeline.part("brands.evaluate").evaluate(folders[-1], resolver=resolver)
     measure = pipeline.part("report.quality").status_quality
     quality = {folder.name: measure(folder, resolver) for folder in folders}
     corrected = {period: found["corrected"] for period, found in runs.items()}
     files = {
         "legacy.json": _legacy(pipeline.part("reader").extract(xlsm).to_dict(), xlsm),
-        "rules.json": [_rule(entry) for entry in rules],
+        "rules.json": [_rule(entry, notes.get(entry.rule.id, "")) for entry in rules],
         "comparison.json": compare.comparison(runs, golden),
         "cells.json": {
             period: {

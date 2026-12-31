@@ -1671,9 +1671,9 @@
    "rule": "overlap",
    "kind": "shared",
    "requires": [],
-   "title_de": "Mehrere Änderungen im selben Feld",
+   "title_de": "Mehrere Änderungen in derselben Zelle",
    "title_en": "Several changes in one cell",
-   "cells_changed": 12,
+   "cells_changed": 11,
    "status_changed": 7,
    "example": {
     "key": {
@@ -1773,18 +1773,6 @@
      },
      "rules": [
       "R01",
-      "M01"
-     ]
-    },
-    {
-     "key": {
-      "period": "2026-Q3",
-      "brand": "Brenhof",
-      "media": "Online",
-      "kw": 37
-     },
-     "rules": [
-      "R03",
       "M01"
      ]
     },
@@ -1899,9 +1887,9 @@
     "R08": 4,
     "R11": 5
    },
-   "overlap": 8,
+   "overlap": 7,
    "combined": 0,
-   "total": 65
+   "total": 64
   },
   {
    "period": "2026-Q4",
@@ -1924,5 +1912,5 @@
    "total": 69
   }
  ],
- "total_changed": 134
+ "total_changed": 133
 }
