@@ -86,7 +86,7 @@ def test_reconcile_returns_findings_and_report(root):
     assert reply.body["skipped_count"] == 1
     assert reply.body["skipped"][0]["reason"] == "KW 12 liegt nicht in 2026-Q4."
     assert reply.body["skipped"][0]["source"]["row"] == 17
-    assert reply.body["report_name"] == "Pruefbericht_2026-Q4.xlsx"
+    assert reply.body["report_name"] == "Werbecontrolling_2026-Q4.xlsx"
     assert base64.b64decode(reply.body["report_base64"]) == b"report 2026-Q4 1"
     assert reply.body["model_used"] is False
     Draft4Validator(openapi_schema(root, "ReconcileResponse")).validate(

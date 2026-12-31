@@ -11,7 +11,7 @@ REPORT = b"PK report"
 ANSWER = {
     "finding_count": 2,
     "model_used": True,
-    "report_name": "Pruefbericht_2026-Q4.xlsx",
+    "report_name": "Werbecontrolling_2026-Q4.xlsx",
     "report_base64": base64.b64encode(REPORT).decode(),
 }
 
@@ -37,7 +37,7 @@ def test_sends_the_quarter_and_saves_the_report(quarter, tmp_path, monkeypatch, 
     monkeypatch.setattr(call_function, "urlopen", answer)
     out = tmp_path / "out"
     assert call_function.main([str(quarter), "--out", str(out)]) == 0
-    assert (out / "Pruefbericht_2026-Q4.xlsx").read_bytes() == REPORT
+    assert (out / "Werbecontrolling_2026-Q4.xlsx").read_bytes() == REPORT
     body = json.loads(seen[0].data)
     assert body["period"] == "2026-Q4"
     assert {item["name"] for item in body["files"]} == set(service.EXPECTED_FILES)

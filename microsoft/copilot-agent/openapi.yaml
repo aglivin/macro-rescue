@@ -225,6 +225,7 @@ components:
           type: boolean
         report_name:
           type: string
+          example: Werbecontrolling_2026-Q4.xlsx
         report_base64:
           type: string
           format: byte

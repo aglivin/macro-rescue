@@ -182,7 +182,7 @@ def _check(period: str, profile: str, files: dict[str, bytes], tools: Tools) -> 
             raise BadInput(
                 HTTPStatus.UNPROCESSABLE_ENTITY, "datei_nicht_lesbar", message
             ) from error
-        report = Path(root) / f"Pruefbericht_{period}.xlsx"
+        report = Path(root) / f"Werbecontrolling_{period}.xlsx"
         tools.write(result, tools.rules, report)
         data = result.to_dict()
         return {
