@@ -42,11 +42,11 @@ Hinein: fünf Dateien für ein Quartal.
 
 Heraus:
 
-- **Ein Excel-Bericht** mit diesen wichtigsten Blättern:
+- **Ein Excel-Bericht.** Die wichtigsten Blätter:
   - `Übersicht`: die wichtigsten Zahlen und eine Ampel je Marke, Mediengattung und Woche.
-  - `Auffälligkeiten`: nach Schwere sortiert. Jede Auffälligkeit nennt Quelldatei, Blatt und Zeile.
+  - `Auffälligkeiten`: nach Schwere sortiert. Jede Auffälligkeit nennt Quelldatei, Zeile und bei Excel-Dateien das Blatt.
   - `Marken prüfen`: Anzeigentexte, die ein Mensch einer Marke zuordnen muss.
-  - `Nicht zugeordnet`: Zeilen, die nicht mitgezählt sind, mit Grund.
+  - `Nicht zugeordnet`: Zeilen, die sich nicht zuordnen ließen, zum Beispiel wegen unbekannter Marke oder einer Woche außerhalb des Quartals, mit Grund.
 - **Eine Teams-Nachricht** mit der Zahl der Auffälligkeiten, der Zahl der nicht zugeordneten Zeilen und einem Link zum Bericht.
 - **Eine E-Mail an die verantwortliche Person** mit dem Grund, wenn ein Schritt im Flow fehlschlägt.
 
@@ -136,7 +136,7 @@ Beträge rechnet ausschließlich das Programm.
 - Das Makro lief in LibreOffice, nicht in Excel.
 - Die Daten sind erfunden. Echte Dateien bringen weitere Fälle.
 - Die Markenerkennung ist nicht fehlerfrei. Unklare Texte prüft ein Mensch.
-- Der Flow wurde in keinem Microsoft-365-Tenant nachgebaut, der Copilot-Agent in keinen hochgeladen. SharePoint, Teams und Power Automate sind nicht angebunden. Die Azure-Funktion und der Ablauf als Logic App wurden in Azure getestet, aber nur mit erfundenen Daten.
+- Flow und Copilot-Agent liefen noch in keinem Microsoft-365-Tenant. SharePoint, Teams und Power Automate sind nicht angebunden. Die Azure-Funktion und der Ablauf als Logic App wurden in Azure getestet, aber nur mit erfundenen Daten.
 
 ## Selbst ausprobieren
 
