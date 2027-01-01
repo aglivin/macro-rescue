@@ -30,6 +30,30 @@ Click the diagram, then click a box to open the code.
 - The rules live in VBA code and in a hidden sheet.
 - Nobody can say whether the numbers are right.
 
+## What goes in, what comes out
+
+In: five files for one quarter.
+
+| File | What it is |
+|---|---|
+| `mediaplan.xlsx` | The advertising that was planned, by brand, media type and calendar week. |
+| `auftraege.csv` | The orders for that advertising, each with amount and status. |
+| `agentur_report.xlsx` | What the agency reports for each brand, media type and week. |
+| `werbetracking.csv` | The ads that a tracking service saw, with ad text and gross value. |
+| `online_sujets.csv` | The online ads that were seen, with ad text and landing page. |
+
+Out:
+
+- **An Excel report** with German sheet names:
+  - `Übersicht`: the key counts and a traffic light per brand, media type and week.
+  - `Auffälligkeiten`: the findings, sorted by severity. Each finding names the source file, sheet and row.
+  - `Marken prüfen`: ad texts that a person must assign to a brand.
+  - `Nicht zugeordnet`: rows that are not counted, with the reason.
+- **A Teams message** with the number of findings, the number of rows not assigned and a link to the report.
+- **A mail to the owner** with the reason, when a step of the flow fails.
+
+The Teams message and the mail belong to the Power Automate flow. The local run writes only the report.
+
 ## What it changes
 
 Four corrected mistakes and one improved method. Each one has a switch, so you see its effect alone.
@@ -108,14 +132,23 @@ For a live demo on a Mac:
 - `./demo.sh` starts the site on a free port and opens the browser.
 - `./demo.sh watch` opens an empty inbox and outbox. Copy the five files of `data/2026-Q4` into the inbox and the report appears.
 
-## On the Microsoft stack
+## How it runs in Power Automate
 
 [![Microsoft](docs/diagrams/microsoft.svg)](docs/diagrams/microsoft.svg?raw=true)
 
-A file arrives in SharePoint. Power Automate calls an Azure Function. The report goes back to SharePoint and Teams gets a message.
+1. A new file with one of the five names arrives in a quarter folder in SharePoint, for example `2026-Q4`. This starts the flow.
+2. The flow waits one minute, so that parallel uploads can finish.
+3. It checks that all five files are there. Only the run of the last file goes on.
+4. It reads the files and calls the Azure Function.
+5. It saves the Excel report in the report folder in SharePoint.
+6. It posts the Teams message.
+7. If a step fails or takes too long, it sends the mail to the owner and marks the run as failed.
+
+The calculation sits in the function and not in the flow, because there it is code that automated tests can check.
 A Copilot agent explains the findings.
 
-The Power Automate flow and the Copilot agent are **packages that were not imported into a tenant**.
+The Power Automate flow is a **definition to rebuild by hand**, not a file to import. It was not built in a tenant: [guide in German](microsoft/power-automate/README.md).
+The Copilot agent is an **app package** that was **not uploaded to a tenant**.
 The same flow **ran in Azure as a Logic App**, with a storage account and a text file in place of SharePoint and Teams: [microsoft/logic-app](microsoft/logic-app/README.md).
 Licences and limits: [microsoft/README.md](microsoft/README.md).
 
