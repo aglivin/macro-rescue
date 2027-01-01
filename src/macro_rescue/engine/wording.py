@@ -67,7 +67,7 @@ ISSUES = {
         "The amount {raw} is negative ({place_en}). It is not counted. "
         "Please check whether it is a credit note.",
         "Сумма {raw} отрицательная ({place_ru}). Она не учтена. "
-        "Пожалуйста, проверьте, не возврат ли это.",
+        "Пожалуйста, проверьте, не кредит-нота ли это.",
     ),
 }
 
