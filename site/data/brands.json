@@ -38,7 +38,8 @@
    "dictionary_fuzzy": "Kestrin",
    "with_llm": "Kestrin",
    "method": "fuzzy",
-   "reason": "Ähnliche Schreibweise von Kestrin"
+   "reason": "Ähnliche Schreibweise von Kestrin",
+   "reason_ru": ""
   },
   {
    "text": "Aktion! Feld Ora Gemüse zum Dauertiefpreis",
@@ -52,7 +53,8 @@
    "dictionary_fuzzy": "Feldora",
    "with_llm": "Feldora",
    "method": "dictionary",
-   "reason": "Schreibweise steht im Wörterbuch"
+   "reason": "Schreibweise steht im Wörterbuch",
+   "reason_ru": ""
   },
   {
    "text": "Aktion! Fedlora Karotten zum Dauertiefpreis",
@@ -66,7 +68,8 @@
    "dictionary_fuzzy": "Feldora",
    "with_llm": "Feldora",
    "method": "fuzzy",
-   "reason": "Ähnliche Schreibweise von Feldora"
+   "reason": "Ähnliche Schreibweise von Feldora",
+   "reason_ru": ""
   },
   {
    "text": "Brennhof Bergkäse -25 %",
@@ -80,7 +83,8 @@
    "dictionary_fuzzy": null,
    "with_llm": "Brenhof",
    "method": "llm",
-   "reason": "Enthält das typische Produktwort \"Bergkäse\" für Milchprodukte."
+   "reason": "Enthält das typische Produktwort \"Bergkäse\" für Milchprodukte.",
+   "reason_ru": "В тексте есть слово «Bergkäse» (горный сыр), типичное для молочных продуктов."
   },
   {
    "text": "Feldora Karotten in Brenhof Butter",
@@ -94,7 +98,8 @@
    "dictionary_fuzzy": null,
    "with_llm": null,
    "method": "review",
-   "reason": "Mehrere Marken im Text: Feldora, Brenhof"
+   "reason": "Mehrere Marken im Text: Feldora, Brenhof",
+   "reason_ru": "Несколько марок в тексте: Feldora, Brenhof"
   },
   {
    "text": "Almhütte zu vermieten, freie Termine",
@@ -108,7 +113,8 @@
    "dictionary_fuzzy": null,
    "with_llm": null,
    "method": "none",
-   "reason": "Keine eigene Marke erkannt"
+   "reason": "Keine eigene Marke erkannt",
+   "reason_ru": ""
   },
   {
    "text": "Brennhofer Landmilch, frisch vom Hof",
@@ -122,7 +128,8 @@
    "dictionary_fuzzy": null,
    "with_llm": null,
    "method": "none",
-   "reason": "Keine eigene Marke erkannt"
+   "reason": "Keine eigene Marke erkannt",
+   "reason_ru": ""
   }
  ],
  "period": "2026-Q4"

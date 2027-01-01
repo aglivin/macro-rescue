@@ -105,7 +105,7 @@ def test_four_mistakes_are_corrected_and_one_method_is_improved():
         "R08": "mistake",
         "R11": "mistake",
     }
-    assert all(entry["title_de"] and entry["title_en"] for entry in fixes)
+    assert all(entry["title_de"] and entry["title_en"] and entry["title_ru"] for entry in fixes)
 
 
 def stored_effect(rule: str) -> dict[str, tuple[int, int]]:

@@ -5,6 +5,13 @@ from macro_rescue.report import compare, pipeline
 from macro_rescue.report.sheets import button_cells, workbook_view
 
 COUNTS = ("cells", "macro_wrong", "corrected_wrong")
+REVIEW_TEXTS = ("note_en", "title_ru", "what_ru", "note_ru", "model_title_ru")
+SEVERAL_BRANDS = "Mehrere Marken im Text: "
+MODEL_REASONS_RU = {
+    'Enthält das typische Produktwort "Bergkäse" für Milchprodukte.': (
+        "В тексте есть слово «Bergkäse» (горный сыр), типичное для молочных продуктов."
+    ),
+}
 COMPACT = ("cells.json", "legacy.json")
 
 
@@ -27,15 +34,26 @@ def _legacy(workbook: dict, xlsm: Path) -> dict:
     return kept | {"sheets": sheets, "buttons": buttons}
 
 
-def _english_notes(root: Path) -> dict[str, str]:
+def _review_texts(root: Path) -> dict[str, dict]:
     review = pipeline.part("reader").load_review(root / pipeline.REVIEW)
-    return {entry["id"]: entry.get("note_en", "") for entry in review.rules}
+    return {
+        entry["id"]: {name: entry.get(name, "") for name in REVIEW_TEXTS} for entry in review.rules
+    }
 
 
-def _rule(entry, note_en: str) -> dict:
+def _rule(entry, texts: dict) -> dict:
     review = {"proposals": list(entry.proposals), "model_kind": entry.model_kind}
     titles = {"model_title_de": entry.model_title_de, "model_title_en": entry.model_title_en}
-    return entry.rule.to_dict() | review | titles | {"note": entry.note, "note_en": note_en}
+    return entry.rule.to_dict() | review | titles | {"note": entry.note} | texts
+
+
+def _example(example: dict) -> dict:
+    reason = example.get("reason", "")
+    if example.get("method") == "review":
+        russian = reason.replace(SEVERAL_BRANDS, "Несколько марок в тексте: ")
+    else:
+        russian = MODEL_REASONS_RU.get(reason, "")
+    return example | {"reason_ru": russian}
 
 
 def _listed(example: dict) -> bool:
@@ -84,14 +102,15 @@ def export(target: Path, root: Path = Path(), llm: str = "recorded") -> None:
         raise FileNotFoundError(f"Ergebnis des Makros fehlt: {', '.join(unproven)}")
     xlsm = root / pipeline.WORKBOOK
     rules = pipeline.reviewed(root, llm_client)
-    notes = _english_notes(root)
+    texts = _review_texts(root)
     brands = pipeline.part("brands.evaluate").evaluate(folders[-1], resolver=resolver)
+    examples = [_example(example) for example in brands["examples"]]
     measure = pipeline.part("report.quality").status_quality
     quality = {folder.name: measure(folder, resolver) for folder in folders}
     corrected = {period: found["corrected"] for period, found in runs.items()}
     files = {
         "legacy.json": _legacy(pipeline.part("reader").extract(xlsm).to_dict(), xlsm),
-        "rules.json": [_rule(entry, notes.get(entry.rule.id, "")) for entry in rules],
+        "rules.json": [_rule(entry, texts.get(entry.rule.id, {})) for entry in rules],
         "comparison.json": compare.comparison(runs, golden),
         "cells.json": {
             period: {
@@ -101,7 +120,7 @@ def export(target: Path, root: Path = Path(), llm: str = "recorded") -> None:
             for period, found in runs.items()
         },
         "findings.json": {p: [f.to_dict() for f in r.findings] for p, r in corrected.items()},
-        "brands.json": brands | {"period": folders[-1].name},
+        "brands.json": brands | {"examples": examples, "period": folders[-1].name},
         "quality.json": _quality(quality),
         "run.json": _run(corrected, list(getattr(llm_client, "used", {}).values())),
     }

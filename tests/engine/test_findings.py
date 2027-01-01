@@ -1,4 +1,5 @@
 import csv
+import re
 from pathlib import Path
 
 import pytest
@@ -65,7 +66,8 @@ def test_findings_are_sorted_and_cite_real_rows(result):
     assert order == sorted(order)
     for finding in result.findings:
         assert finding.sources
-        assert finding.key.brand in finding.text_de and finding.key.brand in finding.text_en
+        for text in (finding.text_de, finding.text_en, finding.text_ru):
+            assert finding.key.brand in text
         for source in finding.sources:
             assert len(source.excerpt) <= 160
             if source.file.endswith(".csv"):
@@ -73,6 +75,16 @@ def test_findings_are_sorted_and_cite_real_rows(result):
                 lines = (DATA / result.period / source.file).read_text(encoding).splitlines()
                 first = lines[source.row - 1].split(";")[0]
                 assert source.excerpt.startswith(first)
+
+
+def test_the_russian_text_has_the_numbers_of_the_german_one_and_no_german_words(result):
+    def numbers(text):
+        return sorted(re.findall(r"\d+(?:,\d+)?", re.sub(r"(?<=\d)[.\u00a0](?=\d{3})", "", text)))
+
+    for finding in result.findings:
+        assert numbers(finding.text_ru) == numbers(finding.text_de), finding.id
+        words = re.sub(r"\S+\.(?:csv|xlsx)|«[^»]*»|" + finding.key.brand, "", finding.text_ru)
+        assert re.findall(r"[A-Za-zÄÖÜäöüß]+", words) == [], finding.text_ru
 
 
 def test_sources_of_a_deviation_add_up(result):

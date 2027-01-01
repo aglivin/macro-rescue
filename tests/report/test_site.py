@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -121,6 +122,22 @@ def test_the_note_of_the_person_exists_in_english():
     rules = json.loads((ROOT / "site/data/rules.json").read_text("utf-8"))
     assert [r["id"] for r in rules if bool(r["note"]) != bool(r["note_en"])] == []
     assert sum(bool(r["note_en"]) for r in rules) == 14
+
+
+def test_every_text_of_the_site_data_exists_in_russian():
+    load = lambda name: json.loads((ROOT / "site/data" / name).read_text("utf-8"))  # noqa: E731
+    russian = re.compile("[а-яё]", re.IGNORECASE)
+    for rule in load("rules.json"):
+        for name in ("title", "what", "note", "model_title"):
+            german = rule["note" if name == "note" else f"{name}_de"]
+            assert bool(german) == bool(russian.search(rule[f"{name}_ru"])), (rule["id"], name)
+    for fix in load("comparison.json")["fixes"]:
+        assert russian.search(fix["title_ru"])
+    for finding in (f for found in load("findings.json").values() for f in found):
+        assert russian.search(finding["text_ru"])
+    for example in load("brands.json")["examples"]:
+        shown = example["method"] in ("llm", "review")
+        assert bool(russian.search(example["reason_ru"])) == shown, example["text"]
 
 
 def test_rules_agree_with_the_reader_score():

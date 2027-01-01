@@ -16,7 +16,7 @@ from macro_rescue.contracts import BrandMatch, CellKey, Finding, Rule, RunResult
 
 SOURCE = SourceRef("mediaplan.xlsx", "Mediaplan", 17, "Tarkona;TV")
 KEY = CellKey("2026-Q4", "Tarkona", "TV", 41)
-FINDING = Finding("F1", "abweichung", "hoch", KEY, 100.0, 90.0, -10.0, "de", "en", (SOURCE,))
+FINDING = Finding("F1", "abweichung", "hoch", KEY, 100.0, 90.0, -10.0, "de", "en", (SOURCE,), "ru")
 
 
 SKIPPED = Skipped(SOURCE, "KW 12 liegt nicht in 2026-Q4.")
@@ -93,6 +93,11 @@ def test_reconcile_returns_findings_and_report(root):
     Draft4Validator(openapi_schema(root, "ReconcileResponse")).validate(
         json.loads(json.dumps(reply.body))
     )
+
+
+def test_the_answer_keeps_its_two_languages():
+    finding = call(request_body()).body["findings"][0]
+    assert finding == {k: v for k, v in FINDING.to_dict().items() if k != "text_ru"}
 
 
 def test_profile_is_passed_to_the_engine():
