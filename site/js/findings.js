@@ -1,4 +1,4 @@
-import { h } from "./dom.js";
+import { h, icon } from "./dom.js";
 
 const MEDIA = ["TV", "Hörfunk", "Print", "Außenwerbung", "Kino", "Online"];
 
@@ -38,4 +38,8 @@ export function sourceList(finding, t) {
       ),
     ),
   );
+}
+
+export function reportLink(url, period, t) {
+  return h("a", { class: "download", href: url, download: `Werbecontrolling_${period}.xlsx` }, icon("sheet"), t("c5_download"));
 }

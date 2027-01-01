@@ -95,6 +95,37 @@ export function modelGap(live, stored) {
   return live.length - stored.length;
 }
 
+const onlineOnly = (item) => item.key.media === "Online";
+const latest = (periods) => Object.keys(periods).sort().at(-1);
+const largest = (items, size) => [...items].sort((a, b) => size(b) - size(a))[0] ?? null;
+
+export function storedExample(findings, cells) {
+  const period = latest(findings);
+  const byKey = new Map(cells[period].corrected.map((cell) => [keyId(cell.key), cell]));
+  const pairs = findings[period]
+    .filter((finding) => finding.type === "abweichung" && onlineOnly(finding))
+    .map((finding) => ({ finding, cell: byKey.get(keyId(finding.key)) }))
+    .filter(({ cell }) => cell.plan === cell.order);
+  return largest(pairs, ({ finding }) => Math.abs(finding.actual - finding.expected));
+}
+
+export function demoChange(findings, cells) {
+  const period = latest(cells);
+  const known = new Set(findings[period].map((finding) => keyId(finding.key)));
+  const equal = (cell) => cell.plan > 0 && cell.plan === cell.order && cell.order === cell.agency;
+  const calm = cells[period].corrected.filter(
+    (cell) => onlineOnly(cell) && cell.status === "ok" && equal(cell) && !known.has(keyId(cell.key)),
+  );
+  const cell = largest(calm, (item) => item.agency);
+  return cell && { cell, before: cell.agency, after: Math.round(cell.agency * 1.5) };
+}
+
+export function demoRow(rows, { cell }) {
+  const week = (row) => Number(String(row.kw).replace(/\D/g, ""));
+  const found = rows.filter((row) => row.brand === cell.key.brand && row.media === cell.key.media && week(row) === cell.key.kw);
+  return found.length === 1 ? found[0].row : null;
+}
+
 export function callLevels(calls) {
   const targets = new Set(calls.map((call) => call.to));
   const roots = distinct(calls.map((call) => call.from)).filter((name) => !targets.has(name));

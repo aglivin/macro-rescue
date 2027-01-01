@@ -8,6 +8,7 @@ import { createMacro } from "./chapter-macro.js";
 import { createProblem } from "./chapter-problem.js";
 import { createProof } from "./chapter-proof.js";
 import { createResult } from "./chapter-result.js";
+import { createStart } from "./start.js";
 
 const FILES = ["legacy", "rules", "comparison", "cells", "findings", "brands", "quality", "run"];
 const byId = (id) => document.getElementById(id);
@@ -32,7 +33,7 @@ function render() {
   const t = translator(language);
   const f = formatter(language);
   document.documentElement.lang = language;
-  document.title = `macro-rescue: ${t("c1_title")}`;
+  document.title = `macro-rescue: ${t("s_title")}`;
   const counts = data ? Object.fromEntries(Object.entries(data.quality).filter(([, value]) => Number.isFinite(value)).map(([name, value]) => [name, f.whole(value)])) : null;
   for (const node of document.querySelectorAll("[data-t]")) node.textContent = t(node.dataset.t);
   for (const node of document.querySelectorAll("[data-quality]")) node.textContent = counts ? t(node.dataset.quality, counts) : "";
@@ -77,6 +78,7 @@ render();
 try {
   data = Object.fromEntries(await Promise.all(FILES.map(load)));
   chapters = [
+    createStart(byId("s-start"), byId("start-status")),
     createProblem(byId("s-problem")),
     createMacro(byId("s-makro")),
     createProof(byId("s-beweis")),

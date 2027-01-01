@@ -73,5 +73,5 @@ test("the note of the person exists in all languages", async () => {
 });
 
 test("the download has the same name as the report of the program", async () => {
-  assert.match(await read("js/chapter-live.js"), /download: `Werbecontrolling_\$\{state\.period\}\.xlsx`/);
+  assert.match(await read("js/findings.js"), /download: `Werbecontrolling_\$\{period\}\.xlsx`/);
 });
