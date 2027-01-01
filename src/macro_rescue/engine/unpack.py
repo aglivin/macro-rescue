@@ -53,7 +53,7 @@ def plain_workbook(name: str, content: bytes) -> io.BytesIO:
     marks = 0
     with _open(name, content) as source, zipfile.ZipFile(target, "w") as plain:
 
-        def copy(part: str) -> None:
+        def copy(part: str, clean: Callable[[bytes], bytes] = bytes) -> None:
             nonlocal marks
             if part in plain.namelist():
                 return
@@ -64,7 +64,7 @@ def plain_workbook(name: str, content: bytes) -> io.BytesIO:
             if _is_odd(data):
                 raise _unreadable(name)
             _check_formats(name, data)
-            plain.writestr(part, _without_names(data))
+            plain.writestr(part, clean(data))
 
         try:
             _copy_needed(plain, set(source.namelist()), copy)
@@ -75,12 +75,12 @@ def plain_workbook(name: str, content: bytes) -> io.BytesIO:
     return target
 
 
-def _copy_needed(plain: zipfile.ZipFile, present: set[str], copy: Callable[[str], None]) -> None:
+def _copy_needed(plain: zipfile.ZipFile, present: set[str], copy: Callable[..., None]) -> None:
     copy(ARC_CONTENT_TYPES)
     package = Manifest.from_tree(fromstring(plain.read(ARC_CONTENT_TYPES)))
     workbook = _find_workbook_part(package).PartName[1:]
     links = get_rels_path(workbook)
-    copy(workbook)
+    copy(workbook, _without_names)
     copy(links)
     strings = package.find(SHARED_STRINGS)
     if strings is not None:

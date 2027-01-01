@@ -1,3 +1,4 @@
+import io
 import re
 import zipfile
 from pathlib import Path
@@ -6,10 +7,12 @@ import openpyxl
 import pytest
 from openpyxl.chart import BarChart, Reference
 from openpyxl.comments import Comment
+from openpyxl.workbook.defined_name import DefinedName
 
 from macro_rescue import InputError
 from macro_rescue.engine import compare_with_golden, run
 from macro_rescue.engine.load import load
+from macro_rescue.engine.unpack import plain_workbook
 
 GOLDEN = Path(__file__).parents[2] / "legacy" / "golden" / "2026-Q4.csv"
 COLUMNS = {
@@ -400,3 +403,41 @@ def test_workbook_with_other_part_names_is_read(q4):
                 entry = entry.replace(old.decode(), new.decode())
             archive.writestr(entry, content)
     assert load(q4.folder) == expected
+
+
+def test_cell_texts_that_look_like_defined_names_keep_all_rows():
+    texts = ["sheetId", "definedNames", "Mitte", "definedNames", "Ende"]
+    rows = "".join(
+        f'<row r="{row}"><c r="A{row}" t="inlineStr"><is><t>{text}</t></is></c></row>'
+        for row, text in enumerate(texts, 1)
+    )
+    original = io.BytesIO()
+    openpyxl.Workbook().save(original)
+    changed = io.BytesIO()
+    with zipfile.ZipFile(original) as source, zipfile.ZipFile(changed, "w") as target:
+        for entry in source.namelist():
+            content = source.read(entry)
+            if entry == "xl/worksheets/sheet1.xml":
+                content, found = re.subn(
+                    rb"<sheetData\s*/>|<sheetData>.*</sheetData>",
+                    f"<sheetData>{rows}</sheetData>".encode(),
+                    content,
+                )
+                assert found == 1
+            target.writestr(entry, content)
+    book = openpyxl.load_workbook(plain_workbook("mediaplan.xlsx", changed.getvalue()))
+    assert [row[0] for row in book.active.values] == texts
+
+
+def test_defined_names_are_stripped_from_a_workbook_part_with_another_name():
+    original = io.BytesIO()
+    book = openpyxl.Workbook()
+    book.defined_names["Bereich"] = DefinedName("Bereich", attr_text="Sheet!$A$1")
+    book.save(original)
+    changed = io.BytesIO()
+    with zipfile.ZipFile(original) as source, zipfile.ZipFile(changed, "w") as target:
+        for entry in source.namelist():
+            content = source.read(entry).replace(b"workbook.xml", b"mappe.xml")
+            target.writestr(entry.replace("workbook.xml", "mappe.xml"), content)
+    with zipfile.ZipFile(plain_workbook("mediaplan.xlsx", changed.getvalue())) as plain:
+        assert b"definedName" not in plain.read("xl/mappe.xml")
