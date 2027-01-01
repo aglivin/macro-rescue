@@ -116,6 +116,7 @@ A file arrives in SharePoint. Power Automate calls an Azure Function. The report
 A Copilot agent explains the findings.
 
 The Power Automate flow and the Copilot agent are **packages that were not imported into a tenant**.
+The same flow **ran in Azure as a Logic App**, with a storage account and a text file in place of SharePoint and Teams: [microsoft/logic-app](microsoft/logic-app/README.md).
 Licences and limits: [microsoft/README.md](microsoft/README.md).
 
 ## What the language model may and may not do
@@ -138,7 +139,7 @@ Details: [docs/rules.md](docs/rules.md).
 - The macro ran in LibreOffice, not in Excel.
 - The data is synthetic. Real data will show cases that are not covered here.
 - The factor 0.62 and the Kestrin exception have no known reason. A person must decide.
-- The flow and the Copilot agent are not tested in a tenant. The function was tested in Azure, but with synthetic data only.
+- SharePoint, Teams, Power Automate and the Copilot agent are not connected. The function and the flow as a Logic App were tested in Azure, but with synthetic data only.
 
 More: [docs/limits.md](docs/limits.md).
 

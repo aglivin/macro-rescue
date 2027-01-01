@@ -14,7 +14,7 @@ uv run pytest -q
 | Brands | [`tests/brands/`](../tests/brands/) | spellings, umlauts, split words, model failures |
 | Report and CLI | [`tests/report/`](../tests/report/) | Excel report, site data, status quality, a cause for every changed cell |
 | Model client | [`tests/llm/`](../tests/llm/) | recorded answers, error handling |
-| Microsoft | [`tests/microsoft/`](../tests/microsoft/) | schemas, flow structure, function replies |
+| Microsoft | [`tests/microsoft/`](../tests/microsoft/) | schemas, structure of both flows, Azure template, function replies |
 | Docs | [`tests/docs/`](../tests/docs/) | links, SVG, box text, generated numbers |
 
 CI runs without network access to a model. The [`ci`](../.github/workflows/ci.yml) workflow runs lint and tests.
