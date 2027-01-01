@@ -5,6 +5,8 @@ const BASE = new URL("../py/", import.meta.url).href;
 
 const EXCEL = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
+const LIMIT_MS = 90_000;
+
 let worker = null;
 let manifest = null;
 let queue = Promise.resolve();
@@ -21,18 +23,26 @@ function stop() {
   worker = null;
 }
 
-function execute({ period, change, rules, onStep }) {
+function execute({ period, change, rules, onStep, limit = LIMIT_MS }) {
   worker ??= new Worker(new URL("live-worker.js", import.meta.url), { type: "module" });
   return new Promise((resolve, reject) => {
-    const fail = (stage, message) => {
+    let stage = "load";
+    const fail = (failed, message) => {
+      clearTimeout(timer);
       stop();
-      reject(Object.assign(new Error(message), { stage }));
+      reject(Object.assign(new Error(message), { stage: failed }));
     };
+    const timer = setTimeout(() => fail(stage, "timeout"), limit);
     worker.onerror = (event) => fail("load", event.message || "worker");
     worker.onmessage = ({ data }) => {
-      if (data.type === "step") onStep(data);
-      else if (data.type === "error") fail(data.stage, data.message);
-      else resolve(data);
+      if (data.type === "step") {
+        if (data.id === "check" || data.id === "report") stage = "run";
+        onStep(data);
+      } else if (data.type === "error") fail(data.stage, data.message);
+      else {
+        clearTimeout(timer);
+        resolve(data);
+      }
     };
     worker.postMessage({ base: BASE, manifest, period, change, rules });
   });

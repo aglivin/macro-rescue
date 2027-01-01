@@ -11,8 +11,8 @@
 .flow-three > li > :not(.flow-icon) { grid-column: 2; }
 .flow-three p { font-size: 15px; }
 .parts { display: grid; gap: 2px; margin-top: 4px; font-size: 14px; }
-.flow .parts li { display: flex; align-items: center; gap: 8px; padding: 0; color: var(--ink-soft); }
-.flow .parts li::before { content: ""; position: static; flex: none; width: 10px; height: 10px; border: 2px solid var(--line-strong); border-radius: 50%; background: none; }
+.flow .parts li, .roles .parts li { display: flex; align-items: center; gap: 8px; padding: 0; color: var(--ink-soft); }
+.flow .parts li::before, .roles .parts li::before { content: ""; position: static; flex: none; width: 10px; height: 10px; border: 2px solid var(--line-strong); border-radius: 50%; background: none; }
 .flow .parts li::after { content: none; }
 .flow .parts .part-live { color: var(--accent); font-weight: 600; }
 .flow .parts .part-live::before { background: var(--accent); border-color: var(--accent); }
@@ -40,9 +40,10 @@
 .trial details code { font: 12px/1.5 var(--mono); overflow-wrap: anywhere; }
 .pair-more { border-top: 1px solid var(--line); padding-top: 24px; }
 .roles { display: grid; gap: 14px; }
-.roles li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; }
+.roles > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; }
 .roles .icon { grid-row: span 2; font-size: 26px; stroke-width: 1.6; color: var(--accent); }
 .roles p { color: var(--ink-soft); }
+.roles .parts { grid-column: 2; }
 
 @media (min-width: 1101px) {
   #start .intro > * { max-width: none; }

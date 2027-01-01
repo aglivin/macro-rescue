@@ -20,6 +20,8 @@ const ROLES = [
   ["team", "person"],
 ];
 
+const PREPARED_ROLES = ["automate", "copilot"];
+
 export function createStart(root, status) {
   const state = { running: false, done: new Set(), outcome: null, failure: null };
 
@@ -155,6 +157,7 @@ export function createStart(root, status) {
         outcome && reportLink(outcome.url, cell.key.period, t),
         !outcome && h("span", { class: "note" }, t("s_first")),
       ),
+      outcome && h("p", { class: "note" }, t("c5_no_llm")),
     );
   }
 
@@ -195,7 +198,14 @@ export function createStart(root, status) {
         "ul",
         { class: "roles" },
         ROLES.map(([name, symbol]) =>
-          h("li", null, icon(symbol), h("h3", null, t(name === "automate" ? "flow_automate" : `s_role_${name}`)), h("p", null, t(`s_role_${name}_text`))),
+          h(
+            "li",
+            null,
+            icon(symbol),
+            h("h3", null, t(name === "automate" ? "flow_automate" : `s_role_${name}`)),
+            h("p", null, t(`s_role_${name}_text`)),
+            PREPARED_ROLES.includes(name) && h("ul", { class: "parts" }, h("li", { class: "part-off" }, t("s_mark_prepared"))),
+          ),
         ),
       ),
     );

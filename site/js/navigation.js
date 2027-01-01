@@ -5,6 +5,10 @@ const FORWARD = ["ArrowRight", "PageDown"];
 const BACK = ["ArrowLeft", "PageUp"];
 const OWN_KEYS = "input, select, textarea, [data-arrows], [contenteditable]";
 
+export function forwardTarget({ current, top, more }) {
+  return top > 8 && more ? current : current + 1;
+}
+
 export function createNavigation(list) {
   const sections = CHAPTERS.map((id) => document.getElementById(id));
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -61,11 +65,17 @@ export function createNavigation(list) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
     if (event.target instanceof Element && event.target.closest(OWN_KEYS)) return;
     if (scrollsInside(event.key)) return;
-    if (FORWARD.includes(event.key)) go((pending ?? current) + 1);
+    if (FORWARD.includes(event.key)) go(ahead());
     else if (BACK.includes(event.key)) go((pending ?? current) - 1);
     else return;
     event.preventDefault();
   });
+
+  function ahead() {
+    if (pending !== null) return pending + 1;
+    const more = scrollY + innerHeight < document.documentElement.scrollHeight - 2;
+    return forwardTarget({ current, top: sections[current].getBoundingClientRect().top, more });
+  }
 
   function scrollsInside(key) {
     if ((pending ?? current) !== 0) return false;
