@@ -162,7 +162,7 @@ export function createLive(root) {
       state.breaking && breakForm(ctx),
       h(
         "button",
-        { type: "submit", class: "primary", "data-focus": "run", disabled: !ready || state.running },
+        { type: "submit", class: "primary", "data-focus": "run", disabled: state.running || (!ready && state.failure?.key !== "c5_failed_load") },
         t(state.running ? "c5_running" : "c5_run"),
       ),
       h("p", { class: "note" }, t("c5_first_time")),
@@ -262,8 +262,15 @@ export function createLive(root) {
     );
   }
 
-  async function start({ data, language }) {
-    if (state.running || !state.manifest) return;
+  async function start({ data, language, f }) {
+    if (state.running) return;
+    if (!state.manifest) {
+      if (state.failure?.key !== "c5_failed_load") return;
+      state.failure = null;
+      state.render();
+      await prepare({ data, language, f });
+      return;
+    }
     const amount = state.breaking ? parseAmount(state.amount, language) : null;
     if (state.breaking && amount === null) {
       state.invalid = true;
@@ -300,7 +307,7 @@ export function createLive(root) {
       if (!periods.includes(state.period)) state.period = periods.at(-1);
       resetRow(ctx.f);
     } catch (error) {
-      state.failure = { key: "c5_not_built", message: error.message };
+      state.failure = { key: error.message === "timeout" ? "c5_failed_load" : "c5_not_built", message: error.message };
     }
     state.render();
   }

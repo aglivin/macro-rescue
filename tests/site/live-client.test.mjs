@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { runLive } from "../../site/js/live-client.js";
+import { loadManifest, runLive } from "../../site/js/live-client.js";
 
 const workers = [];
 let answer = () => {};
@@ -39,4 +39,29 @@ test("a run that hangs in the check says so", { timeout: 2000 }, async () => {
   answer = (worker) => reply(worker, { type: "step", id: "check", state: "running" });
   workers.at(-1)?.terminate();
   await assert.rejects(runLive(options), { stage: "run" });
+});
+
+test("a late error of an ended worker leaves the new one alone", { timeout: 2000 }, async () => {
+  answer = () => {};
+  await assert.rejects(runLive(options), { message: "timeout" });
+  const ended = workers.at(-1);
+  answer = (worker) => {
+    ended.onerror({ message: "late" });
+    reply(worker, { type: "result", result: { findings: [] }, baseline: null, report: new Uint8Array(1) });
+  };
+  await runLive(options);
+  assert.notEqual(workers.at(-1), ended);
+  assert.equal(workers.at(-1).ended, false);
+});
+
+test("a manifest that never answers fails and can be asked again", { timeout: 2000 }, async () => {
+  let signal;
+  globalThis.fetch = (url, init) => {
+    signal = init.signal;
+    return new Promise(() => {});
+  };
+  await assert.rejects(loadManifest({ limit: 20 }), { message: "timeout" });
+  assert.equal(signal.aborted, true);
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({ periods: {} }) });
+  assert.deepEqual(await loadManifest({ limit: 20 }), { periods: {} });
 });

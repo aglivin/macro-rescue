@@ -11,10 +11,25 @@ let worker = null;
 let manifest = null;
 let queue = Promise.resolve();
 
-export async function loadManifest() {
+export async function loadManifest({ limit = LIMIT_MS } = {}) {
   if (manifest) return manifest;
-  const response = await fetchRetry(`${BASE}manifest.json`);
-  manifest = await response.json();
+  const controller = new AbortController();
+  let timer;
+  const expired = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error("timeout"));
+      controller.abort();
+    }, limit);
+  });
+  const load = async () => {
+    const response = await fetchRetry(`${BASE}manifest.json`, { get: (url) => fetch(url, { signal: controller.signal }) });
+    return response.json();
+  };
+  try {
+    manifest = await Promise.race([load(), expired]);
+  } finally {
+    clearTimeout(timer);
+  }
   return manifest;
 }
 
@@ -24,12 +39,12 @@ function stop() {
 }
 
 function execute({ period, change, rules, onStep, limit = LIMIT_MS }) {
-  worker ??= new Worker(new URL("live-worker.js", import.meta.url), { type: "module" });
+  const own = (worker ??= new Worker(new URL("live-worker.js", import.meta.url), { type: "module" }));
   return new Promise((resolve, reject) => {
     let stage = "load";
     const fail = (failed, message) => {
       clearTimeout(timer);
-      stop();
+      if (worker === own) stop();
       reject(Object.assign(new Error(message), { stage: failed }));
     };
     const timer = setTimeout(() => fail(stage, "timeout"), limit);
