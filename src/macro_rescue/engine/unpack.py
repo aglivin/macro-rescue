@@ -3,6 +3,7 @@ import io
 import re
 import zipfile
 from collections.abc import Callable
+from xml.parsers.expat import ParserCreate
 
 from openpyxl.packaging.manifest import Manifest
 from openpyxl.packaging.relationship import get_dependents, get_rels_path
@@ -25,6 +26,7 @@ WIDE = (b"\xff\xfe", b"\xfe\xff", b"<\0", b"\0<")
 ENCODING = re.compile(rb"""^<\?xml[^>]*?encoding\s*=\s*["']([^"']*)""")
 ENCODINGS = {b"utf-8", b"us-ascii", b"iso-8859-1", b"windows-1252"}
 FORMAT = re.compile(rb"""formatCode\s*=\s*("[^"]*"|'[^']*')""")
+TAG = re.compile(rb"""<(?:[^>"']++|"[^"]*+"|'[^']*+')*+>""")
 METHODS = (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
 TOO_BIG = "Der Inhalt der Dateien ist zu groß. Erlaubt sind entpackt zusammen 20 MB."
 
@@ -79,6 +81,8 @@ def _copy_needed(plain: zipfile.ZipFile, present: set[str], copy: Callable[..., 
     copy(ARC_CONTENT_TYPES)
     package = Manifest.from_tree(fromstring(plain.read(ARC_CONTENT_TYPES)))
     workbook = _find_workbook_part(package).PartName[1:]
+    if workbook in plain.namelist():
+        raise ValueError(workbook)
     links = get_rels_path(workbook)
     copy(workbook, _without_names)
     copy(links)
@@ -109,11 +113,34 @@ def _check_formats(name: str, data: bytes) -> None:
 
 
 def _without_names(data: bytes) -> bytes:
-    if b"sheetId" not in data or b"definedNames" not in data:
-        return data
-    start = data.rfind(b"<", 0, data.index(b"definedNames"))
-    end = data.find(b">", data.rindex(b"definedNames")) + 1
-    return data[:start] + data[end:]
+    spans = _name_spans(data)
+    starts = [0, *(end for _, end in spans)]
+    ends = [*(start for start, _ in spans), len(data)]
+    return b"".join(data[start:end] for start, end in zip(starts, ends, strict=True))
+
+
+def _name_spans(data: bytes) -> list[tuple[int, int]]:
+    """Find the elements with the parser of the reader, so both see the same ones."""
+    parser = ParserCreate()
+    spans: list[tuple[int, int]] = []
+    open_tags: list[int] = []
+
+    def opened(tag: str, _: dict[str, str]) -> None:
+        open_tags.append(parser.CurrentByteIndex)
+
+    def closed(tag: str) -> None:
+        start = open_tags.pop()
+        if len(open_tags) != 1 or tag.rpartition(":")[2] != "definedNames":
+            return
+        end = TAG.match(data, start).end()
+        if data[end - 2 : end] != b"/>":
+            end = data.index(b">", parser.CurrentByteIndex) + 1
+        spans.append((start, end))
+
+    parser.StartElementHandler = opened
+    parser.EndElementHandler = closed
+    parser.Parse(data, True)
+    return spans
 
 
 def _size(name: str, content: bytes) -> int:

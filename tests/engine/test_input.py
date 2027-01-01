@@ -441,3 +441,87 @@ def test_defined_names_are_stripped_from_a_workbook_part_with_another_name():
             target.writestr(entry.replace("workbook.xml", "mappe.xml"), content)
     with zipfile.ZipFile(plain_workbook("mediaplan.xlsx", changed.getvalue())) as plain:
         assert b"definedName" not in plain.read("xl/mappe.xml")
+
+
+NAMES = b'<definedNames><definedName name="Bereich">Erstes!$A$1</definedName></definedNames>'
+LINKS = b"http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+MAIN = b"http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+
+
+def workbook_parts(*sheets: str) -> dict[str, bytes]:
+    book = openpyxl.Workbook()
+    book.active.title = "Erstes"
+    for sheet in sheets:
+        book.create_sheet(sheet)
+    target = io.BytesIO()
+    book.save(target)
+    with zipfile.ZipFile(target) as source:
+        parts = {entry: source.read(entry) for entry in source.namelist()}
+    parts["xl/workbook.xml"] = re.sub(
+        rb"<definedNames\s*/>|<definedNames>.*</definedNames>", b"", parts["xl/workbook.xml"]
+    )
+    return parts
+
+
+def packed(parts: dict[str, bytes]) -> bytes:
+    target = io.BytesIO()
+    with zipfile.ZipFile(target, "w") as archive:
+        for entry, content in parts.items():
+            archive.writestr(entry, content)
+    return target.getvalue()
+
+
+def test_workbook_part_inside_the_content_types_is_rejected():
+    parts = workbook_parts()
+    workbook = parts.pop("xl/workbook.xml")
+    sheets = re.search(rb"<sheets>.*</sheets>", workbook)[0]
+    parts["_rels/[Content_Types].xml.rels"] = parts.pop("xl/_rels/workbook.xml.rels")
+    parts["[Content_Types].xml"] = (
+        parts["[Content_Types].xml"]
+        .replace(b"/xl/workbook.xml", b"/[Content_Types].xml")
+        .replace(b"<Types", b'<Types xmlns:r="' + LINKS + b'"')
+        .replace(b"</Types>", sheets + NAMES + b"</Types>")
+    )
+    with pytest.raises(InputError) as error:
+        plain_workbook("mediaplan.xlsx", packed(parts))
+    assert str(error.value) == "mediaplan.xlsx: Die Datei ist keine lesbare Excel-Datei."
+
+
+@pytest.mark.parametrize("names", [b"", NAMES, b"<definedNames/>"])
+def test_sheet_called_defined_names_is_kept(names):
+    parts = workbook_parts("definedNames", "Letztes")
+    parts["xl/workbook.xml"] = parts["xl/workbook.xml"].replace(b"</sheets>", b"</sheets>" + names)
+    book = openpyxl.load_workbook(plain_workbook("mediaplan.xlsx", packed(parts)))
+    assert book.sheetnames == ["Erstes", "definedNames", "Letztes"]
+    assert not book.defined_names
+
+
+PREFIXED = NAMES.replace(b"<d", b"<x:d").replace(b"</d", b"</x:d")
+HIDDEN_NAMES = {
+    "prefix": PREFIXED.replace(b"<x:definedNames", b'<x:definedNames xmlns:x="' + MAIN + b'"'),
+    "foreign namespace": PREFIXED.replace(b"<x:definedNames", b'<x:definedNames xmlns:x="urn:x"'),
+    "attributes": NAMES.replace(b"<definedNames", b"<definedNames\n a='/>' b=\"/definedNames>\""),
+    "space in the end tag": NAMES.replace(b"</definedNames>", b"</definedNames\n >"),
+    "self-closing first": b'<definedNames a="/>" />' + NAMES,
+    "repeated": NAMES + b"<calcPr/>" + NAMES,
+    "nested": NAMES.replace(b"</definedNames>", NAMES + b"</definedNames>"),
+    "comment before": b"<!-- <definedNames/> </definedNames> -->" + NAMES,
+    "comment around the end": NAMES.replace(
+        b"<definedName ", b"<!-- </definedNames> --><definedName "
+    ),
+    "open comment after": NAMES + b"<!-- <definedNames> -->",
+    "cdata before": b"<![CDATA[<definedNames></definedNames>]]>" + NAMES,
+    "cdata inside": NAMES.replace(b"Erstes!", b"<![CDATA[</definedNames>]]>Erstes!"),
+    "instruction": b"<?x <definedNames> ?>" + NAMES + b"<?x </definedNames> ?>",
+}
+
+
+@pytest.mark.parametrize("case", HIDDEN_NAMES)
+def test_defined_names_never_reach_the_reader(case):
+    parts = workbook_parts("definedNames")
+    parts["xl/workbook.xml"] = parts["xl/workbook.xml"].replace(
+        b"</sheets>", b"</sheets>" + HIDDEN_NAMES[case]
+    )
+    book = openpyxl.load_workbook(plain_workbook("mediaplan.xlsx", packed(parts)))
+    assert book.sheetnames == ["Erstes", "definedNames"]
+    assert not book.defined_names
