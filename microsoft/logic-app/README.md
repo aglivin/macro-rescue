@@ -3,7 +3,7 @@
 This is the quarterly check as an Azure Logic App. It stands in for Power Automate: both use the same workflow language, and the steps have the same names as in [`flow.json`](../power-automate/flow.json) where the work is the same.
 
 **It really ran.** On 1 January 2027 it was deployed in Sweden Central and tested with the demo quarters, see [results](#results).
-**SharePoint, Teams and Power Automate are still not connected.** A storage account takes the place of SharePoint, a text file takes the place of the Teams message and of the error mail.
+**This Logic App is not connected to SharePoint, Teams or Power Automate.** The Power Automate flow was [run separately](../README.md#power-automate-in-a-tenant). A storage account takes the place of SharePoint, a text file takes the place of the Teams message and of the error mail.
 
 ```text
 eingang/2026-Q4/  ->  Event Grid  ->  Logic App  ->  Azure Function  ->  berichte/<report>.xlsx

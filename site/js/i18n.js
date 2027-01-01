@@ -225,7 +225,7 @@ const de = {
 
   c5_title: "Dateien ablegen, Bericht erhalten.",
   c5_lede: "So ist der Ablauf gedacht: Neue Dateien im Ordner starten die Prüfung, das Team bekommt den Bericht.",
-  c5_prepared: "Prüfung und Bericht laufen hier live, direkt im Browser. Die Schritte SharePoint, Power Automate und Teams sind vorbereitet und noch mit keinem Microsoft-365-Tenant verbunden.",
+  c5_prepared: "Prüfung und Bericht laufen hier live, direkt im Browser. Die Schritte SharePoint, Power Automate und Teams sind hier nur vorbereitet: Diese Seite ist mit keinem Microsoft-365-Tenant verbunden. Der Flow lief getrennt davon in einem Tenant mit Demodaten.",
   flow_label: "Automatischer Ablauf",
   flow_sharepoint: "SharePoint",
   flow_sharepoint_text: "Die Dateien liegen im Ordner",
@@ -511,7 +511,7 @@ const en = {
 
   c5_title: "Drop the files, get the report.",
   c5_lede: "This is the planned process: new files in the folder start the check, the team receives the report.",
-  c5_prepared: "Check and report run live here, right in the browser. The SharePoint, Power Automate and Teams steps are prepared and not yet connected to a Microsoft 365 tenant.",
+  c5_prepared: "Check and report run live here, right in the browser. The SharePoint, Power Automate and Teams steps are only prepared here: this page is not connected to a Microsoft 365 tenant. The flow ran separately in a tenant with demo data.",
   flow_label: "Automatic process",
   flow_sharepoint: "SharePoint",
   flow_sharepoint_text: "The files arrive in the folder",
@@ -797,7 +797,7 @@ const ru = {
 
   c5_title: "Положите файлы в папку и получите отчёт.",
   c5_lede: "Так задуман процесс: новые файлы в папке запускают проверку, команда получает отчёт.",
-  c5_prepared: "Проверка и отчёт работают здесь вживую, прямо в браузере. Шаги SharePoint, Power Automate и Teams подготовлены, но пока не подключены ни к одному тенанту Microsoft 365.",
+  c5_prepared: "Проверка и отчёт работают здесь вживую, прямо в браузере. Шаги SharePoint, Power Automate и Teams здесь только подготовлены: эта страница не подключена ни к одному тенанту Microsoft 365. Поток отдельно отработал в тенанте на демо-данных.",
   flow_label: "Автоматический процесс",
   flow_sharepoint: "SharePoint",
   flow_sharepoint_text: "Файлы лежат в папке",

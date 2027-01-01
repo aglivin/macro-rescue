@@ -182,8 +182,20 @@ Tested in Azure on 31 December 2026, region Sweden Central, with `data/2026-Q4`:
 |---|---|---|
 | Function | the table above, plus unit tests against the OpenAPI file | a real model timeout in Azure (unit test only), load beyond 4 calls |
 | Bicep | deployed | other regions |
-| Flow | structure and references; official Logic Apps schema, with connector steps translated because that schema does not know the Power Automate type `OpenApiConnection` | in a Power Automate environment |
+| Flow | structure and references; official Logic Apps schema, with connector steps translated because that schema does not know the Power Automate type `OpenApiConnection`; [run in a Microsoft 365 tenant](#power-automate-in-a-tenant) with SharePoint, Teams and Outlook | other tenants, more than one user, real files |
 | Flow as a Logic App | [in Azure](logic-app/README.md#results) with a storage account and text files | SharePoint, Teams, Outlook |
 | Agent | manifests against the official schemas v1.9, v2.4 and v1.31, OpenAPI file against the 3.0 schema | answers and upload |
 
-**Power Automate and the Copilot agent were not imported into a tenant.** The flow has run only as a Logic App, with a storage account in place of SharePoint and text files in place of Teams and mail. The agent has never answered a question. The German menu names in the guide can differ from your version.
+### Power Automate in a tenant
+
+On 1 January 2027 the flow was rebuilt by hand from [`flow.json`](power-automate/flow.json) in a Microsoft 365 tenant with a Power Automate Premium trial. It ran with the synthetic demo data. The trigger polling was set to 1 minute for the test.
+
+| Test | Result |
+|---|---|
+| Four files in `Eingang/2026-Q4` | three runs, all succeeded, no message, no report |
+| The fifth file | one run, succeeded in 1 min 18 s, 1 min of it is the planned wait. One report in `Berichte`, one Teams message: 50 Auffälligkeiten, 0 Zeilen nicht zugeordnet, the same 50 findings as the local run |
+| Folder `2026-Q3` with an empty workbook as `mediaplan.xlsx` | one e-mail with the reason (`mediaplan.xlsx`, sheet `Mediaplan`, columns missing in row 4), no Teams message |
+
+This was one tenant and one user with demo data, not production.
+
+**The Copilot agent package was not uploaded to a tenant.** The agent has never answered a question. The German menu names in the guide can differ from your version.

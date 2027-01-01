@@ -198,3 +198,9 @@ def test_readme_shows_the_diagrams_in_its_language(name, suffix):
 def test_architecture_comes_before_the_first_section():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     assert text.index("docs/diagrams/architecture.svg") < text.index("## The problem")
+
+
+@pytest.mark.parametrize("name", ["microsoft", "microsoft.de"])
+def test_only_the_copilot_agent_is_marked_as_not_run(name):
+    spec = json.loads((ROOT / "docs/diagrams/specs" / f"{name}.json").read_text("utf-8"))
+    assert [node["id"] for node in spec["nodes"] if node["color"] == "human"] == ["copilot"]

@@ -147,7 +147,7 @@ For a live demo on a Mac:
 The calculation sits in the function and not in the flow, because there it is code that automated tests can check.
 A Copilot agent explains the findings.
 
-The Power Automate flow is a **definition to rebuild by hand**, not a file to import. It was not built in a tenant: [guide in German](microsoft/power-automate/README.md).
+The Power Automate flow is a **definition to rebuild by hand**, not a file to import. It was rebuilt by hand in a Microsoft 365 tenant and ran there with the demo data, see [results](microsoft/README.md#tested-and-not-tested): [guide in German](microsoft/power-automate/README.md).
 The Copilot agent is an **app package** that was **not uploaded to a tenant**.
 The same flow **ran in Azure as a Logic App**, with a storage account and a text file in place of SharePoint and Teams: [microsoft/logic-app](microsoft/logic-app/README.md).
 Licences and limits: [microsoft/README.md](microsoft/README.md).
@@ -172,7 +172,7 @@ Details: [docs/rules.md](docs/rules.md).
 - The macro ran in LibreOffice, not in Excel.
 - The data is synthetic. Real data will show cases that are not covered here.
 - The factor 0.62 and the Kestrin exception have no known reason. A person must decide.
-- SharePoint, Teams, Power Automate and the Copilot agent are not connected. The function and the flow as a Logic App were tested in Azure, but with synthetic data only.
+- The Power Automate flow ran in one tenant with one user, not in production. The Copilot agent was not uploaded. The flow, the function and the Logic App were tested with synthetic data only.
 
 More: [docs/limits.md](docs/limits.md).
 
