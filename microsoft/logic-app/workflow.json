@@ -1,0 +1,307 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {"type": "Object", "defaultValue": {}},
+    "StorageUrl": {"type": "String", "defaultValue": "https://REPLACE_STORAGE.blob.core.windows.net/"},
+    "FunctionUrl": {"type": "String", "defaultValue": "https://REPLACE_FUNCTION.azurewebsites.net"},
+    "FunctionKey": {"type": "SecureString"}
+  },
+  "triggers": {
+    "Datei_im_Eingang": {
+      "type": "Request",
+      "kind": "Http",
+      "description": "Event Grid meldet jede neue Datei im Eingang.",
+      "inputs": {"schema": {}}
+    }
+  },
+  "actions": {
+    "Antwort_an_Event_Grid": {
+      "runAfter": {},
+      "type": "Response",
+      "kind": "Http",
+      "description": "Bestätigt den Empfang sofort. Bei der Anmeldung geht der Prüfcode zurück.",
+      "inputs": {
+        "statusCode": 200,
+        "headers": {"Content-Type": "application/json"},
+        "body": {"validationResponse": "@triggerBody()?[0]?['data']?['validationCode']"}
+      }
+    },
+    "Nur_Anmeldung": {
+      "runAfter": {"Antwort_an_Event_Grid": ["Succeeded"]},
+      "type": "If",
+      "description": "Die Anmeldung von Event Grid meldet keine Datei.",
+      "expression": {
+        "and": [
+          {"equals": ["@triggerBody()?[0]?['eventType']", "Microsoft.EventGrid.SubscriptionValidationEvent"]}
+        ]
+      },
+      "actions": {
+        "Anmeldung_beenden": {
+          "runAfter": {},
+          "type": "Terminate",
+          "inputs": {"runStatus": "Succeeded"}
+        }
+      },
+      "else": {
+        "actions": {}
+      }
+    },
+    "Dateien_vorbereiten": {
+      "runAfter": {"Nur_Anmeldung": ["Succeeded"]},
+      "type": "InitializeVariable",
+      "inputs": {"variables": [{"name": "Dateien", "type": "Array", "value": []}]}
+    },
+    "Pruefung": {
+      "runAfter": {"Dateien_vorbereiten": ["Succeeded"]},
+      "type": "Scope",
+      "description": "Alle Arbeitsschritte. Ein Fehler hier startet Fehler_melden.",
+      "actions": {
+        "Quartal": {
+          "runAfter": {},
+          "type": "Compose",
+          "description": "Name des Quartalsordners, zum Beispiel 2026-Q4.",
+          "inputs": "@split(triggerBody()?[0]?['subject'], '/')?[6]"
+        },
+        "Kurz_warten": {
+          "runAfter": {"Quartal": ["Succeeded"]},
+          "type": "Wait",
+          "description": "Lässt gleichzeitige Uploads fertig werden.",
+          "inputs": {"interval": {"count": 10, "unit": "Second"}}
+        },
+        "Dateien_im_Ordner": {
+          "runAfter": {"Kurz_warten": ["Succeeded"]},
+          "type": "Http",
+          "inputs": {
+            "method": "GET",
+            "uri": "@{parameters('StorageUrl')}eingang?restype=container&comp=list&delimiter=/&prefix=@{encodeURIComponent(outputs('Quartal'))}/",
+            "headers": {"x-ms-version": "2024-11-04"},
+            "authentication": {"type": "ManagedServiceIdentity", "audience": "https://storage.azure.com/"}
+          }
+        },
+        "Dateiliste": {
+          "runAfter": {"Dateien_im_Ordner": ["Succeeded"]},
+          "type": "Select",
+          "description": "Macht aus der XML-Antwort des Speichers eine Liste mit Name, Zeit und Version.",
+          "inputs": {
+            "from": "@xpath(xml(body('Dateien_im_Ordner')), '//Blob')",
+            "select": {
+              "Name": "@last(split(xpath(xml(item()), 'string(//Name)'), '/'))",
+              "Zeit": "@ticks(xpath(xml(item()), 'string(//Last-Modified)'))",
+              "ETag": "@xpath(xml(item()), 'string(//Etag)')"
+            }
+          }
+        },
+        "Nur_Eingabedateien": {
+          "runAfter": {"Dateiliste": ["Succeeded"]},
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Dateiliste')",
+            "where": "@contains(createArray('mediaplan.xlsx', 'auftraege.csv', 'werbetracking.csv', 'agentur_report.xlsx', 'online_sujets.csv'), item()?['Name'])"
+          }
+        },
+        "Nummern": {
+          "runAfter": {"Nur_Eingabedateien": ["Succeeded"]},
+          "type": "Select",
+          "description": "Zeitpunkte der Uploads.",
+          "inputs": {"from": "@body('Nur_Eingabedateien')", "select": "@item()?['Zeit']"}
+        },
+        "Letzte_Datei": {
+          "runAfter": {"Nummern": ["Succeeded"]},
+          "type": "Query",
+          "description": "Die zuletzt geänderten Dateien. Bei gleicher Sekunde zählt der letzte Name.",
+          "inputs": {
+            "from": "@body('Nur_Eingabedateien')",
+            "where": "@equals(item()?['Zeit'], if(empty(body('Nummern')), 0, max(body('Nummern'))))"
+          }
+        },
+        "Quartal_vollstaendig": {
+          "runAfter": {"Letzte_Datei": ["Succeeded"]},
+          "type": "If",
+          "description": "Weiter nur, wenn alle fünf Dateien da sind und dieser Lauf zur letzten Datei gehört.",
+          "expression": {
+            "and": [
+              {"equals": ["@length(body('Nur_Eingabedateien'))", 5]},
+              {"equals": ["@last(body('Letzte_Datei'))?['ETag']", "@triggerBody()?[0]?['data']?['eTag']"]}
+            ]
+          },
+          "actions": {
+            "Stand_merken": {
+              "runAfter": {},
+              "type": "Http",
+              "description": "Legt je Stand genau eine Merkdatei an. Gibt es sie schon, war dieser Stand bereits an der Reihe.",
+              "inputs": {
+                "method": "PUT",
+                "uri": "@{parameters('StorageUrl')}berichte/_stand/@{encodeURIComponent(outputs('Quartal'))}/@{triggerBody()?[0]?['data']?['eTag']}.txt",
+                "headers": {
+                  "x-ms-version": "2024-11-04",
+                  "x-ms-blob-type": "BlockBlob",
+                  "Content-Type": "text/plain; charset=utf-8",
+                  "If-None-Match": "*"
+                },
+                "body": "@{workflow()['run']['name']}",
+                "authentication": {"type": "ManagedServiceIdentity", "audience": "https://storage.azure.com/"},
+                "retryPolicy": {"type": "none"}
+              }
+            },
+            "Dateien_lesen": {
+              "runAfter": {"Stand_merken": ["Succeeded"]},
+              "type": "Foreach",
+              "description": "Liest die fünf Dateien nacheinander.",
+              "foreach": "@body('Nur_Eingabedateien')",
+              "runtimeConfiguration": {"concurrency": {"repetitions": 1}},
+              "actions": {
+                "Dateiinhalt": {
+                  "runAfter": {},
+                  "type": "ApiConnection",
+                  "description": "Liest die Bytes ohne Umwandlung. Die CSV-Dateien haben verschiedene Zeichensätze.",
+                  "inputs": {
+                    "host": {
+                      "connection": {"name": "@parameters('$connections')['azureblob']['connectionId']"}
+                    },
+                    "method": "get",
+                    "path": "/v2/datasets/@{encodeURIComponent(encodeURIComponent(parameters('StorageUrl')))}/GetFileContentByPath",
+                    "queries": {
+                      "path": "/eingang/@{outputs('Quartal')}/@{items('Dateien_lesen')?['Name']}",
+                      "inferContentType": false,
+                      "queryParametersSingleEncoded": true
+                    }
+                  }
+                },
+                "Datei_anhaengen": {
+                  "runAfter": {"Dateiinhalt": ["Succeeded"]},
+                  "type": "AppendToArrayVariable",
+                  "inputs": {
+                    "name": "Dateien",
+                    "value": {
+                      "name": "@items('Dateien_lesen')?['Name']",
+                      "content_base64": "@body('Dateiinhalt')?['$content']"
+                    }
+                  }
+                }
+              }
+            },
+            "Bericht_anfordern": {
+              "runAfter": {"Dateien_lesen": ["Succeeded"]},
+              "type": "Http",
+              "description": "Ruft die Prüfung auf. Nur diese Aktion rechnet.",
+              "inputs": {
+                "method": "POST",
+                "uri": "@{parameters('FunctionUrl')}/api/reconcile",
+                "headers": {
+                  "Content-Type": "application/json",
+                  "x-functions-key": "@parameters('FunctionKey')"
+                },
+                "body": {
+                  "period": "@outputs('Quartal')",
+                  "profile": "corrected",
+                  "files": "@variables('Dateien')"
+                },
+                "retryPolicy": {"type": "none"}
+              },
+              "limit": {"timeout": "PT2M"},
+              "runtimeConfiguration": {"secureData": {"properties": ["inputs"]}}
+            },
+            "Berichtsname": {
+              "runAfter": {"Bericht_anfordern": ["Succeeded"]},
+              "type": "Compose",
+              "inputs": "@{replace(body('Bericht_anfordern')?['report_name'], '.xlsx', '')}_@{formatDateTime(utcNow(), 'yyyyMMdd-HHmmss')}"
+            },
+            "Bericht_speichern": {
+              "runAfter": {"Berichtsname": ["Succeeded"]},
+              "type": "Http",
+              "description": "Legt den Excel-Bericht im Ausgang ab.",
+              "inputs": {
+                "method": "PUT",
+                "uri": "@{parameters('StorageUrl')}berichte/@{outputs('Berichtsname')}.xlsx",
+                "headers": {
+                  "x-ms-version": "2024-11-04",
+                  "x-ms-blob-type": "BlockBlob",
+                  "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                },
+                "body": "@base64ToBinary(body('Bericht_anfordern')?['report_base64'])",
+                "authentication": {"type": "ManagedServiceIdentity", "audience": "https://storage.azure.com/"}
+              }
+            },
+            "Nachricht": {
+              "runAfter": {"Bericht_speichern": ["Succeeded"]},
+              "type": "Http",
+              "description": "Steht für die Nachricht in Teams: gleicher Text als Textdatei neben dem Bericht.",
+              "inputs": {
+                "method": "PUT",
+                "uri": "@{parameters('StorageUrl')}berichte/@{outputs('Berichtsname')}.txt",
+                "headers": {
+                  "x-ms-version": "2024-11-04",
+                  "x-ms-blob-type": "BlockBlob",
+                  "Content-Type": "text/plain; charset=utf-8"
+                },
+                "body": "Werbecontrolling @{outputs('Quartal')}: @{body('Bericht_anfordern')?['finding_count']} Auffälligkeiten, @{body('Bericht_anfordern')?['skipped_count']} Zeilen nicht zugeordnet.\nBericht öffnen: berichte/@{outputs('Berichtsname')}.xlsx\n",
+                "authentication": {"type": "ManagedServiceIdentity", "audience": "https://storage.azure.com/"}
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "Fehler_melden": {
+      "runAfter": {"Pruefung": ["Failed", "TimedOut"]},
+      "type": "Scope",
+      "description": "Schreibt den Grund in eine Textdatei.",
+      "actions": {
+        "Schon_geprueft": {
+          "runAfter": {},
+          "type": "If",
+          "description": "Event Grid kann ein Ereignis doppelt liefern. Der zweite Lauf endet hier ohne Meldung.",
+          "expression": {
+            "or": [
+              {"equals": ["@outputs('Stand_merken')?['statusCode']", 409]},
+              {"equals": ["@outputs('Stand_merken')?['statusCode']", 412]}
+            ]
+          },
+          "actions": {
+            "Doppelten_Lauf_beenden": {
+              "runAfter": {},
+              "type": "Terminate",
+              "inputs": {"runStatus": "Succeeded"}
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "Grund": {
+          "runAfter": {"Schon_geprueft": ["Succeeded"]},
+          "type": "Compose",
+          "inputs": "@coalesce(body('Bericht_anfordern')?['error']?['message'], 'Ein Schritt im Flow ist fehlgeschlagen. Details stehen im Ausführungsverlauf.')"
+        },
+        "Fehler_speichern": {
+          "runAfter": {"Grund": ["Succeeded", "Failed"]},
+          "type": "Http",
+          "inputs": {
+            "method": "PUT",
+            "uri": "@{parameters('StorageUrl')}berichte/FEHLER_@{encodeURIComponent(outputs('Quartal'))}_@{formatDateTime(utcNow(), 'yyyyMMdd-HHmmss')}.txt",
+            "headers": {
+              "x-ms-version": "2024-11-04",
+              "x-ms-blob-type": "BlockBlob",
+              "Content-Type": "text/plain; charset=utf-8"
+            },
+            "body": "Werbecontrolling @{outputs('Quartal')}: Prüfung nicht abgeschlossen.\nDatei: @{last(split(triggerBody()?[0]?['subject'], '/blobs/'))}\nGrund: @{coalesce(outputs('Grund'), 'Die Prüfung hat keine lesbare Antwort gegeben.')}\nEs wurde kein vollständiger Bericht gemeldet.\n",
+            "authentication": {"type": "ManagedServiceIdentity", "audience": "https://storage.azure.com/"}
+          }
+        },
+        "Lauf_als_Fehler_beenden": {
+          "runAfter": {"Fehler_speichern": ["Succeeded", "Failed", "TimedOut"]},
+          "type": "Terminate",
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {"code": "PruefungFehlgeschlagen", "message": "@{outputs('Grund')}"}
+          }
+        }
+      }
+    }
+  },
+  "outputs": {}
+}

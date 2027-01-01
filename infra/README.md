@@ -8,6 +8,9 @@
   the model.
 - `capacity` is a limit in thousand tokens per minute, not a reservation.
 
+`function.bicep` creates the function, see [the guide](../microsoft/README.md#deploy-the-function).
+`logic-app.bicep` creates the flow with its own storage account, see [the guide](../microsoft/logic-app/README.md#deploy).
+
 ## Deploy
 
 The login needs the right to create role assignments. Check the subscription first.
@@ -34,7 +37,7 @@ Run a command with these values: `uv run --all-extras --env-file .env <command>`
 
 ## Remove
 
-**This deletes the whole resource group: the Azure OpenAI account, and also the function with its storage and logs if you deployed it there.**
+**This deletes the whole resource group: the Azure OpenAI account, and also the function and the flow with their storage and logs if you deployed them there.**
 
 ```shell
 az group delete --subscription "$SUBSCRIPTION" --name rg-macro-rescue

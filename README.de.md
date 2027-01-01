@@ -83,6 +83,7 @@ Erst danach wird korrigiert, jede Korrektur einzeln.
 5. Entschieden wird weiterhin von Menschen.
 
 Der Flow und der Copilot-Agent liegen als Pakete bereit. Sie wurden noch **in keinen Microsoft-365-Tenant importiert**.
+Derselbe Ablauf **lief in Azure als Logic App**. Ein Speicherkonto ersetzt dort SharePoint, eine Textdatei ersetzt die Nachricht in Teams: [microsoft/logic-app](microsoft/logic-app/README.md).
 
 ## Was das Sprachmodell darf
 
@@ -104,7 +105,7 @@ Beträge rechnet ausschließlich das Programm.
 - Das Makro lief in LibreOffice, nicht in Excel.
 - Die Daten sind erfunden. Echte Dateien bringen weitere Fälle.
 - Die Markenerkennung ist nicht fehlerfrei. Unklare Texte prüft ein Mensch.
-- Flow und Copilot-Agent wurden in keinen Microsoft-365-Tenant importiert. Die Azure-Funktion wurde in Azure getestet, aber nur mit erfundenen Daten.
+- Flow und Copilot-Agent wurden in keinen Microsoft-365-Tenant importiert. SharePoint, Teams und Power Automate sind nicht angebunden. Die Azure-Funktion und der Ablauf als Logic App wurden in Azure getestet, aber nur mit erfundenen Daten.
 
 ## Selbst ausprobieren
 

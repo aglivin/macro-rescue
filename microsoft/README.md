@@ -12,6 +12,7 @@ SharePoint folder -> Power Automate -> Azure Function -> Excel report in SharePo
 |---|---|
 | [`function/`](function/) | `POST /api/reconcile` and `GET /api/health`, Python v2 programming model |
 | [`power-automate/`](power-automate/) | flow definition and a click-by-click guide in German |
+| [`logic-app/`](logic-app/) | the same flow as an Azure Logic App, **deployed and tested**, without SharePoint and Teams |
 | [`copilot-agent/`](copilot-agent/) | Microsoft 365 app package with a declarative agent (schema v1.9) |
 | [`../infra/function.bicep`](../infra/function.bicep) | the Azure resources of the function |
 
@@ -132,7 +133,7 @@ Source: [Azure retail prices API](https://prices.azure.com/api/retail/prices). T
 
 ### Remove the function
 
-`rg-macro-rescue` also holds the Azure OpenAI account. This removes everything at once:
+`rg-macro-rescue` also holds the Azure OpenAI account and the Logic App. This removes everything at once:
 
 ```shell
 az group delete --subscription "$SUBSCRIPTION" --name "$GROUP"
@@ -182,6 +183,7 @@ Tested in Azure on 31 December 2026, region Sweden Central, with `data/2026-Q4`:
 | Function | the table above, plus unit tests against the OpenAPI file | a real model timeout in Azure (unit test only), load beyond 4 calls |
 | Bicep | deployed | other regions |
 | Flow | structure and references; official Logic Apps schema, with connector steps translated because that schema does not know the Power Automate type `OpenApiConnection` | in a Power Automate environment |
+| Flow as a Logic App | [in Azure](logic-app/README.md#results) with a storage account and text files | SharePoint, Teams, Outlook |
 | Agent | manifests against the official schemas v1.9, v2.4 and v1.31, OpenAPI file against the 3.0 schema | answers and upload |
 
-**Power Automate and the Copilot agent were not imported into a tenant.** The flow has never run and the agent has never answered a question. The German menu names in the guide can differ from your version.
+**Power Automate and the Copilot agent were not imported into a tenant.** The flow has run only as a Logic App, with a storage account in place of SharePoint and text files in place of Teams and mail. The agent has never answered a question. The German menu names in the guide can differ from your version.

@@ -10,7 +10,7 @@
 6. Open the sheet `Nicht zugeordnet`. These rows are not counted. Correct them in the source.
 7. Open the sheet `Offene Fragen` and write down answers from the business.
 
-On a PC: `uv run macro-rescue watch inbox --out outbox`. Setup of the flow: [guide in German](../microsoft/power-automate/README.md).
+On a PC: `uv run macro-rescue watch inbox --out outbox`. Setup of the flow: [guide in German](../microsoft/power-automate/README.md). Flow in Azure with a storage account: [guide](../microsoft/logic-app/README.md). There the message and the error are text files in `berichte`, and a file can be replaced without deleting it first.
 
 ## What stops a run
 

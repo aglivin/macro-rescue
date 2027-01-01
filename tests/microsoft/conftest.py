@@ -10,6 +10,7 @@ sys.path[:0] = [
     str(ROOT / "microsoft"),
     str(ROOT / "microsoft" / "function"),
     str(ROOT / "microsoft" / "copilot-agent"),
+    str(ROOT / "microsoft" / "logic-app"),
 ]
 
 
