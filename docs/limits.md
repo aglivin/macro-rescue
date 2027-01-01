@@ -7,8 +7,8 @@
 | Factor 0.62 and Kestrin rule unexplained | tracking comparison can be wrong | the business decides and records the reason |
 | Brand recognition is not perfect | a spot counts for the wrong brand or none | review the sheets `Marken prüfen` and `Vom Modell entschieden`, extend the dictionary |
 | Reader uses a language model | it can miss or misread a rule | a person reviews the catalogue against the code |
-| Flow and Copilot agent not imported into a tenant; SharePoint, Teams and Power Automate not connected | setup can fail or look different | import in a test environment first |
-| The flow ran only as a [Logic App in Azure](../microsoft/logic-app/README.md), with a storage account and text files | SharePoint and Teams steps are still unproven | test these steps in a tenant |
+| The Power Automate flow ran in one Microsoft 365 tenant, with one user, demo data and a Premium trial | other tenants, licences and real files can behave differently | run it in your own test environment first |
+| Copilot agent not uploaded to a tenant | setup can fail or answers can be wrong | upload and test it in a test environment |
 | Function tested in Azure with synthetic data only | real files are larger and have other errors | send two real quarters and compare with the local run |
 | The model can answer differently for the same text | the same quarter can show 50 or 51 findings, because the model sometimes answers `keine` for one text. The program rejects that answer and gives the text to a person | decide the texts in the sheet `Marken prüfen`, add clear spellings to the dictionary |
 | Values hidden under merged cells are ignored | rows that lose their brand or week this way are not counted | check the sheet `Nicht zugeordnet`, remove merged cells from the data rows |

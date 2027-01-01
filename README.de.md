@@ -111,7 +111,7 @@ Erst danach wird korrigiert, jede Korrektur einzeln.
 Gerechnet wird in der Funktion und nicht im Flow, denn dort ist es Code, den automatische Tests prüfen können.
 Ein Copilot-Agent erklärt die Auffälligkeiten.
 
-Der Power-Automate-Flow ist eine **Definition zum Nachbauen von Hand**, keine Datei zum Importieren. Er wurde in keinem Tenant nachgebaut: [Anleitung](microsoft/power-automate/README.md).
+Der Power-Automate-Flow ist eine **Definition zum Nachbauen von Hand**, keine Datei zum Importieren. Er wurde in einem Microsoft-365-Tenant von Hand nachgebaut und lief dort mit den Demodaten, siehe [Ergebnisse](microsoft/README.md#tested-and-not-tested) (englisch): [Anleitung](microsoft/power-automate/README.md).
 Der Copilot-Agent ist ein **App-Paket**, das **in keinen Tenant hochgeladen** wurde.
 Derselbe Ablauf **lief in Azure als Logic App**. Ein Speicherkonto ersetzt dort SharePoint, eine Textdatei ersetzt die Nachricht in Teams: [microsoft/logic-app](microsoft/logic-app/README.md).
 Lizenzen und Grenzen (englisch): [microsoft/README.md](microsoft/README.md).
@@ -136,7 +136,7 @@ Beträge rechnet ausschließlich das Programm.
 - Das Makro lief in LibreOffice, nicht in Excel.
 - Die Daten sind erfunden. Echte Dateien bringen weitere Fälle.
 - Die Markenerkennung ist nicht fehlerfrei. Unklare Texte prüft ein Mensch.
-- Flow und Copilot-Agent liefen noch in keinem Microsoft-365-Tenant. SharePoint, Teams und Power Automate sind nicht angebunden. Die Azure-Funktion und der Ablauf als Logic App wurden in Azure getestet, aber nur mit erfundenen Daten.
+- Der Power-Automate-Flow lief in einem Tenant mit einem Benutzer, nicht im Produktivbetrieb. Der Copilot-Agent wurde nicht hochgeladen. Flow, Azure-Funktion und Logic App wurden nur mit erfundenen Daten getestet.
 
 ## Selbst ausprobieren
 
