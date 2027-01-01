@@ -28,6 +28,30 @@ Alle Daten sind erfunden, auch die Marken.
 
 [![Die Demo: Problem, Makro, Beweis, Ergebnis und ein Lauf im Browser](docs/assets/demo.de.gif)](https://aglivin.github.io/macro-rescue/)
 
+## Was hineingeht, was herauskommt
+
+Hinein: fünf Dateien für ein Quartal.
+
+| Datei | Was das ist |
+|---|---|
+| `mediaplan.xlsx` | Die geplante Werbung je Marke, Mediengattung und Kalenderwoche. |
+| `auftraege.csv` | Die Aufträge für diese Werbung, jeder mit Betrag und Status. |
+| `agentur_report.xlsx` | Was die Agentur je Marke, Mediengattung und Woche meldet. |
+| `werbetracking.csv` | Die Werbung, die ein Tracking-Dienst gesehen hat, mit Anzeigentext und Bruttowerbewert. |
+| `online_sujets.csv` | Die gesehenen Online-Anzeigen, mit Anzeigentext und Zielseite. |
+
+Heraus:
+
+- **Ein Excel-Bericht.** Die wichtigsten Blätter:
+  - `Übersicht`: die wichtigsten Zahlen und eine Ampel je Marke, Mediengattung und Woche.
+  - `Auffälligkeiten`: nach Schwere sortiert. Jede Auffälligkeit nennt Quelldatei, Zeile und bei Excel-Dateien das Blatt.
+  - `Marken prüfen`: Anzeigentexte, die ein Mensch einer Marke zuordnen muss.
+  - `Nicht zugeordnet`: Zeilen, die wegen Woche, Marke oder Mediengattung nicht gezählt werden, mit Grund.
+- **Eine Teams-Nachricht** mit der Zahl der Auffälligkeiten, der Zahl der nicht zugeordneten Zeilen und einem Link zum Bericht.
+- **Eine E-Mail an die verantwortliche Person** mit dem Grund, wenn ein Schritt im Flow fehlschlägt.
+
+Teams-Nachricht und E-Mail gehören zum Power-Automate-Flow. Der lokale Lauf schreibt nur den Bericht.
+
 ## Was sich ändert
 
 **Das alte Makro setzt <!-- n:quality_macro -->109<!-- /n --> von <!-- n:quality_cells -->1.344<!-- /n --> Ampeln falsch. Im neuen Ablauf sind es noch <!-- n:quality_new -->8<!-- /n -->. Die Texte dahinter stehen alle auf der Prüfliste.**
@@ -72,18 +96,25 @@ Erst danach wird korrigiert, jede Korrektur einzeln.
 | Regeln, vom Modell vorgeschlagen / richtig beurteilt | <!-- n:reader_proposed -->12<!-- /n --> / <!-- n:reader_found -->10<!-- /n --> von <!-- n:reader_rules_in_truth -->15<!-- /n -->, <!-- n:reader_false_alarms -->3<!-- /n --> Fehlalarme. Richtig beurteilt über <!-- n:reader_runs -->3<!-- /n --> Läufe: <!-- n:reader_found_min -->9<!-- /n --> bis <!-- n:reader_found_max -->12<!-- /n --> | gespeichert in `docs/reader-score.json` |
 | Auffälligkeiten in Q4 (davon hoch) | <!-- n:findings_q4 -->50<!-- /n --> (<!-- n:findings_q4_high -->10<!-- /n -->) | `uv run macro-rescue run data/2026-Q4` |
 
-## So läuft es künftig
+## So läuft es in Power Automate
 
 [![Ablauf auf dem Microsoft-Stack](docs/diagrams/microsoft.de.svg)](docs/diagrams/microsoft.de.svg?raw=true)
 
-1. Die fünf Dateien des Quartals kommen in einen SharePoint-Ordner.
-2. Der Bericht entsteht von selbst.
-3. Teams meldet die Zahl der Auffälligkeiten.
-4. Jede Auffälligkeit nennt Datei und Zeile.
-5. Entschieden wird weiterhin von Menschen.
+1. Eine neue Datei mit einem der fünf Namen kommt in einen Quartalsordner in SharePoint, zum Beispiel `2026-Q4`. Das startet den Flow.
+2. Der Flow wartet eine Minute, damit gleichzeitige Uploads fertig werden.
+3. Er prüft, ob alle fünf Dateien da sind. Nur der Lauf der letzten Datei macht weiter.
+4. Er liest die Dateien und ruft die Azure-Funktion auf.
+5. Er speichert den Excel-Bericht im Berichtsordner in SharePoint.
+6. Er sendet die Teams-Nachricht.
+7. Schlägt ein Schritt fehl oder dauert er zu lange, sendet er die E-Mail an die verantwortliche Person und beendet den Lauf als Fehler.
 
-Der Flow und der Copilot-Agent liegen als Pakete bereit. Sie wurden noch **in keinen Microsoft-365-Tenant importiert**.
+Gerechnet wird in der Funktion und nicht im Flow, denn dort ist es Code, den automatische Tests prüfen können.
+Ein Copilot-Agent erklärt die Auffälligkeiten.
+
+Der Power-Automate-Flow ist eine **Definition zum Nachbauen von Hand**, keine Datei zum Importieren. Er wurde in keinem Tenant nachgebaut: [Anleitung](microsoft/power-automate/README.md).
+Der Copilot-Agent ist ein **App-Paket**, das **in keinen Tenant hochgeladen** wurde.
 Derselbe Ablauf **lief in Azure als Logic App**. Ein Speicherkonto ersetzt dort SharePoint, eine Textdatei ersetzt die Nachricht in Teams: [microsoft/logic-app](microsoft/logic-app/README.md).
+Lizenzen und Grenzen (englisch): [microsoft/README.md](microsoft/README.md).
 
 ## Was das Sprachmodell darf
 
@@ -105,7 +136,7 @@ Beträge rechnet ausschließlich das Programm.
 - Das Makro lief in LibreOffice, nicht in Excel.
 - Die Daten sind erfunden. Echte Dateien bringen weitere Fälle.
 - Die Markenerkennung ist nicht fehlerfrei. Unklare Texte prüft ein Mensch.
-- Flow und Copilot-Agent wurden in keinen Microsoft-365-Tenant importiert. SharePoint, Teams und Power Automate sind nicht angebunden. Die Azure-Funktion und der Ablauf als Logic App wurden in Azure getestet, aber nur mit erfundenen Daten.
+- Flow und Copilot-Agent liefen noch in keinem Microsoft-365-Tenant. SharePoint, Teams und Power Automate sind nicht angebunden. Die Azure-Funktion und der Ablauf als Logic App wurden in Azure getestet, aber nur mit erfundenen Daten.
 
 ## Selbst ausprobieren
 

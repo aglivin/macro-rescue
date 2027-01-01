@@ -38,7 +38,7 @@
   {
    "x": 30,
    "y": 530,
-   "text": "Yellow: built and schema-checked, not run in a tenant"
+   "text": "Yellow: defined and schema-checked, not run in a tenant"
   }
  ],
  "nodes": [
@@ -61,7 +61,7 @@
    "w": 214,
    "h": 64,
    "title": "Power Automate",
-   "subtitle": "flow, not yet imported",
+   "subtitle": "flow, not yet built",
    "color": "human",
    "href": "blob/main/microsoft/power-automate/flow.json",
    "tip": "Power Automate: microsoft/power-automate/flow.json"

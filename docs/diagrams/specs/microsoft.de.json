@@ -38,7 +38,7 @@
   {
    "x": 30,
    "y": 530,
-   "text": "Gelb: gebaut und geprüft, in keinem Tenant ausgeführt"
+   "text": "Gelb: definiert und geprüft, in keinem Tenant ausgeführt"
   }
  ],
  "nodes": [
@@ -61,7 +61,7 @@
    "w": 214,
    "h": 64,
    "title": "Power Automate",
-   "subtitle": "noch nicht importiert",
+   "subtitle": "noch nicht nachgebaut",
    "color": "human",
    "href": "blob/main/microsoft/power-automate/flow.json",
    "tip": "Power Automate: microsoft/power-automate/flow.json"
