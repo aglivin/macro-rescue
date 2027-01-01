@@ -13,11 +13,16 @@ rules:
       \                If z > 0 Then"
   title_de: Sonntage landen in der falschen Woche
   title_en: Sundays land in the wrong week
+  title_ru: Воскресенья попадают не в ту неделю
+  model_title_ru: Номер недели не по правилу ISO
   what_de: Das Makro beginnt die Woche am Sonntag. Ein Spot vom Sonntag zählt deshalb erst in der Folgewoche.
   what_en: The macro starts the week on Sunday. A spot aired on a Sunday therefore counts in the following
     week.
+  what_ru: Макрос начинает неделю с воскресенья. Поэтому ролик, вышедший в воскресенье, учитывается только
+    на следующей неделе.
   note: Die Woche beginnt jetzt am Montag, wie in der ISO-Kalenderwoche.
   note_en: The week now starts on Monday, as in the ISO calendar week.
+  note_ru: Теперь неделя начинается с понедельника, как в календаре ISO.
 - id: R02
   kind: rule
   decision: replaced
@@ -27,12 +32,17 @@ rules:
       \ > 0 Then\n        FindeMarke = Sheets(\"tmp2\").Cells(i, 1).Value\n        Exit For\n    End If"
   title_de: Marke über eine feste Liste erkennen
   title_en: Recognise the brand from a fixed list
+  title_ru: Марка определяется по фиксированному списку
+  model_title_ru: Распознать марку по списку
   what_de: Das Makro sucht die acht Markennamen aus dem versteckten Blatt tmp2 im Text. Der erste Treffer
     gilt, Tippfehler erkennt es nicht.
   what_en: The macro looks for the eight brand names of the hidden sheet tmp2 in the text. The first hit
     counts, typing errors are not recognised.
+  what_ru: Макрос ищет в тексте восемь названий марок со скрытого листа tmp2. Засчитывается первое совпадение,
+    опечатки он не распознаёт.
   note: Ersetzt durch M01, die neue Markenerkennung.
   note_en: Replaced by M01, the new brand recognition.
+  note_ru: Заменено на M01, новое распознавание марок.
 - id: R03
   kind: mistake
   decision: fixed
@@ -41,12 +51,17 @@ rules:
     quote: If FindeMarke = "" And InStr(t, "BRENNHOF") > 0 Then FindeMarke = "Brenhof"
   title_de: Brennhofer zählt als Brenhof
   title_en: Brennhofer counts as Brenhof
+  title_ru: Brennhofer засчитывается как Brenhof
+  model_title_ru: Особый случай Brennhof
   what_de: Jeder Text mit „BRENNHOF“ zählt zur Marke Brenhof. So rechnet das Makro auch den fremden Werbetreibenden
     Brennhofer mit.
   what_en: Every text with “BRENNHOF” counts for the brand Brenhof. So the macro also includes the foreign
     advertiser Brennhofer.
+  what_ru: Каждый текст со словом «BRENNHOF» засчитывается марке Brenhof. Поэтому макрос учитывает и чужого
+    рекламодателя Brennhofer.
   note: Das Modell hielt die Stelle für eine Regel. Die Person hat sie als Fehler eingestuft und entfernt.
   note_en: The model took this place for a rule. The person classified it as a mistake and removed it.
+  note_ru: Модель приняла это место за правило. Человек признал его ошибкой и убрал.
 - id: R04
   kind: rule
   decision: kept
@@ -60,10 +75,14 @@ rules:
     quote: If g = "TV" Or g = "Hörfunk" Then tol = 0.05
   title_de: Toleranz 10 %, bei TV und Hörfunk 5 %
   title_en: Tolerance 10 %, for TV and radio 5 %
+  title_ru: Допуск 10 %, для ТВ и радио 5 %
+  model_title_ru: Порог отклонения для цвета отметки
   what_de: Bis zu dieser Abweichung ist die Ampel grün. Darüber wird sie gelb.
   what_en: Up to this deviation the traffic light is green. Above it turns yellow.
+  what_ru: До этого отклонения цветовая отметка зелёная. Выше него она становится жёлтой.
   note: Die drei Vorschläge beschreiben dieselbe Toleranz und ihre Wirkung.
   note_en: The three proposals describe the same tolerance and its effect.
+  note_ru: Три предложения описывают один и тот же допуск и его действие.
 - id: R05
   kind: rule
   decision: kept
@@ -72,12 +91,17 @@ rules:
     quote: netto = brutto * (1 - rabatt) * 0.85
   title_de: Agenturprovision von 15 %
   title_en: Agency commission of 15 %
+  title_ru: Комиссия агентства 15 %
+  model_title_ru: Вычет без объяснения
   what_de: Der Planbetrag ist Brutto nach Rabatt minus 15 % Agenturprovision. Die Spalte Netto im Blatt
     Plan wird nicht benutzt.
   what_en: The plan amount is gross after discount minus 15 % agency commission. The column Netto on the
     sheet Plan is not used.
+  what_ru: Сумма по плану — это валовая сумма со скидкой минус 15 % комиссии агентства. Столбец Netto
+    на листе Plan не используется.
   note: Das Modell fragte nach dem Grund. Die 15 % sind die Agenturprovision.
   note_en: The model asked for the reason. The 15 % are the agency commission.
+  note_ru: Модель спросила о причине. 15 % — это комиссия агентства.
 - id: R06
   kind: rule
   decision: kept
@@ -88,24 +112,33 @@ rules:
     quote: abgabe = 1.05
   title_de: Werbeabgabe von 5 %, Online ausgenommen
   title_en: Advertising levy of 5 %, Online exempt
+  title_ru: Рекламный сбор 5 %, кроме онлайн-рекламы
+  model_title_ru: Онлайн без надбавки
   what_de: Auf Plan, Auftrag und Tracking kommen 5 % Werbeabgabe. Für Online fällt sie nicht an.
   what_en: Plan, order and tracking are increased by the 5 % advertising levy. Online is exempt.
+  what_ru: К плану, заказу и мониторингу рекламы добавляется рекламный сбор 5 %. Для онлайн-рекламы его
+    нет.
   note: Der Zuschlag von 5 % ist die Werbeabgabe.
   note_en: The surcharge of 5 % is the advertising levy.
+  note_ru: Надбавка 5 % — это рекламный сбор.
 - id: R07
   kind: question
   decision: open
   title_de: Faktor 0,62 ohne Begründung
   title_en: Factor 0.62 without a reason
+  title_ru: Коэффициент 0,62 без обоснования
   what_de: Der Bruttowerbewert wird mit 0,62 multipliziert, außer bei Online. Woher die Zahl kommt, ist
     nicht dokumentiert.
   what_en: The gross advertising value is multiplied by 0.62, except for Online. The origin of the number
     is not documented.
+  what_ru: Валовая стоимость рекламы умножается на 0,62, кроме онлайн-рекламы. Откуда взялось это число,
+    не описано.
   module: Modul2
   line_from: 53
   quote: tr = Round(ab.Cells(r, 7).Value * 0.62 * abgabe, 0)
   note: Das Modell nannte die Stelle, die Prüfung verwarf den Text. Die Herkunft der 0,62 ist unbekannt.
   note_en: The model named the place, the check rejected the text. The origin of the 0.62 is unknown.
+  note_ru: Модель указала это место, но проверка отклонила текст. Происхождение числа 0,62 неизвестно.
 - id: R08
   kind: mistake
   decision: fixed
@@ -119,11 +152,15 @@ rules:
       \ = ab.Cells(z, 5).Value + betrag\n                End If\n            End If\n        End If"
   title_de: Stornierte Aufträge zählen mit
   title_en: Cancelled orders still count
+  title_ru: Отменённые заказы всё равно учитываются
+  model_title_ru: Только точный текст отмены
   what_de: Das Makro erkennt nur das Wort „storniert“. Aufträge mit dem Status „Storno“ rechnet es weiter
     mit.
   what_en: The macro only knows the word “storniert”. Orders with the status “Storno” still count.
+  what_ru: Макрос знает только слово «storniert». Заказы со статусом «Storno» он продолжает учитывать.
   note: Auch der Status Storno gilt jetzt als storniert.
   note_en: The status Storno now also counts as cancelled.
+  note_ru: Статус Storno теперь тоже означает отмену.
 - id: R09
   kind: rule
   decision: kept
@@ -137,24 +174,33 @@ rules:
     quote: If betrag >= 50 Then
   title_de: Beträge unter 50 Euro zählen nicht
   title_en: Amounts below 50 euros do not count
+  title_ru: Суммы меньше 50 евро не учитываются
+  model_title_ru: Только значения не ниже границы
   what_de: Aufträge und Tracking-Zeilen unter 50 Euro bleiben außen vor. Plan und Agenturbericht haben
     keine Grenze.
   what_en: Orders and tracking rows below 50 euros are left out. Plan and agency report have no limit.
+  what_ru: Заказы и строки мониторинга рекламы меньше 50 евро не учитываются. Для плана и отчёта агентства
+    такой границы нет.
   note: Die Grenze gilt für Auftrag und Tracking.
   note_en: The limit applies to order and tracking.
+  note_ru: Граница действует для заказов и мониторинга рекламы.
 - id: R10
   kind: rule
   decision: kept
   title_de: Die Farbe ist das Ergebnis
   title_en: The colour is the result
+  title_ru: Результат — это цвет
   what_de: Grün heißt in Ordnung, Gelb prüfen, Rot fehlt. Das Ergebnis steht nur als Farbe im Blatt Abgleich.
   what_en: Green means fine, yellow means check, red means missing. The result exists only as a colour
     on the sheet Abgleich.
+  what_ru: Зелёный значит «в порядке», жёлтый — «проверить», красный — «отсутствует». Результат есть только
+    в виде цвета на листе Abgleich.
   module: Modul2
   line_from: 80
   quote: ab.Cells(r, 8).Interior.ColorIndex = farbe
   note: Vom Modell nicht vorgeschlagen, von Hand ergänzt.
   note_en: Not proposed by the model, added by hand.
+  note_ru: Модель этого не предложила, правило добавил человек.
 - id: R11
   kind: mistake
   decision: fixed
@@ -163,12 +209,17 @@ rules:
     quote: If IsNumeric(ws.Cells(r, 6).Value) Then betrag = ws.Cells(r, 6).Value
   title_de: Unlesbarer Betrag übernimmt die Zeile darüber
   title_en: Unreadable amount copies the row above
+  title_ru: Вместо нечитаемой суммы берётся строка выше
+  model_title_ru: Остаётся значение из предыдущей строки
   what_de: Steht im Tracking Text statt einer Zahl, rechnet das Makro mit dem Betrag der vorigen Zeile.
     Eine Meldung gibt es nicht.
   what_en: If tracking holds a text instead of a number, the macro uses the amount of the previous row.
     There is no message.
+  what_ru: Если в мониторинге рекламы вместо числа стоит текст, макрос берёт сумму из предыдущей строки.
+    Сообщения об этом нет.
   note: Ein unlesbarer Betrag wird jetzt gemeldet und nicht mehr ersetzt.
   note_en: An unreadable amount is now reported and no longer replaced.
+  note_ru: Программа теперь сообщает о нечитаемой сумме и не подменяет её.
 - id: R12
   kind: question
   decision: open
@@ -177,12 +228,16 @@ rules:
     quote: If m = "Kestrin" And kw < 36 Then
   title_de: Ausnahme für Kestrin vor KW 36
   title_en: Exception for Kestrin before week 36
+  title_ru: Исключение для Kestrin до недели 36
+  model_title_ru: Особый случай без объяснения
   what_de: Vor KW 36 löscht das Makro alle Beträge der Marke Kestrin und prüft sie nicht. Der Grund ist
     nicht dokumentiert.
   what_en: Before week 36 the macro deletes all amounts of the brand Kestrin and does not check them.
     The reason is not documented.
+  what_ru: До недели 36 макрос удаляет все суммы марки Kestrin и не проверяет их. Причина не описана.
   note: Die Fachabteilung muss den Grund nennen.
   note_en: The business department must name the reason.
+  note_ru: Причину должен назвать профильный отдел.
 - id: R13
   kind: rule
   decision: kept
@@ -194,9 +249,13 @@ rules:
       \   st.Cells(z, 2).Value = ab.Cells(r, 2).Value"
   title_de: Aus der Farbe wird ein Status in der Liste
   title_en: The colour becomes a status in the list
+  title_ru: Цвет становится статусом в списке
+  model_title_ru: Цветам присвоены статусы
   what_de: Grün wird zu „erledigt“, Gelb zu „prüfen“ und Rot zu „fehlt“. Zellen ohne Farbe kommen nicht
     in die Liste.
   what_en: Green becomes “erledigt”, yellow “prüfen” and red “fehlt”. Cells without a colour are not listed.
+  what_ru: Зелёный превращается в «erledigt» (готово), жёлтый — в «prüfen» (проверить), красный — в «fehlt»
+    (отсутствует). Ячейки без цвета в список не попадают.
   note: ''
 - id: R14
   kind: rule
@@ -206,25 +265,33 @@ rules:
     quote: pl = Round(ab.Cells(r, 4).Value * abgabe, 0)
   title_de: Beträge werden auf ganze Euro gerundet
   title_en: Amounts are rounded to whole euros
+  title_ru: Суммы округляются до целых евро
+  model_title_ru: Округление до целого числа
   what_de: 'Gerundet wird vor dem Vergleich. Genau halbe Beträge gehen zur geraden Zahl: Aus 2,50 wird
     2.'
   what_en: 'Rounding happens before the comparison. Exact halves go to the even number: 2.50 becomes 2.'
+  what_ru: 'Округление идёт до сравнения. Ровно половина округляется до чётного числа: из 2,50 получается
+    2.'
   note: Gilt für alle Beträge, nicht nur für den Plan.
   note_en: Applies to all amounts, not only to the plan.
+  note_ru: Действует для всех сумм, а не только для плана.
 - id: R15
   kind: dead
   decision: removed
   title_de: Alte Fassung, die niemand mehr startet
   title_en: Old version that nobody starts any more
+  title_ru: Старая версия, которую больше никто не запускает
   what_de: Modul3 enthält eine ältere Fassung des Abgleichs mit 3 % Toleranz. Kein Knopf und kein anderes
     Makro ruft sie auf.
   what_en: Modul3 holds an older version of the reconciliation with a tolerance of 3 %. No button and
     no other macro calls it.
+  what_ru: В Modul3 лежит старая версия сверки с допуском 3 %. Её не вызывает ни кнопка, ни другой макрос.
   module: Modul3
   line_from: 19
   quote: tol = 0.03
   note: Die Prüfung verwarf den Text des Modells, von Hand ergänzt.
   note_en: The check rejected the text of the model, added by hand.
+  note_ru: Проверка отклонила текст модели, правило добавил человек.
 dismissed:
 - id: K02
   quote: "z = Zeile(ws.Cells(r, 2).Value, ws.Cells(r, 3).Value, ws.Cells(r, 5).Value)\n        If z >\

@@ -56,6 +56,7 @@ class Finding(Contract):
     text_de: str
     text_en: str
     sources: tuple[SourceRef, ...]
+    text_ru: str = ""
 
 
 @dataclass(frozen=True)

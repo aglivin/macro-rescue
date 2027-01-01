@@ -7,13 +7,48 @@ AMOUNTS = ("plan", "order", "agency", "tracking")
 VALUES = (*AMOUNTS, "status")
 SHARED = ("overlap", "combined")
 NAMES = {
-    "R01": ("mistake", "Kalenderwoche beginnt am Montag", "The week starts on Monday"),
-    "R03": ("mistake", "Sonderfall BRENNHOF entfernt", "Special case BRENNHOF removed"),
-    "M01": ("method", "Neue Markenerkennung", "New brand recognition"),
-    "R08": ("mistake", "Alle Stornos erkannt", "All cancelled orders recognised"),
-    "R11": ("mistake", "Unlesbarer Betrag wird nicht ersetzt", "Unreadable amount is not replaced"),
-    "overlap": ("shared", "Mehrere Änderungen in derselben Zelle", "Several changes in one cell"),
-    "combined": ("shared", "Nur im Zusammenspiel", "Only in combination"),
+    "R01": (
+        "mistake",
+        "Kalenderwoche beginnt am Montag",
+        "The week starts on Monday",
+        "Неделя начинается с понедельника",
+    ),
+    "R03": (
+        "mistake",
+        "Sonderfall BRENNHOF entfernt",
+        "Special case BRENNHOF removed",
+        "Особый случай BRENNHOF убран",
+    ),
+    "M01": (
+        "method",
+        "Neue Markenerkennung",
+        "New brand recognition",
+        "Новое распознавание марок",
+    ),
+    "R08": (
+        "mistake",
+        "Alle Stornos erkannt",
+        "All cancelled orders recognised",
+        "Все отменённые заказы распознаны",
+    ),
+    "R11": (
+        "mistake",
+        "Unlesbarer Betrag wird nicht ersetzt",
+        "Unreadable amount is not replaced",
+        "Нечитаемая сумма не подменяется",
+    ),
+    "overlap": (
+        "shared",
+        "Mehrere Änderungen in derselben Zelle",
+        "Several changes in one cell",
+        "Несколько изменений в одной ячейке",
+    ),
+    "combined": (
+        "shared",
+        "Nur im Zusammenspiel",
+        "Only in combination",
+        "Только в сочетании",
+    ),
 }
 
 
@@ -55,7 +90,7 @@ def _weight(hit: tuple) -> tuple:
 
 
 def _entry(rule: str, hits: list) -> dict:
-    kind, title_de, title_en = NAMES[rule]
+    kind, title_de, title_en, title_ru = NAMES[rule]
     example = None
     if hits:
         key, before, after, _ = min(hits, key=_weight)
@@ -74,6 +109,7 @@ def _entry(rule: str, hits: list) -> dict:
         "requires": [base for base in (BASE.get(rule),) if base in FIXES],
         "title_de": title_de,
         "title_en": title_en,
+        "title_ru": title_ru,
         "cells_changed": len(hits),
         "status_changed": statuses,
         "example": example,

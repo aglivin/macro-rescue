@@ -185,7 +185,7 @@ export function createLive(root) {
           h(
             "span",
             { class: "run-time" },
-            entry?.state === "ready" ? t("c5_ready") : entry?.state === "done" ? `${f.seconds(entry.seconds)} s` : "",
+            entry?.state === "ready" ? t("c5_ready") : entry?.state === "done" ? t("c5_seconds", { n: f.seconds(entry.seconds) }) : "",
           ),
         );
       }),

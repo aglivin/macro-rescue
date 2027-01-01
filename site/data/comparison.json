@@ -20,6 +20,7 @@
    "requires": [],
    "title_de": "Kalenderwoche beginnt am Montag",
    "title_en": "The week starts on Monday",
+   "title_ru": "Неделя начинается с понедельника",
    "cells_changed": 51,
    "status_changed": 41,
    "example": {
@@ -646,6 +647,7 @@
    "requires": [],
    "title_de": "Sonderfall BRENNHOF entfernt",
    "title_en": "Special case BRENNHOF removed",
+   "title_ru": "Особый случай BRENNHOF убран",
    "cells_changed": 16,
    "status_changed": 14,
    "example": {
@@ -880,6 +882,7 @@
    ],
    "title_de": "Neue Markenerkennung",
    "title_en": "New brand recognition",
+   "title_ru": "Новое распознавание марок",
    "cells_changed": 35,
    "status_changed": 27,
    "example": {
@@ -1329,6 +1332,7 @@
    "requires": [],
    "title_de": "Alle Stornos erkannt",
    "title_en": "All cancelled orders recognised",
+   "title_ru": "Все отменённые заказы распознаны",
    "cells_changed": 9,
    "status_changed": 9,
    "example": {
@@ -1487,6 +1491,7 @@
    "requires": [],
    "title_de": "Unlesbarer Betrag wird nicht ersetzt",
    "title_en": "Unreadable amount is not replaced",
+   "title_ru": "Нечитаемая сумма не подменяется",
    "cells_changed": 11,
    "status_changed": 3,
    "example": {
@@ -1673,6 +1678,7 @@
    "requires": [],
    "title_de": "Mehrere Änderungen in derselben Zelle",
    "title_en": "Several changes in one cell",
+   "title_ru": "Несколько изменений в одной ячейке",
    "cells_changed": 11,
    "status_changed": 7,
    "example": {

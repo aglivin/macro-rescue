@@ -5,7 +5,7 @@ from ..contracts import Cell, Finding, SourceRef
 from .collect import ONLINE, Issue, Slot
 from .load import TRACKING
 from .rulebook import levy_factor, media, rulebook, severity, tolerance
-from .wording import amounts, basis, deviation, issue_texts, notes
+from .wording import LANGUAGES, MEDIA_RU, amounts, basis, deviation, issue_texts, notes
 
 LEVELS = ("hoch", "mittel", "niedrig")
 
@@ -13,7 +13,7 @@ LEVELS = ("hoch", "mittel", "niedrig")
 @dataclass(frozen=True)
 class Draft:
     type: str
-    texts: tuple[str, str]
+    texts: tuple[str, ...]
     sources: tuple[SourceRef, ...]
     expected: float | None = None
     actual: float | None = None
@@ -48,11 +48,13 @@ class CellFindings:
     def _sources(self, *parts: str) -> tuple[SourceRef, ...]:
         return tuple(source for part in parts for source in self.slot.rows.get(part, ()))
 
-    def _texts(self, german: str, english: str, *parts: str) -> tuple[str, str]:
+    def _texts(self, texts: tuple[str, str, str], *parts: str) -> tuple[str, str, str]:
         known = {part: getattr(self, part) for part in parts if getattr(self, part)}
+        german, english, russian = texts
         return (
             f"{german} Bekannt ist: {amounts(known, self.online, 'de')}.",
             f"{english} Known amounts: {amounts(known, self.online, 'en')}.",
+            f"{russian} Известно: {amounts(known, self.online, 'ru')}.",
         )
 
     def _not_reported(self) -> Draft | None:
@@ -60,8 +62,11 @@ class CellFindings:
             return None
         parts = ("order", "plan", "tracking")
         texts = self._texts(
-            "Der Auftrag fehlt im Agenturbericht, bitte bei der Agentur nachfragen.",
-            "The order is missing in the agency report, please ask the agency.",
+            (
+                "Der Auftrag fehlt im Agenturbericht, bitte bei der Agentur nachfragen.",
+                "The order is missing in the agency report, please ask the agency.",
+                "Заказа нет в отчёте агентства, пожалуйста, уточните у агентства.",
+            ),
             *parts,
         )
         sources = self._sources(*parts)
@@ -73,8 +78,12 @@ class CellFindings:
         value = 0.0 if self.online else self.tracking
         parts = ("tracking", "plan")
         texts = self._texts(
-            "Die Werbung ist gelaufen, steht aber weder im Agenturbericht noch in den Aufträgen.",
-            "The advertising ran, but it is neither in the agency report nor in the orders.",
+            (
+                "Die Werbung ist gelaufen, steht aber weder im Agenturbericht "
+                "noch in den Aufträgen.",
+                "The advertising ran, but it is neither in the agency report nor in the orders.",
+                "Реклама вышла, но её нет ни в отчёте агентства, ни в заказах.",
+            ),
             *parts,
         )
         sources = self._sources(*parts)
@@ -85,13 +94,17 @@ class CellFindings:
     def _not_ordered(self) -> Draft | None:
         if self.order or not (self.agency or self.plan) or self.slot.unreadable("order"):
             return None
-        reason = ("Es gibt keinen gültigen Auftrag.", "There is no valid order.")
+        reason = (
+            "Es gibt keinen gültigen Auftrag.",
+            "There is no valid order.",
+            "Действующего заказа нет.",
+        )
         if self.slot.cancelled:
-            reason = ("Der Auftrag ist storniert.", "The order was cancelled.")
+            reason = ("Der Auftrag ist storniert.", "The order was cancelled.", "Заказ отменён.")
         parts = ("agency", "plan", "tracking")
         return Draft(
             "nicht_beauftragt",
-            self._texts(*reason, *parts),
+            self._texts(reason, *parts),
             self._sources(*parts) + tuple(self.slot.cancelled),
             expected=self.plan or None,
             actual=self.agency or None,
@@ -103,8 +116,11 @@ class CellFindings:
             return None
         parts = ("order", "agency", "tracking")
         texts = self._texts(
-            "Im Mediaplan steht dafür kein Betrag.",
-            "The media plan has no amount for this.",
+            (
+                "Im Mediaplan steht dafür kein Betrag.",
+                "The media plan has no amount for this.",
+                "В медиаплане для этого нет суммы.",
+            ),
             *parts,
         )
         return Draft(
@@ -135,7 +151,7 @@ class CellFindings:
             tuple(
                 deviation(other, expected, actual, limit, language)
                 + notes(unreadable, unclear, language)
-                for language in ("de", "en")
+                for language in LANGUAGES
             ),
             self._sources(base, other),
             expected=expected,
@@ -160,6 +176,7 @@ def _finding(cell: Cell, draft: Draft) -> Finding:
     tail = basis(levy, rulebook()["R07"]["factor"] if tracked else None)
     german = f"{key.brand}, {key.media}, KW {key.kw}: {draft.texts[0]}"
     english = f"{key.brand}, {media()[key.media]}, week {key.kw}: {draft.texts[1]}"
+    russian = f"{key.brand}, {MEDIA_RU[key.media]}, неделя {key.kw}: {draft.texts[2]}"
     return Finding(
         id="-".join(part for part in parts if part),
         type=draft.type,
@@ -171,6 +188,7 @@ def _finding(cell: Cell, draft: Draft) -> Finding:
         text_de=german + tail[0],
         text_en=english + tail[1],
         sources=draft.sources,
+        text_ru=russian + tail[2],
     )
 
 

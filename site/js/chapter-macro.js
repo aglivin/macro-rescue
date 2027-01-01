@@ -160,7 +160,7 @@ export function createMacro(root) {
             h("div", null, h("dt", null, t("c2_model")), h("dd", null, rule.model_kind ? `${rule[`model_title_${language}`]} (${t(`kind_${rule.model_kind}`)})` : t("c2_model_none"))),
             h("div", null, h("dt", null, t("c2_person")), h("dd", null, `${t(`kind_${rule.kind}`)}, ${t(`decision_${rule.decision}`)}`)),
           ),
-          rule.note && h("p", { class: "note" }, language === "de" ? rule.note : rule.note_en),
+          rule.note && h("p", { class: "note" }, language === "de" ? rule.note : rule[`note_${language}`]),
           h(
             "p",
             { class: "rule-foot" },

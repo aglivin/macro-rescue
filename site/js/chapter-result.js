@@ -133,7 +133,7 @@ export function createResult(root) {
         { class: "legend-summary" },
         t("c4_summary", { n: findings.length }),
         ": ",
-        SEVERITIES.map((level) => `${counts.get(level) ?? 0} ${t(`severity_${level}`)}`).join(", "),
+        SEVERITIES.map((level) => t(`severity_count_${level}`, { n: counts.get(level) ?? 0 })).join(", "),
       ),
     );
   }
@@ -202,9 +202,13 @@ export function createResult(root) {
     return [source.file, source.sheet, t("c4_row", { row: source.row })].filter(Boolean).join(", ");
   }
 
-  function why(item, t) {
+  function why(item, t, language) {
     const evidence = ["llm", "review"].includes(item.method);
-    return [t(`reason_${item.method}`), evidence && h("small", { lang: "de" }, item.reason)];
+    const translated = language === "ru" && item.reason_ru;
+    return [
+      t(`reason_${item.method}`),
+      evidence && h("small", { lang: translated ? "ru" : "de" }, translated || item.reason),
+    ];
   }
 
   function settled(evaluation) {
@@ -213,7 +217,7 @@ export function createResult(root) {
     return { n: all - open("with_llm"), all };
   }
 
-  function brands({ t, f, data }) {
+  function brands({ t, f, data, language }) {
     const { examples, evaluation } = data.brands;
     return h(
       "div",
@@ -236,7 +240,7 @@ export function createResult(root) {
                 h("th", { scope: "row" }, item.text, h("small", null, sourceText(item.source, t))),
                 h("td", { "data-label": t("c4_macro") }, answer(item.macro, item.truth, t)),
                 h("td", { "data-label": t("c4_new") }, answer(item.with_llm, item.truth, t, item.method === "review")),
-                h("td", { "data-label": t("c4_why"), class: "reason" }, why(item, t)),
+                h("td", { "data-label": t("c4_why"), class: "reason" }, why(item, t, language)),
               ),
             ),
           ),

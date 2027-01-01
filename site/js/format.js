@@ -1,4 +1,4 @@
-const locales = { de: "de-DE", en: "en-GB" };
+const locales = { de: "de-DE", en: "en-GB", ru: "ru-RU" };
 
 export function formatter(language) {
   const locale = locales[language];
@@ -13,7 +13,7 @@ export function formatter(language) {
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
   return {
     euro: (value) =>
-      language === "de" ? `${euro.format(value)}\u00a0€` : `€\u00a0${euro.format(value)}`,
+      language === "en" ? `€\u00a0${euro.format(value)}` : `${euro.format(value)}\u00a0€`,
     amount: (value) => euro.format(value),
     whole: (value) => whole.format(value),
     seconds: (value) => (value < 0.1 ? `< ${short.format(0.1)}` : short.format(value)),
@@ -25,18 +25,22 @@ export function formatter(language) {
     },
     period: (value) => {
       const match = /^(\d{4})-Q(\d)$/.exec(value);
-      return match ? `Q${match[2]} ${match[1]}` : value;
+      if (!match) return value;
+      return language === "ru" ? `${match[2]}\u00a0кв. ${match[1]}` : `Q${match[2]} ${match[1]}`;
     },
   };
 }
 
+const AMOUNTS = {
+  de: { pattern: /^-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$/, plain: (text) => text.replaceAll(".", "").replace(",", ".") },
+  en: { pattern: /^-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/, plain: (text) => text.replaceAll(",", "") },
+  ru: { pattern: /^-?\d+(,\d+|\.\d{1,2})?$/, plain: (text) => text.replace(",", ".") },
+};
+
 export function parseAmount(text, language) {
   const compact = text.replace(/[\s\u00a0€]/g, "");
   if (compact === "") return null;
-  const pattern =
-    language === "de" ? /^-?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$/ : /^-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/;
+  const { pattern, plain } = AMOUNTS[language];
   if (!pattern.test(compact)) return text.trim();
-  const plain =
-    language === "de" ? compact.replaceAll(".", "").replace(",", ".") : compact.replaceAll(",", "");
-  return Number(plain);
+  return Number(plain(compact));
 }

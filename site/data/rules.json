@@ -19,7 +19,11 @@
   "model_title_de": "KW ohne ISO-Regel",
   "model_title_en": "Week number without ISO rule",
   "note": "Die Woche beginnt jetzt am Montag, wie in der ISO-Kalenderwoche.",
-  "note_en": "The week now starts on Monday, as in the ISO calendar week."
+  "note_en": "The week now starts on Monday, as in the ISO calendar week.",
+  "title_ru": "Воскресенья попадают не в ту неделю",
+  "what_ru": "Макрос начинает неделю с воскресенья. Поэтому ролик, вышедший в воскресенье, учитывается только на следующей неделе.",
+  "note_ru": "Теперь неделя начинается с понедельника, как в календаре ISO.",
+  "model_title_ru": "Номер недели не по правилу ISO"
  },
  {
   "id": "R02",
@@ -40,7 +44,11 @@
   "model_title_de": "Marke aus Liste erkennen",
   "model_title_en": "Recognize brand from list",
   "note": "Ersetzt durch M01, die neue Markenerkennung.",
-  "note_en": "Replaced by M01, the new brand recognition."
+  "note_en": "Replaced by M01, the new brand recognition.",
+  "title_ru": "Марка определяется по фиксированному списку",
+  "what_ru": "Макрос ищет в тексте восемь названий марок со скрытого листа tmp2. Засчитывается первое совпадение, опечатки он не распознаёт.",
+  "note_ru": "Заменено на M01, новое распознавание марок.",
+  "model_title_ru": "Распознать марку по списку"
  },
  {
   "id": "R03",
@@ -61,7 +69,11 @@
   "model_title_de": "Sonderfall Brennhof",
   "model_title_en": "Brennhof special case",
   "note": "Das Modell hielt die Stelle für eine Regel. Die Person hat sie als Fehler eingestuft und entfernt.",
-  "note_en": "The model took this place for a rule. The person classified it as a mistake and removed it."
+  "note_en": "The model took this place for a rule. The person classified it as a mistake and removed it.",
+  "title_ru": "Brennhofer засчитывается как Brenhof",
+  "what_ru": "Каждый текст со словом «BRENNHOF» засчитывается марке Brenhof. Поэтому макрос учитывает и чужого рекламодателя Brennhofer.",
+  "note_ru": "Модель приняла это место за правило. Человек признал его ошибкой и убрал.",
+  "model_title_ru": "Особый случай Brennhof"
  },
  {
   "id": "R04",
@@ -84,7 +96,11 @@
   "model_title_de": "Abweichungsschwelle für Ampelfarbe",
   "model_title_en": "Deviation threshold for signal color",
   "note": "Die drei Vorschläge beschreiben dieselbe Toleranz und ihre Wirkung.",
-  "note_en": "The three proposals describe the same tolerance and its effect."
+  "note_en": "The three proposals describe the same tolerance and its effect.",
+  "title_ru": "Допуск 10 %, для ТВ и радио 5 %",
+  "what_ru": "До этого отклонения цветовая отметка зелёная. Выше него она становится жёлтой.",
+  "note_ru": "Три предложения описывают один и тот же допуск и его действие.",
+  "model_title_ru": "Порог отклонения для цвета отметки"
  },
  {
   "id": "R05",
@@ -105,7 +121,11 @@
   "model_title_de": "Abschlag ohne Erklärung",
   "model_title_en": "Unexplained fixed deduction",
   "note": "Das Modell fragte nach dem Grund. Die 15 % sind die Agenturprovision.",
-  "note_en": "The model asked for the reason. The 15 % are the agency commission."
+  "note_en": "The model asked for the reason. The 15 % are the agency commission.",
+  "title_ru": "Комиссия агентства 15 %",
+  "what_ru": "Сумма по плану — это валовая сумма со скидкой минус 15 % комиссии агентства. Столбец Netto на листе Plan не используется.",
+  "note_ru": "Модель спросила о причине. 15 % — это комиссия агентства.",
+  "model_title_ru": "Вычет без объяснения"
  },
  {
   "id": "R06",
@@ -127,7 +147,11 @@
   "model_title_de": "Online ohne Aufschlag",
   "model_title_en": "Online without surcharge",
   "note": "Der Zuschlag von 5 % ist die Werbeabgabe.",
-  "note_en": "The surcharge of 5 % is the advertising levy."
+  "note_en": "The surcharge of 5 % is the advertising levy.",
+  "title_ru": "Рекламный сбор 5 %, кроме онлайн-рекламы",
+  "what_ru": "К плану, заказу и мониторингу рекламы добавляется рекламный сбор 5 %. Для онлайн-рекламы его нет.",
+  "note_ru": "Надбавка 5 % — это рекламный сбор.",
+  "model_title_ru": "Онлайн без надбавки"
  },
  {
   "id": "R07",
@@ -146,7 +170,11 @@
   "model_title_de": null,
   "model_title_en": null,
   "note": "Das Modell nannte die Stelle, die Prüfung verwarf den Text. Die Herkunft der 0,62 ist unbekannt.",
-  "note_en": "The model named the place, the check rejected the text. The origin of the 0.62 is unknown."
+  "note_en": "The model named the place, the check rejected the text. The origin of the 0.62 is unknown.",
+  "title_ru": "Коэффициент 0,62 без обоснования",
+  "what_ru": "Валовая стоимость рекламы умножается на 0,62, кроме онлайн-рекламы. Откуда взялось это число, не описано.",
+  "note_ru": "Модель указала это место, но проверка отклонила текст. Происхождение числа 0,62 неизвестно.",
+  "model_title_ru": ""
  },
  {
   "id": "R08",
@@ -168,7 +196,11 @@
   "model_title_de": "Nur exakter Storno-Text",
   "model_title_en": "Only exact canceled text",
   "note": "Auch der Status Storno gilt jetzt als storniert.",
-  "note_en": "The status Storno now also counts as cancelled."
+  "note_en": "The status Storno now also counts as cancelled.",
+  "title_ru": "Отменённые заказы всё равно учитываются",
+  "what_ru": "Макрос знает только слово «storniert». Заказы со статусом «Storno» он продолжает учитывать.",
+  "note_ru": "Статус Storno теперь тоже означает отмену.",
+  "model_title_ru": "Только точный текст отмены"
  },
  {
   "id": "R09",
@@ -190,7 +222,11 @@
   "model_title_de": "Nur Werte ab Grenze",
   "model_title_en": "Only values above threshold",
   "note": "Die Grenze gilt für Auftrag und Tracking.",
-  "note_en": "The limit applies to order and tracking."
+  "note_en": "The limit applies to order and tracking.",
+  "title_ru": "Суммы меньше 50 евро не учитываются",
+  "what_ru": "Заказы и строки мониторинга рекламы меньше 50 евро не учитываются. Для плана и отчёта агентства такой границы нет.",
+  "note_ru": "Граница действует для заказов и мониторинга рекламы.",
+  "model_title_ru": "Только значения не ниже границы"
  },
  {
   "id": "R10",
@@ -209,7 +245,11 @@
   "model_title_de": null,
   "model_title_en": null,
   "note": "Vom Modell nicht vorgeschlagen, von Hand ergänzt.",
-  "note_en": "Not proposed by the model, added by hand."
+  "note_en": "Not proposed by the model, added by hand.",
+  "title_ru": "Результат — это цвет",
+  "what_ru": "Зелёный значит «в порядке», жёлтый — «проверить», красный — «отсутствует». Результат есть только в виде цвета на листе Abgleich.",
+  "note_ru": "Модель этого не предложила, правило добавил человек.",
+  "model_title_ru": ""
  },
  {
   "id": "R11",
@@ -230,7 +270,11 @@
   "model_title_de": "Wert bleibt aus Vorzeile",
   "model_title_en": "Value stays from previous row",
   "note": "Ein unlesbarer Betrag wird jetzt gemeldet und nicht mehr ersetzt.",
-  "note_en": "An unreadable amount is now reported and no longer replaced."
+  "note_en": "An unreadable amount is now reported and no longer replaced.",
+  "title_ru": "Вместо нечитаемой суммы берётся строка выше",
+  "what_ru": "Если в мониторинге рекламы вместо числа стоит текст, макрос берёт сумму из предыдущей строки. Сообщения об этом нет.",
+  "note_ru": "Программа теперь сообщает о нечитаемой сумме и не подменяет её.",
+  "model_title_ru": "Остаётся значение из предыдущей строки"
  },
  {
   "id": "R12",
@@ -251,7 +295,11 @@
   "model_title_de": "Sonderfall ohne Erklärung",
   "model_title_en": "Special case without explanation",
   "note": "Die Fachabteilung muss den Grund nennen.",
-  "note_en": "The business department must name the reason."
+  "note_en": "The business department must name the reason.",
+  "title_ru": "Исключение для Kestrin до недели 36",
+  "what_ru": "До недели 36 макрос удаляет все суммы марки Kestrin и не проверяет их. Причина не описана.",
+  "note_ru": "Причину должен назвать профильный отдел.",
+  "model_title_ru": "Особый случай без объяснения"
  },
  {
   "id": "R13",
@@ -272,7 +320,11 @@
   "model_title_de": "Farben werden Statusen zugeordnet",
   "model_title_en": "Colors are assigned statuses",
   "note": "",
-  "note_en": ""
+  "note_en": "",
+  "title_ru": "Цвет становится статусом в списке",
+  "what_ru": "Зелёный превращается в «erledigt» (готово), жёлтый — в «prüfen» (проверить), красный — в «fehlt» (отсутствует). Ячейки без цвета в список не попадают.",
+  "note_ru": "",
+  "model_title_ru": "Цветам присвоены статусы"
  },
  {
   "id": "R14",
@@ -293,7 +345,11 @@
   "model_title_de": "Rundung auf ganze Zahl",
   "model_title_en": "Rounding to whole numbers",
   "note": "Gilt für alle Beträge, nicht nur für den Plan.",
-  "note_en": "Applies to all amounts, not only to the plan."
+  "note_en": "Applies to all amounts, not only to the plan.",
+  "title_ru": "Суммы округляются до целых евро",
+  "what_ru": "Округление идёт до сравнения. Ровно половина округляется до чётного числа: из 2,50 получается 2.",
+  "note_ru": "Действует для всех сумм, а не только для плана.",
+  "model_title_ru": "Округление до целого числа"
  },
  {
   "id": "R15",
@@ -312,6 +368,10 @@
   "model_title_de": null,
   "model_title_en": null,
   "note": "Die Prüfung verwarf den Text des Modells, von Hand ergänzt.",
-  "note_en": "The check rejected the text of the model, added by hand."
+  "note_en": "The check rejected the text of the model, added by hand.",
+  "title_ru": "Старая версия, которую больше никто не запускает",
+  "what_ru": "В Modul3 лежит старая версия сверки с допуском 3 %. Её не вызывает ни кнопка, ни другой макрос.",
+  "note_ru": "Проверка отклонила текст модели, правило добавил человек.",
+  "model_title_ru": ""
  }
 ]

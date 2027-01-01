@@ -24,6 +24,7 @@ EXPECTED_FILES = (
     "online_sujets.csv",
 )
 PROFILES = ("corrected", "legacy")
+SITE_ONLY = ("text_ru",)
 MAX_BODY_BYTES = 20 * 1024 * 1024
 MODEL_SECONDS = 60
 MODEL_BATCH = 20
@@ -194,7 +195,7 @@ def _check(period: str, profile: str, files: dict[str, bytes], tools: Tools) -> 
             "period": period,
             "profile": profile,
             "finding_count": len(data["findings"]),
-            "findings": data["findings"],
+            "findings": [_finding(entry) for entry in data["findings"]],
             "skipped_count": len(data["skipped"]),
             "skipped": data["skipped"],
             "rows_read": data["rows_read"],
@@ -202,6 +203,10 @@ def _check(period: str, profile: str, files: dict[str, bytes], tools: Tools) -> 
             "report_name": report.name,
             "report_base64": base64.b64encode(report.read_bytes()).decode("ascii"),
         }
+
+
+def _finding(entry: dict[str, Any]) -> dict[str, Any]:
+    return {name: value for name, value in entry.items() if name not in SITE_ONLY}
 
 
 def _domain_message(error: Exception, root: Path) -> str | None:
