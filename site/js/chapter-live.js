@@ -1,8 +1,8 @@
 import { h, icon, redraw, segmented } from "./dom.js";
-import { mediaName, severity, sourceList } from "./findings.js";
+import { mediaName, reportLink, severity, sourceList } from "./findings.js";
 import { parseAmount } from "./format.js";
 import { loadManifest, runLive } from "./live-client.js";
-import { bySeverity, modelGap, newFindings, sum } from "./model.js";
+import { bySeverity, modelGap, sum } from "./model.js";
 
 const FLOW = [
   ["sharepoint", "folder"],
@@ -12,7 +12,6 @@ const FLOW = [
   ["teams", "chat"],
 ];
 const LIVE_STEPS = ["python", "packages", "files", "check", "report"];
-const EXCEL = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 export function createLive(root) {
   const state = {
@@ -163,7 +162,7 @@ export function createLive(root) {
       state.breaking && breakForm(ctx),
       h(
         "button",
-        { type: "submit", class: "primary", "data-focus": "run", disabled: !ready || state.running },
+        { type: "submit", class: "primary", "data-focus": "run", disabled: state.running || (!ready && state.failure?.key !== "c5_failed_load") },
         t(state.running ? "c5_running" : "c5_run"),
       ),
       h("p", { class: "note" }, t("c5_first_time")),
@@ -223,7 +222,7 @@ export function createLive(root) {
     const { t, f, data } = ctx;
     const live = state.outcome;
     const findings = live ? live.result.findings : (data.findings[state.period] ?? []);
-    const fresh = new Set(live?.baseline ? newFindings(findings, live.baseline) : []);
+    const fresh = new Set(live?.fresh);
     const ordered = [...fresh, ...bySeverity(findings.filter((finding) => !fresh.has(finding)))];
     const rowsRead = live ? live.result.rows_read : data.run.rows_read[state.period];
     const seconds = live ? live.result.seconds : data.run.seconds[state.period];
@@ -251,7 +250,7 @@ export function createLive(root) {
             "div",
             { class: "output-head" },
             h("h3", null, t(live ? "c5_live" : "c5_stored", { period: f.period(state.period) })),
-            live && h("a", { class: "download", href: live.url, download: `Werbecontrolling_${state.period}.xlsx` }, icon("sheet"), t("c5_download")),
+            live && reportLink(live.url, state.period, t),
           ),
           live?.baseline &&
             h("p", { class: `verdict-line ${fresh.size ? "verdict-found" : ""}`, role: "status" }, t(fresh.size ? "c5_new_one" : "c5_new_none")),
@@ -263,8 +262,15 @@ export function createLive(root) {
     );
   }
 
-  async function start({ data, language }) {
-    if (state.running || !state.manifest) return;
+  async function start({ data, language, f }) {
+    if (state.running) return;
+    if (!state.manifest) {
+      if (state.failure?.key !== "c5_failed_load") return;
+      state.failure = null;
+      state.render();
+      await prepare({ data, language, f });
+      return;
+    }
     const amount = state.breaking ? parseAmount(state.amount, language) : null;
     if (state.breaking && amount === null) {
       state.invalid = true;
@@ -272,11 +278,12 @@ export function createLive(root) {
       root.querySelector("#break-amount").focus();
       return;
     }
-    if (state.outcome) URL.revokeObjectURL(state.outcome.url);
+    const previous = state.outcome;
     Object.assign(state, { running: true, steps: {}, outcome: null, failure: null });
     state.render();
     try {
-      const outcome = await runLive({
+      state.outcome = await runLive({
+        previous,
         period: state.period,
         change: state.breaking ? { row: state.row, amount } : null,
         rules: data.rules,
@@ -285,8 +292,6 @@ export function createLive(root) {
           state.render();
         },
       });
-      const url = URL.createObjectURL(new Blob([outcome.report], { type: EXCEL }));
-      state.outcome = { ...outcome, url };
     } catch (error) {
       state.steps = null;
       state.failure = { key: error.stage === "run" ? "c5_failed_run" : "c5_failed_load", message: error.message };
@@ -302,7 +307,7 @@ export function createLive(root) {
       if (!periods.includes(state.period)) state.period = periods.at(-1);
       resetRow(ctx.f);
     } catch (error) {
-      state.failure = { key: "c5_not_built", message: error.message };
+      state.failure = { key: error.message === "timeout" ? "c5_failed_load" : "c5_not_built", message: error.message };
     }
     state.render();
   }

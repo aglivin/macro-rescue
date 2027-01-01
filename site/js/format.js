@@ -14,6 +14,7 @@ export function formatter(language) {
   return {
     euro: (value) =>
       language === "en" ? `€\u00a0${euro.format(value)}` : `${euro.format(value)}\u00a0€`,
+    money: (value) => (language === "en" ? `€\u00a0${whole.format(value)}` : `${whole.format(value)}\u00a0€`),
     amount: (value) => euro.format(value),
     whole: (value) => whole.format(value),
     seconds: (value) => (value < 0.1 ? `< ${short.format(0.1)}` : short.format(value)),

@@ -10,10 +10,11 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests" / "site")]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests" / "site"), str(SITE / "live")]
 
 import build_site  # noqa: E402
 import inputs  # noqa: E402
+import runner  # noqa: E402
 
 PERIODS = ["2026-Q3", "2026-Q4"]
 
@@ -116,6 +117,38 @@ def test_scripts_never_write_html():
     for path in (SITE / "js").glob("*.js"):
         text = path.read_text(encoding="utf-8")
         assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write", text), path
+
+
+def test_one_click_change_gives_exactly_one_new_deviation(tmp_path):
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node is not installed")
+    build_site.build(ROOT / "src" / "macro_rescue", ROOT / "data", tmp_path / "py")
+    script = (
+        "const [model, ...paths] = process.argv.slice(1);"
+        "const { demoChange, demoRow } = await import(model);"
+        "const { readFileSync } = await import('node:fs');"
+        "const [findings, cells, manifest] = paths.map((p) => JSON.parse(readFileSync(p)));"
+        "const change = demoChange(findings, cells);"
+        "const rows = manifest.periods[change.cell.key.period].report_rows;"
+        "console.log(JSON.stringify({ ...change, row: demoRow(rows, change) }));"
+    )
+    paths = [SITE / "data" / "findings.json", SITE / "data" / "cells.json"]
+    arguments = [(SITE / "js" / "model.js").as_uri(), *paths, tmp_path / "py" / "manifest.json"]
+    command = [node, "--input-type=module", "-e", script, *map(str, arguments)]
+    found = subprocess.run(command, capture_output=True, text=True, check=True)
+    change = json.loads(found.stdout)
+    folder = tmp_path / "py" / "data" / change["cell"]["key"]["period"]
+    changed = runner.change_amount(
+        str(folder), str(tmp_path / "changed"), change["row"], change["after"]
+    )
+    known = {(item.id, item.actual) for item in runner.check(str(folder)).findings}
+    after = runner.check(changed).findings
+    fresh = [item for item in after if (item.id, item.actual) not in known]
+    assert len(after) == len(known) + 1
+    assert [item.type for item in fresh] == ["abweichung"]
+    assert fresh[0].key.to_dict() == change["cell"]["key"]
+    assert (fresh[0].expected, fresh[0].actual) == (change["before"], change["after"])
 
 
 def test_javascript():

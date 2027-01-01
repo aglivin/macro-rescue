@@ -54,7 +54,7 @@ mark { background: var(--marker); color: var(--marker-ink); padding: 1px 5px; bo
 
 .topbar { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--bar); display: flex; align-items: stretch; gap: 32px; padding: 0 var(--edge); background: var(--paper); border-bottom: 1px solid var(--line); }
 .steps { flex: 1; min-width: 0; }
-.steps ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; height: 100%; }
+.steps ol { display: grid; grid-template-columns: repeat(6, auto); gap: 6px; height: 100%; }
 .steps li { position: relative; }
 .steps li::before, .steps li::after { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--line); }
 .steps li::after { background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s ease-out; }

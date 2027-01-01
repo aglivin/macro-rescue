@@ -1,9 +1,13 @@
-import { h } from "./dom.js";
+import { h, icon } from "./dom.js";
 
-const CHAPTERS = ["problem", "makro", "beweis", "ergebnis", "ablauf"];
+const CHAPTERS = ["start", "problem", "makro", "beweis", "ergebnis", "ablauf"];
 const FORWARD = ["ArrowRight", "PageDown"];
 const BACK = ["ArrowLeft", "PageUp"];
 const OWN_KEYS = "input, select, textarea, [data-arrows], [contenteditable]";
+
+export function forwardTarget({ current, top, more }) {
+  return top > 8 && more ? current : current + 1;
+}
 
 export function createNavigation(list) {
   const sections = CHAPTERS.map((id) => document.getElementById(id));
@@ -60,11 +64,24 @@ export function createNavigation(list) {
   addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return;
     if (event.target instanceof Element && event.target.closest(OWN_KEYS)) return;
-    if (FORWARD.includes(event.key)) go((pending ?? current) + 1);
+    if (scrollsInside(event.key)) return;
+    if (FORWARD.includes(event.key)) go(ahead());
     else if (BACK.includes(event.key)) go((pending ?? current) - 1);
     else return;
     event.preventDefault();
   });
+
+  function ahead() {
+    if (pending !== null) return pending + 1;
+    const more = scrollY + innerHeight < document.documentElement.scrollHeight - 2;
+    return forwardTarget({ current, top: sections[current].getBoundingClientRect().top, more });
+  }
+
+  function scrollsInside(key) {
+    if ((pending ?? current) !== 0) return false;
+    const { top, bottom } = sections[0].getBoundingClientRect();
+    return (key === "PageDown" && bottom > innerHeight + 8) || (key === "PageUp" && top < -8);
+  }
 
   function render(t) {
     list.replaceChildren(
@@ -76,12 +93,13 @@ export function createNavigation(list) {
             "a",
             {
               href: `#${id}`,
+              "aria-label": `${index || ""} ${t(`nav_${id}`)}`.trim(),
               onclick: (event) => {
                 event.preventDefault();
                 go(index);
               },
             },
-            h("span", { class: "step-number" }, index + 1),
+            index === 0 ? icon("home", "step-home") : h("span", { class: "step-number" }, index),
             h("span", { class: "step-name" }, t(`nav_${id}`)),
           ),
         ),

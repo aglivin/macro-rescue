@@ -6,13 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Eine Excel-Mappe mit altem VBA-Makro wird gelesen, geprüft und durch einen automatischen Ablauf ersetzt.">
+<meta name="description" content="Die Prüfung zeigt, wo Plan, Auftrag und Agenturbericht nicht zusammenpassen. Zum Ausprobieren, mit erfundenen Daten.">
 <meta name="author" content="Andrei Glivinschi">
 <title>macro-rescue</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/chapters.css">
+<link rel="stylesheet" href="css/start.css">
 <link rel="modulepreload" href="js/main.js">
 <script type="module" src="js/main.js"></script>
 </head>
@@ -24,13 +25,15 @@
 <symbol id="i-leer" viewBox="0 0 16 16"><path d="M7 8h2"/></symbol>
 <symbol id="i-lock" viewBox="0 0 16 16"><path d="M4 7.5h8V13H4zM5.6 7.5V5.4a2.4 2.4 0 0 1 4.8 0v2.1"/></symbol>
 <symbol id="i-theme" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.4"/><path class="solid" d="M8 2.6a5.4 5.4 0 0 1 0 10.8z"/></symbol>
+<symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h8V6.5"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6l2 2.4h10V19H3z"/></symbol>
 <symbol id="i-flow" viewBox="0 0 24 24"><path d="M4 5h6v5H4zM14 14h6v5h-6zM10 7.5h7V14"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 12.2l2.4 2.4 4.6-5"/></symbol>
 <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-4 3.4-6 7.5-6s6.9 2 7.5 6"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-4.5 4v-4H4z"/></symbol>
 </svg>
-<a class="skip" href="#problem" data-t="skip"></a>
+<a class="skip" href="#start" data-t="skip"></a>
 <header class="topbar">
 <nav class="steps" data-t-label="nav_label"><ol id="steps"></ol></nav>
 <div class="tools">
@@ -45,8 +48,13 @@
 <main id="main">
 <noscript><p class="notice">Diese Seite braucht JavaScript. This page needs JavaScript. Для этой страницы нужен JavaScript.</p></noscript>
 <p class="notice" id="load-error" role="alert" hidden></p>
+<section class="chapter" id="start" tabindex="-1" aria-labelledby="h-start">
+<div class="intro"><h1 id="h-start" data-t="s_title"></h1><p data-t="s_lede"></p></div>
+<div class="stage" id="s-start"></div>
+<p class="visually-hidden" id="start-status" role="status"></p>
+</section>
 <section class="chapter" id="problem" tabindex="-1" aria-labelledby="h-problem">
-<div class="intro"><h1 id="h-problem" data-t="c1_title"></h1><p data-t="c1_lede"></p></div>
+<div class="intro"><h2 id="h-problem" data-t="c1_title"></h2><p data-t="c1_lede"></p></div>
 <div class="stage" id="s-problem"></div>
 </section>
 <section class="chapter" id="makro" tabindex="-1" aria-labelledby="h-makro">
