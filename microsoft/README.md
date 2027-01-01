@@ -192,9 +192,9 @@ On 1 January 2027 the flow was rebuilt by hand from [`flow.json`](power-automate
 
 | Test | Result |
 |---|---|
-| Four files in `Eingang/2026-Q4` | three runs, all succeeded, no message, no report |
-| The fifth file | one run, succeeded in 1 min 18 s, 1 min of it is the planned wait. One report in `Berichte`, one Teams message: 50 Auffälligkeiten, 0 Zeilen nicht zugeordnet, the same 50 findings as the local run |
-| Folder `2026-Q3` with an empty workbook as `mediaplan.xlsx` | one e-mail with the reason (`mediaplan.xlsx`, sheet `Mediaplan`, columns missing in row 4), no Teams message |
+| Four files in `Eingang/2026-Q4` | three runs, all succeeded, no message, no report. Every new file starts one run: the first file was uploaded before the flow was switched on, so it started none |
+| The fifth file | one run, succeeded in 1 min 18 s, 1 min of it is the planned wait. One report in `Berichte`, one Teams message: 50 Auffälligkeiten, 0 Zeilen nicht zugeordnet, the same number of findings as the local run |
+| Five files uploaded together to `2026-Q3`, with an empty workbook as `mediaplan.xlsx` | five runs. Four succeeded without a message. The run of the newest file ended as failed, which is intended (`Lauf_als_Fehler_beenden`), and sent one e-mail with the reason (`mediaplan.xlsx`, sheet `Mediaplan`, columns missing in row 4). No Teams message |
 
 This was one tenant and one user with demo data, not production.
 
