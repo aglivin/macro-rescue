@@ -38,7 +38,7 @@
   {
    "x": 30,
    "y": 530,
-   "text": "Yellow: built and schema-checked, not run in a tenant"
+   "text": "Yellow: defined and schema-checked, not run in a tenant"
   }
  ],
  "nodes": [

@@ -48,7 +48,7 @@ Out:
   - `Übersicht`: the key counts and a traffic light per brand, media type and week.
   - `Auffälligkeiten`: the findings, sorted by severity. Each finding names the source file, row and, for Excel files, the sheet.
   - `Marken prüfen`: ad texts that a person must assign to a brand.
-  - `Nicht zugeordnet`: rows that could not be assigned, for example because of an unknown brand or a week outside the quarter, with the reason.
+  - `Nicht zugeordnet`: rows that are not counted because of their week, brand or medium, with the reason.
 - **A Teams message** with the number of findings, the number of rows not assigned and a link to the report.
 - **A mail to the owner** with the reason, when a step of the flow fails.
 

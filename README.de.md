@@ -46,7 +46,7 @@ Heraus:
   - `Übersicht`: die wichtigsten Zahlen und eine Ampel je Marke, Mediengattung und Woche.
   - `Auffälligkeiten`: nach Schwere sortiert. Jede Auffälligkeit nennt Quelldatei, Zeile und bei Excel-Dateien das Blatt.
   - `Marken prüfen`: Anzeigentexte, die ein Mensch einer Marke zuordnen muss.
-  - `Nicht zugeordnet`: Zeilen, die sich nicht zuordnen ließen, zum Beispiel wegen unbekannter Marke oder einer Woche außerhalb des Quartals, mit Grund.
+  - `Nicht zugeordnet`: Zeilen, die wegen Woche, Marke oder Mediengattung nicht gezählt werden, mit Grund.
 - **Eine Teams-Nachricht** mit der Zahl der Auffälligkeiten, der Zahl der nicht zugeordneten Zeilen und einem Link zum Bericht.
 - **Eine E-Mail an die verantwortliche Person** mit dem Grund, wenn ein Schritt im Flow fehlschlägt.
 
