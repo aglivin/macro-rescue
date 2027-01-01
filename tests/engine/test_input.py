@@ -1,3 +1,4 @@
+import io
 import re
 import zipfile
 from pathlib import Path
@@ -6,10 +7,12 @@ import openpyxl
 import pytest
 from openpyxl.chart import BarChart, Reference
 from openpyxl.comments import Comment
+from openpyxl.workbook.defined_name import DefinedName
 
 from macro_rescue import InputError
 from macro_rescue.engine import compare_with_golden, run
 from macro_rescue.engine.load import load
+from macro_rescue.engine.unpack import plain_workbook
 
 GOLDEN = Path(__file__).parents[2] / "legacy" / "golden" / "2026-Q4.csv"
 COLUMNS = {
@@ -400,3 +403,125 @@ def test_workbook_with_other_part_names_is_read(q4):
                 entry = entry.replace(old.decode(), new.decode())
             archive.writestr(entry, content)
     assert load(q4.folder) == expected
+
+
+def test_cell_texts_that_look_like_defined_names_keep_all_rows():
+    texts = ["sheetId", "definedNames", "Mitte", "definedNames", "Ende"]
+    rows = "".join(
+        f'<row r="{row}"><c r="A{row}" t="inlineStr"><is><t>{text}</t></is></c></row>'
+        for row, text in enumerate(texts, 1)
+    )
+    original = io.BytesIO()
+    openpyxl.Workbook().save(original)
+    changed = io.BytesIO()
+    with zipfile.ZipFile(original) as source, zipfile.ZipFile(changed, "w") as target:
+        for entry in source.namelist():
+            content = source.read(entry)
+            if entry == "xl/worksheets/sheet1.xml":
+                content, found = re.subn(
+                    rb"<sheetData\s*/>|<sheetData>.*</sheetData>",
+                    f"<sheetData>{rows}</sheetData>".encode(),
+                    content,
+                )
+                assert found == 1
+            target.writestr(entry, content)
+    book = openpyxl.load_workbook(plain_workbook("mediaplan.xlsx", changed.getvalue()))
+    assert [row[0] for row in book.active.values] == texts
+
+
+def test_defined_names_are_stripped_from_a_workbook_part_with_another_name():
+    original = io.BytesIO()
+    book = openpyxl.Workbook()
+    book.defined_names["Bereich"] = DefinedName("Bereich", attr_text="Sheet!$A$1")
+    book.save(original)
+    changed = io.BytesIO()
+    with zipfile.ZipFile(original) as source, zipfile.ZipFile(changed, "w") as target:
+        for entry in source.namelist():
+            content = source.read(entry).replace(b"workbook.xml", b"mappe.xml")
+            target.writestr(entry.replace("workbook.xml", "mappe.xml"), content)
+    with zipfile.ZipFile(plain_workbook("mediaplan.xlsx", changed.getvalue())) as plain:
+        assert b"definedName" not in plain.read("xl/mappe.xml")
+
+
+NAMES = b'<definedNames><definedName name="Bereich">Erstes!$A$1</definedName></definedNames>'
+LINKS = b"http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+MAIN = b"http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+
+
+def workbook_parts(*sheets: str) -> dict[str, bytes]:
+    book = openpyxl.Workbook()
+    book.active.title = "Erstes"
+    for sheet in sheets:
+        book.create_sheet(sheet)
+    target = io.BytesIO()
+    book.save(target)
+    with zipfile.ZipFile(target) as source:
+        parts = {entry: source.read(entry) for entry in source.namelist()}
+    parts["xl/workbook.xml"] = re.sub(
+        rb"<definedNames\s*/>|<definedNames>.*</definedNames>", b"", parts["xl/workbook.xml"]
+    )
+    return parts
+
+
+def packed(parts: dict[str, bytes]) -> bytes:
+    target = io.BytesIO()
+    with zipfile.ZipFile(target, "w") as archive:
+        for entry, content in parts.items():
+            archive.writestr(entry, content)
+    return target.getvalue()
+
+
+def test_workbook_part_inside_the_content_types_is_rejected():
+    parts = workbook_parts()
+    workbook = parts.pop("xl/workbook.xml")
+    sheets = re.search(rb"<sheets>.*</sheets>", workbook)[0]
+    parts["_rels/[Content_Types].xml.rels"] = parts.pop("xl/_rels/workbook.xml.rels")
+    parts["[Content_Types].xml"] = (
+        parts["[Content_Types].xml"]
+        .replace(b"/xl/workbook.xml", b"/[Content_Types].xml")
+        .replace(b"<Types", b'<Types xmlns:r="' + LINKS + b'"')
+        .replace(b"</Types>", sheets + NAMES + b"</Types>")
+    )
+    with pytest.raises(InputError) as error:
+        plain_workbook("mediaplan.xlsx", packed(parts))
+    assert str(error.value) == "mediaplan.xlsx: Die Datei ist keine lesbare Excel-Datei."
+
+
+@pytest.mark.parametrize("names", [b"", NAMES, b"<definedNames/>"])
+def test_sheet_called_defined_names_is_kept(names):
+    parts = workbook_parts("definedNames", "Letztes")
+    parts["xl/workbook.xml"] = parts["xl/workbook.xml"].replace(b"</sheets>", b"</sheets>" + names)
+    book = openpyxl.load_workbook(plain_workbook("mediaplan.xlsx", packed(parts)))
+    assert book.sheetnames == ["Erstes", "definedNames", "Letztes"]
+    assert not book.defined_names
+
+
+PREFIXED = NAMES.replace(b"<d", b"<x:d").replace(b"</d", b"</x:d")
+HIDDEN_NAMES = {
+    "prefix": PREFIXED.replace(b"<x:definedNames", b'<x:definedNames xmlns:x="' + MAIN + b'"'),
+    "foreign namespace": PREFIXED.replace(b"<x:definedNames", b'<x:definedNames xmlns:x="urn:x"'),
+    "attributes": NAMES.replace(b"<definedNames", b"<definedNames\n a='/>' b=\"/definedNames>\""),
+    "space in the end tag": NAMES.replace(b"</definedNames>", b"</definedNames\n >"),
+    "self-closing first": b'<definedNames a="/>" />' + NAMES,
+    "repeated": NAMES + b"<calcPr/>" + NAMES,
+    "nested": NAMES.replace(b"</definedNames>", NAMES + b"</definedNames>"),
+    "comment before": b"<!-- <definedNames/> </definedNames> -->" + NAMES,
+    "comment around the end": NAMES.replace(
+        b"<definedName ", b"<!-- </definedNames> --><definedName "
+    ),
+    "open comment after": NAMES + b"<!-- <definedNames> -->",
+    "cdata before": b"<![CDATA[<definedNames></definedNames>]]>" + NAMES,
+    "cdata inside": NAMES.replace(b"Erstes!", b"<![CDATA[</definedNames>]]>Erstes!"),
+    "instruction": b"<?x <definedNames> ?>" + NAMES + b"<?x </definedNames> ?>",
+}
+
+
+@pytest.mark.parametrize("case", HIDDEN_NAMES)
+def test_defined_names_never_reach_the_reader(case):
+    parts = workbook_parts("definedNames")
+    parts["xl/workbook.xml"] = parts["xl/workbook.xml"].replace(
+        b"</sheets>", b"</sheets>" + HIDDEN_NAMES[case]
+    )
+    book = openpyxl.load_workbook(plain_workbook("mediaplan.xlsx", packed(parts)))
+    assert book.sheetnames == ["Erstes", "definedNames"]
+    assert not book.defined_names
